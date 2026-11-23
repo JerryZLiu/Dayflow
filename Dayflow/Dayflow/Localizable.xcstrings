@@ -6755,6 +6755,52 @@
         }
       }
     },
+    "A Claude sign-in page opened in your browser. Approve it there, then come back here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In deinem Browser hat sich eine Claude-Anmeldeseite geöffnet. Bestätige dort die Anmeldung und komm dann hierher zurück."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une page de connexion Claude s’est ouverte dans votre navigateur. Validez-la, puis revenez ici."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブラウザで Claude のサインインページが開きました。そこで承認してから、ここに戻ってください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "브라우저에서 Claude 로그인 페이지가 열렸습니다. 그곳에서 승인한 후 여기로 돌아오세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В браузере открылась страница входа в Claude. Подтвердите вход там и вернитесь сюда."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "浏览器中已打开 Claude 登录页面。请在那里完成授权，然后回到这里。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "瀏覽器中已開啟 Claude 登入頁面。請在那裡完成授權，然後回到這裡。"
+          }
+        }
+      }
+    },
     "A credit card number, an API key and a password being hidden" : {
 
     },
@@ -12960,6 +13006,52 @@
         }
       }
     },
+    "Check again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut prüfen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier à nouveau"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 확인"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить снова"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新检查"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新檢查"
+          }
+        }
+      }
+    },
     "Check for Updates" : {
       "comment" : "Menu bar status menu row.",
       "localizations" : {
@@ -13246,6 +13338,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "正在檢查"
+          }
+        }
+      }
+    },
+    "Checking Claude Code…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code wird geprüft …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification de Claude Code…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code を確認中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 확인 중…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка Claude Code…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在检查 Claude Code……"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在檢查 Claude Code……"
           }
         }
       }
@@ -14471,6 +14609,144 @@
         }
       }
     },
+    "Claude Code is installed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code ist installiert"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code est installé"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code はインストール済みです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code가 설치되어 있습니다"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code установлен"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 已安装"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 已安裝"
+          }
+        }
+      }
+    },
+    "Claude Code is installed and signed in. Continue to test the connection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code ist installiert und angemeldet. Fahre fort, um die Verbindung zu testen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code est installé et connecté. Continuez pour tester la connexion."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code はインストールされ、サインイン済みです。続行して接続をテストしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code가 설치되어 있고 로그인되어 있습니다. 계속하여 연결을 테스트하세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code установлен, вход выполнен. Продолжите, чтобы проверить подключение."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 已安装并已登录。请继续以测试连接。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 已安裝並已登入。請繼續以測試連線。"
+          }
+        }
+      }
+    },
+    "Claude Code is installed. Sign in with the Claude account that has your paid plan, and Dayflow will continue on its own." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code ist installiert. Melde dich mit dem Claude-Konto an, das deinen kostenpflichtigen Tarif hat, dann macht Dayflow von selbst weiter."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code est installé. Connectez-vous avec le compte Claude qui a votre abonnement payant, et Dayflow poursuivra automatiquement."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code はインストール済みです。有料プランの Claude アカウントでサインインすると、Dayflow が自動で続行します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code가 설치되어 있습니다. 유료 요금제가 있는 Claude 계정으로 로그인하면 Dayflow가 자동으로 이어서 진행합니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code установлен. Войдите в аккаунт Claude с платным тарифом, и Dayflow продолжит сам."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 已安装。请使用拥有付费套餐的 Claude 账户登录，Dayflow 将自动继续。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 已安裝。請使用擁有付費方案的 Claude 帳號登入，Dayflow 將自動繼續。"
+          }
+        }
+      }
+    },
     "Claude Code is not installed." : {
       "localizations" : {
         "de" : {
@@ -14605,6 +14881,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Claude Desktop"
+          }
+        }
+      }
+    },
+    "Claude is ready" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude ist bereit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude est prêt"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude の準備ができました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude가 준비되었습니다"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude готов"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude 已就绪"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude 已就緒"
           }
         }
       }
@@ -21770,6 +22092,52 @@
         }
       }
     },
+    "Dayflow can install Claude Code for you. It takes about a minute and doesn't need your Mac password. You'll need a paid Claude plan, like Pro or Max, to use it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow kann Claude Code für dich installieren. Das dauert etwa eine Minute und erfordert nicht dein Mac-Passwort. Zur Nutzung brauchst du einen kostenpflichtigen Claude-Tarif, z. B. Pro oder Max."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow peut installer Claude Code pour vous. Cela prend environ une minute et ne nécessite pas votre mot de passe Mac. Vous aurez besoin d’une formule Claude payante, comme Pro ou Max, pour l’utiliser."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DayflowがClaude Codeをインストールします。所要時間は約1分で、Macのパスワードは不要です。利用にはProやMaxなど、Claudeの有料プランが必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow가 Claude Code를 대신 설치해 드립니다. 약 1분 정도 걸리며 Mac 암호는 필요하지 않습니다. 사용하려면 Pro나 Max 같은 Claude 유료 요금제가 필요합니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow может установить Claude Code за вас. Это займёт около минуты, пароль от вашего Mac не потребуется. Для использования нужен платный тариф Claude, например Pro или Max."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 可以为你安装 Claude Code。大约需要一分钟，不需要输入 Mac 密码。使用时需要 Claude 付费方案，例如 Pro 或 Max。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 可以為你安裝 Claude Code。大約需要一分鐘，不需要輸入 Mac 密碼。使用時需要 Claude 付費方案，例如 Pro 或 Max。"
+          }
+        }
+      }
+    },
     "Dayflow can now leave out private browsing windows and automatically screen out banking, health, government and tax, dating and other sensitive sites, plus any sites you add. Set it up in Settings › Privacy." : {
 
     },
@@ -21861,6 +22229,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Dayflow 可以與 ChatGPT（透過 Codex CLI）或 Claude Code 通訊。你只需在這台 Mac 上安裝其中一個並登入。安裝後，在「終端機」中執行 `codex login` 或 `claude login`，將其連線至你的帳號。"
+          }
+        }
+      }
+    },
+    "Dayflow can't find it yet. Click Check below. If that doesn't work, quit and reopen Dayflow." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow kann es noch nicht finden. Klicke unten auf „Prüfen“. Falls das nicht hilft, beende Dayflow und öffne es erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow ne le trouve pas encore. Cliquez sur Vérifier ci-dessous. Si cela ne fonctionne pas, quittez puis rouvrez Dayflow."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowはまだ見つけられません。下の「確認」をクリックしてください。それでも解決しない場合は、Dayflowを終了してから開き直してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow에서 아직 찾지 못했습니다. 아래의 확인을 클릭하세요. 그래도 해결되지 않으면 Dayflow를 종료한 후 다시 여세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow пока не может его найти. Нажмите «Проверить» ниже. Если это не помогло, закройте Dayflow и откройте его снова."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 暂时找不到它。请点击下方的“检查”。如果仍然不行，请退出并重新打开 Dayflow。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 暫時找不到它。請按一下下方的「檢查」。如果仍然不行，請結束並重新開啟 Dayflow。"
           }
         }
       }
@@ -23503,6 +23917,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Dayflow 會透過你現有的 %2$@ 訂閱使用 %1$@。請在這台 Mac 上安裝並登入，接著我們會驗證連線。"
+          }
+        }
+      }
+    },
+    "Dayflow uses Claude Code with your paid Claude plan. If it isn't on this Mac yet, Dayflow can install it and sign you in below." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow nutzt Claude Code mit deinem kostenpflichtigen Claude-Tarif. Falls es noch nicht auf diesem Mac ist, kann Dayflow es unten installieren und dich anmelden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow utilise Claude Code avec votre formule Claude payante. S’il n’est pas encore installé sur ce Mac, Dayflow peut l’installer et vous connecter ci-dessous."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DayflowはClaudeの有料プランでClaude Codeを使用します。このMacにまだない場合は、下でDayflowがインストールしてサインインできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow는 Claude 유료 요금제로 Claude Code를 사용합니다. 아직 이 Mac에 없다면 아래에서 Dayflow가 설치하고 로그인할 수 있습니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow использует Claude Code с вашим платным тарифом Claude. Если его ещё нет на этом Mac, Dayflow может установить его и выполнить вход ниже."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 会通过你的 Claude 付费方案使用 Claude Code。如果这台 Mac 上还没有，Dayflow 可以在下方为你安装并登录。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 會透過你的 Claude 付費方案使用 Claude Code。如果這台 Mac 上還沒有，Dayflow 可以在下方為你安裝並登入。"
           }
         }
       }
@@ -25505,6 +25965,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "下載 AI 模型"
+          }
+        }
+      }
+    },
+    "Downloading and setting up Claude Code. This usually takes under a minute." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code wird heruntergeladen und eingerichtet. Das dauert normalerweise weniger als eine Minute."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargement et configuration de Claude Code. Cela prend généralement moins d’une minute."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Codeをダウンロードしてセットアップしています。通常、1分もかかりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code를 다운로드하고 설정하는 중입니다. 보통 1분 이내로 걸립니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка и настройка Claude Code. Обычно это занимает меньше минуты."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在下载并设置 Claude Code。通常不到一分钟。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在下載並設定 Claude Code。通常不到一分鐘。"
           }
         }
       }
@@ -29660,6 +30166,52 @@
     },
     "Finish signing in" : {
 
+    },
+    "Finish signing in in your browser" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließe die Anmeldung in deinem Browser ab"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminez la connexion dans votre navigateur"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブラウザでサインインを完了してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "브라우저에서 로그인을 완료하세요"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершите вход в браузере"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在浏览器中完成登录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在瀏覽器中完成登入"
+          }
+        }
+      }
     },
     "First cards on your timeline" : {
       "localizations" : {
@@ -35335,6 +35887,98 @@
         }
       }
     },
+    "Install Claude Code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code installieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installer Claude Code"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Codeをインストール"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 설치"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установить Claude Code"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装 Claude Code"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安裝 Claude Code"
+          }
+        }
+      }
+    },
+    "Install Claude Code for me" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code für mich installieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installer Claude Code pour moi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Codeをインストールしてもらう"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 대신 설치하기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установить Claude Code за меня"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为我安装 Claude Code"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為我安裝 Claude Code"
+          }
+        }
+      }
+    },
     "Install Codex CLI" : {
       "localizations" : {
         "de" : {
@@ -35377,6 +36021,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "安裝 Codex CLI"
+          }
+        }
+      }
+    },
+    "Install it myself" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selbst installieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installer moi-même"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分でインストール"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 설치"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установить самостоятельно"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我自己安装"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我自己安裝"
           }
         }
       }
@@ -35611,6 +36301,52 @@
         }
       }
     },
+    "Installed and signed in" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installiert und angemeldet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installé et connecté"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストール済み・サインイン済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치됨 및 로그인됨"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установлено, вход выполнен"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装并已登录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安裝並已登入"
+          }
+        }
+      }
+    },
     "Installed apps" : {
       "localizations" : {
         "de" : {
@@ -35653,6 +36389,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "已安裝的 App"
+          }
+        }
+      }
+    },
+    "Installing Claude Code…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code wird installiert…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installation de Claude Code…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Codeをインストール中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 설치 중…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установка Claude Code…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在安装 Claude Code…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在安裝 Claude Code…"
           }
         }
       }
@@ -38720,6 +39502,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "最長專注時段"
+          }
+        }
+      }
+    },
+    "Looking for Claude Code on this Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code wird auf diesem Mac gesucht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche de Claude Code sur ce Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacでClaude Codeを探しています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 Mac에서 Claude Code를 찾는 중입니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск Claude Code на этом Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在这台 Mac 上查找 Claude Code。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在這台 Mac 上尋找 Claude Code。"
           }
         }
       }
@@ -55224,6 +56052,52 @@
         }
       }
     },
+    "Sign in to Claude" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei Claude anmelden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se connecter à Claude"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claudeにサインイン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude에 로그인"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войти в Claude"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录 Claude"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入 Claude"
+          }
+        }
+      }
+    },
     "Sign in to Dayflow" : {
       "localizations" : {
         "de" : {
@@ -55460,6 +56334,52 @@
         }
       }
     },
+    "Sign in with Claude" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Claude anmelden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se connecter avec Claude"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claudeでサインイン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude로 로그인"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войти через Claude"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Claude 登录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Claude 登入"
+          }
+        }
+      }
+    },
     "Sign out" : {
       "localizations" : {
         "de" : {
@@ -55595,6 +56515,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "註冊 / 登入 Dayflow"
+          }
+        }
+      }
+    },
+    "Sign-in didn't finish. Try again, or run `claude auth login` in Terminal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Anmeldung wurde nicht abgeschlossen. Versuche es erneut oder führe `claude auth login` im Terminal aus."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La connexion n’a pas abouti. Réessayez, ou exécutez `claude auth login` dans le Terminal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サインインが完了しませんでした。もう一度お試しいただくか、ターミナルで `claude auth login` を実行してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그인이 완료되지 않았습니다. 다시 시도하거나 터미널에서 `claude auth login`을 실행하세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось завершить вход. Повторите попытку или выполните `claude auth login` в Терминале."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录未完成。请重试，或在“终端”中运行 `claude auth login`。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入未完成。請再試一次，或在「終端機」中執行 `claude auth login`。"
           }
         }
       }
@@ -60309,6 +61275,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "首次啟動時會下載 AgentPlayback。設定完成前，你可以切換分頁。"
+          }
+        }
+      }
+    },
+    "The install didn't finish. Check your internet connection and try again, or install it yourself from Claude's website." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Installation wurde nicht abgeschlossen. Prüfe deine Internetverbindung und versuche es erneut oder installiere es selbst von der Claude-Website."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’installation n’a pas abouti. Vérifiez votre connexion Internet et réessayez, ou installez-le vous-même depuis le site web de Claude."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストールが完了しませんでした。インターネット接続を確認してもう一度お試しいただくか、ClaudeのWebサイトから自分でインストールしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치가 완료되지 않았습니다. 인터넷 연결을 확인하고 다시 시도하거나 Claude 웹사이트에서 직접 설치하세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установка не завершилась. Проверьте подключение к интернету и повторите попытку или установите программу самостоятельно с сайта Claude."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装未完成。请检查网络连接后重试，或从 Claude 网站自行安装。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安裝未完成。請檢查網路連線後再試一次，或從 Claude 網站自行安裝。"
           }
         }
       }
