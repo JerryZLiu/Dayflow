@@ -2,10 +2,10 @@
   "sourceLanguage" : "en",
   "strings" : {
     "" : {
-
+      "shouldTranslate" : false
     },
     "\n" : {
-
+      "shouldTranslate" : false
     },
     " - %@" : {
       "localizations" : {
@@ -516,7 +516,7 @@
       }
     },
     "–" : {
-
+      "shouldTranslate" : false
     },
     ", when they use Dayflow for a week." : {
       "extractionState" : "stale",
@@ -705,6 +705,7 @@
       }
     },
     "(aistudio.google.com)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1492,6 +1493,7 @@
       }
     },
     "%@ is configured and ready to use with Dayflow." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6059,7 +6061,7 @@
       }
     },
     "9:41" : {
-
+      "shouldTranslate" : false
     },
     "9am" : {
       "localizations" : {
@@ -8831,6 +8833,7 @@
 
     },
     "All set!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8926,6 +8929,7 @@
       }
     },
     "allows you to run Dayflow for free. All you need is a Google account - no credit card required." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15296,6 +15300,7 @@
       }
     },
     "Click \"Create API key\" in the top right" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15434,6 +15439,7 @@
       }
     },
     "Click the button below to verify your API key works with Gemini" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18048,6 +18054,7 @@
       }
     },
     "Connection successful." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20168,6 +20175,7 @@
       }
     },
     "Create a new API key and copy it" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27601,6 +27609,7 @@
       }
     },
     "Enter API key" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -31707,6 +31716,7 @@
       }
     },
     "Gemini is now configured and ready to use with Dayflow." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32308,6 +32318,7 @@
       }
     },
     "Get API key" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32875,7 +32886,7 @@
       }
     },
     "gpt-6-astra" : {
-
+      "extractionState" : "stale"
     },
     "Grant" : {
 
@@ -38344,6 +38355,7 @@
       }
     },
     "Local AI is configured and ready to use with Dayflow." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -44421,6 +44433,7 @@
       }
     },
     "Open Google AI Studio" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -47478,7 +47491,7 @@
 
     },
     "Privacy Shield couldn't check this screenshot, so it was saved without its contents." : {
-
+      "extractionState" : "stale"
     },
     "Privacy Shield couldn't get its model. Turn it off and on again to retry." : {
 
@@ -61150,7 +61163,7 @@
       }
     },
     "This screen" : {
-
+      "extractionState" : "stale"
     },
     "This screenshot was saved without the app's contents because you blocked it from recording." : {
 
@@ -66708,6 +66721,7 @@
       }
     },
     "Visit Google AI Studio " : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -71084,6 +71098,7 @@
       }
     },
     "Your OpenAI-compatible provider is ready to use with Dayflow." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
