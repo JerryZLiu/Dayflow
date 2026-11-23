@@ -751,6 +751,52 @@
         }
       }
     },
+    "(aistudio.google.com/apikey)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(aistudio.google.com/apikey)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(aistudio.google.com/apikey)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(aistudio.google.com/apikey)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(aistudio.google.com/apikey)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(aistudio.google.com/apikey)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(aistudio.google.com/apikey)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(aistudio.google.com/apikey)"
+          }
+        }
+      }
+    },
     "[here](https://dayflow.so/privacy)" : {
 
     },
@@ -7659,6 +7705,52 @@
     },
     "Add a new task" : {
 
+    },
+    "Add API key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel hinzufügen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une clé API"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APIキーを追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 키 추가"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить ключ API"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加 API 密钥"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增 API 金鑰"
+          }
+        }
+      }
     },
     "Add item" : {
       "localizations" : {
@@ -15862,6 +15954,52 @@
     "Click to sign in" : {
 
     },
+    "Click to sign in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Anmelden klicken."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez pour vous connecter."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックしてサインインしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "클릭하여 로그인하세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите, чтобы войти."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击登录。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按一下以登入。"
+          }
+        }
+      }
+    },
     "Close" : {
       "localizations" : {
         "de" : {
@@ -19619,6 +19757,52 @@
         }
       }
     },
+    "Copy the key and paste it below" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiere den Schlüssel und füge ihn unten ein"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiez la clé et collez-la ci-dessous"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーをコピーして、下に貼り付けてください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키를 복사하여 아래에 붙여넣으세요"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопируйте ключ и вставьте его ниже"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制密钥并粘贴到下方"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製金鑰並貼到下方"
+          }
+        }
+      }
+    },
     "Copy the prompt" : {
 
     },
@@ -22376,6 +22560,52 @@
     },
     "Dayflow checks the front browser window on your Mac and never sends the address anywhere. It stores whether a window was private and which category matched, never the address itself." : {
 
+    },
+    "Dayflow couldn't find the %@ command-line tool on this Mac, so it can't sign you in. Install it again or pick another provider in Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow konnte das Befehlszeilentool %@ auf diesem Mac nicht finden und kann dich daher nicht anmelden. Installiere es erneut oder wähle in den Einstellungen einen anderen Anbieter."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow n’a pas trouvé l’outil en ligne de commande %@ sur ce Mac et ne peut donc pas vous connecter. Réinstallez-le ou choisissez un autre fournisseur dans les Réglages."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DayflowがこのMacで%@コマンドラインツールを見つけられなかったため、サインインできません。再インストールするか、設定で別のプロバイダーを選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow에서 이 Mac의 %@ 명령줄 도구를 찾지 못해 로그인할 수 없습니다. 다시 설치하거나 설정에서 다른 제공업체를 선택하세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow не удалось найти инструмент командной строки %@ на этом Mac, поэтому войти не получится. Установите его заново или выберите другого провайдера в настройках."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 在这台 Mac 上找不到 %@ 命令行工具，因此无法为你登录。请重新安装，或在设置中选择其他提供商。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 在這台 Mac 上找不到 %@ 命令列工具，因此無法為你登入。請重新安裝，或在設定中選擇其他供應商。"
+          }
+        }
+      }
     },
     "Dayflow couldn't finish saving this provider. Please try again." : {
       "localizations" : {
@@ -30164,6 +30394,52 @@
         }
       }
     },
+    "Finish setup and connect later" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtung abschließen und später verbinden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminer la configuration et se connecter plus tard"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップを終了して後で接続"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정을 마치고 나중에 연결하기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершить настройку и подключить позже"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成设置，稍后再连接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成設定，稍後再連線"
+          }
+        }
+      }
+    },
     "Finish signing in" : {
 
     },
@@ -32592,6 +32868,52 @@
         }
       }
     },
+    "Gemini's free tier lets you run Dayflow for free. All you need is a Google account, no credit card required." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit dem kostenlosen Kontingent von Gemini kannst du Dayflow gratis nutzen. Du brauchst nur ein Google-Konto, keine Kreditkarte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’offre gratuite de Gemini vous permet d’utiliser Dayflow gratuitement. Il vous suffit d’un compte Google, sans carte bancaire."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geminiの無料枠を使えば、Dayflowを無料で利用できます。必要なのはGoogleアカウントだけで、クレジットカードは不要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini 무료 등급을 사용하면 Dayflow를 무료로 이용할 수 있습니다. Google 계정만 있으면 되며 신용카드는 필요하지 않습니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бесплатный уровень Gemini позволяет пользоваться Dayflow бесплатно. Нужен только аккаунт Google, банковская карта не требуется."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "借助 Gemini 的免费额度，你可以免费使用 Dayflow。只需要一个 Google 账户，无需信用卡。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "藉由 Gemini 的免費額度，你可以免費使用 Dayflow。只需要一個 Google 帳號，不需要信用卡。"
+          }
+        }
+      }
+    },
     "General toggles and telemetry settings." : {
       "localizations" : {
         "de" : {
@@ -33439,6 +33761,9 @@
     },
     "gpt-6-astra" : {
       "extractionState" : "stale"
+    },
+    "gpt-6-luna" : {
+
     },
     "Grant" : {
 
@@ -40854,6 +41179,52 @@
         }
       }
     },
+    "Model still downloading?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modell lädt noch herunter?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle est toujours en cours de téléchargement ?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデルをまだダウンロード中ですか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델을 아직 다운로드하는 중인가요?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Модель всё ещё загружается?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型仍在下载？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型仍在下載？"
+          }
+        }
+      }
+    },
     "Model, reasoning, prompt, and screenshot changes take effect on the next tick for a running agent, except the model and prompt, which need Restart agent." : {
       "localizations" : {
         "de" : {
@@ -45303,6 +45674,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "開啟 Google AI Studio"
+          }
+        }
+      }
+    },
+    "Open Google AI Studio " : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google AI Studio öffnen "
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Google AI Studio "
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google AI Studioを開く "
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google AI Studio 열기 "
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть Google AI Studio "
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 Google AI Studio "
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟 Google AI Studio "
           }
         }
       }
@@ -49879,6 +50296,52 @@
         }
       }
     },
+    "Recommended" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfohlen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recommandé"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おすすめ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추천"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рекомендуется"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推荐"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建議"
+          }
+        }
+      }
+    },
     "Recorder" : {
       "localizations" : {
         "de" : {
@@ -53913,6 +54376,52 @@
         }
       }
     },
+    "See plans" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarife ansehen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir les formules"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プランを見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요금제 보기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посмотреть планы"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看方案"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看方案"
+          }
+        }
+      }
+    },
     "See when your agents are running and when they need your input." : {
       "localizations" : {
         "de" : {
@@ -55666,6 +56175,98 @@
         }
       }
     },
+    "Show fewer options" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weniger Optionen anzeigen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher moins d’options"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示するオプションを減らす"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "옵션 줄여서 보기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать меньше вариантов"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示较少选项"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示較少選項"
+          }
+        }
+      }
+    },
+    "Show more options: Gemini, OpenRouter, Local AI" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Optionen anzeigen: Gemini, OpenRouter, lokale KI"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher plus d’options : Gemini, OpenRouter, IA locale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その他のオプションを表示：Gemini、OpenRouter、ローカルAI"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "옵션 더 보기: Gemini, OpenRouter, 로컬 AI"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать больше вариантов: Gemini, OpenRouter, локальный ИИ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示更多选项：Gemini、OpenRouter、本地 AI"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示更多選項：Gemini、OpenRouter、本機 AI"
+          }
+        }
+      }
+    },
     "sidebar.daily" : {
       "comment" : "Short sidebar label for the daily recap view.",
       "localizations" : {
@@ -56376,6 +56977,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用 Claude 登入"
+          }
+        }
+      }
+    },
+    "Sign in with your Google account and click \"Create API key\". If it's your first time in AI Studio, accept the terms and it makes a key for you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich mit deinem Google-Konto an und klicke auf „Create API key“. Wenn du AI Studio zum ersten Mal nutzt, akzeptiere die Bedingungen, dann wird automatisch ein Schlüssel für dich erstellt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez-vous avec votre compte Google et cliquez sur « Create API key ». Si c’est votre première visite dans AI Studio, acceptez les conditions et une clé sera créée pour vous."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Googleアカウントでサインインし、「Create API key」をクリックします。AI Studioを初めて使う場合は、利用規約に同意するとキーが自動的に作成されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google 계정으로 로그인한 다음 \"Create API key\"를 클릭하세요. AI Studio를 처음 사용한다면 약관에 동의하면 키가 자동으로 만들어집니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войдите в аккаунт Google и нажмите «Create API key». Если вы впервые открыли AI Studio, примите условия — ключ будет создан автоматически."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用你的 Google 账号登录，然后点击“Create API key”。如果你是第一次使用 AI Studio，请先接受条款，系统会自动为你生成密钥。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用你的 Google 帳號登入，然後按一下「Create API key」。如果你是第一次使用 AI Studio，請先接受條款，系統會自動為你產生金鑰。"
           }
         }
       }
@@ -59397,6 +60044,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "切換並重設"
+          }
+        }
+      }
+    },
+    "Switch provider" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anbieter wechseln"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer de fournisseur"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダーを切り替える"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제공업체 전환"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сменить провайдера"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换提供商"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切換供應商"
           }
         }
       }
@@ -66574,6 +67267,52 @@
     "Use %@ as backup" : {
 
     },
+    "Use %@ as backup instead" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stattdessen %@ als Ersatz verwenden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser plutôt %@ en secours"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代わりに%@をバックアップとして使用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대신 %@을(를) 백업으로 사용"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать вместо этого %@ как резервный"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "改为将 %@ 用作备用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "改為將 %@ 用作備用"
+          }
+        }
+      }
+    },
     "Use any OpenAI-compatible VLM" : {
       "localizations" : {
         "de" : {
@@ -70574,6 +71313,52 @@
         }
       }
     },
+    "You can finish setup now. Dayflow starts recording right away and makes your timeline once %@ is running with the model." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst die Einrichtung jetzt abschließen. Dayflow beginnt sofort mit der Aufnahme und erstellt deine Zeitleiste, sobald %@ mit dem Modell läuft."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pouvez terminer la configuration maintenant. Dayflow commence à enregistrer tout de suite et crée votre chronologie dès que %@ fonctionne avec le modèle."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐセットアップを完了できます。Dayflowはすぐに録画を開始し、%@がモデルとともに実行されたらタイムラインを作成します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 설정을 마칠 수 있습니다. Dayflow는 바로 녹화를 시작하고, %@이(가) 모델과 함께 실행되면 타임라인을 만듭니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы можете завершить настройку сейчас. Dayflow сразу начнёт запись и создаст вашу хронологию, как только %@ запустится с моделью."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你现在就可以完成设置。Dayflow 会立即开始录制，并在 %@ 带着模型运行后生成你的时间线。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你現在就可以完成設定。Dayflow 會立即開始錄製，並在 %@ 搭配模型執行後產生你的時間軸。"
+          }
+        }
+      }
+    },
     "You dismissed " : {
 
     },
@@ -71414,6 +72199,52 @@
         }
       }
     },
+    "Your API key works." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein API-Schlüssel funktioniert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre clé d’API fonctionne."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APIキーは有効です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 키가 정상 작동합니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш ключ API работает."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 API 密钥可用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 API 金鑰可用。"
+          }
+        }
+      }
+    },
     "Your browser just opened. Sign in to %@ there and come back. Dayflow will pick up where it left off." : {
 
     },
@@ -72059,6 +72890,52 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "你的邀請連結"
+          }
+        }
+      }
+    },
+    "your local server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deinen lokalen Server"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "votre serveur local"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローカルサーバー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 서버"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ваш локальный сервер"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的本地服务器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的本機伺服器"
           }
         }
       }
