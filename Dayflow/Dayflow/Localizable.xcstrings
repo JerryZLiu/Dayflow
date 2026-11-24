@@ -798,7 +798,14 @@
       }
     },
     "[here](https://dayflow.so/privacy)" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[hier](https://dayflow.so/privacy)"
+          }
+        }
+      }
     },
     "[no text detected on screen]" : {
       "extractionState" : "stale",
@@ -848,7 +855,14 @@
       }
     },
     "[Privacy Policy](https://dayflow.so/privacy)" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[Datenschutzerklärung](https://dayflow.so/privacy)"
+          }
+        }
+      }
     },
     "[Resuming session %@] %@" : {
       "localizations" : {
@@ -995,10 +1009,24 @@
       }
     },
     "/ month" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ Monat"
+          }
+        }
+      }
     },
     "/ month, billed annually" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ Monat, jährliche Abrechnung"
+          }
+        }
+      }
     },
     "/mo" : {
       "extractionState" : "stale",
@@ -1586,7 +1614,14 @@
       }
     },
     "%@ isn't working" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ funktioniert nicht"
+          }
+        }
+      }
     },
     "%@ left" : {
       "comment" : "Break countdown; the argument is a m:ss clock such as 4:59.",
@@ -1682,7 +1717,14 @@
       }
     },
     "%@ of recording is waiting." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Aufnahme warten noch auf die Verarbeitung."
+          }
+        }
+      }
     },
     "%@ pt" : {
       "localizations" : {
@@ -1829,13 +1871,34 @@
       }
     },
     "%@ until your break ends." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch %@ bis zum Ende deiner Pause."
+          }
+        }
+      }
     },
     "%@ waiting" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wartend"
+          }
+        }
+      }
     },
     "%@ waiting to process" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ warten auf Verarbeitung"
+          }
+        }
+      }
     },
     "%@-%@" : {
       "localizations" : {
@@ -1943,6 +2006,12 @@
     },
     "%@. %@ is already set up on this Mac, so Dayflow can use it whenever %@ isn't working. This uses your %@ plan." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. %2$@ ist auf diesem Mac bereits eingerichtet, daher kann Dayflow es verwenden, wenn %3$@ nicht funktioniert. Dabei wird dein %4$@-Tarif genutzt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2510,7 +2579,14 @@
       }
     },
     "%lld Feedback" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Feedback"
+          }
+        }
+      }
     },
     "%lld hours" : {
       "localizations" : {
@@ -2649,7 +2725,14 @@
       }
     },
     "%lld hrs" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Std."
+          }
+        }
+      }
     },
     "%lld min" : {
       "comment" : "Snooze choice pill in the Flow overlay (5, 10 or 15 minutes). Abbreviated unit.",
@@ -2699,7 +2782,14 @@
       }
     },
     "%lld minute break" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Minuten Pause"
+          }
+        }
+      }
     },
     "%lld minutes" : {
       "localizations" : {
@@ -2838,10 +2928,23 @@
       }
     },
     "%lld MONTHS FREE" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld MONATE KOSTENLOS"
+          }
+        }
+      }
     },
     "%lld of %lld" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von %lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2943,7 +3046,14 @@
       }
     },
     "%lld stars" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Sterne"
+          }
+        }
+      }
     },
     "%lld times" : {
       "localizations" : {
@@ -3821,7 +3931,14 @@
       }
     },
     "%lldp" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldp"
+          }
+        }
+      }
     },
     "%lldx" : {
       "localizations" : {
@@ -4617,7 +4734,14 @@
       }
     },
     "1 day" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Tag"
+          }
+        }
+      }
     },
     "1 GB" : {
       "localizations" : {
@@ -4713,10 +4837,24 @@
       }
     },
     "1 hr" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Std."
+          }
+        }
+      }
     },
     "1 MONTH FREE" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 MONAT KOSTENLOS"
+          }
+        }
+      }
     },
     "1 month of Dayflow Pro (stackable!)" : {
       "extractionState" : "stale",
@@ -4766,7 +4904,14 @@
       }
     },
     "1 star" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Stern"
+          }
+        }
+      }
     },
     "1:1 suggestions" : {
       "localizations" : {
@@ -5690,7 +5835,14 @@
       }
     },
     "4 Hydrogen" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 Hydrogen"
+          }
+        }
+      }
     },
     "4pm" : {
       "localizations" : {
@@ -6848,7 +7000,14 @@
       }
     },
     "A credit card number, an API key and a password being hidden" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Kreditkartennummer, ein API-Schlüssel und ein Passwort werden verborgen"
+          }
+        }
+      }
     },
     "A fresh look, light and dark + a new view for your agents" : {
       "extractionState" : "stale",
@@ -7315,16 +7474,44 @@
       }
     },
     "Access to all premium features" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriff auf alle Premium-Funktionen"
+          }
+        }
+      }
     },
     "Access to Dayflow Privacy Shield to redact personal and sensitive information" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriff auf Dayflow Privacy Shield, um persönliche und sensible Informationen zu schwärzen"
+          }
+        }
+      }
     },
     "Access to Flow" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriff auf Flow"
+          }
+        }
+      }
     },
     "Accessibility" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedienungshilfen"
+          }
+        }
+      }
     },
     "Account" : {
       "localizations" : {
@@ -7609,7 +7796,14 @@
       }
     },
     "Add" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen"
+          }
+        }
+      }
     },
     "Add a category to get started." : {
       "localizations" : {
@@ -7704,7 +7898,14 @@
       }
     },
     "Add a new task" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Aufgabe hinzufügen"
+          }
+        }
+      }
     },
     "Add API key" : {
       "localizations" : {
@@ -8122,10 +8323,24 @@
       }
     },
     "Adult" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erwachseneninhalte"
+          }
+        }
+      }
     },
     "Adult sites." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Websites mit Erwachseneninhalten."
+          }
+        }
+      }
     },
     "Advance" : {
       "localizations" : {
@@ -8405,7 +8620,14 @@
       }
     },
     "Ag" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ag"
+          }
+        }
+      }
     },
     "Agent log (%lld)" : {
       "extractionState" : "stale",
@@ -8968,7 +9190,14 @@
       }
     },
     "All premium features without usage limits" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Premium-Funktionen ohne Nutzungslimits"
+          }
+        }
+      }
     },
     "All set!" : {
       "extractionState" : "stale",
@@ -9018,7 +9247,14 @@
       }
     },
     "All the basic features, plus:" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Basisfunktionen und zusätzlich:"
+          }
+        }
+      }
     },
     "Allow edits" : {
       "localizations" : {
@@ -9160,10 +9396,24 @@
       }
     },
     "Already have an account?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast bereits ein Konto?"
+          }
+        }
+      }
     },
     "Also hide these sites" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Websites ebenfalls ausblenden"
+          }
+        }
+      }
     },
     "AM" : {
       "extractionState" : "stale",
@@ -9627,7 +9877,14 @@
       }
     },
     "API keys" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel"
+          }
+        }
+      }
     },
     "App language" : {
       "localizations" : {
@@ -9952,10 +10209,24 @@
       }
     },
     "Apps" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps"
+          }
+        }
+      }
     },
     "Apps Dayflow should hide whenever they're in front." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps, die Dayflow ausblenden soll, sobald sie im Vordergrund sind."
+          }
+        }
+      }
     },
     "Ask about your Dayflow data" : {
       "localizations" : {
@@ -10514,13 +10785,34 @@
       }
     },
     "Bank accounts" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bankkonten"
+          }
+        }
+      }
     },
     "Banking and finance" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banking und Finanzen"
+          }
+        }
+      }
     },
     "Banks, brokerages, card issuers and payment sites." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banken, Broker, Kartenaussteller und Zahlungsseiten."
+          }
+        }
+      }
     },
     "Base URL" : {
       "localizations" : {
@@ -10707,13 +10999,34 @@
       }
     },
     "Big privacy advancements for Dayflow" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Große Datenschutz-Fortschritte für Dayflow"
+          }
+        }
+      }
     },
     "billed annually" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jährliche Abrechnung"
+          }
+        }
+      }
     },
     "billed monthly" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "monatliche Abrechnung"
+          }
+        }
+      }
     },
     "Billed yearly." : {
       "extractionState" : "stale",
@@ -11415,7 +11728,14 @@
       }
     },
     "Browser didn't open? Try again" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browser nicht geöffnet? Erneut versuchen"
+          }
+        }
+      }
     },
     "Browsing TripAdvisor" : {
       "localizations" : {
@@ -11981,7 +12301,14 @@
       }
     },
     "Card number" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartennummer"
+          }
+        }
+      }
     },
     "Card summaries" : {
       "localizations" : {
@@ -12216,7 +12543,14 @@
       }
     },
     "Catches up after you sign in" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird nach der Anmeldung nachgeholt"
+          }
+        }
+      }
     },
     "Categories" : {
       "localizations" : {
@@ -12542,7 +12876,14 @@
       }
     },
     "Chat is temporarily unavailable." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Chat ist vorübergehend nicht verfügbar."
+          }
+        }
+      }
     },
     "Chat isn't reachable right now" : {
       "localizations" : {
@@ -13238,7 +13579,14 @@
       }
     },
     "Check in on the status of each task in the list view.\nCome back tomorrow to see what else Dayflow can complete for you." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh in der Listenansicht nach, wie es um jede Aufgabe steht.\nKomm morgen wieder, um zu sehen, was Dayflow sonst noch für dich erledigen kann."
+          }
+        }
+      }
     },
     "Check installations" : {
       "localizations" : {
@@ -13334,6 +13682,12 @@
     },
     "Checked off %lld tasks, including %@" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Aufgaben erledigt, darunter %@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -14080,7 +14434,14 @@
       }
     },
     "Choose what Dayflow should hide from screenshots." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle aus, was Dayflow in Screenshots ausblenden soll."
+          }
+        }
+      }
     },
     "Choose which Gemini model Dayflow should prioritize." : {
       "localizations" : {
@@ -14222,7 +14583,14 @@
       }
     },
     "Choose your Gemini model. We recommend 4 Hydrogen, with the Flash models available as fallbacks." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle dein Gemini-Modell. Wir empfehlen 4 Hydrogen; die Flash-Modelle stehen als Alternativen bereit."
+          }
+        }
+      }
     },
     "Choose your local AI engine" : {
       "localizations" : {
@@ -14318,7 +14686,14 @@
       }
     },
     "Chrome incognito, Safari private windows and Firefox private browsing get a redaction card instead of a screenshot." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Chrome-Inkognito, private Safari-Fenster und privates Surfen in Firefox wird statt eines Screenshots eine Schwärzungskarte erstellt."
+          }
+        }
+      }
     },
     "claude" : {
       "extractionState" : "stale",
@@ -15946,13 +16321,34 @@
       }
     },
     "Click to edit" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Bearbeiten klicken"
+          }
+        }
+      }
     },
     "Click to fix" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Beheben klicken"
+          }
+        }
+      }
     },
     "Click to sign in" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Anmelden klicken"
+          }
+        }
+      }
     },
     "Click to sign in." : {
       "localizations" : {
@@ -19804,7 +20200,14 @@
       }
     },
     "Copy the prompt" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt kopieren"
+          }
+        }
+      }
     },
     "Copy timeline" : {
       "localizations" : {
@@ -20774,7 +21177,14 @@
       }
     },
     "Credit cards" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kreditkarten"
+          }
+        }
+      }
     },
     "Crowded" : {
       "extractionState" : "stale",
@@ -20824,7 +21234,14 @@
       }
     },
     "Crypto wallets" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krypto-Wallets"
+          }
+        }
+      }
     },
     "Cube" : {
       "extractionState" : "stale",
@@ -20920,7 +21337,14 @@
       }
     },
     "Current subscription" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelles Abo"
+          }
+        }
+      }
     },
     "Cursor" : {
       "localizations" : {
@@ -21247,7 +21671,14 @@
       }
     },
     "Daily brief" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tägliches Briefing"
+          }
+        }
+      }
     },
     "Daily generation returned no usable items for %@." : {
       "localizations" : {
@@ -21711,10 +22142,24 @@
       }
     },
     "Dating" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dating"
+          }
+        }
+      }
     },
     "Dating apps and matchmaking sites." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dating-Apps und Partnervermittlungsseiten."
+          }
+        }
+      }
     },
     "Day" : {
       "localizations" : {
@@ -22323,7 +22768,14 @@
       }
     },
     "Dayflow can now leave out private browsing windows and automatically screen out banking, health, government and tax, dating and other sensitive sites, plus any sites you add. Set it up in Settings › Privacy." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow kann jetzt private Browserfenster auslassen und Banking-, Gesundheits-, Behörden- und Steuer-, Dating- und andere sensible Websites sowie alle von dir hinzugefügten Websites automatisch ausfiltern. Richte es unter Einstellungen › Datenschutz ein."
+          }
+        }
+      }
     },
     "Dayflow can run entirely on local AI models, which means your data never leaves your computer. You can also find the source code below - please consider giving it a star on Github!" : {
       "localizations" : {
@@ -22556,10 +23008,24 @@
       }
     },
     "Dayflow catches up automatically" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow holt automatisch auf"
+          }
+        }
+      }
     },
     "Dayflow checks the front browser window on your Mac and never sends the address anywhere. It stores whether a window was private and which category matched, never the address itself." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow prüft das vorderste Browserfenster auf deinem Mac und sendet die Adresse nie irgendwohin. Gespeichert wird nur, ob ein Fenster privat war und welche Kategorie zutraf, nie die Adresse selbst."
+          }
+        }
+      }
     },
     "Dayflow couldn't find the %@ command-line tool on this Mac, so it can't sign you in. Install it again or pick another provider in Settings." : {
       "localizations" : {
@@ -22746,7 +23212,14 @@
       }
     },
     "Dayflow couldn't reach your account. Check your connection and try again." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow konnte dein Konto nicht erreichen. Überprüfe deine Verbindung und versuche es erneut."
+          }
+        }
+      }
     },
     "Dayflow couldn't save this endpoint configuration. Your previous configuration is still active." : {
       "localizations" : {
@@ -23117,7 +23590,14 @@
       }
     },
     "Dayflow is paused." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow ist pausiert."
+          }
+        }
+      }
     },
     "Dayflow is paused. Click 'Resume' to generate new activity cards." : {
       "localizations" : {
@@ -23396,7 +23876,14 @@
       }
     },
     "Dayflow needs a hand" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow braucht deine Hilfe"
+          }
+        }
+      }
     },
     "Dayflow organizes your activities by the category titles and descriptions you provide." : {
       "localizations" : {
@@ -23585,10 +24072,24 @@
       }
     },
     "Dayflow Plus" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Plus"
+          }
+        }
+      }
     },
     "Dayflow Privacy Shield" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Privacy Shield"
+          }
+        }
+      }
     },
     "Dayflow Pro" : {
       "localizations" : {
@@ -24290,10 +24791,24 @@
       }
     },
     "Dayflow was busy and could not open checkout. Try again." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow war ausgelastet und konnte den Checkout nicht öffnen. Versuche es erneut."
+          }
+        }
+      }
     },
     "Dayflow was busy and could not start the trial. Try again." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow war ausgelastet und konnte die Testphase nicht starten. Versuche es erneut."
+          }
+        }
+      }
     },
     "Dayflow will organize your activities based on the categories you provide." : {
       "extractionState" : "stale",
@@ -25221,13 +25736,34 @@
       }
     },
     "Dismiss" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
     },
     "DISMISS" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VERWERFEN"
+          }
+        }
+      }
     },
     "Dismiss this task" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Aufgabe verwerfen"
+          }
+        }
+      }
     },
     "Distracted" : {
       "localizations" : {
@@ -25921,7 +26457,14 @@
       }
     },
     "Downgrade subscription" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abo herunterstufen"
+          }
+        }
+      }
     },
     "Download" : {
       "localizations" : {
@@ -26430,7 +26973,14 @@
       }
     },
     "Drag into the list in System Settings" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In die Liste in den Systemeinstellungen ziehen"
+          }
+        }
+      }
     },
     "Drag or scroll to adjust %@" : {
       "localizations" : {
@@ -26479,7 +27029,14 @@
       }
     },
     "Drag the Dayflow icon into the list in System Settings." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziehe das Dayflow-Symbol in die Liste in den Systemeinstellungen."
+          }
+        }
+      }
     },
     "Drag to category" : {
       "localizations" : {
@@ -26620,7 +27177,14 @@
       }
     },
     "Due: %@" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fällig: %@"
+          }
+        }
+      }
     },
     "Duration" : {
       "localizations" : {
@@ -26761,10 +27325,24 @@
       }
     },
     "Each morning, Claude Code reads yesterday's timeline and your connected apps and writes you a brief. Runs on your Claude plan." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeden Morgen liest Claude Code die gestrige Zeitleiste und deine verbundenen Apps und schreibt dir ein Briefing. Läuft über deinen Claude-Tarif."
+          }
+        }
+      }
     },
     "Each morning's brief adds what you finished the day before." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Briefing jedes Morgens ergänzt, was du am Vortag erledigt hast."
+          }
+        }
+      }
     },
     "EARLIER" : {
       "localizations" : {
@@ -27322,7 +27900,14 @@
       }
     },
     "Edit prompt" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt bearbeiten"
+          }
+        }
+      }
     },
     "Edit title" : {
       "localizations" : {
@@ -27924,7 +28509,14 @@
       }
     },
     "Empty = built-in. Placeholders: {{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer = integriert. Platzhalter: {{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}"
+          }
+        }
+      }
     },
     "End" : {
       "localizations" : {
@@ -27973,7 +28565,14 @@
       }
     },
     "Ending early?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorzeitig beenden?"
+          }
+        }
+      }
     },
     "Endpoint" : {
       "localizations" : {
@@ -28392,7 +28991,14 @@
       }
     },
     "Enter Flow" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow starten"
+          }
+        }
+      }
     },
     "Enter the 6 digit code." : {
       "localizations" : {
@@ -28947,16 +29553,44 @@
       }
     },
     "Everything in Plus and more:" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles aus Plus und mehr:"
+          }
+        }
+      }
     },
     "Everything you completed" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles, was du erledigt hast"
+          }
+        }
+      }
     },
     "example.com" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "example.com"
+          }
+        }
+      }
     },
     "Exchanges and wallet interfaces." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Börsen und Wallet-Oberflächen."
+          }
+        }
+      }
     },
     "Executive" : {
       "localizations" : {
@@ -29557,7 +30191,14 @@
       }
     },
     "Extra preferences for your brief, like 'skip industry news' or 'more design inspiration'. Used from the next run." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zusätzliche Vorlieben für dein Briefing, z. B. „Branchennews überspringen“ oder „mehr Design-Inspiration“. Gelten ab dem nächsten Durchlauf."
+          }
+        }
+      }
     },
     "F" : {
       "localizations" : {
@@ -29882,7 +30523,14 @@
       }
     },
     "Feedback" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback"
+          }
+        }
+      }
     },
     "Feedback illustration" : {
       "localizations" : {
@@ -30441,7 +31089,14 @@
       }
     },
     "Finish signing in" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldung abschließen"
+          }
+        }
+      }
     },
     "Finish signing in in your browser" : {
       "localizations" : {
@@ -30723,16 +31378,44 @@
       }
     },
     "Flow is limited for now" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow ist vorerst eingeschränkt"
+          }
+        }
+      }
     },
     "Flow isn't available for your account yet." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow ist für dein Konto noch nicht verfügbar."
+          }
+        }
+      }
     },
     "Flow needs an internet connection" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow benötigt eine Internetverbindung"
+          }
+        }
+      }
     },
     "Flow session in progress" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow-Sitzung läuft"
+          }
+        }
+      }
     },
     "Flow sessions sync with your Dayflow account." : {
       "extractionState" : "stale",
@@ -30782,7 +31465,14 @@
       }
     },
     "Flow watches your screen during a session to keep you on track, and that takes a level of intelligence Gemini and local models can't reach yet. Switch your provider to Claude, ChatGPT or Dayflow Pro in Settings to use Flow." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow beobachtet während einer Sitzung deinen Bildschirm, damit du am Ball bleibst, und dafür braucht es ein Maß an Intelligenz, das Gemini und lokale Modelle noch nicht erreichen. Wechsle in den Einstellungen zu Claude, ChatGPT oder Dayflow Pro als Anbieter, um Flow zu nutzen."
+          }
+        }
+      }
     },
     "Flow: Nudge Style: %@" : {
       "localizations" : {
@@ -31429,7 +32119,14 @@
       }
     },
     "For Claude, ChatGPT and Dayflow Pro users" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Nutzer von Claude, ChatGPT und Dayflow Pro"
+          }
+        }
+      }
     },
     "For experienced users" : {
       "localizations" : {
@@ -32357,7 +33054,14 @@
       }
     },
     "Gemini 4 Hydrogen" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini 4 Hydrogen"
+          }
+        }
+      }
     },
     "Gemini API" : {
       "localizations" : {
@@ -33286,7 +33990,14 @@
       }
     },
     "Get started" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los geht’s"
+          }
+        }
+      }
     },
     "Get your Gemini API key" : {
       "localizations" : {
@@ -33335,10 +34046,24 @@
       }
     },
     "Getting Privacy Shield ready. Screenshots are saved as usual until it's done." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield wird vorbereitet. Bis dahin werden Screenshots wie gewohnt gespeichert."
+          }
+        }
+      }
     },
     "Getting started guide" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstiegsanleitung"
+          }
+        }
+      }
     },
     "Gifted" : {
       "extractionState" : "stale",
@@ -33665,7 +34390,14 @@
       }
     },
     "Government and tax" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behörden und Steuern"
+          }
+        }
+      }
     },
     "GPT-5.6 Sol" : {
       "localizations" : {
@@ -33760,16 +34492,38 @@
       }
     },
     "gpt-6-astra" : {
-      "extractionState" : "stale"
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gpt-6-astra"
+          }
+        }
+      }
     },
     "gpt-6-luna" : {
 
     },
     "Grant" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlauben"
+          }
+        }
+      }
     },
     "Grant %@" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ erlauben"
+          }
+        }
+      }
     },
     "Granted" : {
       "localizations" : {
@@ -33864,13 +34618,34 @@
       }
     },
     "HAND OFF" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ÜBERGEBEN"
+          }
+        }
+      }
     },
     "Hand off to agent" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An Agenten übergeben"
+          }
+        }
+      }
     },
     "Hand-off settings" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übergabe-Einstellungen"
+          }
+        }
+      }
     },
     "Have an access code?" : {
       "extractionState" : "stale",
@@ -33966,7 +34741,14 @@
       }
     },
     "Health" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesundheit"
+          }
+        }
+      }
     },
     "Hear when your first cards and daily recap are ready" : {
       "localizations" : {
@@ -34154,7 +34936,14 @@
       }
     },
     "HELP US IMPROVE THE PRODUCT" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HILF UNS, DAS PRODUKT ZU VERBESSERN"
+          }
+        }
+      }
     },
     "here" : {
       "localizations" : {
@@ -34435,19 +35224,54 @@
       }
     },
     "Hide passwords, API keys, cards and bank details in your screenshots." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blende Passwörter, API-Schlüssel, Karten und Bankdaten in deinen Screenshots aus."
+          }
+        }
+      }
     },
     "Hide private browsing windows" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Browserfenster ausblenden"
+          }
+        }
+      }
     },
     "Hide sites by category" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Websites nach Kategorie ausblenden"
+          }
+        }
+      }
     },
     "Hide this" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ausblenden"
+          }
+        }
+      }
     },
     "Hiding passwords, API keys, cards and bank details in your screenshots." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwörter, API-Schlüssel, Karten und Bankdaten werden in deinen Screenshots ausgeblendet."
+          }
+        }
+      }
     },
     "Higher resolution and more frequent captures use more disk." : {
       "localizations" : {
@@ -35048,7 +35872,14 @@
       }
     },
     "How good were today’s tasks?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie gut waren die heutigen Aufgaben?"
+          }
+        }
+      }
     },
     "How it works" : {
       "localizations" : {
@@ -35097,7 +35928,14 @@
       }
     },
     "How long will your break be?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie lange soll deine Pause dauern?"
+          }
+        }
+      }
     },
     "How many agents do you launch per day?" : {
       "localizations" : {
@@ -36024,7 +36862,14 @@
       }
     },
     "In your browser" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In deinem Browser"
+          }
+        }
+      }
     },
     "inactive" : {
       "extractionState" : "stale",
@@ -37827,7 +38672,14 @@
       }
     },
     "Keep going" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitermachen"
+          }
+        }
+      }
     },
     "Keep in review" : {
       "comment" : "Retain a timeline card in the review queue.",
@@ -38200,10 +39052,24 @@
       }
     },
     "Know which app you're in, so cards are labeled right and Dayflow can hide private browsing windows." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erkenne, in welcher App du dich befindest, damit Karten richtig beschriftet werden und Dayflow private Browserfenster ausblenden kann."
+          }
+        }
+      }
     },
     "Know which app you're in, so cards are labeled right." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erkenne, in welcher App du dich befindest, damit Karten richtig beschriftet werden."
+          }
+        }
+      }
     },
     "Knows the difference between YouTube tutorials and YouTube rabbit holes. Dayflow actually gets what you're working on." : {
       "localizations" : {
@@ -38990,7 +39856,14 @@
       }
     },
     "Let your agents complete these tasks for you." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lass deine Agenten diese Aufgaben für dich erledigen."
+          }
+        }
+      }
     },
     "Light" : {
       "localizations" : {
@@ -39132,10 +40005,24 @@
       }
     },
     "Link" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
+          }
+        }
+      }
     },
     "Links" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links"
+          }
+        }
+      }
     },
     "LM Studio" : {
       "localizations" : {
@@ -40016,7 +40903,14 @@
       }
     },
     "macOS access Dayflow needs. These stay off until you turn them on." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS-Zugriffe, die Dayflow braucht. Sie bleiben ausgeschaltet, bis du sie aktivierst."
+          }
+        }
+      }
     },
     "Mail" : {
       "extractionState" : "stale",
@@ -40388,7 +41282,14 @@
       }
     },
     "Matched against a list of domains bundled with Dayflow." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird mit einer in Dayflow enthaltenen Domainliste abgeglichen."
+          }
+        }
+      }
     },
     "MCP / CLI" : {
       "localizations" : {
@@ -40809,7 +41710,14 @@
       }
     },
     "min" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "min"
+          }
+        }
+      }
     },
     "Mins" : {
       "localizations" : {
@@ -41825,7 +42733,14 @@
       }
     },
     "Needed to tell a private window apart from an ordinary one." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nötig, um ein privates Fenster von einem normalen zu unterscheiden."
+          }
+        }
+      }
     },
     "NEEDS ATTENTION" : {
       "localizations" : {
@@ -41966,7 +42881,14 @@
       }
     },
     "NEW" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NEU"
+          }
+        }
+      }
     },
     "New and reprocessed timeline cards will pre-generate timelapse videos and store them on disk instead of building them on demand. Uses more storage and background processing." : {
       "localizations" : {
@@ -42431,7 +43353,14 @@
       }
     },
     "Next renewal" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Verlängerung"
+          }
+        }
+      }
     },
     "Next steps" : {
       "localizations" : {
@@ -43771,10 +44700,24 @@
       }
     },
     "No summary for %@ yet" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Zusammenfassung für %@"
+          }
+        }
+      }
     },
     "No thanks" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein, danke"
+          }
+        }
+      }
     },
     "No timeline activities were recorded for %@." : {
       "localizations" : {
@@ -44469,10 +45412,24 @@
       }
     },
     "Nothing here yet" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier ist noch nichts"
+          }
+        }
+      }
     },
     "Nothing saved yet" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nichts gesichert"
+          }
+        }
+      }
     },
     "Nothing to review yet" : {
       "localizations" : {
@@ -45536,7 +46493,14 @@
       }
     },
     "Open an image in your daily brief and press Save to keep it here." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne ein Bild in deinem täglichen Briefing und tippe auf „Sichern“, um es hier aufzubewahren."
+          }
+        }
+      }
     },
     "Open Dayflow" : {
       "comment" : "Menu bar status menu row that shows the main window.",
@@ -46002,7 +46966,14 @@
       }
     },
     "Open today's brief" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heutiges Briefing öffnen"
+          }
+        }
+      }
     },
     "openai_compatible" : {
       "extractionState" : "stale",
@@ -46512,7 +47483,14 @@
       }
     },
     "Or sign in from Terminal" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oder im Terminal anmelden"
+          }
+        }
+      }
     },
     "Other" : {
       "localizations" : {
@@ -46653,7 +47631,14 @@
       }
     },
     "Our privacy model runs entirely on your machine, so these details stay only with you, including:" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unser Datenschutzmodell läuft vollständig auf deinem Rechner, sodass diese Angaben nur bei dir bleiben, darunter:"
+          }
+        }
+      }
     },
     "Output language override" : {
       "localizations" : {
@@ -46748,7 +47733,14 @@
       }
     },
     "Override instructions" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anweisungen überschreiben"
+          }
+        }
+      }
     },
     "Overrides apply only when their toggle is on. Unchecked sections fall back to Dayflow's defaults." : {
       "localizations" : {
@@ -46935,10 +47927,24 @@
       }
     },
     "Password" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort"
+          }
+        }
+      }
     },
     "Passwords" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwörter"
+          }
+        }
+      }
     },
     "Past referrals (%lld)" : {
       "localizations" : {
@@ -47033,7 +48039,14 @@
       }
     },
     "Paste the prompt" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt einfügen"
+          }
+        }
+      }
     },
     "Paste this into any MCP client's configuration." : {
       "localizations" : {
@@ -47128,7 +48141,14 @@
       }
     },
     "Patient portals, pharmacies and medical records." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patientenportale, Apotheken und Krankenakten."
+          }
+        }
+      }
     },
     "Pause" : {
       "localizations" : {
@@ -47223,10 +48243,24 @@
       }
     },
     "Pause length" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausendauer"
+          }
+        }
+      }
     },
     "Pause lengths" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausendauern"
+          }
+        }
+      }
     },
     "paused" : {
       "extractionState" : "stale",
@@ -47322,10 +48356,24 @@
       }
     },
     "Paused until %@" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert bis %@"
+          }
+        }
+      }
     },
     "Periodic screenshots let Dayflow write your timeline for you." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regelmäßige Screenshots lassen Dayflow deine Zeitleiste für dich schreiben."
+          }
+        }
+      }
     },
     "Permission" : {
       "extractionState" : "stale",
@@ -47423,7 +48471,14 @@
       }
     },
     "Permissions" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechtigungen"
+          }
+        }
+      }
     },
     "Personal" : {
       "localizations" : {
@@ -47519,7 +48574,14 @@
       }
     },
     "Pick a plan, then finish securely in Stripe Checkout. Cancel any time, no questions asked." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle einen Tarif und schließe den Kauf sicher über Stripe Checkout ab. Jederzeit kündbar, ohne Fragen."
+          }
+        }
+      }
     },
     "Pick ChatGPT or Claude first." : {
       "localizations" : {
@@ -47660,7 +48722,14 @@
       }
     },
     "Pick what you want to get done and start a session. Flow watches your screen while it runs and nudges you back when you wander off." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle aus, was du erledigen willst, und starte eine Sitzung. Flow behält deinen Bildschirm im Blick und holt dich zurück, wenn du abschweifst."
+          }
+        }
+      }
     },
     "Pick your Daily provider" : {
       "localizations" : {
@@ -47709,7 +48778,14 @@
       }
     },
     "Plan your day, then stay on it" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plane deinen Tag und bleib dabei"
+          }
+        }
+      }
     },
     "Planning" : {
       "localizations" : {
@@ -48126,7 +49202,14 @@
       }
     },
     "Plus" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus"
+          }
+        }
+      }
     },
     "PM" : {
       "extractionState" : "stale",
@@ -48360,7 +49443,14 @@
       }
     },
     "Press ⌘V to paste" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Einfügen ⌘V drücken"
+          }
+        }
+      }
     },
     "PRIMARY" : {
       "localizations" : {
@@ -48733,16 +49823,45 @@
       }
     },
     "Privacy shield" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield"
+          }
+        }
+      }
     },
     "Privacy Shield couldn't check this screenshot, so it was saved without its contents." : {
-      "extractionState" : "stale"
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield konnte diesen Screenshot nicht prüfen und hat ihn ohne Inhalt gesichert."
+          }
+        }
+      }
     },
     "Privacy Shield couldn't get its model. Turn it off and on again to retry." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield konnte sein Modell nicht laden. Schalte es aus und wieder ein, um es erneut zu versuchen."
+          }
+        }
+      }
     },
     "Privacy shield for extra security" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield für zusätzliche Sicherheit"
+          }
+        }
+      }
     },
     "Private & offline • 16GB+ RAM • less intelligent" : {
       "localizations" : {
@@ -49114,7 +50233,14 @@
       }
     },
     "Prompt" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt"
+          }
+        }
+      }
     },
     "Prompt changes apply on Restart agent (a new Codex conversation)." : {
       "extractionState" : "stale",
@@ -49164,10 +50290,24 @@
       }
     },
     "Prompt changes apply on Restart agent (a new conversation)." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt-Änderungen werden mit „Restart agent“ übernommen (eine neue Konversation)."
+          }
+        }
+      }
     },
     "PROMPT FOR YOUR AGENT" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PROMPT FÜR DEINEN AGENTEN"
+          }
+        }
+      }
     },
     "Prototype checkpoint" : {
       "localizations" : {
@@ -49495,6 +50635,12 @@
     },
     "Quick question · %lld of %lld" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurze Frage · %1$lld von %2$lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -50061,7 +51207,14 @@
       }
     },
     "Read it" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read it"
+          }
+        }
+      }
     },
     "Ready for review" : {
       "localizations" : {
@@ -50202,7 +51355,14 @@
       }
     },
     "RECENT" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZULETZT"
+          }
+        }
+      }
     },
     "Recent highlights" : {
       "localizations" : {
@@ -50763,7 +51923,14 @@
       }
     },
     "Recordings stay on this Mac" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufnahmen bleiben auf diesem Mac"
+          }
+        }
+      }
     },
     "Reddit" : {
       "extractionState" : "stale",
@@ -51745,7 +52912,14 @@
       }
     },
     "Regenerating…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird neu generiert…"
+          }
+        }
+      }
     },
     "Release notes" : {
       "localizations" : {
@@ -51886,7 +53060,14 @@
       }
     },
     "Remove from saved" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Gesichertem entfernen"
+          }
+        }
+      }
     },
     "Renews" : {
       "extractionState" : "stale",
@@ -51936,7 +53117,14 @@
       }
     },
     "Replay the welcome tour and bring back the first-day checklist on your timeline." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiele die Willkommenstour erneut ab und zeige die Checkliste für den ersten Tag wieder in deiner Zeitleiste an."
+          }
+        }
+      }
     },
     "Replay video" : {
       "localizations" : {
@@ -51985,7 +53173,14 @@
       }
     },
     "Report a bug, an issue or a feature request. You can drag and drop screenshots here too." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde einen Fehler, ein Problem oder einen Funktionswunsch. Du kannst auch Screenshots hierher ziehen."
+          }
+        }
+      }
     },
     "Reprocess" : {
       "localizations" : {
@@ -52541,7 +53736,14 @@
       }
     },
     "Reset %@ to default" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ auf Standard zurücksetzen"
+          }
+        }
+      }
     },
     "Reset Onboarding" : {
       "localizations" : {
@@ -52868,10 +54070,24 @@
       }
     },
     "Resume Dayflow to continue with the current session." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setze Dayflow fort, um mit der aktuellen Sitzung weiterzumachen."
+          }
+        }
+      }
     },
     "Retries on its own" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versucht es von selbst erneut"
+          }
+        }
+      }
     },
     "Retry" : {
       "localizations" : {
@@ -53105,7 +54321,14 @@
       }
     },
     "Reviewed" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reviewed"
+          }
+        }
+      }
     },
     "Reviewed scope-switching and SBI handling flows; drafted \"Areas requiring additional PD input\" spec with ClickUp links; synced with Jason Ross on SBI UX details" : {
       "localizations" : {
@@ -53430,7 +54653,14 @@
       }
     },
     "Run the prompt" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt ausführen"
+          }
+        }
+      }
     },
     "Run this command:" : {
       "localizations" : {
@@ -54046,7 +55276,14 @@
       }
     },
     "Screen Recording" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirmaufnahme"
+          }
+        }
+      }
     },
     "Screen recording access needed" : {
       "localizations" : {
@@ -54141,7 +55378,14 @@
       }
     },
     "Screen Recording usually needs Dayflow to restart before macOS applies it. Accessibility takes effect right away." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für die Bildschirmaufnahme muss Dayflow meist neu gestartet werden, bevor macOS sie übernimmt. Bedienungshilfen wirken sofort."
+          }
+        }
+      }
     },
     "Search installed apps" : {
       "localizations" : {
@@ -54328,7 +55572,14 @@
       }
     },
     "See everything you completed" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles ansehen, was du erledigt hast"
+          }
+        }
+      }
     },
     "See how your agents spend their time" : {
       "localizations" : {
@@ -55989,7 +57240,14 @@
       }
     },
     "Show again" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut anzeigen"
+          }
+        }
+      }
     },
     "Show app/website icons in timeline" : {
       "localizations" : {
@@ -56605,7 +57863,14 @@
       }
     },
     "Sign in to %@" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei %@ anmelden"
+          }
+        }
+      }
     },
     "Sign in to claim this referral code." : {
       "localizations" : {
@@ -56746,7 +58011,14 @@
       }
     },
     "Sign in to enter" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Eintreten anmelden"
+          }
+        }
+      }
     },
     "Sign in to get your invite link" : {
       "localizations" : {
@@ -58551,7 +59823,14 @@
       }
     },
     "Start a session within the hour you opened Dayflow to earn 2X the points." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte eine Sitzung innerhalb der Stunde, in der du Dayflow geöffnet hast, um doppelt so viele Punkte zu erhalten."
+          }
+        }
+      }
     },
     "Start date must be on or before end date." : {
       "localizations" : {
@@ -58784,7 +60063,14 @@
       }
     },
     "Start session" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitzung starten"
+          }
+        }
+      }
     },
     "Start with today" : {
       "localizations" : {
@@ -59111,7 +60397,14 @@
       }
     },
     "Starts right away" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet sofort"
+          }
+        }
+      }
     },
     "Stats" : {
       "extractionState" : "stale",
@@ -59621,16 +60914,44 @@
       }
     },
     "SUBMITTED" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GESENDET"
+          }
+        }
+      }
     },
     "Subscribe to access premium features" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonniere, um Premium-Funktionen zu nutzen"
+          }
+        }
+      }
     },
     "Subscribe to Plus" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus abonnieren"
+          }
+        }
+      }
     },
     "Subscribe to Pro" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro abonnieren"
+          }
+        }
+      }
     },
     "Subscription requirements" : {
       "localizations" : {
@@ -60141,10 +61462,24 @@
       }
     },
     "Switch to Plus" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu Plus wechseln"
+          }
+        }
+      }
     },
     "Switch to Pro" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu Pro wechseln"
+          }
+        }
+      }
     },
     "Switching to %@ will clear this chat's context." : {
       "localizations" : {
@@ -60377,10 +61712,24 @@
       }
     },
     "Take these off your plate" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimm dir diese Aufgaben ab"
+          }
+        }
+      }
     },
     "Taking a break" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        }
+      }
     },
     "Tap to open it in Daily view." : {
       "localizations" : {
@@ -60475,10 +61824,24 @@
       }
     },
     "Task" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufgabe"
+          }
+        }
+      }
     },
     "Tasks" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufgaben"
+          }
+        }
+      }
     },
     "Tasks for %@" : {
       "localizations" : {
@@ -60527,7 +61890,14 @@
       }
     },
     "Tax filing, benefits and government services." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuererklärung, Sozialleistungen und Behördendienste."
+          }
+        }
+      }
     },
     "Tell Dayflow what you're hoping to get out of it." : {
       "localizations" : {
@@ -60714,7 +62084,14 @@
       }
     },
     "Tell us why:" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sag uns, warum:"
+          }
+        }
+      }
     },
     "Terminal command" : {
       "localizations" : {
@@ -61546,7 +62923,14 @@
       }
     },
     "Thanks for rating today’s tasks" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke für die Bewertung der heutigen Aufgaben"
+          }
+        }
+      }
     },
     "Thanks for the report" : {
       "localizations" : {
@@ -61641,10 +63025,24 @@
       }
     },
     "Thanks, we read every note." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke, wir lesen jede Nachricht."
+          }
+        }
+      }
     },
     "That code is wrong or has expired. Check it, or send a new one." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Code ist falsch oder abgelaufen. Prüfe ihn oder fordere einen neuen an."
+          }
+        }
+      }
     },
     "That file type isn't supported." : {
       "localizations" : {
@@ -61740,7 +63138,14 @@
       }
     },
     "The brief is written by two Claude runs at once: one for the docket, one for every other section. Placeholders are filled in at run time. Used from the next run, so Retry picks it up." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Briefing wird von zwei Claude-Durchläufen gleichzeitig geschrieben: einer für die Aufgabenliste, einer für alle anderen Abschnitte. Platzhalter werden zur Laufzeit ersetzt. Gilt ab dem nächsten Durchlauf, „Erneut versuchen“ übernimmt es also."
+          }
+        }
+      }
     },
     "The Claude transcription contact sheet could not be created." : {
       "localizations" : {
@@ -62065,7 +63470,14 @@
       }
     },
     "The last retry failed: %@" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der letzte Versuch ist fehlgeschlagen: %@"
+          }
+        }
+      }
     },
     "The longer it runs, the more it can tell you" : {
       "localizations" : {
@@ -62482,13 +63894,34 @@
       }
     },
     "The sign-in didn't finish. Try again, or sign in from Terminal instead." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Anmeldung wurde nicht abgeschlossen. Versuche es erneut oder melde dich stattdessen im Terminal an."
+          }
+        }
+      }
     },
     "The three timed options shown when you pause Dayflow." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die drei zeitgesteuerten Optionen, die beim Pausieren von Dayflow angezeigt werden."
+          }
+        }
+      }
     },
     "These need Accessibility, which lets Dayflow read the front window's title and address. Turn it on and the controls below go live right away, with no restart." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dafür wird die Bedienungshilfen-Berechtigung benötigt, mit der Dayflow Titel und Adresse des vordersten Fensters lesen kann. Schalte sie ein, dann sind die folgenden Einstellungen sofort aktiv, ohne Neustart."
+          }
+        }
+      }
     },
     "They sign up and get a " : {
       "extractionState" : "stale",
@@ -62723,7 +64156,14 @@
       }
     },
     "This card was generated by a backup model because the primary one failed." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Karte wurde von einem Ersatzmodell erstellt, weil das primäre Modell fehlgeschlagen ist."
+          }
+        }
+      }
     },
     "This helps personalize the experience for you." : {
       "extractionState" : "stale",
@@ -62773,7 +64213,14 @@
       }
     },
     "This is a custom trained machine learning model that hides sensitive information in your screen data before it is shared with your selected LLM." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dies ist ein speziell trainiertes Machine-Learning-Modell, das sensible Informationen in deinen Bildschirmdaten verbirgt, bevor sie an das von dir gewählte LLM weitergegeben werden."
+          }
+        }
+      }
     },
     "This model enables Dayflow to understand what's on your screen" : {
       "localizations" : {
@@ -62868,16 +64315,45 @@
       }
     },
     "This screen" : {
-      "extractionState" : "stale"
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Bildschirm"
+          }
+        }
+      }
     },
     "This screenshot was saved without the app's contents because you blocked it from recording." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Screenshot wurde ohne die Inhalte der App gespeichert, weil du die Aufnahme blockiert hast."
+          }
+        }
+      }
     },
     "This site is in the %@ category." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Website gehört zur Kategorie „%@“."
+          }
+        }
+      }
     },
     "This site is on your hidden list." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Website steht auf deiner Liste ausgeblendeter Websites."
+          }
+        }
+      }
     },
     "This step is optional. You can change the colors anytime while using Dayflow." : {
       "localizations" : {
@@ -62972,10 +64448,24 @@
       }
     },
     "This time couldn't be turned into cards yet. Dayflow will try again automatically. Your recording is saved." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus diesem Zeitraum konnten noch keine Karten erstellt werden. Dayflow versucht es automatisch erneut. Deine Aufnahme ist gespeichert."
+          }
+        }
+      }
     },
     "This was a private browsing window." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dies war ein privates Browserfenster."
+          }
+        }
+      }
     },
     "THIS WEEK" : {
       "localizations" : {
@@ -63858,7 +65348,14 @@
       }
     },
     "Timeline, Daily and Weekly with your own AI provider" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitleiste, Tagesrückblick und Wochenrückblick mit deinem eigenen KI-Anbieter"
+          }
+        }
+      }
     },
     "Tiny Tail" : {
       "extractionState" : "stale",
@@ -65338,7 +66835,14 @@
       }
     },
     "Trial ends" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testversion endet"
+          }
+        }
+      }
     },
     "Trigger now" : {
       "localizations" : {
@@ -65433,7 +66937,14 @@
       }
     },
     "Try again in a bit, or email jerry@dayflow.so." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versuche es gleich noch einmal oder schreibe an jerry@dayflow.so."
+          }
+        }
+      }
     },
     "Try Dayflow Pro free for 7 days." : {
       "localizations" : {
@@ -65712,7 +67223,14 @@
       }
     },
     "Turn it on to hide passwords, API keys, and card and bank details in your screenshots." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte es ein, um Passwörter, API-Schlüssel sowie Karten- und Bankdaten in deinen Screenshots zu verbergen."
+          }
+        }
+      }
     },
     "Turn on" : {
       "localizations" : {
@@ -65900,7 +67418,14 @@
       }
     },
     "Turn on the switch next to Dayflow." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte den Schalter neben Dayflow ein."
+          }
+        }
+      }
     },
     "Turn them on to continue. If you come back from System Settings, we'll check automatically." : {
       "localizations" : {
@@ -66226,7 +67751,14 @@
       }
     },
     "Undo dismiss" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwerfen rückgängig machen"
+          }
+        }
+      }
     },
     "unknown" : {
       "localizations" : {
@@ -66321,7 +67853,14 @@
       }
     },
     "Unlimited access to all features" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbegrenzter Zugriff auf alle Funktionen"
+          }
+        }
+      }
     },
     "Unlock" : {
       "extractionState" : "stale",
@@ -66786,7 +68325,14 @@
       }
     },
     "Until I Resume" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis ich fortsetze"
+          }
+        }
+      }
     },
     "Untitled" : {
       "localizations" : {
@@ -67065,10 +68611,24 @@
       }
     },
     "Upgrade or sign in to access premium features" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Führe ein Upgrade durch oder melde dich an, um Premium-Funktionen zu nutzen"
+          }
+        }
+      }
     },
     "Upgrade subscription" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abo upgraden"
+          }
+        }
+      }
     },
     "Upgrade to %@" : {
       "localizations" : {
@@ -67164,7 +68724,14 @@
       }
     },
     "Upgrade to Dayflow Pro or Plus" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf Dayflow Pro oder Plus upgraden"
+          }
+        }
+      }
     },
     "Upgrade to Qwen3VL for a big improvement in quality." : {
       "localizations" : {
@@ -67259,13 +68826,34 @@
       }
     },
     "Usage based on your own LLM account limits" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzung richtet sich nach den Limits deines eigenen LLM-Kontos"
+          }
+        }
+      }
     },
     "Use %@ as a backup?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ als Ersatz verwenden?"
+          }
+        }
+      }
     },
     "Use %@ as backup" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ als Ersatz verwenden"
+          }
+        }
+      }
     },
     "Use %@ as backup instead" : {
       "localizations" : {
@@ -68284,7 +69872,14 @@
       }
     },
     "View %@" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ansehen"
+          }
+        }
+      }
     },
     "View on X" : {
       "localizations" : {
@@ -68565,7 +70160,14 @@
       }
     },
     "Waiting for sign-in…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warte auf Anmeldung …"
+          }
+        }
+      }
     },
     "Watch the screen during sessions" : {
       "localizations" : {
@@ -68614,10 +70216,24 @@
       }
     },
     "We are committed to protecting your privacy. Learn more through our " : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir setzen uns für den Schutz deiner Privatsphäre ein. Mehr erfährst du in unserer "
+          }
+        }
+      }
     },
     "We are committed to protecting your privacy. View our privacy policy " : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir setzen uns für den Schutz deiner Privatsphäre ein. Sieh dir unsere Datenschutzerklärung an: "
+          }
+        }
+      }
     },
     "We couldn’t start Agents" : {
       "localizations" : {
@@ -68666,7 +70282,14 @@
       }
     },
     "We custom trained a machine learning model that runs ultra efficiently on your Mac and hides passwords, API keys and card and bank details in your screenshots before anything is sent to your AI. Available on Pro and Plus: turn it on from the Privacy shield switch under your timeline." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir haben ein eigenes Machine-Learning-Modell trainiert, das extrem effizient auf deinem Mac läuft und Passwörter, API-Schlüssel sowie Karten- und Bankdaten in deinen Screenshots verbirgt, bevor etwas an deine KI gesendet wird. Verfügbar mit Pro und Plus: Aktiviere es über den Schalter „Privacy shield“ unter deiner Zeitleiste."
+          }
+        }
+      }
     },
     "We want you to be able to try Dayflow for free, no credit card and no strings attached!" : {
       "localizations" : {
@@ -68854,7 +70477,14 @@
       }
     },
     "We're testing a new morning brief: each day it picks the few things that will move your goals forward the most and can hand them to your AI agents to get started. Want early access? Message us from the Support tab." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir testen ein neues Morgenbriefing: Jeden Tag wählt es die wenigen Dinge aus, die deine Ziele am meisten voranbringen, und kann sie an deine KI-Agenten übergeben, damit sie loslegen. Du willst früh Zugang? Schreib uns im Tab „Support“."
+          }
+        }
+      }
     },
     "Wed" : {
       "localizations" : {
@@ -69785,10 +71415,24 @@
       }
     },
     "What would have made them better?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was hätte sie besser gemacht?"
+          }
+        }
+      }
     },
     "What you saved" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das hast du gespeichert"
+          }
+        }
+      }
     },
     "What's going on? Bugs, ideas and confusion are all welcome." : {
       "localizations" : {
@@ -71172,7 +72816,14 @@
       }
     },
     "You are always in control. You can pause or turn off Dayflow whenever you like." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du behältst jederzeit die Kontrolle. Du kannst Dayflow jederzeit pausieren oder ausschalten."
+          }
+        }
+      }
     },
     "You are ready to go!" : {
       "localizations" : {
@@ -71360,7 +73011,14 @@
       }
     },
     "You dismissed " : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast verworfen: "
+          }
+        }
+      }
     },
     "You earn " : {
       "extractionState" : "stale",
@@ -71595,7 +73253,14 @@
       }
     },
     "You’ll earn fewer steps if you end now." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du jetzt beendest, erhältst du weniger Schritte."
+          }
+        }
+      }
     },
     "You're all set" : {
       "localizations" : {
@@ -71921,7 +73586,14 @@
       }
     },
     "You’ve swiped through all the tasks for the day" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast alle Aufgaben des Tages durchgewischt"
+          }
+        }
+      }
     },
     "You've unlocked everything Dayflow does. Enjoy your timeline." : {
       "localizations" : {
@@ -72246,7 +73918,14 @@
       }
     },
     "Your browser just opened. Sign in to %@ there and come back. Dayflow will pick up where it left off." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Browser wurde gerade geöffnet. Melde dich dort bei %@ an und komm zurück. Dayflow macht dort weiter, wo es aufgehört hat."
+          }
+        }
+      }
     },
     "Your daily recap for yesterday is ready" : {
       "localizations" : {
@@ -73034,7 +74713,14 @@
       }
     },
     "Your own domains, hidden whenever any category above is on." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine eigenen Domains, die ausgeblendet werden, sobald eine der obigen Kategorien aktiv ist."
+          }
+        }
+      }
     },
     "Your Pro access is active on this Mac and attached to your Dayflow account." : {
       "extractionState" : "stale",
