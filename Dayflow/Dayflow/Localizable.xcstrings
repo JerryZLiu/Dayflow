@@ -804,6 +804,12 @@
             "state" : "translated",
             "value" : "[hier](https://dayflow.so/privacy)"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[ici](https://dayflow.so/privacy)"
+          }
         }
       }
     },
@@ -860,6 +866,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "[Datenschutzerklärung](https://dayflow.so/privacy)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[Politique de confidentialité](https://dayflow.so/privacy)"
           }
         }
       }
@@ -1015,6 +1027,12 @@
             "state" : "translated",
             "value" : "/ Monat"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ mois"
+          }
         }
       }
     },
@@ -1024,6 +1042,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "/ Monat, jährliche Abrechnung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ mois, facturé annuellement"
           }
         }
       }
@@ -1620,6 +1644,12 @@
             "state" : "translated",
             "value" : "%@ funktioniert nicht"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ne fonctionne pas"
+          }
         }
       }
     },
@@ -1722,6 +1752,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ Aufnahme warten noch auf die Verarbeitung."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ d’enregistrement en attente."
           }
         }
       }
@@ -1877,6 +1913,12 @@
             "state" : "translated",
             "value" : "Noch %@ bis zum Ende deiner Pause."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %@ avant la fin de votre pause."
+          }
         }
       }
     },
@@ -1887,6 +1929,12 @@
             "state" : "translated",
             "value" : "%@ wartend"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ en attente"
+          }
         }
       }
     },
@@ -1896,6 +1944,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ warten auf Verarbeitung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ en attente de traitement"
           }
         }
       }
@@ -2016,6 +2070,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@. %2$@ is already set up on this Mac, so Dayflow can use it whenever %3$@ isn't working. This uses your %4$@ plan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. %2$@ est déjà configuré sur ce Mac : Dayflow peut donc l’utiliser lorsque %3$@ ne fonctionne pas. Cela utilise votre abonnement %4$@."
           }
         }
       }
@@ -2585,6 +2645,12 @@
             "state" : "translated",
             "value" : "%lld Feedback"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld retour(s)"
+          }
         }
       }
     },
@@ -2731,6 +2797,12 @@
             "state" : "translated",
             "value" : "%lld Std."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld h"
+          }
         }
       }
     },
@@ -2787,6 +2859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld Minuten Pause"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause de %lld minutes"
           }
         }
       }
@@ -2934,6 +3012,12 @@
             "state" : "translated",
             "value" : "%lld MONATE KOSTENLOS"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld MOIS GRATUITS"
+          }
         }
       }
     },
@@ -2949,6 +3033,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld of %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sur %lld"
           }
         }
       }
@@ -3051,6 +3141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld Sterne"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld étoiles"
           }
         }
       }
@@ -3937,6 +4033,12 @@
             "state" : "translated",
             "value" : "%lldp"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldp"
+          }
         }
       }
     },
@@ -4740,6 +4842,12 @@
             "state" : "translated",
             "value" : "1 Tag"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 jour"
+          }
         }
       }
     },
@@ -4843,6 +4951,12 @@
             "state" : "translated",
             "value" : "1 Std."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 h"
+          }
         }
       }
     },
@@ -4852,6 +4966,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 MONAT KOSTENLOS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 MOIS GRATUIT"
           }
         }
       }
@@ -4909,6 +5029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 Stern"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 étoile"
           }
         }
       }
@@ -5837,6 +5963,12 @@
     "4 Hydrogen" : {
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 Hydrogen"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "4 Hydrogen"
@@ -7006,6 +7138,12 @@
             "state" : "translated",
             "value" : "Eine Kreditkartennummer, ein API-Schlüssel und ein Passwort werden verborgen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un numéro de carte bancaire, une clé API et un mot de passe en cours de masquage"
+          }
         }
       }
     },
@@ -7480,6 +7618,12 @@
             "state" : "translated",
             "value" : "Zugriff auf alle Premium-Funktionen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès à toutes les fonctionnalités premium"
+          }
         }
       }
     },
@@ -7489,6 +7633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zugriff auf Dayflow Privacy Shield, um persönliche und sensible Informationen zu schwärzen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès à Dayflow Privacy Shield pour masquer les informations personnelles et sensibles"
           }
         }
       }
@@ -7500,6 +7650,12 @@
             "state" : "translated",
             "value" : "Zugriff auf Flow"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès à Flow"
+          }
         }
       }
     },
@@ -7509,6 +7665,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bedienungshilfen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accessibilité"
           }
         }
       }
@@ -7802,6 +7964,12 @@
             "state" : "translated",
             "value" : "Hinzufügen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter"
+          }
         }
       }
     },
@@ -7903,6 +8071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neue Aufgabe hinzufügen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une tâche"
           }
         }
       }
@@ -8329,6 +8503,12 @@
             "state" : "translated",
             "value" : "Erwachseneninhalte"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu pour adultes"
+          }
         }
       }
     },
@@ -8338,6 +8518,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Websites mit Erwachseneninhalten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sites pour adultes."
           }
         }
       }
@@ -8622,6 +8808,12 @@
     "Ag" : {
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ag"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ag"
@@ -9196,6 +9388,12 @@
             "state" : "translated",
             "value" : "Alle Premium-Funktionen ohne Nutzungslimits"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les fonctionnalités premium, sans limite d’utilisation"
+          }
         }
       }
     },
@@ -9252,6 +9450,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alle Basisfunktionen und zusätzlich:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les fonctionnalités de base, plus :"
           }
         }
       }
@@ -9402,6 +9606,12 @@
             "state" : "translated",
             "value" : "Du hast bereits ein Konto?"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez déjà un compte ?"
+          }
         }
       }
     },
@@ -9411,6 +9621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Websites ebenfalls ausblenden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer aussi ces sites"
           }
         }
       }
@@ -9883,6 +10099,12 @@
             "state" : "translated",
             "value" : "API-Schlüssel"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clés API"
+          }
         }
       }
     },
@@ -10215,6 +10437,12 @@
             "state" : "translated",
             "value" : "Apps"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps"
+          }
         }
       }
     },
@@ -10224,6 +10452,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apps, die Dayflow ausblenden soll, sobald sie im Vordergrund sind."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les apps que Dayflow doit masquer dès qu’elles sont au premier plan."
           }
         }
       }
@@ -10791,6 +11025,12 @@
             "state" : "translated",
             "value" : "Bankkonten"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comptes bancaires"
+          }
         }
       }
     },
@@ -10801,6 +11041,12 @@
             "state" : "translated",
             "value" : "Banking und Finanzen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banque et finance"
+          }
         }
       }
     },
@@ -10810,6 +11056,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Banken, Broker, Kartenaussteller und Zahlungsseiten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banques, courtiers, émetteurs de cartes et sites de paiement."
           }
         }
       }
@@ -11005,6 +11257,12 @@
             "state" : "translated",
             "value" : "Große Datenschutz-Fortschritte für Dayflow"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De grandes avancées en matière de confidentialité pour Dayflow"
+          }
         }
       }
     },
@@ -11015,6 +11273,12 @@
             "state" : "translated",
             "value" : "jährliche Abrechnung"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "facturé annuellement"
+          }
         }
       }
     },
@@ -11024,6 +11288,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "monatliche Abrechnung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "facturé mensuellement"
           }
         }
       }
@@ -11734,6 +12004,12 @@
             "state" : "translated",
             "value" : "Browser nicht geöffnet? Erneut versuchen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le navigateur ne s’est pas ouvert ? Réessayer"
+          }
         }
       }
     },
@@ -12307,6 +12583,12 @@
             "state" : "translated",
             "value" : "Kartennummer"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numéro de carte"
+          }
         }
       }
     },
@@ -12548,6 +12830,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird nach der Anmeldung nachgeholt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rattrapage après la connexion"
           }
         }
       }
@@ -12881,6 +13169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Chat ist vorübergehend nicht verfügbar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le chat est temporairement indisponible."
           }
         }
       }
@@ -13585,6 +13879,12 @@
             "state" : "translated",
             "value" : "Sieh in der Listenansicht nach, wie es um jede Aufgabe steht.\nKomm morgen wieder, um zu sehen, was Dayflow sonst noch für dich erledigen kann."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultez l’état de chaque tâche dans la vue en liste.\nRevenez demain pour voir ce que Dayflow peut faire d’autre pour vous."
+          }
         }
       }
     },
@@ -13692,6 +13992,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Checked off %1$lld tasks, including %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tâches terminées, dont %@"
           }
         }
       }
@@ -14440,6 +14746,12 @@
             "state" : "translated",
             "value" : "Wähle aus, was Dayflow in Screenshots ausblenden soll."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez ce que Dayflow doit masquer dans les captures d’écran."
+          }
         }
       }
     },
@@ -14589,6 +14901,12 @@
             "state" : "translated",
             "value" : "Wähle dein Gemini-Modell. Wir empfehlen 4 Hydrogen; die Flash-Modelle stehen als Alternativen bereit."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez votre modèle Gemini. Nous recommandons 4 Hydrogen, les modèles Flash étant disponibles en solution de secours."
+          }
         }
       }
     },
@@ -14691,6 +15009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Für Chrome-Inkognito, private Safari-Fenster und privates Surfen in Firefox wird statt eines Screenshots eine Schwärzungskarte erstellt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour la navigation privée de Chrome, Safari et Firefox, une carte de masquage remplace la capture d’écran."
           }
         }
       }
@@ -16327,6 +16651,12 @@
             "state" : "translated",
             "value" : "Zum Bearbeiten klicken"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquer pour modifier"
+          }
         }
       }
     },
@@ -16337,6 +16667,12 @@
             "state" : "translated",
             "value" : "Zum Beheben klicken"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquer pour corriger"
+          }
         }
       }
     },
@@ -16346,6 +16682,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zum Anmelden klicken"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquer pour vous connecter"
           }
         }
       }
@@ -20206,6 +20548,12 @@
             "state" : "translated",
             "value" : "Prompt kopieren"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier le prompt"
+          }
         }
       }
     },
@@ -21183,6 +21531,12 @@
             "state" : "translated",
             "value" : "Kreditkarten"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartes bancaires"
+          }
         }
       }
     },
@@ -21239,6 +21593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Krypto-Wallets"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portefeuilles crypto"
           }
         }
       }
@@ -21342,6 +21702,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aktuelles Abo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement actuel"
           }
         }
       }
@@ -21676,6 +22042,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tägliches Briefing"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Briefing quotidien"
           }
         }
       }
@@ -22148,6 +22520,12 @@
             "state" : "translated",
             "value" : "Dating"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rencontres"
+          }
         }
       }
     },
@@ -22157,6 +22535,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dating-Apps und Partnervermittlungsseiten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applications et sites de rencontres."
           }
         }
       }
@@ -22774,6 +23158,12 @@
             "state" : "translated",
             "value" : "Dayflow kann jetzt private Browserfenster auslassen und Banking-, Gesundheits-, Behörden- und Steuer-, Dating- und andere sensible Websites sowie alle von dir hinzugefügten Websites automatisch ausfiltern. Richte es unter Einstellungen › Datenschutz ein."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow peut désormais ignorer les fenêtres de navigation privée et filtrer automatiquement les sites bancaires, de santé, administratifs et fiscaux, de rencontres et autres sites sensibles, ainsi que les sites que vous ajoutez. Configurez-le dans Réglages › Confidentialité."
+          }
         }
       }
     },
@@ -23014,6 +23404,12 @@
             "state" : "translated",
             "value" : "Dayflow holt automatisch auf"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow rattrape automatiquement son retard"
+          }
         }
       }
     },
@@ -23023,6 +23419,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow prüft das vorderste Browserfenster auf deinem Mac und sendet die Adresse nie irgendwohin. Gespeichert wird nur, ob ein Fenster privat war und welche Kategorie zutraf, nie die Adresse selbst."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow vérifie la fenêtre de navigateur au premier plan sur votre Mac et n’envoie jamais l’adresse ailleurs. Il enregistre uniquement si une fenêtre était privée et quelle catégorie correspondait, jamais l’adresse elle-même."
           }
         }
       }
@@ -23217,6 +23619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow konnte dein Konto nicht erreichen. Überprüfe deine Verbindung und versuche es erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow n’a pas pu accéder à votre compte. Vérifiez votre connexion et réessayez."
           }
         }
       }
@@ -23596,6 +24004,12 @@
             "state" : "translated",
             "value" : "Dayflow ist pausiert."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow est en pause."
+          }
         }
       }
     },
@@ -23882,6 +24296,12 @@
             "state" : "translated",
             "value" : "Dayflow braucht deine Hilfe"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow a besoin d’un coup de main"
+          }
         }
       }
     },
@@ -24078,12 +24498,24 @@
             "state" : "translated",
             "value" : "Dayflow Plus"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Plus"
+          }
         }
       }
     },
     "Dayflow Privacy Shield" : {
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Privacy Shield"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow Privacy Shield"
@@ -24797,6 +25229,12 @@
             "state" : "translated",
             "value" : "Dayflow war ausgelastet und konnte den Checkout nicht öffnen. Versuche es erneut."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow était occupé et n’a pas pu ouvrir le paiement. Réessayez."
+          }
         }
       }
     },
@@ -24806,6 +25244,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow war ausgelastet und konnte die Testphase nicht starten. Versuche es erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow était occupé et n’a pas pu démarrer l’essai. Réessayez."
           }
         }
       }
@@ -25742,6 +26186,12 @@
             "state" : "translated",
             "value" : "Schließen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorieren"
+          }
         }
       }
     },
@@ -25752,6 +26202,12 @@
             "state" : "translated",
             "value" : "VERWERFEN"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IGNORER"
+          }
         }
       }
     },
@@ -25761,6 +26217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Aufgabe verwerfen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorer cette tâche"
           }
         }
       }
@@ -26463,6 +26925,12 @@
             "state" : "translated",
             "value" : "Abo herunterstufen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rétrograder l’abonnement"
+          }
         }
       }
     },
@@ -26979,6 +27447,12 @@
             "state" : "translated",
             "value" : "In die Liste in den Systemeinstellungen ziehen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faire glisser dans la liste des Réglages Système"
+          }
         }
       }
     },
@@ -27034,6 +27508,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ziehe das Dayflow-Symbol in die Liste in den Systemeinstellungen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites glisser l’icône Dayflow dans la liste des Réglages Système."
           }
         }
       }
@@ -27183,6 +27663,12 @@
             "state" : "translated",
             "value" : "Fällig: %@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échéance : %@"
+          }
         }
       }
     },
@@ -27331,6 +27817,12 @@
             "state" : "translated",
             "value" : "Jeden Morgen liest Claude Code die gestrige Zeitleiste und deine verbundenen Apps und schreibt dir ein Briefing. Läuft über deinen Claude-Tarif."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque matin, Claude Code lit la chronologie de la veille et vos apps connectées, puis rédige un briefing pour vous. Fonctionne avec votre formule Claude."
+          }
         }
       }
     },
@@ -27340,6 +27832,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Briefing jedes Morgens ergänzt, was du am Vortag erledigt hast."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le briefing de chaque matin ajoute ce que vous avez terminé la veille."
           }
         }
       }
@@ -27905,6 +28403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prompt bearbeiten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier le prompt"
           }
         }
       }
@@ -28515,6 +29019,12 @@
             "state" : "translated",
             "value" : "Leer = integriert. Platzhalter: {{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vide = intégré. Variables : {{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}"
+          }
         }
       }
     },
@@ -28570,6 +29080,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vorzeitig beenden?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminer plus tôt ?"
           }
         }
       }
@@ -28996,6 +29512,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow starten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrer dans Flow"
           }
         }
       }
@@ -29559,6 +30081,12 @@
             "state" : "translated",
             "value" : "Alles aus Plus und mehr:"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout ce qui est dans Plus, et plus encore :"
+          }
         }
       }
     },
@@ -29569,12 +30097,24 @@
             "state" : "translated",
             "value" : "Alles, was du erledigt hast"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout ce que vous avez terminé"
+          }
         }
       }
     },
     "example.com" : {
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "example.com"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "example.com"
@@ -29588,6 +30128,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Börsen und Wallet-Oberflächen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plateformes d’échange et interfaces de portefeuille."
           }
         }
       }
@@ -30197,6 +30743,12 @@
             "state" : "translated",
             "value" : "Zusätzliche Vorlieben für dein Briefing, z. B. „Branchennews überspringen“ oder „mehr Design-Inspiration“. Gelten ab dem nächsten Durchlauf."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préférences supplémentaires pour votre briefing, comme « ignorer l’actualité du secteur » ou « plus d’inspiration design ». Prises en compte dès la prochaine exécution."
+          }
         }
       }
     },
@@ -30528,6 +31080,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Feedback"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commentaires"
           }
         }
       }
@@ -31095,6 +31653,12 @@
             "state" : "translated",
             "value" : "Anmeldung abschließen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminer la connexion"
+          }
         }
       }
     },
@@ -31384,6 +31948,12 @@
             "state" : "translated",
             "value" : "Flow ist vorerst eingeschränkt"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow est limité pour le moment"
+          }
         }
       }
     },
@@ -31393,6 +31963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow ist für dein Konto noch nicht verfügbar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow n’est pas encore disponible pour votre compte."
           }
         }
       }
@@ -31404,6 +31980,12 @@
             "state" : "translated",
             "value" : "Flow benötigt eine Internetverbindung"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow nécessite une connexion Internet"
+          }
         }
       }
     },
@@ -31413,6 +31995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow-Sitzung läuft"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session Flow en cours"
           }
         }
       }
@@ -31470,6 +32058,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow beobachtet während einer Sitzung deinen Bildschirm, damit du am Ball bleibst, und dafür braucht es ein Maß an Intelligenz, das Gemini und lokale Modelle noch nicht erreichen. Wechsle in den Einstellungen zu Claude, ChatGPT oder Dayflow Pro als Anbieter, um Flow zu nutzen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow surveille votre écran pendant une session pour vous aider à rester concentré, ce qui demande un niveau d’intelligence que Gemini et les modèles locaux n’atteignent pas encore. Choisissez Claude, ChatGPT ou Dayflow Pro comme fournisseur dans les Réglages pour utiliser Flow."
           }
         }
       }
@@ -32124,6 +32718,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Für Nutzer von Claude, ChatGPT und Dayflow Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les utilisateurs de Claude, ChatGPT et Dayflow Pro"
           }
         }
       }
@@ -33056,6 +33656,12 @@
     "Gemini 4 Hydrogen" : {
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini 4 Hydrogen"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gemini 4 Hydrogen"
@@ -33996,6 +34602,12 @@
             "state" : "translated",
             "value" : "Los geht’s"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer"
+          }
         }
       }
     },
@@ -34052,6 +34664,12 @@
             "state" : "translated",
             "value" : "Privacy Shield wird vorbereitet. Bis dahin werden Screenshots wie gewohnt gespeichert."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparation de Privacy Shield. Les captures d’écran sont enregistrées normalement en attendant."
+          }
         }
       }
     },
@@ -34061,6 +34679,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einstiegsanleitung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guide de démarrage"
           }
         }
       }
@@ -34396,6 +35020,12 @@
             "state" : "translated",
             "value" : "Behörden und Steuern"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Administration et impôts"
+          }
         }
       }
     },
@@ -34499,6 +35129,12 @@
             "state" : "translated",
             "value" : "gpt-6-astra"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gpt-6-astra"
+          }
         }
       }
     },
@@ -34512,6 +35148,12 @@
             "state" : "translated",
             "value" : "Erlauben"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser"
+          }
         }
       }
     },
@@ -34521,6 +35163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ erlauben"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser %@"
           }
         }
       }
@@ -34624,6 +35272,12 @@
             "state" : "translated",
             "value" : "ÜBERGEBEN"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TRANSMETTRE"
+          }
         }
       }
     },
@@ -34634,6 +35288,12 @@
             "state" : "translated",
             "value" : "An Agenten übergeben"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confier à l’agent"
+          }
         }
       }
     },
@@ -34643,6 +35303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übergabe-Einstellungen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages de transmission"
           }
         }
       }
@@ -34746,6 +35412,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gesundheit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Santé"
           }
         }
       }
@@ -34941,6 +35613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "HILF UNS, DAS PRODUKT ZU VERBESSERN"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIDEZ-NOUS À AMÉLIORER LE PRODUIT"
           }
         }
       }
@@ -35230,6 +35908,12 @@
             "state" : "translated",
             "value" : "Blende Passwörter, API-Schlüssel, Karten und Bankdaten in deinen Screenshots aus."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquez les mots de passe, clés API, cartes et coordonnées bancaires dans vos captures d’écran."
+          }
         }
       }
     },
@@ -35239,6 +35923,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Private Browserfenster ausblenden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer les fenêtres de navigation privée"
           }
         }
       }
@@ -35250,6 +35940,12 @@
             "state" : "translated",
             "value" : "Websites nach Kategorie ausblenden"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer les sites par catégorie"
+          }
         }
       }
     },
@@ -35260,6 +35956,12 @@
             "state" : "translated",
             "value" : "Das ausblenden"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer ceci"
+          }
         }
       }
     },
@@ -35269,6 +35971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passwörter, API-Schlüssel, Karten und Bankdaten werden in deinen Screenshots ausgeblendet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les mots de passe, clés API, cartes et coordonnées bancaires sont masqués dans vos captures d’écran."
           }
         }
       }
@@ -35878,6 +36586,12 @@
             "state" : "translated",
             "value" : "Wie gut waren die heutigen Aufgaben?"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les tâches d’aujourd’hui étaient-elles bonnes ?"
+          }
         }
       }
     },
@@ -35933,6 +36647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wie lange soll deine Pause dauern?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combien de temps durera votre pause ?"
           }
         }
       }
@@ -36867,6 +37587,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In deinem Browser"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans votre navigateur"
           }
         }
       }
@@ -38678,6 +39404,12 @@
             "state" : "translated",
             "value" : "Weitermachen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
         }
       }
     },
@@ -39058,6 +39790,12 @@
             "state" : "translated",
             "value" : "Erkenne, in welcher App du dich befindest, damit Karten richtig beschriftet werden und Dayflow private Browserfenster ausblenden kann."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identifiez l’app que vous utilisez, pour que les cartes soient bien étiquetées et que Dayflow puisse masquer les fenêtres de navigation privée."
+          }
         }
       }
     },
@@ -39067,6 +39805,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erkenne, in welcher App du dich befindest, damit Karten richtig beschriftet werden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identifiez l’app que vous utilisez, pour que les cartes soient bien étiquetées."
           }
         }
       }
@@ -39862,6 +40606,12 @@
             "state" : "translated",
             "value" : "Lass deine Agenten diese Aufgaben für dich erledigen."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laissez vos agents accomplir ces tâches pour vous."
+          }
         }
       }
     },
@@ -40011,6 +40761,12 @@
             "state" : "translated",
             "value" : "Link"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lien"
+          }
         }
       }
     },
@@ -40020,6 +40776,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Links"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liens"
           }
         }
       }
@@ -40909,6 +41671,12 @@
             "state" : "translated",
             "value" : "macOS-Zugriffe, die Dayflow braucht. Sie bleiben ausgeschaltet, bis du sie aktivierst."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès macOS nécessaires à Dayflow. Ils restent désactivés tant que vous ne les activez pas."
+          }
         }
       }
     },
@@ -41287,6 +42055,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird mit einer in Dayflow enthaltenen Domainliste abgeglichen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparé à une liste de domaines intégrée à Dayflow."
           }
         }
       }
@@ -41712,6 +42486,12 @@
     "min" : {
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "min"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "min"
@@ -42739,6 +43519,12 @@
             "state" : "translated",
             "value" : "Nötig, um ein privates Fenster von einem normalen zu unterscheiden."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessaire pour distinguer une fenêtre privée d’une fenêtre ordinaire."
+          }
         }
       }
     },
@@ -42886,6 +43672,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NEU"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOUVEAU"
           }
         }
       }
@@ -43358,6 +44150,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nächste Verlängerung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prochain renouvellement"
           }
         }
       }
@@ -44706,6 +45504,12 @@
             "state" : "translated",
             "value" : "Noch keine Zusammenfassung für %@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore de résumé pour %@"
+          }
         }
       }
     },
@@ -44715,6 +45519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nein, danke"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non merci"
           }
         }
       }
@@ -45418,6 +46228,12 @@
             "state" : "translated",
             "value" : "Hier ist noch nichts"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien ici pour l’instant"
+          }
         }
       }
     },
@@ -45427,6 +46243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noch nichts gesichert"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien d’enregistré pour l’instant"
           }
         }
       }
@@ -46499,6 +47321,12 @@
             "state" : "translated",
             "value" : "Öffne ein Bild in deinem täglichen Briefing und tippe auf „Sichern“, um es hier aufzubewahren."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez une image dans votre briefing quotidien et appuyez sur Enregistrer pour la conserver ici."
+          }
         }
       }
     },
@@ -46971,6 +47799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heutiges Briefing öffnen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir le briefing du jour"
           }
         }
       }
@@ -47489,6 +48323,12 @@
             "state" : "translated",
             "value" : "Oder im Terminal anmelden"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou connectez-vous depuis Terminal"
+          }
         }
       }
     },
@@ -47637,6 +48477,12 @@
             "state" : "translated",
             "value" : "Unser Datenschutzmodell läuft vollständig auf deinem Rechner, sodass diese Angaben nur bei dir bleiben, darunter:"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notre modèle de confidentialité s’exécute entièrement sur votre machine, ces informations restent donc uniquement chez vous, notamment :"
+          }
         }
       }
     },
@@ -47738,6 +48584,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anweisungen überschreiben"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplacer les instructions"
           }
         }
       }
@@ -47933,6 +48785,12 @@
             "state" : "translated",
             "value" : "Passwort"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot de passe"
+          }
         }
       }
     },
@@ -47942,6 +48800,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passwörter"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mots de passe"
           }
         }
       }
@@ -48045,6 +48909,12 @@
             "state" : "translated",
             "value" : "Prompt einfügen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coller le prompt"
+          }
         }
       }
     },
@@ -48146,6 +49016,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Patientenportale, Apotheken und Krankenakten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portails patients, pharmacies et dossiers médicaux."
           }
         }
       }
@@ -48249,6 +49125,12 @@
             "state" : "translated",
             "value" : "Pausendauer"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durée de la pause"
+          }
         }
       }
     },
@@ -48258,6 +49140,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pausendauern"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durées de pause"
           }
         }
       }
@@ -48362,6 +49250,12 @@
             "state" : "translated",
             "value" : "Pausiert bis %@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pause jusqu’à %@"
+          }
         }
       }
     },
@@ -48371,6 +49265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Regelmäßige Screenshots lassen Dayflow deine Zeitleiste für dich schreiben."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les captures d’écran périodiques permettent à Dayflow de rédiger votre chronologie à votre place."
           }
         }
       }
@@ -48477,6 +49377,12 @@
             "state" : "translated",
             "value" : "Berechtigungen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisations"
+          }
         }
       }
     },
@@ -48579,6 +49485,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wähle einen Tarif und schließe den Kauf sicher über Stripe Checkout ab. Jederzeit kündbar, ohne Fragen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez une formule, puis finalisez votre achat en toute sécurité dans Stripe Checkout. Résiliable à tout moment, sans justification."
           }
         }
       }
@@ -48728,6 +49640,12 @@
             "state" : "translated",
             "value" : "Wähle aus, was du erledigen willst, und starte eine Sitzung. Flow behält deinen Bildschirm im Blick und holt dich zurück, wenn du abschweifst."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez ce que vous voulez accomplir et lancez une session. Flow surveille votre écran pendant la session et vous ramène à l’ordre quand vous vous égarez."
+          }
         }
       }
     },
@@ -48783,6 +49701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plane deinen Tag und bleib dabei"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifiez votre journée, puis tenez-vous-y"
           }
         }
       }
@@ -49208,6 +50132,12 @@
             "state" : "translated",
             "value" : "Plus"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus"
+          }
         }
       }
     },
@@ -49448,6 +50378,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zum Einfügen ⌘V drücken"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyez sur ⌘V pour coller"
           }
         }
       }
@@ -49829,6 +50765,12 @@
             "state" : "translated",
             "value" : "Privacy Shield"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield"
+          }
         }
       }
     },
@@ -49840,6 +50782,12 @@
             "state" : "translated",
             "value" : "Privacy Shield konnte diesen Screenshot nicht prüfen und hat ihn ohne Inhalt gesichert."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield n’a pas pu vérifier cette capture d’écran, elle a donc été enregistrée sans son contenu."
+          }
         }
       }
     },
@@ -49850,6 +50798,12 @@
             "state" : "translated",
             "value" : "Privacy Shield konnte sein Modell nicht laden. Schalte es aus und wieder ein, um es erneut zu versuchen."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield n’a pas pu obtenir son modèle. Désactivez-le puis réactivez-le pour réessayer."
+          }
         }
       }
     },
@@ -49859,6 +50813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privacy Shield für zusätzliche Sicherheit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield pour plus de sécurité"
           }
         }
       }
@@ -50239,6 +51199,12 @@
             "state" : "translated",
             "value" : "Prompt"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt"
+          }
         }
       }
     },
@@ -50296,6 +51262,12 @@
             "state" : "translated",
             "value" : "Prompt-Änderungen werden mit „Restart agent“ übernommen (eine neue Konversation)."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les modifications du prompt s’appliquent avec « Restart agent » (une nouvelle conversation)."
+          }
         }
       }
     },
@@ -50305,6 +51277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PROMPT FÜR DEINEN AGENTEN"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PROMPT POUR VOTRE AGENT"
           }
         }
       }
@@ -50645,6 +51623,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Quick question · %1$lld of %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Petite question · %1$lld sur %2$lld"
           }
         }
       }
@@ -51213,6 +52197,12 @@
             "state" : "translated",
             "value" : "Read it"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read it"
+          }
         }
       }
     },
@@ -51360,6 +52350,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ZULETZT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RÉCENT"
           }
         }
       }
@@ -51928,6 +52924,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aufnahmen bleiben auf diesem Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les enregistrements restent sur ce Mac"
           }
         }
       }
@@ -52918,6 +53920,12 @@
             "state" : "translated",
             "value" : "Wird neu generiert…"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Régénération…"
+          }
         }
       }
     },
@@ -53066,6 +54074,12 @@
             "state" : "translated",
             "value" : "Aus Gesichertem entfernen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer des éléments enregistrés"
+          }
         }
       }
     },
@@ -53123,6 +54137,12 @@
             "state" : "translated",
             "value" : "Spiele die Willkommenstour erneut ab und zeige die Checkliste für den ersten Tag wieder in deiner Zeitleiste an."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relancez la visite de bienvenue et réaffichez la liste de premiers pas sur votre chronologie."
+          }
         }
       }
     },
@@ -53178,6 +54198,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Melde einen Fehler, ein Problem oder einen Funktionswunsch. Du kannst auch Screenshots hierher ziehen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signalez un bug, un problème ou une demande de fonctionnalité. Vous pouvez aussi glisser-déposer des captures d’écran ici."
           }
         }
       }
@@ -53742,6 +54768,12 @@
             "state" : "translated",
             "value" : "%@ auf Standard zurücksetzen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rétablir %@ par défaut"
+          }
         }
       }
     },
@@ -54076,6 +55108,12 @@
             "state" : "translated",
             "value" : "Setze Dayflow fort, um mit der aktuellen Sitzung weiterzumachen."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprenez Dayflow pour poursuivre la session en cours."
+          }
         }
       }
     },
@@ -54085,6 +55123,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versucht es von selbst erneut"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle tentative automatique"
           }
         }
       }
@@ -54323,6 +55367,12 @@
     "Reviewed" : {
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reviewed"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reviewed"
@@ -54658,6 +55708,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prompt ausführen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exécuter le prompt"
           }
         }
       }
@@ -55282,6 +56338,12 @@
             "state" : "translated",
             "value" : "Bildschirmaufnahme"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrement de l’écran"
+          }
         }
       }
     },
@@ -55383,6 +56445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Für die Bildschirmaufnahme muss Dayflow meist neu gestartet werden, bevor macOS sie übernimmt. Bedienungshilfen wirken sofort."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’enregistrement de l’écran nécessite généralement de redémarrer Dayflow avant que macOS ne l’applique. L’accessibilité prend effet immédiatement."
           }
         }
       }
@@ -55577,6 +56645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alles ansehen, was du erledigt hast"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir tout ce que vous avez accompli"
           }
         }
       }
@@ -57246,6 +58320,12 @@
             "state" : "translated",
             "value" : "Erneut anzeigen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher à nouveau"
+          }
         }
       }
     },
@@ -57869,6 +58949,12 @@
             "state" : "translated",
             "value" : "Bei %@ anmelden"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se connecter à %@"
+          }
         }
       }
     },
@@ -58016,6 +59102,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zum Eintreten anmelden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez-vous pour entrer"
           }
         }
       }
@@ -59829,6 +60921,12 @@
             "state" : "translated",
             "value" : "Starte eine Sitzung innerhalb der Stunde, in der du Dayflow geöffnet hast, um doppelt so viele Punkte zu erhalten."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancez une session dans l’heure qui suit l’ouverture de Dayflow pour gagner 2 fois plus de points."
+          }
         }
       }
     },
@@ -60068,6 +61166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sitzung starten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer la session"
           }
         }
       }
@@ -60402,6 +61506,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Startet sofort"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarre immédiatement"
           }
         }
       }
@@ -60920,6 +62030,12 @@
             "state" : "translated",
             "value" : "GESENDET"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENVOYÉ"
+          }
         }
       }
     },
@@ -60929,6 +62045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abonniere, um Premium-Funktionen zu nutzen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnez-vous pour accéder aux fonctionnalités premium"
           }
         }
       }
@@ -60940,6 +62062,12 @@
             "state" : "translated",
             "value" : "Plus abonnieren"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’abonner à Plus"
+          }
         }
       }
     },
@@ -60949,6 +62077,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro abonnieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’abonner à Pro"
           }
         }
       }
@@ -61468,6 +62602,12 @@
             "state" : "translated",
             "value" : "Zu Plus wechseln"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer à Plus"
+          }
         }
       }
     },
@@ -61477,6 +62617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zu Pro wechseln"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer à Pro"
           }
         }
       }
@@ -61718,6 +62864,12 @@
             "state" : "translated",
             "value" : "Nimm dir diese Aufgaben ab"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déléguez-les"
+          }
         }
       }
     },
@@ -61727,6 +62879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pause"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pause"
           }
         }
       }
@@ -61830,6 +62988,12 @@
             "state" : "translated",
             "value" : "Aufgabe"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tâche"
+          }
         }
       }
     },
@@ -61839,6 +63003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aufgaben"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tâches"
           }
         }
       }
@@ -61895,6 +63065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Steuererklärung, Sozialleistungen und Behördendienste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déclarations fiscales, prestations sociales et services publics."
           }
         }
       }
@@ -62089,6 +63265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sag uns, warum:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dites-nous pourquoi :"
           }
         }
       }
@@ -62929,6 +64111,12 @@
             "state" : "translated",
             "value" : "Danke für die Bewertung der heutigen Aufgaben"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci d’avoir évalué les tâches du jour"
+          }
         }
       }
     },
@@ -63031,6 +64219,12 @@
             "state" : "translated",
             "value" : "Danke, wir lesen jede Nachricht."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci, nous lisons chaque message."
+          }
         }
       }
     },
@@ -63040,6 +64234,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Code ist falsch oder abgelaufen. Prüfe ihn oder fordere einen neuen an."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce code est incorrect ou a expiré. Vérifiez-le ou demandez-en un nouveau."
           }
         }
       }
@@ -63143,6 +64343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Briefing wird von zwei Claude-Durchläufen gleichzeitig geschrieben: einer für die Aufgabenliste, einer für alle anderen Abschnitte. Platzhalter werden zur Laufzeit ersetzt. Gilt ab dem nächsten Durchlauf, „Erneut versuchen“ übernimmt es also."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le briefing est rédigé par deux exécutions de Claude en parallèle : l’une pour la liste de tâches, l’autre pour toutes les autres sections. Les variables sont remplacées à l’exécution. Pris en compte dès la prochaine exécution, donc « Réessayer » l’appliquera."
           }
         }
       }
@@ -63475,6 +64681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der letzte Versuch ist fehlgeschlagen: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dernière tentative a échoué : %@"
           }
         }
       }
@@ -63900,6 +65112,12 @@
             "state" : "translated",
             "value" : "Die Anmeldung wurde nicht abgeschlossen. Versuche es erneut oder melde dich stattdessen im Terminal an."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La connexion n’a pas abouti. Réessayez, ou connectez-vous plutôt depuis le Terminal."
+          }
         }
       }
     },
@@ -63910,6 +65128,12 @@
             "state" : "translated",
             "value" : "Die drei zeitgesteuerten Optionen, die beim Pausieren von Dayflow angezeigt werden."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les trois durées proposées lorsque vous mettez Dayflow en pause."
+          }
         }
       }
     },
@@ -63919,6 +65143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dafür wird die Bedienungshilfen-Berechtigung benötigt, mit der Dayflow Titel und Adresse des vordersten Fensters lesen kann. Schalte sie ein, dann sind die folgenden Einstellungen sofort aktiv, ohne Neustart."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces options nécessitent l’accès Accessibilité, qui permet à Dayflow de lire le titre et l’adresse de la fenêtre au premier plan. Activez-le et les réglages ci-dessous prennent effet immédiatement, sans redémarrage."
           }
         }
       }
@@ -64162,6 +65392,12 @@
             "state" : "translated",
             "value" : "Diese Karte wurde von einem Ersatzmodell erstellt, weil das primäre Modell fehlgeschlagen ist."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette carte a été générée par un modèle de secours, car le modèle principal a échoué."
+          }
         }
       }
     },
@@ -64218,6 +65454,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dies ist ein speziell trainiertes Machine-Learning-Modell, das sensible Informationen in deinen Bildschirmdaten verbirgt, bevor sie an das von dir gewählte LLM weitergegeben werden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il s’agit d’un modèle d’apprentissage automatique entraîné sur mesure, qui masque les informations sensibles de vos données d’écran avant leur envoi au LLM que vous avez choisi."
           }
         }
       }
@@ -64322,6 +65564,12 @@
             "state" : "translated",
             "value" : "Dieser Bildschirm"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet écran"
+          }
         }
       }
     },
@@ -64331,6 +65579,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser Screenshot wurde ohne die Inhalte der App gespeichert, weil du die Aufnahme blockiert hast."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette capture d’écran a été enregistrée sans le contenu de l’app, car vous avez bloqué son enregistrement."
           }
         }
       }
@@ -64342,6 +65596,12 @@
             "state" : "translated",
             "value" : "Diese Website gehört zur Kategorie „%@“."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce site appartient à la catégorie « %@ »."
+          }
         }
       }
     },
@@ -64351,6 +65611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Website steht auf deiner Liste ausgeblendeter Websites."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce site figure dans votre liste de sites masqués."
           }
         }
       }
@@ -64454,6 +65720,12 @@
             "state" : "translated",
             "value" : "Aus diesem Zeitraum konnten noch keine Karten erstellt werden. Dayflow versucht es automatisch erneut. Deine Aufnahme ist gespeichert."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette période n’a pas encore pu être transformée en cartes. Dayflow réessaiera automatiquement. Votre enregistrement est sauvegardé."
+          }
         }
       }
     },
@@ -64463,6 +65735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dies war ein privates Browserfenster."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’était une fenêtre de navigation privée."
           }
         }
       }
@@ -65353,6 +66631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zeitleiste, Tagesrückblick und Wochenrückblick mit deinem eigenen KI-Anbieter"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chronologie, Récap quotidien et Hebdomadaire avec votre propre fournisseur d’IA"
           }
         }
       }
@@ -66841,6 +68125,12 @@
             "state" : "translated",
             "value" : "Testversion endet"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin de l’essai"
+          }
         }
       }
     },
@@ -66942,6 +68232,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versuche es gleich noch einmal oder schreibe an jerry@dayflow.so."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayez dans un instant, ou écrivez à jerry@dayflow.so."
           }
         }
       }
@@ -67229,6 +68525,12 @@
             "state" : "translated",
             "value" : "Schalte es ein, um Passwörter, API-Schlüssel sowie Karten- und Bankdaten in deinen Screenshots zu verbergen."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez-le pour masquer les mots de passe, les clés d’API et les données de carte et de banque dans vos captures d’écran."
+          }
         }
       }
     },
@@ -67423,6 +68725,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schalte den Schalter neben Dayflow ein."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez l’interrupteur à côté de Dayflow."
           }
         }
       }
@@ -67757,6 +69065,12 @@
             "state" : "translated",
             "value" : "Verwerfen rückgängig machen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler le rejet"
+          }
         }
       }
     },
@@ -67858,6 +69172,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unbegrenzter Zugriff auf alle Funktionen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès illimité à toutes les fonctionnalités"
           }
         }
       }
@@ -68331,6 +69651,12 @@
             "state" : "translated",
             "value" : "Bis ich fortsetze"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jusqu’à la reprise"
+          }
         }
       }
     },
@@ -68617,6 +69943,12 @@
             "state" : "translated",
             "value" : "Führe ein Upgrade durch oder melde dich an, um Premium-Funktionen zu nutzen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passez à la version supérieure ou connectez-vous pour accéder aux fonctionnalités premium"
+          }
         }
       }
     },
@@ -68626,6 +69958,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abo upgraden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Améliorer l’abonnement"
           }
         }
       }
@@ -68730,6 +70068,12 @@
             "state" : "translated",
             "value" : "Auf Dayflow Pro oder Plus upgraden"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer à Dayflow Pro ou Plus"
+          }
         }
       }
     },
@@ -68832,6 +70176,12 @@
             "state" : "translated",
             "value" : "Nutzung richtet sich nach den Limits deines eigenen LLM-Kontos"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisation selon les limites de votre propre compte LLM"
+          }
         }
       }
     },
@@ -68842,6 +70192,12 @@
             "state" : "translated",
             "value" : "%@ als Ersatz verwenden?"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser %@ comme solution de secours ?"
+          }
         }
       }
     },
@@ -68851,6 +70207,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ als Ersatz verwenden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser %@ en secours"
           }
         }
       }
@@ -69878,6 +71240,12 @@
             "state" : "translated",
             "value" : "%@ ansehen"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher %@"
+          }
         }
       }
     },
@@ -70166,6 +71534,12 @@
             "state" : "translated",
             "value" : "Warte auf Anmeldung …"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de la connexion…"
+          }
         }
       }
     },
@@ -70222,6 +71596,12 @@
             "state" : "translated",
             "value" : "Wir setzen uns für den Schutz deiner Privatsphäre ein. Mehr erfährst du in unserer "
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous nous engageons à protéger votre vie privée. Pour en savoir plus, consultez notre "
+          }
         }
       }
     },
@@ -70231,6 +71611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wir setzen uns für den Schutz deiner Privatsphäre ein. Sieh dir unsere Datenschutzerklärung an: "
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous nous engageons à protéger votre vie privée. Consultez notre politique de confidentialité "
           }
         }
       }
@@ -70287,6 +71673,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wir haben ein eigenes Machine-Learning-Modell trainiert, das extrem effizient auf deinem Mac läuft und Passwörter, API-Schlüssel sowie Karten- und Bankdaten in deinen Screenshots verbirgt, bevor etwas an deine KI gesendet wird. Verfügbar mit Pro und Plus: Aktiviere es über den Schalter „Privacy shield“ unter deiner Zeitleiste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous avons entraîné sur mesure un modèle d’apprentissage automatique qui s’exécute de façon ultra efficace sur votre Mac et masque les mots de passe, les clés d’API et les données de carte et de banque dans vos captures d’écran avant que quoi que ce soit ne soit envoyé à votre IA. Disponible avec Pro et Plus : activez-le avec l’interrupteur « Privacy shield » sous votre chronologie."
           }
         }
       }
@@ -70482,6 +71874,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wir testen ein neues Morgenbriefing: Jeden Tag wählt es die wenigen Dinge aus, die deine Ziele am meisten voranbringen, und kann sie an deine KI-Agenten übergeben, damit sie loslegen. Du willst früh Zugang? Schreib uns im Tab „Support“."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous testons un nouveau briefing du matin : chaque jour, il choisit les quelques choses qui feront le plus avancer vos objectifs et peut les confier à vos agents IA pour qu’ils s’y mettent. Envie d’un accès anticipé ? Écrivez-nous depuis l’onglet Assistance."
           }
         }
       }
@@ -71421,6 +72819,12 @@
             "state" : "translated",
             "value" : "Was hätte sie besser gemacht?"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qu’est-ce qui les aurait rendues meilleures ?"
+          }
         }
       }
     },
@@ -71430,6 +72834,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das hast du gespeichert"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que vous avez enregistré"
           }
         }
       }
@@ -72822,6 +74232,12 @@
             "state" : "translated",
             "value" : "Du behältst jederzeit die Kontrolle. Du kannst Dayflow jederzeit pausieren oder ausschalten."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous gardez toujours le contrôle. Vous pouvez mettre Dayflow en pause ou l’arrêter quand vous le souhaitez."
+          }
         }
       }
     },
@@ -73016,6 +74432,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du hast verworfen: "
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez rejeté : "
           }
         }
       }
@@ -73258,6 +74680,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wenn du jetzt beendest, erhältst du weniger Schritte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous gagnerez moins de pas si vous terminez maintenant."
           }
         }
       }
@@ -73592,6 +75020,12 @@
             "state" : "translated",
             "value" : "Du hast alle Aufgaben des Tages durchgewischt"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez parcouru toutes les tâches du jour"
+          }
         }
       }
     },
@@ -73923,6 +75357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dein Browser wurde gerade geöffnet. Melde dich dort bei %@ an und komm zurück. Dayflow macht dort weiter, wo es aufgehört hat."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre navigateur vient de s’ouvrir. Connectez-vous à %@ dans celui-ci, puis revenez. Dayflow reprendra là où il s’était arrêté."
           }
         }
       }
@@ -74718,6 +76158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine eigenen Domains, die ausgeblendet werden, sobald eine der obigen Kategorien aktiv ist."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos propres domaines, masqués dès qu’une catégorie ci-dessus est activée."
           }
         }
       }
