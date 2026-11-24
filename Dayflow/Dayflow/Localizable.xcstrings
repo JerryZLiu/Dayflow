@@ -822,6 +822,12 @@
             "state" : "translated",
             "value" : "[여기](https://dayflow.so/privacy)"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[здесь](https://dayflow.so/privacy)"
+          }
         }
       }
     },
@@ -896,6 +902,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "[개인정보 처리방침](https://dayflow.so/privacy)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[Политика конфиденциальности](https://dayflow.so/privacy)"
           }
         }
       }
@@ -1069,6 +1081,12 @@
             "state" : "translated",
             "value" : "/ 월"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ месяц"
+          }
         }
       }
     },
@@ -1096,6 +1114,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "/ 월, 연간 결제"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ месяц, оплата раз в год"
           }
         }
       }
@@ -1710,6 +1734,12 @@
             "state" : "translated",
             "value" : "%@이(가) 작동하지 않습니다"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ не работает"
+          }
         }
       }
     },
@@ -1830,6 +1860,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 분량의 녹화가 대기 중입니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидает обработки запись длительностью %@."
           }
         }
       }
@@ -2003,6 +2039,12 @@
             "state" : "translated",
             "value" : "휴식이 끝날 때까지 %@ 남았습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До конца перерыва осталось %@."
+          }
         }
       }
     },
@@ -2031,6 +2073,12 @@
             "state" : "translated",
             "value" : "%@ 대기 중"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ в ожидании"
+          }
         }
       }
     },
@@ -2058,6 +2106,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 처리 대기 중"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ожидает обработки"
           }
         }
       }
@@ -2196,6 +2250,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@. 이 Mac에는 %2$@이(가) 이미 설정되어 있어 %3$@이(가) 작동하지 않을 때 Dayflow가 대신 사용할 수 있습니다. 이 경우 %4$@ 요금제가 사용됩니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. На этом Mac уже настроен %2$@, поэтому Dayflow может использовать его, когда %3$@ не работает. При этом используется ваш тариф %4$@."
           }
         }
       }
@@ -2783,6 +2843,12 @@
             "state" : "translated",
             "value" : "피드백 %lld개"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отзывы: %lld"
+          }
         }
       }
     },
@@ -2947,6 +3013,12 @@
             "state" : "translated",
             "value" : "%lld시간"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ч"
+          }
         }
       }
     },
@@ -3021,6 +3093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld분 휴식"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перерыв %lld мин"
           }
         }
       }
@@ -3186,6 +3264,12 @@
             "state" : "translated",
             "value" : "%lld개월 무료"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld МЕС. БЕСПЛАТНО"
+          }
         }
       }
     },
@@ -3219,6 +3303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld / %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld из %lld"
           }
         }
       }
@@ -3339,6 +3429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "별 %lld개"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звёзд: %lld"
           }
         }
       }
@@ -4243,6 +4339,12 @@
             "state" : "translated",
             "value" : "%lldp"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldp"
+          }
         }
       }
     },
@@ -5064,6 +5166,12 @@
             "state" : "translated",
             "value" : "1일"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 день"
+          }
         }
       }
     },
@@ -5185,6 +5293,12 @@
             "state" : "translated",
             "value" : "1시간"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 ч"
+          }
         }
       }
     },
@@ -5212,6 +5326,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1개월 무료"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 МЕСЯЦ БЕСПЛАТНО"
           }
         }
       }
@@ -5287,6 +5407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "별 1개"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 звезда"
           }
         }
       }
@@ -6233,6 +6359,12 @@
           }
         },
         "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 Hydrogen"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "4 Hydrogen"
@@ -7420,6 +7552,12 @@
             "state" : "translated",
             "value" : "신용카드 번호, API 키, 비밀번호가 가려지는 모습"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Номер кредитной карты, ключ API и пароль скрываются"
+          }
         }
       }
     },
@@ -7912,6 +8050,12 @@
             "state" : "translated",
             "value" : "모든 프리미엄 기능 이용"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ ко всем премиум-функциям"
+          }
         }
       }
     },
@@ -7939,6 +8083,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인정보와 민감한 정보를 가려 주는 Dayflow Privacy Shield 이용"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ к Dayflow Privacy Shield для скрытия личной и конфиденциальной информации"
           }
         }
       }
@@ -7968,6 +8118,12 @@
             "state" : "translated",
             "value" : "Flow 이용"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ к Flow"
+          }
         }
       }
     },
@@ -7995,6 +8151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "손쉬운 사용"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Универсальный доступ"
           }
         }
       }
@@ -8306,6 +8468,12 @@
             "state" : "translated",
             "value" : "추가"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить"
+          }
         }
       }
     },
@@ -8425,6 +8593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새 작업 추가"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить новую задачу"
           }
         }
       }
@@ -8869,6 +9043,12 @@
             "state" : "translated",
             "value" : "성인"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для взрослых"
+          }
         }
       }
     },
@@ -8896,6 +9076,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "성인 사이트."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сайты для взрослых."
           }
         }
       }
@@ -9198,6 +9384,12 @@
           }
         },
         "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ag"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ag"
@@ -9790,6 +9982,12 @@
             "state" : "translated",
             "value" : "사용 한도 없이 모든 프리미엄 기능 이용"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все премиум-функции без ограничений по использованию"
+          }
         }
       }
     },
@@ -9864,6 +10062,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모든 기본 기능과 함께:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все базовые функции, а также:"
           }
         }
       }
@@ -10032,6 +10236,12 @@
             "state" : "translated",
             "value" : "이미 계정이 있으신가요?"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уже есть учётная запись?"
+          }
         }
       }
     },
@@ -10059,6 +10269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다음 사이트도 숨기기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Также скрывать эти сайты"
           }
         }
       }
@@ -10549,6 +10765,12 @@
             "state" : "translated",
             "value" : "API 키"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключи API"
+          }
         }
       }
     },
@@ -10899,6 +11121,12 @@
             "state" : "translated",
             "value" : "앱"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложения"
+          }
         }
       }
     },
@@ -10926,6 +11154,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "앞에 표시될 때 Dayflow가 숨겨야 하는 앱입니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложения, которые Dayflow должен скрывать, когда они на переднем плане."
           }
         }
       }
@@ -11511,6 +11745,12 @@
             "state" : "translated",
             "value" : "은행 계좌"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Банковские счета"
+          }
         }
       }
     },
@@ -11539,6 +11779,12 @@
             "state" : "translated",
             "value" : "은행 및 금융"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Банки и финансы"
+          }
         }
       }
     },
@@ -11566,6 +11812,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "은행, 증권사, 카드 발급사, 결제 사이트."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Банки, брокеры, эмитенты карт и платёжные сайты."
           }
         }
       }
@@ -11779,6 +12031,12 @@
             "state" : "translated",
             "value" : "Dayflow의 대대적인 개인정보 보호 강화"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Серьёзные улучшения конфиденциальности в Dayflow"
+          }
         }
       }
     },
@@ -11807,6 +12065,12 @@
             "state" : "translated",
             "value" : "연간 결제"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "оплата раз в год"
+          }
         }
       }
     },
@@ -11834,6 +12098,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "월간 결제"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "оплата раз в месяц"
           }
         }
       }
@@ -12562,6 +12832,12 @@
             "state" : "translated",
             "value" : "브라우저가 열리지 않았나요? 다시 시도"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Браузер не открылся? Повторить"
+          }
         }
       }
     },
@@ -13153,6 +13429,12 @@
             "state" : "translated",
             "value" : "카드 번호"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Номер карты"
+          }
         }
       }
     },
@@ -13412,6 +13694,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "로그인하면 이어서 처리됩니다"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Будет обработано после входа"
           }
         }
       }
@@ -13763,6 +14051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "채팅을 일시적으로 사용할 수 없습니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чат временно недоступен."
           }
         }
       }
@@ -14485,6 +14779,12 @@
             "state" : "translated",
             "value" : "목록 보기에서 각 작업의 상태를 확인하세요.\n내일 다시 오시면 Dayflow가 대신 처리할 수 있는 다른 일을 확인할 수 있습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте статус каждой задачи в виде списка.\nЗаходите завтра, чтобы увидеть, что ещё Dayflow может сделать для вас."
+          }
         }
       }
     },
@@ -14610,6 +14910,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "작업 %lld개 완료(%@ 포함)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выполнено задач: %lld, включая «%@»"
           }
         }
       }
@@ -15376,6 +15682,12 @@
             "state" : "translated",
             "value" : "Dayflow가 스크린샷에서 숨길 항목을 선택하세요."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите, что Dayflow должен скрывать на снимках экрана."
+          }
         }
       }
     },
@@ -15543,6 +15855,12 @@
             "state" : "translated",
             "value" : "Gemini 모델을 선택하세요. 4 Hydrogen을 권장하며, Flash 모델은 대체용으로 사용할 수 있습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите модель Gemini. Мы рекомендуем 4 Hydrogen, а модели Flash доступны как запасной вариант."
+          }
         }
       }
     },
@@ -15663,6 +15981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chrome 시크릿 모드, Safari 비공개 윈도, Firefox 비공개 브라우징에서는 스크린샷 대신 가림 카드가 생성됩니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для режима инкогнито в Chrome, приватных окон Safari и приватного просмотра Firefox вместо снимка экрана создаётся карточка скрытия."
           }
         }
       }
@@ -17317,6 +17641,12 @@
             "state" : "translated",
             "value" : "클릭하여 편집"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите, чтобы изменить"
+          }
         }
       }
     },
@@ -17345,6 +17675,12 @@
             "state" : "translated",
             "value" : "클릭하여 해결"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите, чтобы исправить"
+          }
         }
       }
     },
@@ -17372,6 +17708,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "클릭하여 로그인"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите, чтобы войти"
           }
         }
       }
@@ -21250,6 +21592,12 @@
             "state" : "translated",
             "value" : "프롬프트 복사"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать промпт"
+          }
         }
       }
     },
@@ -22245,6 +22593,12 @@
             "state" : "translated",
             "value" : "신용카드"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кредитные карты"
+          }
         }
       }
     },
@@ -22319,6 +22673,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "암호화폐 지갑"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Криптокошельки"
           }
         }
       }
@@ -22440,6 +22800,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "현재 구독"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущая подписка"
           }
         }
       }
@@ -22792,6 +23158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일일 브리핑"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ежедневный брифинг"
           }
         }
       }
@@ -23282,6 +23654,12 @@
             "state" : "translated",
             "value" : "데이팅"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Знакомства"
+          }
         }
       }
     },
@@ -23309,6 +23687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "데이팅 앱과 매칭 사이트."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложения и сайты знакомств."
           }
         }
       }
@@ -23944,6 +24328,12 @@
             "state" : "translated",
             "value" : "이제 Dayflow가 비공개 브라우징 창을 제외하고, 은행, 건강, 정부 및 세금, 데이팅 등 민감한 사이트와 직접 추가한 사이트를 자동으로 걸러낼 수 있습니다. 설정 › 개인정보 보호에서 설정하세요."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Теперь Dayflow может не учитывать окна приватного просмотра и автоматически скрывать банковские, медицинские, государственные и налоговые сайты, сайты знакомств и другие конфиденциальные сайты, а также любые добавленные вами. Настройте это в разделе «Настройки › Конфиденциальность»."
+          }
         }
       }
     },
@@ -24202,6 +24592,12 @@
             "state" : "translated",
             "value" : "Dayflow가 자동으로 따라잡습니다"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow наверстает всё автоматически"
+          }
         }
       }
     },
@@ -24229,6 +24625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow는 Mac의 맨 앞 브라우저 창을 확인하며 주소를 어디에도 전송하지 않습니다. 창이 비공개였는지 여부와 일치한 카테고리만 저장하고, 주소 자체는 저장하지 않습니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow проверяет верхнее окно браузера на вашем Mac и никуда не отправляет адрес. Сохраняется только то, было ли окно приватным и какая категория совпала, но не сам адрес."
           }
         }
       }
@@ -24441,6 +24843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow에서 계정에 연결하지 못했습니다. 연결을 확인하고 다시 시도하세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow не удалось связаться с вашей учётной записью. Проверьте подключение и повторите попытку."
           }
         }
       }
@@ -24838,6 +25246,12 @@
             "state" : "translated",
             "value" : "Dayflow가 일시 정지되었습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow приостановлен."
+          }
         }
       }
     },
@@ -25142,6 +25556,12 @@
             "state" : "translated",
             "value" : "Dayflow에 도움이 필요합니다"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow нужна помощь"
+          }
         }
       }
     },
@@ -25356,6 +25776,12 @@
             "state" : "translated",
             "value" : "Dayflow Plus"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Plus"
+          }
         }
       }
     },
@@ -25380,6 +25806,12 @@
           }
         },
         "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Privacy Shield"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow Privacy Shield"
@@ -26111,6 +26543,12 @@
             "state" : "translated",
             "value" : "Dayflow가 바빠서 결제 페이지를 열지 못했습니다. 다시 시도하세요."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow был занят и не смог открыть оплату. Повторите попытку."
+          }
         }
       }
     },
@@ -26138,6 +26576,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow가 바빠서 체험을 시작하지 못했습니다. 다시 시도하세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow был занят и не смог начать пробный период. Повторите попытку."
           }
         }
       }
@@ -27092,6 +27536,12 @@
             "state" : "translated",
             "value" : "닫기"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть"
+          }
         }
       }
     },
@@ -27120,6 +27570,12 @@
             "state" : "translated",
             "value" : "닫기"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ОТКЛОНИТЬ"
+          }
         }
       }
     },
@@ -27147,6 +27603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 작업 닫기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отклонить эту задачу"
           }
         }
       }
@@ -27867,6 +28329,12 @@
             "state" : "translated",
             "value" : "구독 다운그레이드"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти на более низкий тариф"
+          }
         }
       }
     },
@@ -28401,6 +28869,12 @@
             "state" : "translated",
             "value" : "시스템 설정의 목록으로 드래그"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перетащите в список в Системных настройках"
+          }
         }
       }
     },
@@ -28474,6 +28948,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow 아이콘을 시스템 설정의 목록으로 드래그하세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перетащите значок Dayflow в список в Системных настройках."
           }
         }
       }
@@ -28641,6 +29121,12 @@
             "state" : "translated",
             "value" : "결제 기한: %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Срок оплаты: %@"
+          }
         }
       }
     },
@@ -28807,6 +29293,12 @@
             "state" : "translated",
             "value" : "매일 아침 Claude Code가 어제의 타임라인과 연결된 앱을 읽고 브리핑을 작성합니다. Claude 요금제로 실행됩니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждое утро Claude Code читает вчерашнюю хронологию и ваши подключённые приложения и пишет для вас брифинг. Работает на вашем тарифе Claude."
+          }
         }
       }
     },
@@ -28834,6 +29326,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "매일 아침 브리핑에 전날 완료한 일이 추가됩니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Брифинг каждого утра пополняется тем, что вы завершили накануне."
           }
         }
       }
@@ -29417,6 +29915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프롬프트 편집"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить промпт"
           }
         }
       }
@@ -30045,6 +30549,12 @@
             "state" : "translated",
             "value" : "비어 있음 = 기본 제공. 플레이스홀더: {{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пусто = встроенный. Плейсхолдеры: {{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}"
+          }
         }
       }
     },
@@ -30118,6 +30628,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일찍 끝낼까요?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершить досрочно?"
           }
         }
       }
@@ -30562,6 +31078,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow 시작"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войти в Flow"
           }
         }
       }
@@ -31143,6 +31665,12 @@
             "state" : "translated",
             "value" : "Plus의 모든 기능과 더불어:"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё из Plus и ещё больше:"
+          }
         }
       }
     },
@@ -31171,6 +31699,12 @@
             "state" : "translated",
             "value" : "완료한 모든 일"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё, что вы завершили"
+          }
         }
       }
     },
@@ -31195,6 +31729,12 @@
           }
         },
         "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "example.com"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "example.com"
@@ -31226,6 +31766,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "거래소 및 지갑 인터페이스."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Биржи и интерфейсы кошельков."
           }
         }
       }
@@ -31853,6 +32399,12 @@
             "state" : "translated",
             "value" : "브리핑에 대한 추가 선호 사항입니다. 예: ‘업계 뉴스 제외’, ‘디자인 영감 더 보기’. 다음 실행부터 적용됩니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дополнительные пожелания к брифингу, например «пропускать новости отрасли» или «больше вдохновения для дизайна». Применяются со следующего запуска."
+          }
         }
       }
     },
@@ -32202,6 +32754,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "피드백"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отзывы"
           }
         }
       }
@@ -32787,6 +33345,12 @@
             "state" : "translated",
             "value" : "로그인 완료"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершите вход"
+          }
         }
       }
     },
@@ -33094,6 +33658,12 @@
             "state" : "translated",
             "value" : "Flow는 현재 제한됩니다"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow пока ограничен"
+          }
         }
       }
     },
@@ -33121,6 +33691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow는 아직 회원님의 계정에서 사용할 수 없습니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow пока недоступен для вашей учётной записи."
           }
         }
       }
@@ -33150,6 +33726,12 @@
             "state" : "translated",
             "value" : "Flow에는 인터넷 연결이 필요합니다"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для Flow нужно подключение к интернету"
+          }
         }
       }
     },
@@ -33177,6 +33759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow 세션 진행 중"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Идёт сеанс Flow"
           }
         }
       }
@@ -33252,6 +33840,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow는 세션 중에 화면을 살펴 집중을 유지하도록 돕는데, 이를 위해서는 Gemini와 로컬 모델이 아직 도달하지 못한 수준의 지능이 필요합니다. Flow를 사용하려면 설정에서 제공업체를 Claude, ChatGPT 또는 Dayflow Pro로 변경하세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow следит за вашим экраном во время сеанса, чтобы вы не отвлекались, а для этого нужен уровень интеллекта, которого Gemini и локальные модели пока не достигли. Чтобы пользоваться Flow, выберите в настройках провайдера Claude, ChatGPT или Dayflow Pro."
           }
         }
       }
@@ -33924,6 +34518,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude, ChatGPT, Dayflow Pro 사용자용"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для пользователей Claude, ChatGPT и Dayflow Pro"
           }
         }
       }
@@ -34874,6 +35474,12 @@
           }
         },
         "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini 4 Hydrogen"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gemini 4 Hydrogen"
@@ -35832,6 +36438,12 @@
             "state" : "translated",
             "value" : "시작하기"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать"
+          }
         }
       }
     },
@@ -35906,6 +36518,12 @@
             "state" : "translated",
             "value" : "Privacy Shield를 준비하는 중입니다. 완료될 때까지 스크린샷은 평소처럼 저장됩니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield подготавливается. До завершения снимки экрана сохраняются как обычно."
+          }
         }
       }
     },
@@ -35933,6 +36551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시작 가이드"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Руководство по началу работы"
           }
         }
       }
@@ -36286,6 +36910,12 @@
             "state" : "translated",
             "value" : "정부 및 세금"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Госучреждения и налоги"
+          }
         }
       }
     },
@@ -36407,6 +37037,12 @@
             "state" : "translated",
             "value" : "gpt-6-astra"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gpt-6-astra"
+          }
         }
       }
     },
@@ -36438,6 +37074,12 @@
             "state" : "translated",
             "value" : "허용"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить"
+          }
         }
       }
     },
@@ -36465,6 +37107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 허용"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить: %@"
           }
         }
       }
@@ -36586,6 +37234,12 @@
             "state" : "translated",
             "value" : "넘기기"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПЕРЕДАТЬ"
+          }
         }
       }
     },
@@ -36614,6 +37268,12 @@
             "state" : "translated",
             "value" : "에이전트에게 넘기기"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передать агенту"
+          }
         }
       }
     },
@@ -36641,6 +37301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "넘기기 설정"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки передачи"
           }
         }
       }
@@ -36762,6 +37428,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "건강"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Здоровье"
           }
         }
       }
@@ -36975,6 +37647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "제품 개선에 도움을 주세요"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПОМОГИТЕ НАМ УЛУЧШИТЬ ПРОДУКТ"
           }
         }
       }
@@ -37282,6 +37960,12 @@
             "state" : "translated",
             "value" : "스크린샷에서 암호, API 키, 카드 및 은행 정보를 숨깁니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрывайте пароли, ключи API, данные карт и банковские реквизиты на снимках экрана."
+          }
         }
       }
     },
@@ -37309,6 +37993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비공개 브라우징 창 숨기기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрывать окна приватного просмотра"
           }
         }
       }
@@ -37338,6 +38028,12 @@
             "state" : "translated",
             "value" : "카테고리별로 사이트 숨기기"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрывать сайты по категориям"
+          }
         }
       }
     },
@@ -37366,6 +38062,12 @@
             "state" : "translated",
             "value" : "이 항목 숨기기"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрыть это"
+          }
         }
       }
     },
@@ -37393,6 +38095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "스크린샷에서 암호, API 키, 카드 및 은행 정보를 숨기는 중입니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пароли, ключи API, данные карт и банковские реквизиты скрываются на снимках экрана."
           }
         }
       }
@@ -38020,6 +38728,12 @@
             "state" : "translated",
             "value" : "오늘의 작업은 어땠나요?"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Насколько хороши были сегодняшние задачи?"
+          }
         }
       }
     },
@@ -38093,6 +38807,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "휴식 시간은 얼마나 되나요?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как долго продлится ваш перерыв?"
           }
         }
       }
@@ -39045,6 +39765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "브라우저에서"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В вашем браузере"
           }
         }
       }
@@ -40874,6 +41600,12 @@
             "state" : "translated",
             "value" : "계속하기"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
+          }
         }
       }
     },
@@ -41272,6 +42004,12 @@
             "state" : "translated",
             "value" : "사용 중인 앱을 파악해 카드에 올바른 라벨을 붙이고 Dayflow가 비공개 브라우징 창을 숨길 수 있게 합니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Определяет, в каком приложении вы работаете, чтобы карточки получали верные метки, а Dayflow мог скрывать окна приватного просмотра."
+          }
         }
       }
     },
@@ -41299,6 +42037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "사용 중인 앱을 파악해 카드에 올바른 라벨을 붙입니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Определяет, в каком приложении вы работаете, чтобы карточки получали верные метки."
           }
         }
       }
@@ -42112,6 +42856,12 @@
             "state" : "translated",
             "value" : "이 작업은 에이전트에게 맡겨 보세요."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поручите эти задачи своим агентам."
+          }
         }
       }
     },
@@ -42279,6 +43029,12 @@
             "state" : "translated",
             "value" : "링크"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ссылка"
+          }
         }
       }
     },
@@ -42306,6 +43062,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "링크"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ссылки"
           }
         }
       }
@@ -43213,6 +43975,12 @@
             "state" : "translated",
             "value" : "Dayflow에 필요한 macOS 접근 권한입니다. 직접 켜기 전까지는 꺼져 있습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ macOS, который нужен Dayflow. Он остаётся выключенным, пока вы его не включите."
+          }
         }
       }
     },
@@ -43609,6 +44377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow에 포함된 도메인 목록과 대조합니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сверяется со списком доменов, встроенным в Dayflow."
           }
         }
       }
@@ -44052,6 +44826,12 @@
           }
         },
         "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "min"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "min"
@@ -45097,6 +45877,12 @@
             "state" : "translated",
             "value" : "비공개 창과 일반 창을 구분하는 데 필요합니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нужен, чтобы отличать приватное окно от обычного."
+          }
         }
       }
     },
@@ -45262,6 +46048,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새로운"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "НОВОЕ"
           }
         }
       }
@@ -45752,6 +46544,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다음 갱신"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующее продление"
           }
         }
       }
@@ -47118,6 +47916,12 @@
             "state" : "translated",
             "value" : "%@ 요약이 아직 없습니다"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для %@ пока нет сводки"
+          }
         }
       }
     },
@@ -47145,6 +47949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "괜찮습니다"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет, спасибо"
           }
         }
       }
@@ -47866,6 +48676,12 @@
             "state" : "translated",
             "value" : "아직 아무것도 없습니다"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Здесь пока ничего нет"
+          }
         }
       }
     },
@@ -47893,6 +48709,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장된 항목이 아직 없습니다"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока ничего не сохранено"
           }
         }
       }
@@ -48983,6 +49805,12 @@
             "state" : "translated",
             "value" : "데일리 브리핑에서 이미지를 열고 저장을 누르면 여기에 보관됩니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте изображение в ежедневном брифинге и нажмите «Сохранить», чтобы оно появилось здесь."
+          }
         }
       }
     },
@@ -49473,6 +50301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘의 브리핑 열기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть сегодняшний брифинг"
           }
         }
       }
@@ -50009,6 +50843,12 @@
             "state" : "translated",
             "value" : "또는 터미널에서 로그인"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Или войдите через Терминал"
+          }
         }
       }
     },
@@ -50175,6 +51015,12 @@
             "state" : "translated",
             "value" : "개인정보 보호 모델은 전적으로 사용자의 기기에서 실행되므로 다음과 같은 정보는 사용자에게만 남습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наша модель конфиденциальности работает целиком на вашем компьютере, поэтому эти данные остаются только у вас, в том числе:"
+          }
         }
       }
     },
@@ -50294,6 +51140,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지침 덮어쓰기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переопределить инструкции"
           }
         }
       }
@@ -50507,6 +51359,12 @@
             "state" : "translated",
             "value" : "비밀번호"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пароль"
+          }
         }
       }
     },
@@ -50534,6 +51392,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비밀번호"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пароли"
           }
         }
       }
@@ -50655,6 +51519,12 @@
             "state" : "translated",
             "value" : "프롬프트 붙여넣기"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставить промпт"
+          }
         }
       }
     },
@@ -50774,6 +51644,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "환자 포털, 약국, 의료 기록."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порталы пациентов, аптеки и медицинские записи."
           }
         }
       }
@@ -50895,6 +51771,12 @@
             "state" : "translated",
             "value" : "일시 정지 시간"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Длительность паузы"
+          }
         }
       }
     },
@@ -50922,6 +51804,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일시 정지 시간"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Длительности пауз"
           }
         }
       }
@@ -51044,6 +51932,12 @@
             "state" : "translated",
             "value" : "%@까지 일시 정지됨"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приостановлено до %@"
+          }
         }
       }
     },
@@ -51071,6 +51965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "주기적인 스크린샷으로 Dayflow가 타임라인을 대신 작성합니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Периодические снимки экрана позволяют Dayflow составлять вашу хронологию за вас."
           }
         }
       }
@@ -51195,6 +52095,12 @@
             "state" : "translated",
             "value" : "권한"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешения"
+          }
         }
       }
     },
@@ -51315,6 +52221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요금제를 선택한 후 Stripe Checkout에서 안전하게 결제를 완료하세요. 언제든 이유 없이 취소할 수 있습니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите план и безопасно завершите оплату в Stripe Checkout. Отменить можно в любой момент, без вопросов."
           }
         }
       }
@@ -51482,6 +52394,12 @@
             "state" : "translated",
             "value" : "끝내고 싶은 일을 고르고 세션을 시작하세요. 세션이 진행되는 동안 Flow가 화면을 지켜보다가 딴짓을 하면 다시 돌아오도록 알려 줍니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите, что хотите сделать, и начните сеанс. Пока он идёт, Flow следит за экраном и напоминает вернуться к делу, если вы отвлеклись."
+          }
         }
       }
     },
@@ -51555,6 +52473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "하루를 계획하고 계속 이어가세요"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спланируйте день и держитесь плана"
           }
         }
       }
@@ -51998,6 +52922,12 @@
             "state" : "translated",
             "value" : "Plus"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus"
+          }
         }
       }
     },
@@ -52256,6 +53186,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "⌘V를 눌러 붙여넣기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите ⌘V, чтобы вставить"
           }
         }
       }
@@ -52655,6 +53591,12 @@
             "state" : "translated",
             "value" : "Privacy Shield"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield"
+          }
         }
       }
     },
@@ -52684,6 +53626,12 @@
             "state" : "translated",
             "value" : "Privacy Shield가 이 스크린샷을 검사하지 못해 내용 없이 저장되었습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield не смог проверить этот снимок экрана, поэтому он сохранён без содержимого."
+          }
         }
       }
     },
@@ -52712,6 +53660,12 @@
             "state" : "translated",
             "value" : "Privacy Shield가 모델을 가져오지 못했습니다. 껐다가 다시 켜서 재시도하세요."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield не удалось получить свою модель. Выключите и снова включите его, чтобы повторить попытку."
+          }
         }
       }
     },
@@ -52739,6 +53693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privacy Shield로 보안 강화"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield для дополнительной защиты"
           }
         }
       }
@@ -53137,6 +54097,12 @@
             "state" : "translated",
             "value" : "프롬프트"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Промпт"
+          }
         }
       }
     },
@@ -53212,6 +54178,12 @@
             "state" : "translated",
             "value" : "프롬프트 변경 사항은 ‘Restart agent’ 시 적용됩니다(새 대화)."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменения промпта применяются после «Restart agent» (новый диалог)."
+          }
         }
       }
     },
@@ -53239,6 +54211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "에이전트용 프롬프트"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПРОМПТ ДЛЯ ВАШЕГО АГЕНТА"
           }
         }
       }
@@ -53597,6 +54575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "간단한 질문 · %1$lld/%2$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Короткий вопрос · %1$lld из %2$lld"
           }
         }
       }
@@ -54183,6 +55167,12 @@
             "state" : "translated",
             "value" : "Read it"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read it"
+          }
         }
       }
     },
@@ -54348,6 +55338,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "НЕДАВНИЕ"
           }
         }
       }
@@ -54934,6 +55930,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "녹화 내용은 이 Mac에 보관됩니다"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи остаются на этом Mac"
           }
         }
       }
@@ -55942,6 +56944,12 @@
             "state" : "translated",
             "value" : "다시 생성 중…"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторное создание…"
+          }
         }
       }
     },
@@ -56108,6 +57116,12 @@
             "state" : "translated",
             "value" : "저장됨에서 제거"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить из сохранённого"
+          }
         }
       }
     },
@@ -56183,6 +57197,12 @@
             "state" : "translated",
             "value" : "시작 투어를 다시 보고 첫날 체크리스트를 타임라인에 다시 표시합니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторите вводный тур и верните на хронологию чек-лист первого дня."
+          }
         }
       }
     },
@@ -56256,6 +57276,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "버그, 문제 또는 기능 요청을 알려 주세요. 스크린샷도 여기에 끌어다 놓을 수 있습니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщите об ошибке, проблеме или пожелании по функциям. Сюда также можно перетащить снимки экрана."
           }
         }
       }
@@ -56838,6 +57864,12 @@
             "state" : "translated",
             "value" : "%@ 기본값으로 재설정"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить %@ к значению по умолчанию"
+          }
         }
       }
     },
@@ -57190,6 +58222,12 @@
             "state" : "translated",
             "value" : "현재 세션을 계속하려면 Dayflow를 재개하세요."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возобновите Dayflow, чтобы продолжить текущий сеанс."
+          }
         }
       }
     },
@@ -57217,6 +58255,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "자동으로 다시 시도합니다"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторит попытку автоматически"
           }
         }
       }
@@ -57473,6 +58517,12 @@
           }
         },
         "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reviewed"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reviewed"
@@ -57826,6 +58876,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프롬프트 실행"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустить промпт"
           }
         }
       }
@@ -58468,6 +59524,12 @@
             "state" : "translated",
             "value" : "화면 기록"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запись экрана"
+          }
         }
       }
     },
@@ -58587,6 +59649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "화면 기록은 macOS에 적용되려면 보통 Dayflow를 다시 시작해야 합니다. 손쉬운 사용은 즉시 적용됩니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для записи экрана обычно нужно перезапустить Dayflow, прежде чем macOS применит разрешение. Универсальный доступ вступает в силу сразу."
           }
         }
       }
@@ -58799,6 +59867,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "완료한 항목 모두 보기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посмотреть всё, что вы завершили"
           }
         }
       }
@@ -60486,6 +61560,12 @@
             "state" : "translated",
             "value" : "다시 표시"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать снова"
+          }
         }
       }
     },
@@ -61127,6 +62207,12 @@
             "state" : "translated",
             "value" : "%@에 로그인"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войти в %@"
+          }
         }
       }
     },
@@ -61292,6 +62378,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "로그인하여 입장"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войдите, чтобы войти"
           }
         }
       }
@@ -63123,6 +64215,12 @@
             "state" : "translated",
             "value" : "Dayflow를 연 후 1시간 이내에 세션을 시작하면 포인트를 2배로 받을 수 있습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начните сессию в течение часа после открытия Dayflow, чтобы получить вдвое больше баллов."
+          }
         }
       }
     },
@@ -63380,6 +64478,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "세션 시작"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать сессию"
           }
         }
       }
@@ -63732,6 +64836,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "바로 시작됩니다"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начнётся сразу"
           }
         }
       }
@@ -64268,6 +65378,12 @@
             "state" : "translated",
             "value" : "제출됨"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ОТПРАВЛЕНО"
+          }
         }
       }
     },
@@ -64295,6 +65411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "구독하여 프리미엄 기능 이용하기"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформите подписку, чтобы получить доступ к премиум-функциям"
           }
         }
       }
@@ -64324,6 +65446,12 @@
             "state" : "translated",
             "value" : "Plus 구독"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подписаться на Plus"
+          }
         }
       }
     },
@@ -64351,6 +65479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro 구독"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подписаться на Pro"
           }
         }
       }
@@ -64888,6 +66022,12 @@
             "state" : "translated",
             "value" : "Plus로 전환"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти на Plus"
+          }
         }
       }
     },
@@ -64915,6 +66055,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro로 전환"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти на Pro"
           }
         }
       }
@@ -65174,6 +66320,12 @@
             "state" : "translated",
             "value" : "이 일들을 덜어 가세요"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снимите это с себя"
+          }
         }
       }
     },
@@ -65201,6 +66353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "휴식 중"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перерыв"
           }
         }
       }
@@ -65322,6 +66480,12 @@
             "state" : "translated",
             "value" : "작업"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задача"
+          }
         }
       }
     },
@@ -65349,6 +66513,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "작업"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задачи"
           }
         }
       }
@@ -65423,6 +66593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "세금 신고, 복지 혜택, 정부 서비스."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налоговые декларации, пособия и государственные услуги."
           }
         }
       }
@@ -65635,6 +66811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이유를 알려 주세요:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расскажите почему:"
           }
         }
       }
@@ -66493,6 +67675,12 @@
             "state" : "translated",
             "value" : "오늘의 작업을 평가해 주셔서 감사합니다"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спасибо за оценку сегодняшних задач"
+          }
         }
       }
     },
@@ -66613,6 +67801,12 @@
             "state" : "translated",
             "value" : "감사합니다. 모든 의견을 읽고 있습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спасибо, мы читаем каждую заметку."
+          }
         }
       }
     },
@@ -66640,6 +67834,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "코드가 올바르지 않거나 만료되었습니다. 확인하거나 새 코드를 보내세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код неверен или истёк. Проверьте его или запросите новый."
           }
         }
       }
@@ -66761,6 +67961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "브리핑은 두 개의 Claude 실행이 동시에 작성합니다. 하나는 작업 목록용, 다른 하나는 나머지 모든 섹션용입니다. 자리 표시자는 실행 시점에 채워집니다. 다음 실행부터 사용되므로 \"다시 시도\"를 누르면 적용됩니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Брифинг пишут одновременно два запуска Claude: один для списка задач, другой для всех остальных разделов. Подстановки заполняются во время запуска. Используется со следующего запуска, поэтому «Повторить» применит его."
           }
         }
       }
@@ -67111,6 +68317,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "마지막 재시도에 실패했습니다: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последняя повторная попытка не удалась: %@"
           }
         }
       }
@@ -67554,6 +68766,12 @@
             "state" : "translated",
             "value" : "로그인이 완료되지 않았습니다. 다시 시도하거나 터미널에서 로그인하세요."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось завершить вход. Повторите попытку или войдите через Терминал."
+          }
         }
       }
     },
@@ -67582,6 +68800,12 @@
             "state" : "translated",
             "value" : "Dayflow를 일시 정지할 때 표시되는 세 가지 시간 옵션입니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Три варианта с таймером, которые отображаются при приостановке Dayflow."
+          }
         }
       }
     },
@@ -67609,6 +68833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기능에는 손쉬운 사용 권한이 필요하며, 이를 통해 Dayflow가 맨 앞 창의 제목과 주소를 읽을 수 있습니다. 켜면 아래 설정이 재시작 없이 바로 적용됩니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для этого нужен доступ «Универсальный доступ», который позволяет Dayflow считывать заголовок и адрес окна на переднем плане. Включите его, и элементы управления ниже сразу заработают, без перезапуска."
           }
         }
       }
@@ -67870,6 +69100,12 @@
             "state" : "translated",
             "value" : "기본 모델이 실패하여 이 카드는 백업 모델로 생성되었습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта карточка создана резервной моделью, потому что основная не справилась."
+          }
         }
       }
     },
@@ -67944,6 +69180,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 모델은 직접 학습시킨 머신러닝 모델로, 화면 데이터를 선택한 LLM에 공유하기 전에 민감한 정보를 가려 줍니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это специально обученная модель машинного обучения, которая скрывает конфиденциальную информацию в данных вашего экрана, прежде чем они будут переданы выбранной вами LLM."
           }
         }
       }
@@ -68066,6 +69308,12 @@
             "state" : "translated",
             "value" : "이 화면"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот экран"
+          }
         }
       }
     },
@@ -68093,6 +69341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 앱의 기록을 차단했기 때문에 앱 내용 없이 스크린샷이 저장되었습니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот снимок экрана сохранён без содержимого приложения, потому что вы запретили ему запись."
           }
         }
       }
@@ -68122,6 +69376,12 @@
             "state" : "translated",
             "value" : "이 사이트는 \"%@\" 카테고리에 속합니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот сайт относится к категории «%@»."
+          }
         }
       }
     },
@@ -68149,6 +69409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 사이트는 숨김 목록에 있습니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот сайт есть в вашем списке скрытых."
           }
         }
       }
@@ -68270,6 +69536,12 @@
             "state" : "translated",
             "value" : "이 시간대는 아직 카드로 만들지 못했습니다. Dayflow가 자동으로 다시 시도합니다. 녹화본은 저장되어 있습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот отрезок времени пока не удалось превратить в карточки. Dayflow автоматически повторит попытку. Ваша запись сохранена."
+          }
         }
       }
     },
@@ -68297,6 +69569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비공개 브라우징 창이었습니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это было окно приватного просмотра."
           }
         }
       }
@@ -69205,6 +70483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "직접 선택한 AI 제공업체로 타임라인, 일일 요약, 주간 요약 이용"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хронология, «Итоги дня» и «Недельный обзор» с вашим собственным ИИ-провайдером"
           }
         }
       }
@@ -70711,6 +71995,12 @@
             "state" : "translated",
             "value" : "체험 종료일"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пробный период заканчивается"
+          }
         }
       }
     },
@@ -70830,6 +72120,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "잠시 후 다시 시도하거나 jerry@dayflow.so로 이메일을 보내 주세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторите попытку чуть позже или напишите на jerry@dayflow.so."
           }
         }
       }
@@ -71135,6 +72431,12 @@
             "state" : "translated",
             "value" : "켜면 스크린샷에서 비밀번호, API 키, 카드 및 은행 정보가 가려집니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включите, чтобы скрывать в ваших снимках экрана пароли, ключи API, данные карт и банковских счетов."
+          }
         }
       }
     },
@@ -71347,6 +72649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow 옆의 스위치를 켜세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включите переключатель рядом с Dayflow."
           }
         }
       }
@@ -71699,6 +73007,12 @@
             "state" : "translated",
             "value" : "건너뛰기 실행 취소"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить отклонение"
+          }
         }
       }
     },
@@ -71818,6 +73132,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모든 기능을 제한 없이 이용"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неограниченный доступ ко всем функциям"
           }
         }
       }
@@ -72309,6 +73629,12 @@
             "state" : "translated",
             "value" : "내가 재개할 때까지"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока я не возобновлю"
+          }
         }
       }
     },
@@ -72613,6 +73939,12 @@
             "state" : "translated",
             "value" : "업그레이드하거나 로그인하여 프리미엄 기능 이용하기"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейдите на платный тариф или войдите, чтобы получить доступ к премиум-функциям"
+          }
         }
       }
     },
@@ -72640,6 +73972,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "구독 업그레이드"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Улучшить подписку"
           }
         }
       }
@@ -72762,6 +74100,12 @@
             "state" : "translated",
             "value" : "Dayflow Pro 또는 Plus로 업그레이드"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти на Dayflow Pro или Plus"
+          }
         }
       }
     },
@@ -72882,6 +74226,12 @@
             "state" : "translated",
             "value" : "사용량은 본인 LLM 계정의 한도에 따라 결정됩니다"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использование зависит от лимитов вашей собственной учётной записи LLM"
+          }
         }
       }
     },
@@ -72910,6 +74260,12 @@
             "state" : "translated",
             "value" : "%@을(를) 백업으로 사용할까요?"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать %@ как резервный?"
+          }
         }
       }
     },
@@ -72937,6 +74293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@을(를) 백업으로 사용"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать %@ как резервный"
           }
         }
       }
@@ -73982,6 +75344,12 @@
             "state" : "translated",
             "value" : "%@ 보기"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать %@"
+          }
         }
       }
     },
@@ -74288,6 +75656,12 @@
             "state" : "translated",
             "value" : "로그인을 기다리는 중…"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидание входа…"
+          }
         }
       }
     },
@@ -74362,6 +75736,12 @@
             "state" : "translated",
             "value" : "저희는 개인정보 보호에 최선을 다하고 있습니다. 자세한 내용은 다음에서 확인하세요: "
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мы стремимся защищать вашу конфиденциальность. Подробнее читайте в нашей "
+          }
         }
       }
     },
@@ -74389,6 +75769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저희는 개인정보 보호에 최선을 다하고 있습니다. 개인정보 처리방침은 다음에서 확인하세요: "
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мы стремимся защищать вашу конфиденциальность. Ознакомьтесь с нашей политикой конфиденциальности "
           }
         }
       }
@@ -74463,6 +75849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "스크린샷 속 비밀번호, API 키, 카드 및 은행 정보를 AI로 전송되기 전에 가려 주는 머신러닝 모델을 직접 학습시켰습니다. Mac에서 매우 효율적으로 실행됩니다. Pro와 Plus에서 이용할 수 있으며, 타임라인 아래의 \"Privacy shield\" 스위치에서 켤 수 있습니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мы обучили собственную модель машинного обучения, которая работает сверхэффективно на вашем Mac и скрывает пароли, ключи API, данные карт и банковских счетов на снимках экрана, прежде чем что-либо будет отправлено вашему ИИ. Доступно в Pro и Plus: включите её переключателем «Privacy shield» под хронологией."
           }
         }
       }
@@ -74676,6 +76068,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새로운 아침 브리핑을 테스트하고 있습니다. 매일 목표를 가장 크게 앞당겨 줄 몇 가지 일을 골라 주고, AI 에이전트에게 넘겨 시작하게 할 수도 있습니다. 먼저 써 보고 싶으신가요? 지원 탭에서 메시지를 보내 주세요."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мы тестируем новый утренний брифинг: каждый день он выбирает несколько дел, которые лучше всего продвигают вас к целям, и может передать их вашим ИИ-агентам, чтобы они приступили к работе. Хотите ранний доступ? Напишите нам во вкладке «Поддержка»."
           }
         }
       }
@@ -75633,6 +77031,12 @@
             "state" : "translated",
             "value" : "어떻게 하면 더 좋아졌을까요?"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что сделало бы их лучше?"
+          }
         }
       }
     },
@@ -75660,6 +77064,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장한 항목"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что вы сохранили"
           }
         }
       }
@@ -77070,6 +78480,12 @@
             "state" : "translated",
             "value" : "항상 사용자가 제어합니다. 언제든지 Dayflow를 일시 정지하거나 끌 수 있습니다."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы всегда всё контролируете. Вы можете приостановить или выключить Dayflow в любой момент."
+          }
         }
       }
     },
@@ -77282,6 +78698,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "건너뛴 항목: "
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы отклонили: "
           }
         }
       }
@@ -77542,6 +78964,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지금 종료하면 걸음 수를 덜 얻게 됩니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если завершить сейчас, вы получите меньше шагов."
           }
         }
       }
@@ -77894,6 +79322,12 @@
             "state" : "translated",
             "value" : "오늘의 작업을 모두 넘겨 봤습니다"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы пролистали все задачи на сегодня"
+          }
         }
       }
     },
@@ -78243,6 +79677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "브라우저가 방금 열렸습니다. 거기서 %@에 로그인한 후 돌아오세요. Dayflow가 중단된 곳부터 이어서 진행합니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Браузер только что открылся. Войдите там в %@ и вернитесь. Dayflow продолжит с того места, где остановился."
           }
         }
       }
@@ -79056,6 +80496,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "직접 추가한 도메인으로, 위의 카테고리 중 하나라도 켜져 있으면 항상 숨겨집니다."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши собственные домены, которые скрываются, когда включена любая категория выше."
           }
         }
       }
