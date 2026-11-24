@@ -810,6 +810,12 @@
             "state" : "translated",
             "value" : "[ici](https://dayflow.so/privacy)"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[こちら](https://dayflow.so/privacy)"
+          }
         }
       }
     },
@@ -872,6 +878,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "[Politique de confidentialité](https://dayflow.so/privacy)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[プライバシーポリシー](https://dayflow.so/privacy)"
           }
         }
       }
@@ -1033,6 +1045,12 @@
             "state" : "translated",
             "value" : "/ mois"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ 月"
+          }
         }
       }
     },
@@ -1048,6 +1066,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "/ mois, facturé annuellement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ 月（年払い）"
           }
         }
       }
@@ -1650,6 +1674,12 @@
             "state" : "translated",
             "value" : "%@ ne fonctionne pas"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ が動作していません"
+          }
         }
       }
     },
@@ -1758,6 +1788,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ d’enregistrement en attente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 分の録画が待機中です。"
           }
         }
       }
@@ -1919,6 +1955,12 @@
             "state" : "translated",
             "value" : "Encore %@ avant la fin de votre pause."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩終了まであと%@です。"
+          }
         }
       }
     },
@@ -1935,6 +1977,12 @@
             "state" : "translated",
             "value" : "%@ en attente"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 待機中"
+          }
         }
       }
     },
@@ -1950,6 +1998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ en attente de traitement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ が処理待ち"
           }
         }
       }
@@ -2076,6 +2130,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@. %2$@ est déjà configuré sur ce Mac : Dayflow peut donc l’utiliser lorsque %3$@ ne fonctionne pas. Cela utilise votre abonnement %4$@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@。%2$@ はこの Mac ですでに設定されているため、%3$@ が動作しないときは Dayflow が代わりに使用できます。その場合、%4$@ のプランが使われます。"
           }
         }
       }
@@ -2651,6 +2711,12 @@
             "state" : "translated",
             "value" : "%lld retour(s)"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フィードバック %lld件"
+          }
         }
       }
     },
@@ -2803,6 +2869,12 @@
             "state" : "translated",
             "value" : "%lld h"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld時間"
+          }
         }
       }
     },
@@ -2865,6 +2937,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pause de %lld minutes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld分の休憩"
           }
         }
       }
@@ -3018,6 +3096,12 @@
             "state" : "translated",
             "value" : "%lld MOIS GRATUITS"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldか月無料"
+          }
         }
       }
     },
@@ -3039,6 +3123,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld sur %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
           }
         }
       }
@@ -3147,6 +3237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld étoiles"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星%lld個"
           }
         }
       }
@@ -4039,6 +4135,12 @@
             "state" : "translated",
             "value" : "%lldp"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldp"
+          }
         }
       }
     },
@@ -4848,6 +4950,12 @@
             "state" : "translated",
             "value" : "1 jour"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日"
+          }
         }
       }
     },
@@ -4957,6 +5065,12 @@
             "state" : "translated",
             "value" : "1 h"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1時間"
+          }
         }
       }
     },
@@ -4972,6 +5086,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 MOIS GRATUIT"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1か月無料"
           }
         }
       }
@@ -5035,6 +5155,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 étoile"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星1個"
           }
         }
       }
@@ -5969,6 +6095,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 Hydrogen"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "4 Hydrogen"
@@ -7144,6 +7276,12 @@
             "state" : "translated",
             "value" : "Un numéro de carte bancaire, une clé API et un mot de passe en cours de masquage"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クレジットカード番号、APIキー、パスワードが非表示になっている様子"
+          }
         }
       }
     },
@@ -7624,6 +7762,12 @@
             "state" : "translated",
             "value" : "Accès à toutes les fonctionnalités premium"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてのプレミアム機能を利用可能"
+          }
         }
       }
     },
@@ -7639,6 +7783,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Accès à Dayflow Privacy Shield pour masquer les informations personnelles et sensibles"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人情報や機密情報を自動で伏せる Dayflow Privacy Shield を利用可能"
           }
         }
       }
@@ -7656,6 +7806,12 @@
             "state" : "translated",
             "value" : "Accès à Flow"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow を利用可能"
+          }
         }
       }
     },
@@ -7671,6 +7827,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Accessibilité"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクセシビリティ"
           }
         }
       }
@@ -7970,6 +8132,12 @@
             "state" : "translated",
             "value" : "Ajouter"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加"
+          }
         }
       }
     },
@@ -8077,6 +8245,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter une tâche"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいタスクを追加"
           }
         }
       }
@@ -8509,6 +8683,12 @@
             "state" : "translated",
             "value" : "Contenu pour adultes"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アダルト"
+          }
         }
       }
     },
@@ -8524,6 +8704,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sites pour adultes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アダルトサイト。"
           }
         }
       }
@@ -8814,6 +9000,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ag"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ag"
@@ -9394,6 +9586,12 @@
             "state" : "translated",
             "value" : "Toutes les fonctionnalités premium, sans limite d’utilisation"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてのプレミアム機能を使用制限なしで利用可能"
+          }
         }
       }
     },
@@ -9456,6 +9654,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toutes les fonctionnalités de base, plus :"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基本機能のすべてに加えて："
           }
         }
       }
@@ -9612,6 +9816,12 @@
             "state" : "translated",
             "value" : "Vous avez déjà un compte ?"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すでにアカウントをお持ちですか？"
+          }
         }
       }
     },
@@ -9627,6 +9837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Masquer aussi ces sites"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらのサイトも非表示にする"
           }
         }
       }
@@ -10105,6 +10321,12 @@
             "state" : "translated",
             "value" : "Clés API"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APIキー"
+          }
         }
       }
     },
@@ -10443,6 +10665,12 @@
             "state" : "translated",
             "value" : "Apps"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリ"
+          }
         }
       }
     },
@@ -10458,6 +10686,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les apps que Dayflow doit masquer dès qu’elles sont au premier plan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前面に表示されているときに Dayflow が非表示にするアプリです。"
           }
         }
       }
@@ -11031,6 +11265,12 @@
             "state" : "translated",
             "value" : "Comptes bancaires"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "銀行口座"
+          }
         }
       }
     },
@@ -11047,6 +11287,12 @@
             "state" : "translated",
             "value" : "Banque et finance"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "銀行・金融"
+          }
         }
       }
     },
@@ -11062,6 +11308,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Banques, courtiers, émetteurs de cartes et sites de paiement."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "銀行、証券会社、カード会社、決済サイト。"
           }
         }
       }
@@ -11263,6 +11515,12 @@
             "state" : "translated",
             "value" : "De grandes avancées en matière de confidentialité pour Dayflow"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow のプライバシーが大きく進化"
+          }
         }
       }
     },
@@ -11279,6 +11537,12 @@
             "state" : "translated",
             "value" : "facturé annuellement"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "年払い"
+          }
         }
       }
     },
@@ -11294,6 +11558,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "facturé mensuellement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月払い"
           }
         }
       }
@@ -12010,6 +12280,12 @@
             "state" : "translated",
             "value" : "Le navigateur ne s’est pas ouvert ? Réessayer"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブラウザが開きませんか？もう一度試す"
+          }
         }
       }
     },
@@ -12589,6 +12865,12 @@
             "state" : "translated",
             "value" : "Numéro de carte"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カード番号"
+          }
         }
       }
     },
@@ -12836,6 +13118,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rattrapage après la connexion"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サインイン後に処理されます"
           }
         }
       }
@@ -13175,6 +13463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le chat est temporairement indisponible."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チャットは一時的にご利用いただけません。"
           }
         }
       }
@@ -13885,6 +14179,12 @@
             "state" : "translated",
             "value" : "Consultez l’état de chaque tâche dans la vue en liste.\nRevenez demain pour voir ce que Dayflow peut faire d’autre pour vous."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストビューで各タスクの状況を確認できます。\nまた明日お越しください。Dayflow がほかにもお手伝いできることをご覧いただけます。"
+          }
         }
       }
     },
@@ -13998,6 +14298,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld tâches terminées, dont %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件のタスクを完了（%@ など）"
           }
         }
       }
@@ -14752,6 +15058,12 @@
             "state" : "translated",
             "value" : "Choisissez ce que Dayflow doit masquer dans les captures d’écran."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スクリーンショットで Dayflow が非表示にする対象を選択します。"
+          }
         }
       }
     },
@@ -14907,6 +15219,12 @@
             "state" : "translated",
             "value" : "Choisissez votre modèle Gemini. Nous recommandons 4 Hydrogen, les modèles Flash étant disponibles en solution de secours."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini モデルを選択してください。4 Hydrogen をおすすめします。Flash モデルは予備として利用できます。"
+          }
         }
       }
     },
@@ -15015,6 +15333,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pour la navigation privée de Chrome, Safari et Firefox, une carte de masquage remplace la capture d’écran."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chrome のシークレットモード、Safari のプライベートウインドウ、Firefox のプライベートブラウジングでは、スクリーンショットの代わりに伏せ字カードが作成されます。"
           }
         }
       }
@@ -16657,6 +16981,12 @@
             "state" : "translated",
             "value" : "Cliquer pour modifier"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックして編集"
+          }
         }
       }
     },
@@ -16673,6 +17003,12 @@
             "state" : "translated",
             "value" : "Cliquer pour corriger"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックして修正"
+          }
         }
       }
     },
@@ -16688,6 +17024,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cliquer pour vous connecter"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックしてサインイン"
           }
         }
       }
@@ -20554,6 +20896,12 @@
             "state" : "translated",
             "value" : "Copier le prompt"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロンプトをコピー"
+          }
         }
       }
     },
@@ -21537,6 +21885,12 @@
             "state" : "translated",
             "value" : "Cartes bancaires"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クレジットカード"
+          }
         }
       }
     },
@@ -21599,6 +21953,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Portefeuilles crypto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暗号資産ウォレット"
           }
         }
       }
@@ -21708,6 +22068,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abonnement actuel"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在のサブスクリプション"
           }
         }
       }
@@ -22048,6 +22414,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Briefing quotidien"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デイリーブリーフィング"
           }
         }
       }
@@ -22526,6 +22898,12 @@
             "state" : "translated",
             "value" : "Rencontres"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出会い系"
+          }
         }
       }
     },
@@ -22541,6 +22919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Applications et sites de rencontres."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出会い系アプリやマッチングサイト。"
           }
         }
       }
@@ -23164,6 +23548,12 @@
             "state" : "translated",
             "value" : "Dayflow peut désormais ignorer les fenêtres de navigation privée et filtrer automatiquement les sites bancaires, de santé, administratifs et fiscaux, de rencontres et autres sites sensibles, ainsi que les sites que vous ajoutez. Configurez-le dans Réglages › Confidentialité."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowはプライベートブラウジングのウインドウを除外し、銀行、健康、行政・税金、出会い系などの機密性の高いサイトや、追加したサイトを自動的に除外できるようになりました。「設定 › プライバシー」で設定できます。"
+          }
         }
       }
     },
@@ -23410,6 +23800,12 @@
             "state" : "translated",
             "value" : "Dayflow rattrape automatiquement son retard"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowは自動的に遅れを取り戻します"
+          }
         }
       }
     },
@@ -23425,6 +23821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow vérifie la fenêtre de navigateur au premier plan sur votre Mac et n’envoie jamais l’adresse ailleurs. Il enregistre uniquement si une fenêtre était privée et quelle catégorie correspondait, jamais l’adresse elle-même."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowは、Macの最前面のブラウザウインドウを確認しますが、アドレスをどこにも送信しません。保存するのは、ウインドウがプライベートだったかどうかと該当したカテゴリのみで、アドレス自体は保存しません。"
           }
         }
       }
@@ -23625,6 +24027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow n’a pas pu accéder à votre compte. Vérifiez votre connexion et réessayez."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowがアカウントに接続できませんでした。接続を確認して、もう一度お試しください。"
           }
         }
       }
@@ -24010,6 +24418,12 @@
             "state" : "translated",
             "value" : "Dayflow est en pause."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowは一時停止中です。"
+          }
         }
       }
     },
@@ -24302,6 +24716,12 @@
             "state" : "translated",
             "value" : "Dayflow a besoin d’un coup de main"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowが助けを必要としています"
+          }
         }
       }
     },
@@ -24504,6 +24924,12 @@
             "state" : "translated",
             "value" : "Dayflow Plus"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Plus"
+          }
         }
       }
     },
@@ -24516,6 +24942,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Privacy Shield"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow Privacy Shield"
@@ -25235,6 +25667,12 @@
             "state" : "translated",
             "value" : "Dayflow était occupé et n’a pas pu ouvrir le paiement. Réessayez."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowが混み合っていて、決済ページを開けませんでした。もう一度お試しください。"
+          }
         }
       }
     },
@@ -25250,6 +25688,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow était occupé et n’a pas pu démarrer l’essai. Réessayez."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowが混み合っていて、無料トライアルを開始できませんでした。もう一度お試しください。"
           }
         }
       }
@@ -26192,6 +26636,12 @@
             "state" : "translated",
             "value" : "Ignorieren"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
         }
       }
     },
@@ -26208,6 +26658,12 @@
             "state" : "translated",
             "value" : "IGNORER"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "却下"
+          }
         }
       }
     },
@@ -26223,6 +26679,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ignorer cette tâche"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このタスクを却下"
           }
         }
       }
@@ -26931,6 +27393,12 @@
             "state" : "translated",
             "value" : "Rétrograder l’abonnement"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サブスクリプションをダウングレード"
+          }
         }
       }
     },
@@ -27453,6 +27921,12 @@
             "state" : "translated",
             "value" : "Faire glisser dans la liste des Réglages Système"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定のリストにドラッグ"
+          }
         }
       }
     },
@@ -27514,6 +27988,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Faites glisser l’icône Dayflow dans la liste des Réglages Système."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowのアイコンをシステム設定のリストにドラッグしてください。"
           }
         }
       }
@@ -27669,6 +28149,12 @@
             "state" : "translated",
             "value" : "Échéance : %@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支払期限：%@"
+          }
         }
       }
     },
@@ -27823,6 +28309,12 @@
             "state" : "translated",
             "value" : "Chaque matin, Claude Code lit la chronologie de la veille et vos apps connectées, puis rédige un briefing pour vous. Fonctionne avec votre formule Claude."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "毎朝、Claude Codeが前日のタイムラインと連携しているアプリを読み取り、ブリーフィングを作成します。Claudeのプランで動作します。"
+          }
         }
       }
     },
@@ -27838,6 +28330,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le briefing de chaque matin ajoute ce que vous avez terminé la veille."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "毎朝のブリーフィングに、前日に完了したことが追加されます。"
           }
         }
       }
@@ -28409,6 +28907,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifier le prompt"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロンプトを編集"
           }
         }
       }
@@ -29025,6 +29529,12 @@
             "state" : "translated",
             "value" : "Vide = intégré. Variables : {{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空 = 組み込み。プレースホルダー：{{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}"
+          }
         }
       }
     },
@@ -29086,6 +29596,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminer plus tôt ?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "早めに終了しますか？"
           }
         }
       }
@@ -29518,6 +30034,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entrer dans Flow"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flowを開始"
           }
         }
       }
@@ -30087,6 +30609,12 @@
             "state" : "translated",
             "value" : "Tout ce qui est dans Plus, et plus encore :"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plusのすべての機能に加えて："
+          }
         }
       }
     },
@@ -30103,6 +30631,12 @@
             "state" : "translated",
             "value" : "Tout ce que vous avez terminé"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了したことすべて"
+          }
         }
       }
     },
@@ -30115,6 +30649,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "example.com"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "example.com"
@@ -30134,6 +30674,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plateformes d’échange et interfaces de portefeuille."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取引所やウォレットのインターフェース。"
           }
         }
       }
@@ -30749,6 +31295,12 @@
             "state" : "translated",
             "value" : "Préférences supplémentaires pour votre briefing, comme « ignorer l’actualité du secteur » ou « plus d’inspiration design ». Prises en compte dès la prochaine exécution."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブリーフィングへの追加の希望（「業界ニュースは省略」「デザインのインスピレーションを増やす」など）。次回の実行から反映されます。"
+          }
         }
       }
     },
@@ -31086,6 +31638,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Commentaires"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フィードバック"
           }
         }
       }
@@ -31659,6 +32217,12 @@
             "state" : "translated",
             "value" : "Terminer la connexion"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サインインを完了"
+          }
         }
       }
     },
@@ -31954,6 +32518,12 @@
             "state" : "translated",
             "value" : "Flow est limité pour le moment"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flowは現在制限されています"
+          }
         }
       }
     },
@@ -31969,6 +32539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow n’est pas encore disponible pour votre compte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flowはまだお使いのアカウントでは利用できません。"
           }
         }
       }
@@ -31986,6 +32562,12 @@
             "state" : "translated",
             "value" : "Flow nécessite une connexion Internet"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flowにはインターネット接続が必要です"
+          }
         }
       }
     },
@@ -32001,6 +32583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Session Flow en cours"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flowセッション進行中"
           }
         }
       }
@@ -32064,6 +32652,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow surveille votre écran pendant une session pour vous aider à rester concentré, ce qui demande un niveau d’intelligence que Gemini et les modèles locaux n’atteignent pas encore. Choisissez Claude, ChatGPT ou Dayflow Pro comme fournisseur dans les Réglages pour utiliser Flow."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flowはセッション中に画面を見守って集中を保つサポートをしますが、それにはGeminiやローカルモデルがまだ達していない高い知能が必要です。Flowを使うには、設定でプロバイダーをClaude、ChatGPT、またはDayflow Proに切り替えてください。"
           }
         }
       }
@@ -32724,6 +33318,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pour les utilisateurs de Claude, ChatGPT et Dayflow Pro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude、ChatGPT、Dayflow Proをご利用の方向け"
           }
         }
       }
@@ -33662,6 +34262,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini 4 Hydrogen"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gemini 4 Hydrogen"
@@ -34608,6 +35214,12 @@
             "state" : "translated",
             "value" : "Commencer"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始める"
+          }
         }
       }
     },
@@ -34670,6 +35282,12 @@
             "state" : "translated",
             "value" : "Préparation de Privacy Shield. Les captures d’écran sont enregistrées normalement en attendant."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shieldを準備中です。完了するまでは、スクリーンショットは通常どおり保存されます。"
+          }
         }
       }
     },
@@ -34685,6 +35303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guide de démarrage"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "はじめにガイド"
           }
         }
       }
@@ -35026,6 +35650,12 @@
             "state" : "translated",
             "value" : "Administration et impôts"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行政・税金"
+          }
         }
       }
     },
@@ -35135,6 +35765,12 @@
             "state" : "translated",
             "value" : "gpt-6-astra"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gpt-6-astra"
+          }
         }
       }
     },
@@ -35154,6 +35790,12 @@
             "state" : "translated",
             "value" : "Autoriser"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可"
+          }
         }
       }
     },
@@ -35169,6 +35811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autoriser %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を許可"
           }
         }
       }
@@ -35278,6 +35926,12 @@
             "state" : "translated",
             "value" : "TRANSMETTRE"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "引き継ぐ"
+          }
         }
       }
     },
@@ -35294,6 +35948,12 @@
             "state" : "translated",
             "value" : "Confier à l’agent"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エージェントに引き継ぐ"
+          }
         }
       }
     },
@@ -35309,6 +35969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réglages de transmission"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "引き継ぎ設定"
           }
         }
       }
@@ -35418,6 +36084,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Santé"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康"
           }
         }
       }
@@ -35619,6 +36291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AIDEZ-NOUS À AMÉLIORER LE PRODUIT"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "製品の改善にご協力ください"
           }
         }
       }
@@ -35914,6 +36592,12 @@
             "state" : "translated",
             "value" : "Masquez les mots de passe, clés API, cartes et coordonnées bancaires dans vos captures d’écran."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スクリーンショット内のパスワード、APIキー、カード情報、銀行の詳細を非表示にします。"
+          }
         }
       }
     },
@@ -35929,6 +36613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Masquer les fenêtres de navigation privée"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライベートブラウジングのウインドウを非表示"
           }
         }
       }
@@ -35946,6 +36636,12 @@
             "state" : "translated",
             "value" : "Masquer les sites par catégorie"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カテゴリ別にサイトを非表示"
+          }
         }
       }
     },
@@ -35962,6 +36658,12 @@
             "state" : "translated",
             "value" : "Masquer ceci"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これを非表示"
+          }
         }
       }
     },
@@ -35977,6 +36679,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les mots de passe, clés API, cartes et coordonnées bancaires sont masqués dans vos captures d’écran."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スクリーンショット内のパスワード、APIキー、カード情報、銀行の詳細を非表示にしています。"
           }
         }
       }
@@ -36592,6 +37300,12 @@
             "state" : "translated",
             "value" : "Les tâches d’aujourd’hui étaient-elles bonnes ?"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のタスクはどうでしたか？"
+          }
         }
       }
     },
@@ -36653,6 +37367,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Combien de temps durera votre pause ?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩はどのくらいにしますか？"
           }
         }
       }
@@ -37593,6 +38313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dans votre navigateur"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブラウザ内"
           }
         }
       }
@@ -39410,6 +40136,12 @@
             "state" : "translated",
             "value" : "Continuer"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "続ける"
+          }
         }
       }
     },
@@ -39796,6 +40528,12 @@
             "state" : "translated",
             "value" : "Identifiez l’app que vous utilisez, pour que les cartes soient bien étiquetées et que Dayflow puisse masquer les fenêtres de navigation privée."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どのアプリを使っているかを把握し、カードに正しいラベルを付け、プライベートブラウズのウインドウをDayflowが非表示にできるようにします。"
+          }
         }
       }
     },
@@ -39811,6 +40549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Identifiez l’app que vous utilisez, pour que les cartes soient bien étiquetées."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どのアプリを使っているかを把握し、カードに正しいラベルを付けます。"
           }
         }
       }
@@ -40612,6 +41356,12 @@
             "state" : "translated",
             "value" : "Laissez vos agents accomplir ces tâches pour vous."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらのタスクはエージェントに任せましょう。"
+          }
         }
       }
     },
@@ -40767,6 +41517,12 @@
             "state" : "translated",
             "value" : "Lien"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リンク"
+          }
         }
       }
     },
@@ -40782,6 +41538,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Liens"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リンク"
           }
         }
       }
@@ -41677,6 +42439,12 @@
             "state" : "translated",
             "value" : "Accès macOS nécessaires à Dayflow. Ils restent désactivés tant que vous ne les activez pas."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowに必要なmacOSのアクセス権限です。オンにするまでオフのままです。"
+          }
         }
       }
     },
@@ -42061,6 +42829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comparé à une liste de domaines intégrée à Dayflow."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowに同梱されているドメインのリストと照合されます。"
           }
         }
       }
@@ -42492,6 +43266,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "min"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "min"
@@ -43525,6 +44305,12 @@
             "state" : "translated",
             "value" : "Nécessaire pour distinguer une fenêtre privée d’une fenêtre ordinaire."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライベートウインドウと通常のウインドウを区別するために必要です。"
+          }
         }
       }
     },
@@ -43678,6 +44464,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NOUVEAU"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新着"
           }
         }
       }
@@ -44156,6 +44948,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prochain renouvellement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次回の更新"
           }
         }
       }
@@ -45510,6 +46308,12 @@
             "state" : "translated",
             "value" : "Pas encore de résumé pour %@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の要約はまだありません"
+          }
         }
       }
     },
@@ -45525,6 +46329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non merci"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今はしない"
           }
         }
       }
@@ -46234,6 +47044,12 @@
             "state" : "translated",
             "value" : "Rien ici pour l’instant"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ何もありません"
+          }
         }
       }
     },
@@ -46249,6 +47065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rien d’enregistré pour l’instant"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存済みの項目はまだありません"
           }
         }
       }
@@ -47327,6 +48149,12 @@
             "state" : "translated",
             "value" : "Ouvrez une image dans votre briefing quotidien et appuyez sur Enregistrer pour la conserver ici."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デイリーブリーフィングで画像を開き、「保存」を押すとここに保管されます。"
+          }
         }
       }
     },
@@ -47805,6 +48633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir le briefing du jour"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のブリーフィングを開く"
           }
         }
       }
@@ -48329,6 +49163,12 @@
             "state" : "translated",
             "value" : "Ou connectez-vous depuis Terminal"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "またはターミナルからサインイン"
+          }
         }
       }
     },
@@ -48483,6 +49323,12 @@
             "state" : "translated",
             "value" : "Notre modèle de confidentialité s’exécute entièrement sur votre machine, ces informations restent donc uniquement chez vous, notamment :"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライバシーモデルはすべてお使いのMac上で動作するため、次のような情報はあなたの手元にだけ残ります。"
+          }
         }
       }
     },
@@ -48590,6 +49436,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remplacer les instructions"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指示を上書き"
           }
         }
       }
@@ -48791,6 +49643,12 @@
             "state" : "translated",
             "value" : "Mot de passe"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスワード"
+          }
         }
       }
     },
@@ -48806,6 +49664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mots de passe"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスワード"
           }
         }
       }
@@ -48915,6 +49779,12 @@
             "state" : "translated",
             "value" : "Coller le prompt"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロンプトを貼り付ける"
+          }
         }
       }
     },
@@ -49022,6 +49892,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Portails patients, pharmacies et dossiers médicaux."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "患者ポータル、薬局、医療記録。"
           }
         }
       }
@@ -49131,6 +50007,12 @@
             "state" : "translated",
             "value" : "Durée de la pause"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一時停止の長さ"
+          }
         }
       }
     },
@@ -49146,6 +50028,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Durées de pause"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一時停止の長さ"
           }
         }
       }
@@ -49256,6 +50144,12 @@
             "state" : "translated",
             "value" : "En pause jusqu’à %@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@まで一時停止中"
+          }
         }
       }
     },
@@ -49271,6 +50165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les captures d’écran périodiques permettent à Dayflow de rédiger votre chronologie à votre place."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "定期的なスクリーンショットにより、Dayflowがタイムラインを自動で作成します。"
           }
         }
       }
@@ -49383,6 +50283,12 @@
             "state" : "translated",
             "value" : "Autorisations"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "権限"
+          }
         }
       }
     },
@@ -49491,6 +50397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choisissez une formule, puis finalisez votre achat en toute sécurité dans Stripe Checkout. Résiliable à tout moment, sans justification."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プランを選択し、Stripe Checkoutで安全に支払いを完了してください。いつでも理由を問わずキャンセルできます。"
           }
         }
       }
@@ -49646,6 +50558,12 @@
             "state" : "translated",
             "value" : "Choisissez ce que vous voulez accomplir et lancez une session. Flow surveille votre écran pendant la session et vous ramène à l’ordre quand vous vous égarez."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やりたいことを選んでセッションを開始します。実行中はFlowが画面を見守り、気が散ったときに声をかけて作業へ戻してくれます。"
+          }
         }
       }
     },
@@ -49707,6 +50625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planifiez votre journée, puis tenez-vous-y"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日の計画を立てて、その通りに進めよう"
           }
         }
       }
@@ -50138,6 +51062,12 @@
             "state" : "translated",
             "value" : "Plus"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus"
+          }
         }
       }
     },
@@ -50384,6 +51314,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Appuyez sur ⌘V pour coller"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⌘Vを押して貼り付け"
           }
         }
       }
@@ -50771,6 +51707,12 @@
             "state" : "translated",
             "value" : "Privacy Shield"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield"
+          }
         }
       }
     },
@@ -50788,6 +51730,12 @@
             "state" : "translated",
             "value" : "Privacy Shield n’a pas pu vérifier cette capture d’écran, elle a donc été enregistrée sans son contenu."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shieldがこのスクリーンショットを確認できなかったため、内容なしで保存されました。"
+          }
         }
       }
     },
@@ -50804,6 +51752,12 @@
             "state" : "translated",
             "value" : "Privacy Shield n’a pas pu obtenir son modèle. Désactivez-le puis réactivez-le pour réessayer."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shieldがモデルを取得できませんでした。オフにしてからもう一度オンにして再試行してください。"
+          }
         }
       }
     },
@@ -50819,6 +51773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privacy Shield pour plus de sécurité"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shieldでセキュリティを強化"
           }
         }
       }
@@ -51205,6 +52165,12 @@
             "state" : "translated",
             "value" : "Prompt"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロンプト"
+          }
         }
       }
     },
@@ -51268,6 +52234,12 @@
             "state" : "translated",
             "value" : "Les modifications du prompt s’appliquent avec « Restart agent » (une nouvelle conversation)."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロンプトの変更は「Restart agent」で適用されます（新しい会話）。"
+          }
         }
       }
     },
@@ -51283,6 +52255,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PROMPT POUR VOTRE AGENT"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エージェント用プロンプト"
           }
         }
       }
@@ -51629,6 +52607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Petite question · %1$lld sur %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "簡単な質問 · %1$lld/%2$lld"
           }
         }
       }
@@ -52203,6 +53187,12 @@
             "state" : "translated",
             "value" : "Read it"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read it"
+          }
         }
       }
     },
@@ -52356,6 +53346,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "RÉCENT"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近"
           }
         }
       }
@@ -52930,6 +53926,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les enregistrements restent sur ce Mac"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "録画はこのMacに保存されたままです"
           }
         }
       }
@@ -53926,6 +54928,12 @@
             "state" : "translated",
             "value" : "Régénération…"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再生成中…"
+          }
         }
       }
     },
@@ -54080,6 +55088,12 @@
             "state" : "translated",
             "value" : "Retirer des éléments enregistrés"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存済みから削除"
+          }
         }
       }
     },
@@ -54143,6 +55157,12 @@
             "state" : "translated",
             "value" : "Relancez la visite de bienvenue et réaffichez la liste de premiers pas sur votre chronologie."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウェルカムツアーをもう一度表示し、初日のチェックリストをタイムラインに戻します。"
+          }
         }
       }
     },
@@ -54204,6 +55224,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signalez un bug, un problème ou une demande de fonctionnalité. Vous pouvez aussi glisser-déposer des captures d’écran ici."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バグ、不具合、機能のリクエストを報告できます。スクリーンショットもここにドラッグ＆ドロップできます。"
           }
         }
       }
@@ -54774,6 +55800,12 @@
             "state" : "translated",
             "value" : "Rétablir %@ par défaut"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@をデフォルトに戻す"
+          }
         }
       }
     },
@@ -55114,6 +56146,12 @@
             "state" : "translated",
             "value" : "Reprenez Dayflow pour poursuivre la session en cours."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在のセッションを続けるには、Dayflowを再開してください。"
+          }
         }
       }
     },
@@ -55129,6 +56167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouvelle tentative automatique"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動で再試行します"
           }
         }
       }
@@ -55373,6 +56417,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reviewed"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reviewed"
@@ -55714,6 +56764,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exécuter le prompt"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロンプトを実行"
           }
         }
       }
@@ -56344,6 +57400,12 @@
             "state" : "translated",
             "value" : "Enregistrement de l’écran"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面収録"
+          }
         }
       }
     },
@@ -56451,6 +57513,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’enregistrement de l’écran nécessite généralement de redémarrer Dayflow avant que macOS ne l’applique. L’accessibilité prend effet immédiatement."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面収録は、macOSに反映されるまでDayflowの再起動が必要になるのが一般的です。アクセシビリティはすぐに有効になります。"
           }
         }
       }
@@ -56651,6 +57719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voir tout ce que vous avez accompli"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了したものをすべて見る"
           }
         }
       }
@@ -58326,6 +59400,12 @@
             "state" : "translated",
             "value" : "Afficher à nouveau"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再表示"
+          }
         }
       }
     },
@@ -58955,6 +60035,12 @@
             "state" : "translated",
             "value" : "Se connecter à %@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@にサインイン"
+          }
         }
       }
     },
@@ -59108,6 +60194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connectez-vous pour entrer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サインインして入る"
           }
         }
       }
@@ -60927,6 +62019,12 @@
             "state" : "translated",
             "value" : "Lancez une session dans l’heure qui suit l’ouverture de Dayflow pour gagner 2 fois plus de points."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowを開いてから1時間以内にセッションを開始すると、ポイントが2倍になります。"
+          }
         }
       }
     },
@@ -61172,6 +62270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Démarrer la session"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セッションを開始"
           }
         }
       }
@@ -61512,6 +62616,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Démarre immédiatement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すぐに開始します"
           }
         }
       }
@@ -62036,6 +63146,12 @@
             "state" : "translated",
             "value" : "ENVOYÉ"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信済み"
+          }
         }
       }
     },
@@ -62051,6 +63167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abonnez-vous pour accéder aux fonctionnalités premium"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購読してプレミアム機能を利用"
           }
         }
       }
@@ -62068,6 +63190,12 @@
             "state" : "translated",
             "value" : "S’abonner à Plus"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plusを購読"
+          }
         }
       }
     },
@@ -62083,6 +63211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "S’abonner à Pro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proを購読"
           }
         }
       }
@@ -62608,6 +63742,12 @@
             "state" : "translated",
             "value" : "Passer à Plus"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plusに切り替える"
+          }
         }
       }
     },
@@ -62623,6 +63763,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passer à Pro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proに切り替える"
           }
         }
       }
@@ -62870,6 +64016,12 @@
             "state" : "translated",
             "value" : "Déléguez-les"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらを手放しましょう"
+          }
         }
       }
     },
@@ -62885,6 +64037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En pause"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩中"
           }
         }
       }
@@ -62994,6 +64152,12 @@
             "state" : "translated",
             "value" : "Tâche"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タスク"
+          }
         }
       }
     },
@@ -63009,6 +64173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tâches"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タスク"
           }
         }
       }
@@ -63071,6 +64241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déclarations fiscales, prestations sociales et services publics."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "税務申告、給付金、行政サービス。"
           }
         }
       }
@@ -63271,6 +64447,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dites-nous pourquoi :"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "理由を教えてください："
           }
         }
       }
@@ -64117,6 +65299,12 @@
             "state" : "translated",
             "value" : "Merci d’avoir évalué les tâches du jour"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のタスクを評価していただきありがとうございます"
+          }
         }
       }
     },
@@ -64225,6 +65413,12 @@
             "state" : "translated",
             "value" : "Merci, nous lisons chaque message."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ありがとうございます。すべてのメッセージに目を通しています。"
+          }
         }
       }
     },
@@ -64240,6 +65434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce code est incorrect ou a expiré. Vérifiez-le ou demandez-en un nouveau."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードが正しくないか、有効期限が切れています。確認するか、新しいコードを送信してください。"
           }
         }
       }
@@ -64349,6 +65549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le briefing est rédigé par deux exécutions de Claude en parallèle : l’une pour la liste de tâches, l’autre pour toutes les autres sections. Les variables sont remplacées à l’exécution. Pris en compte dès la prochaine exécution, donc « Réessayer » l’appliquera."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブリーフィングは2つのClaude実行で同時に作成されます。1つはタスクリスト用、もう1つはそれ以外のすべてのセクション用です。プレースホルダーは実行時に埋め込まれます。次回の実行から使用されるため、「再試行」で反映されます。"
           }
         }
       }
@@ -64687,6 +65893,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La dernière tentative a échoué : %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の再試行に失敗しました：%@"
           }
         }
       }
@@ -65118,6 +66330,12 @@
             "state" : "translated",
             "value" : "La connexion n’a pas abouti. Réessayez, ou connectez-vous plutôt depuis le Terminal."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サインインが完了しませんでした。もう一度お試しいただくか、代わりにターミナルからサインインしてください。"
+          }
         }
       }
     },
@@ -65134,6 +66352,12 @@
             "state" : "translated",
             "value" : "Les trois durées proposées lorsque vous mettez Dayflow en pause."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowを一時停止するときに表示される3つの時間指定オプション。"
+          }
         }
       }
     },
@@ -65149,6 +66373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ces options nécessitent l’accès Accessibilité, qui permet à Dayflow de lire le titre et l’adresse de la fenêtre au premier plan. Activez-le et les réglages ci-dessous prennent effet immédiatement, sans redémarrage."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらには「アクセシビリティ」の許可が必要です。許可すると、Dayflowが最前面のウインドウのタイトルとアドレスを読み取れるようになります。オンにすると、以下の設定は再起動せずにすぐ有効になります。"
           }
         }
       }
@@ -65398,6 +66628,12 @@
             "state" : "translated",
             "value" : "Cette carte a été générée par un modèle de secours, car le modèle principal a échoué."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メインのモデルが失敗したため、このカードはバックアップモデルで生成されました。"
+          }
         }
       }
     },
@@ -65460,6 +66696,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il s’agit d’un modèle d’apprentissage automatique entraîné sur mesure, qui masque les informations sensibles de vos données d’écran avant leur envoi au LLM que vous avez choisi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これは専用にトレーニングした機械学習モデルで、画面データを選択したLLMに共有する前に、機密情報を非表示にします。"
           }
         }
       }
@@ -65570,6 +66812,12 @@
             "state" : "translated",
             "value" : "Cet écran"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この画面"
+          }
         }
       }
     },
@@ -65585,6 +66833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cette capture d’écran a été enregistrée sans le contenu de l’app, car vous avez bloqué son enregistrement."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリの録画をブロックしているため、アプリの内容なしでスクリーンショットが保存されました。"
           }
         }
       }
@@ -65602,6 +66856,12 @@
             "state" : "translated",
             "value" : "Ce site appartient à la catégorie « %@ »."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このサイトは「%@」カテゴリーに属しています。"
+          }
         }
       }
     },
@@ -65617,6 +66877,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce site figure dans votre liste de sites masqués."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このサイトは非表示リストに入っています。"
           }
         }
       }
@@ -65726,6 +66992,12 @@
             "state" : "translated",
             "value" : "Cette période n’a pas encore pu être transformée en cartes. Dayflow réessaiera automatiquement. Votre enregistrement est sauvegardé."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この時間帯はまだカードにできませんでした。Dayflowが自動的に再試行します。録画は保存されています。"
+          }
         }
       }
     },
@@ -65741,6 +67013,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "C’était une fenêtre de navigation privée."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これはプライベートブラウズのウインドウでした。"
           }
         }
       }
@@ -66637,6 +67915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chronologie, Récap quotidien et Hebdomadaire avec votre propre fournisseur d’IA"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "独自のAIプロバイダーでタイムライン、デイリー、週間レポートを利用"
           }
         }
       }
@@ -68131,6 +69415,12 @@
             "state" : "translated",
             "value" : "Fin de l’essai"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トライアル終了日"
+          }
         }
       }
     },
@@ -68238,6 +69528,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayez dans un instant, ou écrivez à jerry@dayflow.so."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "しばらくしてからもう一度お試しいただくか、jerry@dayflow.so までメールでご連絡ください。"
           }
         }
       }
@@ -68531,6 +69827,12 @@
             "state" : "translated",
             "value" : "Activez-le pour masquer les mots de passe, les clés d’API et les données de carte et de banque dans vos captures d’écran."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンにすると、スクリーンショット内のパスワード、APIキー、カード情報、銀行情報が非表示になります。"
+          }
         }
       }
     },
@@ -68731,6 +70033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activez l’interrupteur à côté de Dayflow."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflowの横にあるスイッチをオンにします。"
           }
         }
       }
@@ -69071,6 +70379,12 @@
             "state" : "translated",
             "value" : "Annuler le rejet"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "却下を取り消す"
+          }
         }
       }
     },
@@ -69178,6 +70492,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Accès illimité à toutes les fonctionnalités"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての機能を無制限に利用可能"
           }
         }
       }
@@ -69657,6 +70977,12 @@
             "state" : "translated",
             "value" : "Jusqu’à la reprise"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再開するまで"
+          }
         }
       }
     },
@@ -69949,6 +71275,12 @@
             "state" : "translated",
             "value" : "Passez à la version supérieure ou connectez-vous pour accéder aux fonctionnalités premium"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップグレードまたはサインインしてプレミアム機能を利用"
+          }
         }
       }
     },
@@ -69964,6 +71296,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Améliorer l’abonnement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サブスクリプションをアップグレード"
           }
         }
       }
@@ -70074,6 +71412,12 @@
             "state" : "translated",
             "value" : "Passer à Dayflow Pro ou Plus"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow ProまたはPlusにアップグレード"
+          }
         }
       }
     },
@@ -70182,6 +71526,12 @@
             "state" : "translated",
             "value" : "Utilisation selon les limites de votre propre compte LLM"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用量はご自身のLLMアカウントの上限に準じます"
+          }
         }
       }
     },
@@ -70198,6 +71548,12 @@
             "state" : "translated",
             "value" : "Utiliser %@ comme solution de secours ?"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@をバックアップとして使用しますか？"
+          }
         }
       }
     },
@@ -70213,6 +71569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utiliser %@ en secours"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@をバックアップとして使用"
           }
         }
       }
@@ -71246,6 +72608,12 @@
             "state" : "translated",
             "value" : "Afficher %@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を表示"
+          }
         }
       }
     },
@@ -71540,6 +72908,12 @@
             "state" : "translated",
             "value" : "En attente de la connexion…"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サインインを待っています…"
+          }
         }
       }
     },
@@ -71602,6 +72976,12 @@
             "state" : "translated",
             "value" : "Nous nous engageons à protéger votre vie privée. Pour en savoir plus, consultez notre "
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "私たちはお客様のプライバシー保護に取り組んでいます。詳しくは、こちらをご覧ください："
+          }
         }
       }
     },
@@ -71617,6 +72997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nous nous engageons à protéger votre vie privée. Consultez notre politique de confidentialité "
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "私たちはお客様のプライバシー保護に取り組んでいます。プライバシーポリシーはこちら："
           }
         }
       }
@@ -71679,6 +73065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nous avons entraîné sur mesure un modèle d’apprentissage automatique qui s’exécute de façon ultra efficace sur votre Mac et masque les mots de passe, les clés d’API et les données de carte et de banque dans vos captures d’écran avant que quoi que ce soit ne soit envoyé à votre IA. Disponible avec Pro et Plus : activez-le avec l’interrupteur « Privacy shield » sous votre chronologie."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面に映るパスワード、APIキー、カード情報、銀行情報を、AIに送信される前に非表示にする機械学習モデルを独自にトレーニングしました。Mac上で極めて効率的に動作します。ProとPlusでご利用いただけます。タイムラインの下にある「Privacy shield」スイッチからオンにしてください。"
           }
         }
       }
@@ -71880,6 +73272,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nous testons un nouveau briefing du matin : chaque jour, il choisit les quelques choses qui feront le plus avancer vos objectifs et peut les confier à vos agents IA pour qu’ils s’y mettent. Envie d’un accès anticipé ? Écrivez-nous depuis l’onglet Assistance."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい朝のブリーフィングをテスト中です。毎日、目標の達成に最も役立つことをいくつか選び出し、AIエージェントに渡して作業を始めさせることもできます。先行利用をご希望ですか？「サポート」タブからメッセージをお送りください。"
           }
         }
       }
@@ -72825,6 +74223,12 @@
             "state" : "translated",
             "value" : "Qu’est-ce qui les aurait rendues meilleures ?"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どうすればもっと良くなりましたか？"
+          }
         }
       }
     },
@@ -72840,6 +74244,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce que vous avez enregistré"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存したもの"
           }
         }
       }
@@ -74238,6 +75648,12 @@
             "state" : "translated",
             "value" : "Vous gardez toujours le contrôle. Vous pouvez mettre Dayflow en pause ou l’arrêter quand vous le souhaitez."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "常にあなたがコントロールできます。Dayflowはいつでも一時停止したりオフにしたりできます。"
+          }
         }
       }
     },
@@ -74438,6 +75854,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vous avez rejeté : "
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "却下しました："
           }
         }
       }
@@ -74686,6 +76108,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vous gagnerez moins de pas si vous terminez maintenant."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今終了すると、獲得できるステップが少なくなります。"
           }
         }
       }
@@ -75026,6 +76454,12 @@
             "state" : "translated",
             "value" : "Vous avez parcouru toutes les tâches du jour"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のタスクをすべてスワイプしました"
+          }
         }
       }
     },
@@ -75363,6 +76797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre navigateur vient de s’ouvrir. Connectez-vous à %@ dans celui-ci, puis revenez. Dayflow reprendra là où il s’était arrêté."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブラウザが開きました。そこで%@にサインインしてから戻ってきてください。Dayflowは中断したところから再開します。"
           }
         }
       }
@@ -76164,6 +77604,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vos propres domaines, masqués dès qu’une catégorie ci-dessus est activée."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ご自身で追加したドメイン。上のいずれかのカテゴリーがオンのときは常に非表示になります。"
           }
         }
       }
