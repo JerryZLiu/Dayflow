@@ -828,6 +828,12 @@
             "state" : "translated",
             "value" : "[здесь](https://dayflow.so/privacy)"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[此处](https://dayflow.so/privacy)"
+          }
         }
       }
     },
@@ -908,6 +914,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "[Политика конфиденциальности](https://dayflow.so/privacy)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[隐私政策](https://dayflow.so/privacy)"
           }
         }
       }
@@ -1087,6 +1099,12 @@
             "state" : "translated",
             "value" : "/ месяц"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ 月"
+          }
         }
       }
     },
@@ -1120,6 +1138,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "/ месяц, оплата раз в год"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ 月，按年计费"
           }
         }
       }
@@ -1740,6 +1764,12 @@
             "state" : "translated",
             "value" : "%@ не работает"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 无法正常工作"
+          }
         }
       }
     },
@@ -1866,6 +1896,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ожидает обработки запись длительностью %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有 %@ 的录制内容正在等待处理。"
           }
         }
       }
@@ -2045,6 +2081,12 @@
             "state" : "translated",
             "value" : "До конца перерыва осталось %@."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距离休息结束还有 %@。"
+          }
         }
       }
     },
@@ -2079,6 +2121,12 @@
             "state" : "translated",
             "value" : "%@ в ожидании"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 等待中"
+          }
         }
       }
     },
@@ -2112,6 +2160,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ ожидает обработки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 等待处理"
           }
         }
       }
@@ -2256,6 +2310,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@. На этом Mac уже настроен %2$@, поэтому Dayflow может использовать его, когда %3$@ не работает. При этом используется ваш тариф %4$@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@。此 Mac 上已设置好 %2$@，因此当 %3$@ 无法正常工作时，Dayflow 可以改用它。这将使用你的 %4$@ 套餐。"
           }
         }
       }
@@ -2849,6 +2909,12 @@
             "state" : "translated",
             "value" : "Отзывы: %lld"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 条反馈"
+          }
         }
       }
     },
@@ -3019,6 +3085,12 @@
             "state" : "translated",
             "value" : "%lld ч"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 小时"
+          }
         }
       }
     },
@@ -3099,6 +3171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перерыв %lld мин"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休息 %lld 分钟"
           }
         }
       }
@@ -3270,6 +3348,12 @@
             "state" : "translated",
             "value" : "%lld МЕС. БЕСПЛАТНО"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费 %lld 个月"
+          }
         }
       }
     },
@@ -3309,6 +3393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld из %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
           }
         }
       }
@@ -3435,6 +3525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Звёзд: %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 颗星"
           }
         }
       }
@@ -4345,6 +4441,12 @@
             "state" : "translated",
             "value" : "%lldp"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldp"
+          }
         }
       }
     },
@@ -5172,6 +5274,12 @@
             "state" : "translated",
             "value" : "1 день"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 天"
+          }
         }
       }
     },
@@ -5299,6 +5407,12 @@
             "state" : "translated",
             "value" : "1 ч"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 小时"
+          }
         }
       }
     },
@@ -5332,6 +5446,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 МЕСЯЦ БЕСПЛАТНО"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费 1 个月"
           }
         }
       }
@@ -5413,6 +5533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 звезда"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 颗星"
           }
         }
       }
@@ -6365,6 +6491,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 Hydrogen"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "4 Hydrogen"
@@ -7558,6 +7690,12 @@
             "state" : "translated",
             "value" : "Номер кредитной карты, ключ API и пароль скрываются"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "信用卡号、API 密钥和密码被隐藏"
+          }
         }
       }
     },
@@ -8056,6 +8194,12 @@
             "state" : "translated",
             "value" : "Доступ ко всем премиум-функциям"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可使用所有高级功能"
+          }
         }
       }
     },
@@ -8089,6 +8233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Доступ к Dayflow Privacy Shield для скрытия личной и конфиденциальной информации"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可使用 Dayflow Privacy Shield 遮盖个人和敏感信息"
           }
         }
       }
@@ -8124,6 +8274,12 @@
             "state" : "translated",
             "value" : "Доступ к Flow"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可使用 Flow"
+          }
         }
       }
     },
@@ -8157,6 +8313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Универсальный доступ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辅助功能"
           }
         }
       }
@@ -8474,6 +8636,12 @@
             "state" : "translated",
             "value" : "Добавить"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加"
+          }
         }
       }
     },
@@ -8599,6 +8767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Добавить новую задачу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加新任务"
           }
         }
       }
@@ -9049,6 +9223,12 @@
             "state" : "translated",
             "value" : "Для взрослых"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "成人内容"
+          }
         }
       }
     },
@@ -9082,6 +9262,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сайты для взрослых."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "成人网站。"
           }
         }
       }
@@ -9390,6 +9576,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ag"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ag"
@@ -9988,6 +10180,12 @@
             "state" : "translated",
             "value" : "Все премиум-функции без ограничений по использованию"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有高级功能，无使用限制"
+          }
         }
       }
     },
@@ -10068,6 +10266,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Все базовые функции, а также:"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含所有基础功能，另加："
           }
         }
       }
@@ -10242,6 +10446,12 @@
             "state" : "translated",
             "value" : "Уже есть учётная запись?"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已有账户？"
+          }
         }
       }
     },
@@ -10275,6 +10485,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Также скрывать эти сайты"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同时隐藏这些网站"
           }
         }
       }
@@ -10771,6 +10987,12 @@
             "state" : "translated",
             "value" : "Ключи API"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 密钥"
+          }
         }
       }
     },
@@ -11127,6 +11349,12 @@
             "state" : "translated",
             "value" : "Приложения"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用"
+          }
         }
       }
     },
@@ -11160,6 +11388,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Приложения, которые Dayflow должен скрывать, когда они на переднем плане."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在这些应用位于前台时，Dayflow 会将其隐藏。"
           }
         }
       }
@@ -11751,6 +11985,12 @@
             "state" : "translated",
             "value" : "Банковские счета"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "银行账户"
+          }
         }
       }
     },
@@ -11785,6 +12025,12 @@
             "state" : "translated",
             "value" : "Банки и финансы"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "银行与金融"
+          }
         }
       }
     },
@@ -11818,6 +12064,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Банки, брокеры, эмитенты карт и платёжные сайты."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "银行、券商、发卡机构和支付网站。"
           }
         }
       }
@@ -12037,6 +12289,12 @@
             "state" : "translated",
             "value" : "Серьёзные улучшения конфиденциальности в Dayflow"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 隐私保护大幅升级"
+          }
         }
       }
     },
@@ -12071,6 +12329,12 @@
             "state" : "translated",
             "value" : "оплата раз в год"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按年计费"
+          }
         }
       }
     },
@@ -12104,6 +12368,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "оплата раз в месяц"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按月计费"
           }
         }
       }
@@ -12838,6 +13108,12 @@
             "state" : "translated",
             "value" : "Браузер не открылся? Повторить"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "浏览器没有打开？重试"
+          }
         }
       }
     },
@@ -13435,6 +13711,12 @@
             "state" : "translated",
             "value" : "Номер карты"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卡号"
+          }
         }
       }
     },
@@ -13700,6 +13982,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Будет обработано после входа"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录后会自动补上"
           }
         }
       }
@@ -14057,6 +14345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Чат временно недоступен."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "聊天暂时不可用。"
           }
         }
       }
@@ -14785,6 +15079,12 @@
             "state" : "translated",
             "value" : "Проверьте статус каждой задачи в виде списка.\nЗаходите завтра, чтобы увидеть, что ещё Dayflow может сделать для вас."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在列表视图中查看每项任务的状态。\n明天再来，看看 Dayflow 还能为你完成什么。"
+          }
         }
       }
     },
@@ -14916,6 +15216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выполнено задач: %lld, включая «%@»"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成 %lld 项任务，包括 %@"
           }
         }
       }
@@ -15688,6 +15994,12 @@
             "state" : "translated",
             "value" : "Выберите, что Dayflow должен скрывать на снимках экрана."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择 Dayflow 在截图中需要隐藏的内容。"
+          }
         }
       }
     },
@@ -15861,6 +16173,12 @@
             "state" : "translated",
             "value" : "Выберите модель Gemini. Мы рекомендуем 4 Hydrogen, а модели Flash доступны как запасной вариант."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择你的 Gemini 模型。推荐使用 4 Hydrogen，Flash 模型可作为备用。"
+          }
         }
       }
     },
@@ -15987,6 +16305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Для режима инкогнито в Chrome, приватных окон Safari и приватного просмотра Firefox вместо снимка экрана создаётся карточка скрытия."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chrome 无痕模式、Safari 无痕窗口和 Firefox 隐私浏览会生成遮盖卡片，而不是截图。"
           }
         }
       }
@@ -17647,6 +17971,12 @@
             "state" : "translated",
             "value" : "Нажмите, чтобы изменить"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击编辑"
+          }
         }
       }
     },
@@ -17681,6 +18011,12 @@
             "state" : "translated",
             "value" : "Нажмите, чтобы исправить"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击修复"
+          }
         }
       }
     },
@@ -17714,6 +18050,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Нажмите, чтобы войти"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击登录"
           }
         }
       }
@@ -21598,6 +21940,12 @@
             "state" : "translated",
             "value" : "Скопировать промпт"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制提示词"
+          }
         }
       }
     },
@@ -22599,6 +22947,12 @@
             "state" : "translated",
             "value" : "Кредитные карты"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "信用卡"
+          }
         }
       }
     },
@@ -22679,6 +23033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Криптокошельки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密货币钱包"
           }
         }
       }
@@ -22806,6 +23166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Текущая подписка"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前订阅"
           }
         }
       }
@@ -23164,6 +23530,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ежедневный брифинг"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日简报"
           }
         }
       }
@@ -23660,6 +24032,12 @@
             "state" : "translated",
             "value" : "Знакомства"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "约会"
+          }
         }
       }
     },
@@ -23693,6 +24071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Приложения и сайты знакомств."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "约会应用和婚恋交友网站。"
           }
         }
       }
@@ -24334,6 +24718,12 @@
             "state" : "translated",
             "value" : "Теперь Dayflow может не учитывать окна приватного просмотра и автоматически скрывать банковские, медицинские, государственные и налоговые сайты, сайты знакомств и другие конфиденциальные сайты, а также любые добавленные вами. Настройте это в разделе «Настройки › Конфиденциальность»."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 现在可以忽略隐私浏览窗口，并自动屏蔽银行、健康、政府和税务、约会等敏感网站，以及你添加的任何网站。请在“设置 › 隐私”中进行设置。"
+          }
         }
       }
     },
@@ -24598,6 +24988,12 @@
             "state" : "translated",
             "value" : "Dayflow наверстает всё автоматически"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 会自动补上进度"
+          }
         }
       }
     },
@@ -24631,6 +25027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow проверяет верхнее окно браузера на вашем Mac и никуда не отправляет адрес. Сохраняется только то, было ли окно приватным и какая категория совпала, но не сам адрес."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 会检查 Mac 上最前面的浏览器窗口，绝不会把网址发送到任何地方。它只会记录窗口是否为隐私窗口以及匹配到的类别，绝不会保存网址本身。"
           }
         }
       }
@@ -24849,6 +25251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow не удалось связаться с вашей учётной записью. Проверьте подключение и повторите попытку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 无法连接到你的账户。请检查网络连接后重试。"
           }
         }
       }
@@ -25252,6 +25660,12 @@
             "state" : "translated",
             "value" : "Dayflow приостановлен."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 已暂停。"
+          }
         }
       }
     },
@@ -25562,6 +25976,12 @@
             "state" : "translated",
             "value" : "Dayflow нужна помощь"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 需要你的帮助"
+          }
         }
       }
     },
@@ -25782,6 +26202,12 @@
             "state" : "translated",
             "value" : "Dayflow Plus"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Plus"
+          }
         }
       }
     },
@@ -25812,6 +26238,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Privacy Shield"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow Privacy Shield"
@@ -26549,6 +26981,12 @@
             "state" : "translated",
             "value" : "Dayflow был занят и не смог открыть оплату. Повторите попытку."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 当前繁忙，未能打开结账页面。请重试。"
+          }
         }
       }
     },
@@ -26582,6 +27020,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow был занят и не смог начать пробный период. Повторите попытку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 当前繁忙，未能开始试用。请重试。"
           }
         }
       }
@@ -27542,6 +27986,12 @@
             "state" : "translated",
             "value" : "Закрыть"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忽略"
+          }
         }
       }
     },
@@ -27576,6 +28026,12 @@
             "state" : "translated",
             "value" : "ОТКЛОНИТЬ"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忽略"
+          }
         }
       }
     },
@@ -27609,6 +28065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отклонить эту задачу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忽略此任务"
           }
         }
       }
@@ -28335,6 +28797,12 @@
             "state" : "translated",
             "value" : "Перейти на более низкий тариф"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "降级订阅"
+          }
         }
       }
     },
@@ -28875,6 +29343,12 @@
             "state" : "translated",
             "value" : "Перетащите в список в Системных настройках"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖到“系统设置”中的列表里"
+          }
         }
       }
     },
@@ -28954,6 +29428,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перетащите значок Dayflow в список в Системных настройках."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Dayflow 图标拖到“系统设置”中的列表里。"
           }
         }
       }
@@ -29127,6 +29607,12 @@
             "state" : "translated",
             "value" : "Срок оплаты: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "到期日：%@"
+          }
         }
       }
     },
@@ -29299,6 +29785,12 @@
             "state" : "translated",
             "value" : "Каждое утро Claude Code читает вчерашнюю хронологию и ваши подключённые приложения и пишет для вас брифинг. Работает на вашем тарифе Claude."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天早上，Claude Code 会读取昨天的时间线和你已连接的应用，并为你撰写一份简报。使用你的 Claude 方案运行。"
+          }
         }
       }
     },
@@ -29332,6 +29824,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Брифинг каждого утра пополняется тем, что вы завершили накануне."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天早上的简报会加入你前一天完成的事项。"
           }
         }
       }
@@ -29921,6 +30419,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Изменить промпт"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑提示词"
           }
         }
       }
@@ -30555,6 +31059,12 @@
             "state" : "translated",
             "value" : "Пусто = встроенный. Плейсхолдеры: {{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "留空 = 使用内置。占位符：{{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}"
+          }
         }
       }
     },
@@ -30634,6 +31144,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Завершить досрочно?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要提前结束吗？"
           }
         }
       }
@@ -31084,6 +31600,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Войти в Flow"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进入 Flow"
           }
         }
       }
@@ -31671,6 +32193,12 @@
             "state" : "translated",
             "value" : "Всё из Plus и ещё больше:"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含 Plus 的全部功能，并且还有："
+          }
         }
       }
     },
@@ -31705,6 +32233,12 @@
             "state" : "translated",
             "value" : "Всё, что вы завершили"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你完成的所有事项"
+          }
         }
       }
     },
@@ -31735,6 +32269,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "example.com"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "example.com"
@@ -31772,6 +32312,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Биржи и интерфейсы кошельков."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交易所和钱包界面。"
           }
         }
       }
@@ -32405,6 +32951,12 @@
             "state" : "translated",
             "value" : "Дополнительные пожелания к брифингу, например «пропускать новости отрасли» или «больше вдохновения для дизайна». Применяются со следующего запуска."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为你的简报添加额外偏好，例如“跳过行业新闻”或“更多设计灵感”。将从下次运行起生效。"
+          }
         }
       }
     },
@@ -32760,6 +33312,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отзывы"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反馈"
           }
         }
       }
@@ -33351,6 +33909,12 @@
             "state" : "translated",
             "value" : "Завершите вход"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成登录"
+          }
         }
       }
     },
@@ -33664,6 +34228,12 @@
             "state" : "translated",
             "value" : "Flow пока ограничен"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow 目前受限"
+          }
         }
       }
     },
@@ -33697,6 +34267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow пока недоступен для вашей учётной записи."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow 暂时还不适用于你的账户。"
           }
         }
       }
@@ -33732,6 +34308,12 @@
             "state" : "translated",
             "value" : "Для Flow нужно подключение к интернету"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow 需要联网"
+          }
         }
       }
     },
@@ -33765,6 +34347,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Идёт сеанс Flow"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow 会话进行中"
           }
         }
       }
@@ -33846,6 +34434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow следит за вашим экраном во время сеанса, чтобы вы не отвлекались, а для этого нужен уровень интеллекта, которого Gemini и локальные модели пока не достигли. Чтобы пользоваться Flow, выберите в настройках провайдера Claude, ChatGPT или Dayflow Pro."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow 会在会话期间观察你的屏幕，帮助你保持专注，而这需要 Gemini 和本地模型目前还达不到的智能水平。要使用 Flow，请在设置中将提供商切换为 Claude、ChatGPT 或 Dayflow Pro。"
           }
         }
       }
@@ -34524,6 +35118,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Для пользователей Claude, ChatGPT и Dayflow Pro"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于 Claude、ChatGPT 和 Dayflow Pro 用户"
           }
         }
       }
@@ -35480,6 +36080,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini 4 Hydrogen"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gemini 4 Hydrogen"
@@ -36444,6 +37050,12 @@
             "state" : "translated",
             "value" : "Начать"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始使用"
+          }
         }
       }
     },
@@ -36524,6 +37136,12 @@
             "state" : "translated",
             "value" : "Privacy Shield подготавливается. До завершения снимки экрана сохраняются как обычно."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在准备 Privacy Shield。在完成之前，截图将照常保存。"
+          }
         }
       }
     },
@@ -36557,6 +37175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Руководство по началу работы"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入门指南"
           }
         }
       }
@@ -36916,6 +37540,12 @@
             "state" : "translated",
             "value" : "Госучреждения и налоги"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "政府和税务"
+          }
         }
       }
     },
@@ -37043,6 +37673,12 @@
             "state" : "translated",
             "value" : "gpt-6-astra"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gpt-6-astra"
+          }
         }
       }
     },
@@ -37080,6 +37716,12 @@
             "state" : "translated",
             "value" : "Разрешить"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "授权"
+          }
         }
       }
     },
@@ -37113,6 +37755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разрешить: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "授权 %@"
           }
         }
       }
@@ -37240,6 +37888,12 @@
             "state" : "translated",
             "value" : "ПЕРЕДАТЬ"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交接"
+          }
         }
       }
     },
@@ -37274,6 +37928,12 @@
             "state" : "translated",
             "value" : "Передать агенту"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交给智能体"
+          }
         }
       }
     },
@@ -37307,6 +37967,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Настройки передачи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交接设置"
           }
         }
       }
@@ -37434,6 +38100,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Здоровье"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康"
           }
         }
       }
@@ -37653,6 +38325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ПОМОГИТЕ НАМ УЛУЧШИТЬ ПРОДУКТ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "帮助我们改进产品"
           }
         }
       }
@@ -37966,6 +38644,12 @@
             "state" : "translated",
             "value" : "Скрывайте пароли, ключи API, данные карт и банковские реквизиты на снимках экрана."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏截图中的密码、API 密钥、银行卡和银行账户信息。"
+          }
         }
       }
     },
@@ -37999,6 +38683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Скрывать окна приватного просмотра"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏隐私浏览窗口"
           }
         }
       }
@@ -38034,6 +38724,12 @@
             "state" : "translated",
             "value" : "Скрывать сайты по категориям"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按类别隐藏网站"
+          }
         }
       }
     },
@@ -38068,6 +38764,12 @@
             "state" : "translated",
             "value" : "Скрыть это"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏此项"
+          }
         }
       }
     },
@@ -38101,6 +38803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пароли, ключи API, данные карт и банковские реквизиты скрываются на снимках экрана."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在隐藏截图中的密码、API 密钥、银行卡和银行账户信息。"
           }
         }
       }
@@ -38734,6 +39442,12 @@
             "state" : "translated",
             "value" : "Насколько хороши были сегодняшние задачи?"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天的任务怎么样？"
+          }
         }
       }
     },
@@ -38813,6 +39527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Как долго продлится ваш перерыв?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你想休息多久？"
           }
         }
       }
@@ -39771,6 +40491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В вашем браузере"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你的浏览器中"
           }
         }
       }
@@ -41606,6 +42332,12 @@
             "state" : "translated",
             "value" : "Продолжить"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续"
+          }
         }
       }
     },
@@ -42010,6 +42742,12 @@
             "state" : "translated",
             "value" : "Определяет, в каком приложении вы работаете, чтобы карточки получали верные метки, а Dayflow мог скрывать окна приватного просмотра."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "识别你正在使用的应用，让卡片标注准确，并让 Dayflow 能够隐藏隐私浏览窗口。"
+          }
         }
       }
     },
@@ -42043,6 +42781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Определяет, в каком приложении вы работаете, чтобы карточки получали верные метки."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "识别你正在使用的应用，让卡片标注准确。"
           }
         }
       }
@@ -42862,6 +43606,12 @@
             "state" : "translated",
             "value" : "Поручите эти задачи своим агентам."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让你的智能体帮你完成这些任务。"
+          }
         }
       }
     },
@@ -43035,6 +43785,12 @@
             "state" : "translated",
             "value" : "Ссылка"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "链接"
+          }
         }
       }
     },
@@ -43068,6 +43824,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ссылки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "链接"
           }
         }
       }
@@ -43981,6 +44743,12 @@
             "state" : "translated",
             "value" : "Доступ macOS, который нужен Dayflow. Он остаётся выключенным, пока вы его не включите."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 所需的 macOS 访问权限。在你开启之前，它们会保持关闭。"
+          }
         }
       }
     },
@@ -44383,6 +45151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сверяется со списком доменов, встроенным в Dayflow."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "与 Dayflow 内置的域名列表进行匹配。"
           }
         }
       }
@@ -44832,6 +45606,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "min"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "min"
@@ -45883,6 +46663,12 @@
             "state" : "translated",
             "value" : "Нужен, чтобы отличать приватное окно от обычного."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于区分隐私窗口和普通窗口。"
+          }
         }
       }
     },
@@ -46054,6 +46840,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "НОВОЕ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新"
           }
         }
       }
@@ -46550,6 +47342,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Следующее продление"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下次续订"
           }
         }
       }
@@ -47922,6 +48720,12 @@
             "state" : "translated",
             "value" : "Для %@ пока нет сводки"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无%@的摘要"
+          }
         }
       }
     },
@@ -47955,6 +48759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Нет, спасибо"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不用了"
           }
         }
       }
@@ -48682,6 +49492,12 @@
             "state" : "translated",
             "value" : "Здесь пока ничего нет"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这里还没有内容"
+          }
         }
       }
     },
@@ -48715,6 +49531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пока ничего не сохранено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未保存任何内容"
           }
         }
       }
@@ -49811,6 +50633,12 @@
             "state" : "translated",
             "value" : "Откройте изображение в ежедневном брифинге и нажмите «Сохранить», чтобы оно появилось здесь."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在每日简报中打开图片并点按“保存”，即可保存在这里。"
+          }
         }
       }
     },
@@ -50307,6 +51135,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открыть сегодняшний брифинг"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开今天的简报"
           }
         }
       }
@@ -50849,6 +51683,12 @@
             "state" : "translated",
             "value" : "Или войдите через Терминал"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "或在“终端”中登录"
+          }
         }
       }
     },
@@ -51021,6 +51861,12 @@
             "state" : "translated",
             "value" : "Наша модель конфиденциальности работает целиком на вашем компьютере, поэтому эти данные остаются только у вас, в том числе:"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我们的隐私模型完全在你的设备上运行，因此这些信息只会留在你自己手中，包括："
+          }
         }
       }
     },
@@ -51146,6 +51992,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Переопределить инструкции"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "覆盖指令"
           }
         }
       }
@@ -51365,6 +52217,12 @@
             "state" : "translated",
             "value" : "Пароль"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密码"
+          }
         }
       }
     },
@@ -51398,6 +52256,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пароли"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密码"
           }
         }
       }
@@ -51525,6 +52389,12 @@
             "state" : "translated",
             "value" : "Вставить промпт"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "粘贴提示词"
+          }
         }
       }
     },
@@ -51650,6 +52520,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Порталы пациентов, аптеки и медицинские записи."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "患者门户、药房和医疗记录。"
           }
         }
       }
@@ -51777,6 +52653,12 @@
             "state" : "translated",
             "value" : "Длительность паузы"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂停时长"
+          }
         }
       }
     },
@@ -51810,6 +52692,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Длительности пауз"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂停时长"
           }
         }
       }
@@ -51938,6 +52826,12 @@
             "state" : "translated",
             "value" : "Приостановлено до %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已暂停至 %@"
+          }
         }
       }
     },
@@ -51971,6 +52865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Периодические снимки экрана позволяют Dayflow составлять вашу хронологию за вас."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "定期截屏让 Dayflow 自动为你生成时间线。"
           }
         }
       }
@@ -52101,6 +53001,12 @@
             "state" : "translated",
             "value" : "Разрешения"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "权限"
+          }
         }
       }
     },
@@ -52227,6 +53133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выберите план и безопасно завершите оплату в Stripe Checkout. Отменить можно в любой момент, без вопросов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择方案，然后在 Stripe Checkout 中安全完成付款。可随时取消，无需任何理由。"
           }
         }
       }
@@ -52400,6 +53312,12 @@
             "state" : "translated",
             "value" : "Выберите, что хотите сделать, и начните сеанс. Пока он идёт, Flow следит за экраном и напоминает вернуться к делу, если вы отвлеклись."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择你想完成的事并开始一次会话。会话进行期间，Flow 会关注你的屏幕，并在你走神时提醒你回到正轨。"
+          }
         }
       }
     },
@@ -52479,6 +53397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Спланируйте день и держитесь плана"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "规划好一天，然后专注执行"
           }
         }
       }
@@ -52928,6 +53852,12 @@
             "state" : "translated",
             "value" : "Plus"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus"
+          }
         }
       }
     },
@@ -53192,6 +54122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Нажмите ⌘V, чтобы вставить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按 ⌘V 粘贴"
           }
         }
       }
@@ -53597,6 +54533,12 @@
             "state" : "translated",
             "value" : "Privacy Shield"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield"
+          }
         }
       }
     },
@@ -53632,6 +54574,12 @@
             "state" : "translated",
             "value" : "Privacy Shield не смог проверить этот снимок экрана, поэтому он сохранён без содержимого."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield 无法检查此截图，因此已在不含内容的情况下保存。"
+          }
         }
       }
     },
@@ -53666,6 +54614,12 @@
             "state" : "translated",
             "value" : "Privacy Shield не удалось получить свою модель. Выключите и снова включите его, чтобы повторить попытку."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield 无法获取其模型。请先关闭再重新开启以重试。"
+          }
         }
       }
     },
@@ -53699,6 +54653,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privacy Shield для дополнительной защиты"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Privacy Shield 进一步增强安全性"
           }
         }
       }
@@ -54103,6 +55063,12 @@
             "state" : "translated",
             "value" : "Промпт"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提示词"
+          }
         }
       }
     },
@@ -54184,6 +55150,12 @@
             "state" : "translated",
             "value" : "Изменения промпта применяются после «Restart agent» (новый диалог)."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提示词更改在“Restart agent”后生效（新的对话）。"
+          }
         }
       }
     },
@@ -54217,6 +55189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ПРОМПТ ДЛЯ ВАШЕГО АГЕНТА"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "给智能体的提示词"
           }
         }
       }
@@ -54581,6 +55559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Короткий вопрос · %1$lld из %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小问题 · 第 %1$lld/%2$lld 个"
           }
         }
       }
@@ -55173,6 +56157,12 @@
             "state" : "translated",
             "value" : "Read it"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read it"
+          }
         }
       }
     },
@@ -55344,6 +56334,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "НЕДАВНИЕ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近"
           }
         }
       }
@@ -55936,6 +56932,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Записи остаются на этом Mac"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录制内容保留在这台 Mac 上"
           }
         }
       }
@@ -56950,6 +57952,12 @@
             "state" : "translated",
             "value" : "Повторное создание…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在重新生成…"
+          }
         }
       }
     },
@@ -57122,6 +58130,12 @@
             "state" : "translated",
             "value" : "Удалить из сохранённого"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从已保存中移除"
+          }
         }
       }
     },
@@ -57203,6 +58217,12 @@
             "state" : "translated",
             "value" : "Повторите вводный тур и верните на хронологию чек-лист первого дня."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新播放欢迎导览，并在时间线上恢复首日清单。"
+          }
         }
       }
     },
@@ -57282,6 +58302,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сообщите об ошибке, проблеме или пожелании по функциям. Сюда также можно перетащить снимки экрана."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "报告错误、问题或功能需求。你也可以把截图拖放到这里。"
           }
         }
       }
@@ -57870,6 +58896,12 @@
             "state" : "translated",
             "value" : "Сбросить %@ к значению по умолчанию"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将%@重置为默认值"
+          }
         }
       }
     },
@@ -58228,6 +59260,12 @@
             "state" : "translated",
             "value" : "Возобновите Dayflow, чтобы продолжить текущий сеанс."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续 Dayflow 以接着进行当前会话。"
+          }
         }
       }
     },
@@ -58261,6 +59299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Повторит попытку автоматически"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会自动重试"
           }
         }
       }
@@ -58523,6 +59567,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reviewed"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reviewed"
@@ -58882,6 +59932,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Запустить промпт"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运行提示词"
           }
         }
       }
@@ -59530,6 +60586,12 @@
             "state" : "translated",
             "value" : "Запись экрана"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕录制"
+          }
         }
       }
     },
@@ -59655,6 +60717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Для записи экрана обычно нужно перезапустить Dayflow, прежде чем macOS применит разрешение. Универсальный доступ вступает в силу сразу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕录制通常需要重新启动 Dayflow，macOS 才会生效。辅助功能则会立即生效。"
           }
         }
       }
@@ -59873,6 +60941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Посмотреть всё, что вы завершили"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看你完成的所有事项"
           }
         }
       }
@@ -61566,6 +62640,12 @@
             "state" : "translated",
             "value" : "Показать снова"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再次显示"
+          }
         }
       }
     },
@@ -62213,6 +63293,12 @@
             "state" : "translated",
             "value" : "Войти в %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录 %@"
+          }
         }
       }
     },
@@ -62384,6 +63470,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Войдите, чтобы войти"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录后进入"
           }
         }
       }
@@ -64221,6 +65313,12 @@
             "state" : "translated",
             "value" : "Начните сессию в течение часа после открытия Dayflow, чтобы получить вдвое больше баллов."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在打开 Dayflow 后一小时内开始一次专注时段，即可获得 2 倍积分。"
+          }
         }
       }
     },
@@ -64484,6 +65582,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Начать сессию"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始专注时段"
           }
         }
       }
@@ -64842,6 +65946,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Начнётся сразу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即开始"
           }
         }
       }
@@ -65384,6 +66494,12 @@
             "state" : "translated",
             "value" : "ОТПРАВЛЕНО"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已提交"
+          }
         }
       }
     },
@@ -65417,6 +66533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Оформите подписку, чтобы получить доступ к премиум-функциям"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "订阅以使用高级功能"
           }
         }
       }
@@ -65452,6 +66574,12 @@
             "state" : "translated",
             "value" : "Подписаться на Plus"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "订阅 Plus"
+          }
         }
       }
     },
@@ -65485,6 +66613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подписаться на Pro"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "订阅 Pro"
           }
         }
       }
@@ -66028,6 +67162,12 @@
             "state" : "translated",
             "value" : "Перейти на Plus"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换到 Plus"
+          }
         }
       }
     },
@@ -66061,6 +67201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перейти на Pro"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换到 Pro"
           }
         }
       }
@@ -66326,6 +67472,12 @@
             "state" : "translated",
             "value" : "Снимите это с себя"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把这些交给我们"
+          }
         }
       }
     },
@@ -66359,6 +67511,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перерыв"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在休息"
           }
         }
       }
@@ -66486,6 +67644,12 @@
             "state" : "translated",
             "value" : "Задача"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任务"
+          }
         }
       }
     },
@@ -66519,6 +67683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Задачи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任务"
           }
         }
       }
@@ -66599,6 +67769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Налоговые декларации, пособия и государственные услуги."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "报税、福利和政务服务。"
           }
         }
       }
@@ -66817,6 +67993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Расскажите почему:"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "告诉我们原因："
           }
         }
       }
@@ -67681,6 +68863,12 @@
             "state" : "translated",
             "value" : "Спасибо за оценку сегодняшних задач"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "感谢你为今天的任务评分"
+          }
         }
       }
     },
@@ -67807,6 +68995,12 @@
             "state" : "translated",
             "value" : "Спасибо, мы читаем каждую заметку."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "谢谢，我们会阅读每一条留言。"
+          }
         }
       }
     },
@@ -67840,6 +69034,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Код неверен или истёк. Проверьте его или запросите новый."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "验证码有误或已过期。请检查，或重新发送一个。"
           }
         }
       }
@@ -67967,6 +69167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Брифинг пишут одновременно два запуска Claude: один для списка задач, другой для всех остальных разделов. Подстановки заполняются во время запуска. Используется со следующего запуска, поэтому «Повторить» применит его."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "简报由两次 Claude 运行同时撰写：一次负责任务清单，另一次负责其余所有部分。占位符会在运行时填入。从下一次运行开始生效，因此点击“重试”即可应用。"
           }
         }
       }
@@ -68323,6 +69529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Последняя повторная попытка не удалась: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次重试失败：%@"
           }
         }
       }
@@ -68772,6 +69984,12 @@
             "state" : "translated",
             "value" : "Не удалось завершить вход. Повторите попытку или войдите через Терминал."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录未完成。请重试，或改为在“终端”中登录。"
+          }
         }
       }
     },
@@ -68806,6 +70024,12 @@
             "state" : "translated",
             "value" : "Три варианта с таймером, которые отображаются при приостановке Dayflow."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂停 Dayflow 时显示的三个定时选项。"
+          }
         }
       }
     },
@@ -68839,6 +70063,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Для этого нужен доступ «Универсальный доступ», который позволяет Dayflow считывать заголовок и адрес окна на переднем плане. Включите его, и элементы управления ниже сразу заработают, без перезапуска."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这些功能需要“辅助功能”权限，Dayflow 借此读取最前面窗口的标题和地址。开启后，下方的控制项会立即生效，无需重启。"
           }
         }
       }
@@ -69106,6 +70336,12 @@
             "state" : "translated",
             "value" : "Эта карточка создана резервной моделью, потому что основная не справилась."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主模型失败，此卡片由备用模型生成。"
+          }
         }
       }
     },
@@ -69186,6 +70422,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Это специально обученная модель машинного обучения, которая скрывает конфиденциальную информацию в данных вашего экрана, прежде чем они будут переданы выбранной вами LLM."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是一个定制训练的机器学习模型，会在屏幕数据分享给你所选的 LLM 之前，隐藏其中的敏感信息。"
           }
         }
       }
@@ -69314,6 +70556,12 @@
             "state" : "translated",
             "value" : "Этот экран"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此屏幕"
+          }
         }
       }
     },
@@ -69347,6 +70595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Этот снимок экрана сохранён без содержимого приложения, потому что вы запретили ему запись."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由于你已禁止录制该应用，此截图在保存时不包含该应用的内容。"
           }
         }
       }
@@ -69382,6 +70636,12 @@
             "state" : "translated",
             "value" : "Этот сайт относится к категории «%@»."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此网站属于“%@”类别。"
+          }
         }
       }
     },
@@ -69415,6 +70675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Этот сайт есть в вашем списке скрытых."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此网站在你的隐藏列表中。"
           }
         }
       }
@@ -69542,6 +70808,12 @@
             "state" : "translated",
             "value" : "Этот отрезок времени пока не удалось превратить в карточки. Dayflow автоматически повторит попытку. Ваша запись сохранена."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这段时间暂时还无法生成卡片。Dayflow 会自动重试。你的录制内容已保存。"
+          }
         }
       }
     },
@@ -69575,6 +70847,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Это было окно приватного просмотра."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是一个隐私浏览窗口。"
           }
         }
       }
@@ -70489,6 +71767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Хронология, «Итоги дня» и «Недельный обзор» с вашим собственным ИИ-провайдером"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用你自己的 AI 提供商生成时间线、每日回顾和周报"
           }
         }
       }
@@ -72001,6 +73285,12 @@
             "state" : "translated",
             "value" : "Пробный период заканчивается"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "试用结束于"
+          }
         }
       }
     },
@@ -72126,6 +73416,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Повторите попытку чуть позже или напишите на jerry@dayflow.so."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请稍后再试，或发送邮件至 jerry@dayflow.so。"
           }
         }
       }
@@ -72437,6 +73733,12 @@
             "state" : "translated",
             "value" : "Включите, чтобы скрывать в ваших снимках экрана пароли, ключи API, данные карт и банковских счетов."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启后，截图中的密码、API 密钥以及银行卡和银行账户信息会被隐藏。"
+          }
         }
       }
     },
@@ -72655,6 +73957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Включите переключатель рядом с Dayflow."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 Dayflow 旁边的开关。"
           }
         }
       }
@@ -73013,6 +74321,12 @@
             "state" : "translated",
             "value" : "Отменить отклонение"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撤销忽略"
+          }
         }
       }
     },
@@ -73138,6 +74452,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Неограниченный доступ ко всем функциям"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无限使用所有功能"
           }
         }
       }
@@ -73635,6 +74955,12 @@
             "state" : "translated",
             "value" : "Пока я не возобновлю"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直到我继续"
+          }
         }
       }
     },
@@ -73945,6 +75271,12 @@
             "state" : "translated",
             "value" : "Перейдите на платный тариф или войдите, чтобы получить доступ к премиум-функциям"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升级或登录以使用高级功能"
+          }
         }
       }
     },
@@ -73978,6 +75310,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Улучшить подписку"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升级订阅"
           }
         }
       }
@@ -74106,6 +75444,12 @@
             "state" : "translated",
             "value" : "Перейти на Dayflow Pro или Plus"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升级到 Dayflow Pro 或 Plus"
+          }
         }
       }
     },
@@ -74232,6 +75576,12 @@
             "state" : "translated",
             "value" : "Использование зависит от лимитов вашей собственной учётной записи LLM"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用量取决于你自己的 LLM 账户限额"
+          }
         }
       }
     },
@@ -74266,6 +75616,12 @@
             "state" : "translated",
             "value" : "Использовать %@ как резервный?"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 %@ 用作备用？"
+          }
         }
       }
     },
@@ -74299,6 +75655,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Использовать %@ как резервный"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 %@ 用作备用"
           }
         }
       }
@@ -75350,6 +76712,12 @@
             "state" : "translated",
             "value" : "Показать %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看 %@"
+          }
         }
       }
     },
@@ -75662,6 +77030,12 @@
             "state" : "translated",
             "value" : "Ожидание входа…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待登录…"
+          }
         }
       }
     },
@@ -75742,6 +77116,12 @@
             "state" : "translated",
             "value" : "Мы стремимся защищать вашу конфиденциальность. Подробнее читайте в нашей "
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我们致力于保护你的隐私。了解更多，请查看我们的"
+          }
         }
       }
     },
@@ -75775,6 +77155,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Мы стремимся защищать вашу конфиденциальность. Ознакомьтесь с нашей политикой конфиденциальности "
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我们致力于保护你的隐私。查看我们的隐私政策"
           }
         }
       }
@@ -75855,6 +77241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Мы обучили собственную модель машинного обучения, которая работает сверхэффективно на вашем Mac и скрывает пароли, ключи API, данные карт и банковских счетов на снимках экрана, прежде чем что-либо будет отправлено вашему ИИ. Доступно в Pro и Plus: включите её переключателем «Privacy shield» под хронологией."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我们定制训练了一个机器学习模型，它在你的 Mac 上运行极其高效，会在任何内容发送给你的 AI 之前，隐藏截图中的密码、API 密钥以及银行卡和银行账户信息。Pro 和 Plus 可用：在时间线下方的“Privacy shield”开关中开启。"
           }
         }
       }
@@ -76074,6 +77466,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Мы тестируем новый утренний брифинг: каждый день он выбирает несколько дел, которые лучше всего продвигают вас к целям, и может передать их вашим ИИ-агентам, чтобы они приступили к работе. Хотите ранний доступ? Напишите нам во вкладке «Поддержка»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我们正在测试全新的晨间简报：每天它会挑选最能推动你目标的几件事，并可以交给你的 AI 智能体着手处理。想抢先体验？请在“帮助”标签页给我们留言。"
           }
         }
       }
@@ -77037,6 +78435,12 @@
             "state" : "translated",
             "value" : "Что сделало бы их лучше?"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怎样才能让它们更好？"
+          }
         }
       }
     },
@@ -77070,6 +78474,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Что вы сохранили"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你保存的内容"
           }
         }
       }
@@ -78486,6 +79896,12 @@
             "state" : "translated",
             "value" : "Вы всегда всё контролируете. Вы можете приостановить или выключить Dayflow в любой момент."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切由你掌控。你可以随时暂停或关闭 Dayflow。"
+          }
         }
       }
     },
@@ -78704,6 +80120,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вы отклонили: "
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你忽略了："
           }
         }
       }
@@ -78970,6 +80392,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Если завершить сейчас, вы получите меньше шагов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在结束的话，你获得的步数会更少。"
           }
         }
       }
@@ -79328,6 +80756,12 @@
             "state" : "translated",
             "value" : "Вы пролистали все задачи на сегодня"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已划过今天的所有任务"
+          }
         }
       }
     },
@@ -79683,6 +81117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Браузер только что открылся. Войдите там в %@ и вернитесь. Dayflow продолжит с того места, где остановился."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的浏览器刚刚已打开。请在其中登录 %@ 后返回。Dayflow 会从中断的地方继续。"
           }
         }
       }
@@ -80502,6 +81942,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ваши собственные домены, которые скрываются, когда включена любая категория выше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你自己添加的域名，只要上方任一类别开启，就会被隐藏。"
           }
         }
       }
