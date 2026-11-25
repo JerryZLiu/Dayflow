@@ -34,6 +34,9 @@ struct ClaudeCLIStructuredOutputOptions: Sendable {
   /// When true the user's own MCP servers (their Claude connectors) load too,
   /// so `--strict-mcp-config` is left off.
   var loadsUserMCPServers = false
+  /// Passed to `--setting-sources` when set (e.g. `""` to skip user settings,
+  /// plugins, hooks, and advisorModel overrides).
+  var settingSources: String? = nil
 }
 
 struct ClaudeCLIExecutionProfile: Sendable {
@@ -179,6 +182,11 @@ struct ClaudeCLIExecutionProfile: Sendable {
     arguments.append(contentsOf: persistenceArguments)
     if let settingsJSON = options.settingsJSON {
       arguments.append(contentsOf: ["--settings", LoginShellRunner.shellEscape(settingsJSON)])
+    }
+    if let settingSources = options.settingSources {
+      arguments.append(contentsOf: [
+        "--setting-sources", LoginShellRunner.shellEscape(settingSources),
+      ])
     }
     if let mcpConfigPath = options.mcpConfigPath {
       arguments.append(contentsOf: ["--mcp-config", LoginShellRunner.shellEscape(mcpConfigPath)])
@@ -380,7 +388,7 @@ struct ChatCLIProcessRunner {
   /// skipping one of these is better than failing. Flags that limit tools, MCP servers or
   /// permissions are not listed here: if Claude doesn't know those, the call should fail.
   private static let optionalClaudeFlagsWithValue: Set<String> = [
-    "--prompt-suggestions", "--name", "--effort",
+    "--prompt-suggestions", "--name", "--effort", "--setting-sources",
   ]
   private static let optionalClaudeFlagsWithoutValue: Set<String> = [
     "--disable-slash-commands", "--no-session-persistence",
