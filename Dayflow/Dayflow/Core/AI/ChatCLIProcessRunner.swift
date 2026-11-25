@@ -39,6 +39,18 @@ struct ClaudeCLIStructuredOutputOptions: Sendable {
   var settingSources: String? = nil
 }
 
+/// Extra options for a one-shot `codex exec` run (used by the Daily brief).
+struct CodexCLIExecutionOptions: Sendable, Equatable {
+  /// Passed to `-c web_search=...` (`"disabled"` by default; `"live"` enables web search).
+  var webSearch: String = "disabled"
+  /// Passed to `-s` when set (e.g. `"read-only"`).
+  var sandbox: String? = nil
+  /// Path to a strict JSON Schema file, passed to `--output-schema` when supported.
+  var outputSchemaPath: String? = nil
+  /// When true, passes `--ignore-rules` when supported by the installed Codex CLI.
+  var ignoreRules: Bool = false
+}
+
 struct ClaudeCLIExecutionProfile: Sendable {
   fileprivate enum Kind: Sendable {
     case optimizedTranscription
@@ -381,6 +393,14 @@ struct ChatCLIProcessRunner {
   static func codexSupportsEphemeral(executableCommand: String) -> Bool {
     codexExecHelpText(executableCommand: executableCommand, resuming: false)
       .contains("--ephemeral")
+  }
+
+  /// Whether `codex exec` accepts a given flag (e.g. `--output-schema` or `--ignore-rules`).
+  static func codexSupportsFlag(_ flag: String, executableCommand: String, resuming: Bool = false)
+    -> Bool
+  {
+    codexExecHelpText(executableCommand: executableCommand, resuming: resuming)
+      .contains(flag)
   }
 
   /// Claude flags Dayflow can safely leave off when the installed Claude CLI is too old to
