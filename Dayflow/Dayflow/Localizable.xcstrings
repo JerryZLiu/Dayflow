@@ -834,6 +834,12 @@
             "state" : "translated",
             "value" : "[此处](https://dayflow.so/privacy)"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[此處](https://dayflow.so/privacy)"
+          }
         }
       }
     },
@@ -920,6 +926,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "[隐私政策](https://dayflow.so/privacy)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[隱私權政策](https://dayflow.so/privacy)"
           }
         }
       }
@@ -1105,6 +1117,12 @@
             "state" : "translated",
             "value" : "/ 月"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ 月"
+          }
         }
       }
     },
@@ -1144,6 +1162,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "/ 月，按年计费"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ 月，按年計費"
           }
         }
       }
@@ -1770,6 +1794,12 @@
             "state" : "translated",
             "value" : "%@ 无法正常工作"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 無法正常運作"
+          }
         }
       }
     },
@@ -1902,6 +1932,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "有 %@ 的录制内容正在等待处理。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有 %@ 的錄製內容正在等待處理。"
           }
         }
       }
@@ -2087,6 +2123,12 @@
             "state" : "translated",
             "value" : "距离休息结束还有 %@。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距離休息結束還有 %@。"
+          }
         }
       }
     },
@@ -2123,6 +2165,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 等待中"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 等待中"
@@ -2166,6 +2214,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 等待处理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 等待處理"
           }
         }
       }
@@ -2316,6 +2370,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@。此 Mac 上已设置好 %2$@，因此当 %3$@ 无法正常工作时，Dayflow 可以改用它。这将使用你的 %4$@ 套餐。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@。此 Mac 上已設定好 %2$@，因此當 %3$@ 無法正常運作時，Dayflow 可以改用它。這將使用你的 %4$@ 方案。"
           }
         }
       }
@@ -2915,6 +2975,12 @@
             "state" : "translated",
             "value" : "%lld 条反馈"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 則意見回饋"
+          }
         }
       }
     },
@@ -3091,6 +3157,12 @@
             "state" : "translated",
             "value" : "%lld 小时"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 小時"
+          }
         }
       }
     },
@@ -3177,6 +3249,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "休息 %lld 分钟"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休息 %lld 分鐘"
           }
         }
       }
@@ -3354,6 +3432,12 @@
             "state" : "translated",
             "value" : "免费 %lld 个月"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費 %lld 個月"
+          }
         }
       }
     },
@@ -3396,6 +3480,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld / %lld"
@@ -3531,6 +3621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 颗星"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 顆星"
           }
         }
       }
@@ -4447,6 +4543,12 @@
             "state" : "translated",
             "value" : "%lldp"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldp"
+          }
         }
       }
     },
@@ -5280,6 +5382,12 @@
             "state" : "translated",
             "value" : "1 天"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 天"
+          }
         }
       }
     },
@@ -5413,6 +5521,12 @@
             "state" : "translated",
             "value" : "1 小时"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 小時"
+          }
         }
       }
     },
@@ -5452,6 +5566,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "免费 1 个月"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費 1 個月"
           }
         }
       }
@@ -5539,6 +5659,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 颗星"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 顆星"
           }
         }
       }
@@ -6497,6 +6623,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 Hydrogen"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "4 Hydrogen"
@@ -7696,6 +7828,12 @@
             "state" : "translated",
             "value" : "信用卡号、API 密钥和密码被隐藏"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "信用卡號碼、API 金鑰和密碼被隱藏"
+          }
         }
       }
     },
@@ -8200,6 +8338,12 @@
             "state" : "translated",
             "value" : "可使用所有高级功能"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可使用所有進階功能"
+          }
         }
       }
     },
@@ -8240,6 +8384,12 @@
             "state" : "translated",
             "value" : "可使用 Dayflow Privacy Shield 遮盖个人和敏感信息"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可使用 Dayflow Privacy Shield 遮蓋個人與敏感資訊"
+          }
         }
       }
     },
@@ -8276,6 +8426,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可使用 Flow"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "可使用 Flow"
@@ -8319,6 +8475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "辅助功能"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輔助使用"
           }
         }
       }
@@ -8642,6 +8804,12 @@
             "state" : "translated",
             "value" : "添加"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增"
+          }
         }
       }
     },
@@ -8773,6 +8941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加新任务"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增任務"
           }
         }
       }
@@ -9229,6 +9403,12 @@
             "state" : "translated",
             "value" : "成人内容"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "成人內容"
+          }
         }
       }
     },
@@ -9268,6 +9448,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "成人网站。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "成人網站。"
           }
         }
       }
@@ -9582,6 +9768,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ag"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ag"
@@ -10186,6 +10378,12 @@
             "state" : "translated",
             "value" : "所有高级功能，无使用限制"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有進階功能，無使用限制"
+          }
         }
       }
     },
@@ -10272,6 +10470,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "包含所有基础功能，另加："
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含所有基本功能，另加："
           }
         }
       }
@@ -10452,6 +10656,12 @@
             "state" : "translated",
             "value" : "已有账户？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已有帳號？"
+          }
         }
       }
     },
@@ -10491,6 +10701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "同时隐藏这些网站"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同時隱藏這些網站"
           }
         }
       }
@@ -10993,6 +11209,12 @@
             "state" : "translated",
             "value" : "API 密钥"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 金鑰"
+          }
         }
       }
     },
@@ -11355,6 +11577,12 @@
             "state" : "translated",
             "value" : "应用"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App"
+          }
         }
       }
     },
@@ -11394,6 +11622,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在这些应用位于前台时，Dayflow 会将其隐藏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在這些 App 位於前景時，Dayflow 會將其隱藏。"
           }
         }
       }
@@ -11991,6 +12225,12 @@
             "state" : "translated",
             "value" : "银行账户"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "銀行帳戶"
+          }
         }
       }
     },
@@ -12031,6 +12271,12 @@
             "state" : "translated",
             "value" : "银行与金融"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "銀行與金融"
+          }
         }
       }
     },
@@ -12070,6 +12316,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "银行、券商、发卡机构和支付网站。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "銀行、券商、發卡機構和付款網站。"
           }
         }
       }
@@ -12295,6 +12547,12 @@
             "state" : "translated",
             "value" : "Dayflow 隐私保护大幅升级"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 隱私保護大幅升級"
+          }
         }
       }
     },
@@ -12335,6 +12593,12 @@
             "state" : "translated",
             "value" : "按年计费"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按年計費"
+          }
         }
       }
     },
@@ -12374,6 +12638,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按月计费"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按月計費"
           }
         }
       }
@@ -13114,6 +13384,12 @@
             "state" : "translated",
             "value" : "浏览器没有打开？重试"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "瀏覽器沒有開啟？再試一次"
+          }
         }
       }
     },
@@ -13717,6 +13993,12 @@
             "state" : "translated",
             "value" : "卡号"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卡號"
+          }
         }
       }
     },
@@ -13988,6 +14270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "登录后会自动补上"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入後會自動補上"
           }
         }
       }
@@ -14351,6 +14639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "聊天暂时不可用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "聊天暫時無法使用。"
           }
         }
       }
@@ -15085,6 +15379,12 @@
             "state" : "translated",
             "value" : "在列表视图中查看每项任务的状态。\n明天再来，看看 Dayflow 还能为你完成什么。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在清單檢視中查看每項任務的狀態。\n明天再來，看看 Dayflow 還能為你完成什麼。"
+          }
         }
       }
     },
@@ -15222,6 +15522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已完成 %lld 项任务，包括 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成 %lld 項任務，包括 %@"
           }
         }
       }
@@ -16000,6 +16306,12 @@
             "state" : "translated",
             "value" : "选择 Dayflow 在截图中需要隐藏的内容。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇 Dayflow 在螢幕截圖中需要隱藏的內容。"
+          }
         }
       }
     },
@@ -16179,6 +16491,12 @@
             "state" : "translated",
             "value" : "选择你的 Gemini 模型。推荐使用 4 Hydrogen，Flash 模型可作为备用。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇你的 Gemini 模型。建議使用 4 Hydrogen，Flash 模型可作為備用。"
+          }
         }
       }
     },
@@ -16311,6 +16629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chrome 无痕模式、Safari 无痕窗口和 Firefox 隐私浏览会生成遮盖卡片，而不是截图。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chrome 無痕模式、Safari 私密視窗和 Firefox 隱私瀏覽會產生遮蓋卡片，而不是螢幕截圖。"
           }
         }
       }
@@ -17977,6 +18301,12 @@
             "state" : "translated",
             "value" : "点击编辑"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按一下以編輯"
+          }
         }
       }
     },
@@ -18017,6 +18347,12 @@
             "state" : "translated",
             "value" : "点击修复"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按一下以修正"
+          }
         }
       }
     },
@@ -18056,6 +18392,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点击登录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按一下以登入"
           }
         }
       }
@@ -21946,6 +22288,12 @@
             "state" : "translated",
             "value" : "复制提示词"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷貝提示詞"
+          }
         }
       }
     },
@@ -22953,6 +23301,12 @@
             "state" : "translated",
             "value" : "信用卡"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "信用卡"
+          }
         }
       }
     },
@@ -23039,6 +23393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "加密货币钱包"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密貨幣錢包"
           }
         }
       }
@@ -23172,6 +23532,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当前订阅"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前訂閱"
           }
         }
       }
@@ -23536,6 +23902,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每日简报"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日簡報"
           }
         }
       }
@@ -24038,6 +24410,12 @@
             "state" : "translated",
             "value" : "约会"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交友"
+          }
         }
       }
     },
@@ -24077,6 +24455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "约会应用和婚恋交友网站。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交友應用程式與配對網站。"
           }
         }
       }
@@ -24724,6 +25108,12 @@
             "state" : "translated",
             "value" : "Dayflow 现在可以忽略隐私浏览窗口，并自动屏蔽银行、健康、政府和税务、约会等敏感网站，以及你添加的任何网站。请在“设置 › 隐私”中进行设置。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 現在可以忽略私密瀏覽視窗，並自動遮蔽銀行、健康、政府與稅務、交友等敏感網站，以及你加入的任何網站。請在「設定 › 隱私權」中設定。"
+          }
         }
       }
     },
@@ -24994,6 +25384,12 @@
             "state" : "translated",
             "value" : "Dayflow 会自动补上进度"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 會自動趕上進度"
+          }
         }
       }
     },
@@ -25033,6 +25429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow 会检查 Mac 上最前面的浏览器窗口，绝不会把网址发送到任何地方。它只会记录窗口是否为隐私窗口以及匹配到的类别，绝不会保存网址本身。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 會檢查 Mac 上最前面的瀏覽器視窗，絕不會把網址傳送到任何地方。它只會記錄視窗是否為私密視窗以及符合的類別，絕不會儲存網址本身。"
           }
         }
       }
@@ -25257,6 +25659,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow 无法连接到你的账户。请检查网络连接后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 無法連線至你的帳號。請檢查連線並再試一次。"
           }
         }
       }
@@ -25666,6 +26074,12 @@
             "state" : "translated",
             "value" : "Dayflow 已暂停。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 已暫停。"
+          }
         }
       }
     },
@@ -25982,6 +26396,12 @@
             "state" : "translated",
             "value" : "Dayflow 需要你的帮助"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 需要你的協助"
+          }
         }
       }
     },
@@ -26208,6 +26628,12 @@
             "state" : "translated",
             "value" : "Dayflow Plus"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Plus"
+          }
         }
       }
     },
@@ -26244,6 +26670,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow Privacy Shield"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow Privacy Shield"
@@ -26987,6 +27419,12 @@
             "state" : "translated",
             "value" : "Dayflow 当前繁忙，未能打开结账页面。请重试。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 目前忙碌，未能開啟結帳頁面。請再試一次。"
+          }
         }
       }
     },
@@ -27026,6 +27464,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow 当前繁忙，未能开始试用。请重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 目前忙碌，未能開始試用。請再試一次。"
           }
         }
       }
@@ -27992,6 +28436,12 @@
             "state" : "translated",
             "value" : "忽略"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忽略"
+          }
         }
       }
     },
@@ -28028,6 +28478,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忽略"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "忽略"
@@ -28071,6 +28527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "忽略此任务"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忽略此任務"
           }
         }
       }
@@ -28803,6 +29265,12 @@
             "state" : "translated",
             "value" : "降级订阅"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "降級訂閱"
+          }
         }
       }
     },
@@ -29349,6 +29817,12 @@
             "state" : "translated",
             "value" : "拖到“系统设置”中的列表里"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖到「系統設定」中的列表裡"
+          }
         }
       }
     },
@@ -29434,6 +29908,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将 Dayflow 图标拖到“系统设置”中的列表里。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將 Dayflow 圖像拖到「系統設定」中的列表裡。"
           }
         }
       }
@@ -29609,6 +30089,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "到期日：%@"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "到期日：%@"
@@ -29791,6 +30277,12 @@
             "state" : "translated",
             "value" : "每天早上，Claude Code 会读取昨天的时间线和你已连接的应用，并为你撰写一份简报。使用你的 Claude 方案运行。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天早上，Claude Code 會讀取昨天的時間軸和你已連接的 App，並為你撰寫一份簡報。使用你的 Claude 方案執行。"
+          }
         }
       }
     },
@@ -29830,6 +30322,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每天早上的简报会加入你前一天完成的事项。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天早上的簡報會加入你前一天完成的事項。"
           }
         }
       }
@@ -30425,6 +30923,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "编辑提示词"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯提示詞"
           }
         }
       }
@@ -31065,6 +31569,12 @@
             "state" : "translated",
             "value" : "留空 = 使用内置。占位符：{{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "留空 = 使用內建。預留位置：{{started}} {{length}} {{style}} {{goals}} {{style_rules}} {{tick_seconds}} {{timeline_mechanics}}"
+          }
         }
       }
     },
@@ -31150,6 +31660,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要提前结束吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要提前結束嗎？"
           }
         }
       }
@@ -31606,6 +32122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "进入 Flow"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "進入 Flow"
           }
         }
       }
@@ -32199,6 +32721,12 @@
             "state" : "translated",
             "value" : "包含 Plus 的全部功能，并且还有："
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含 Plus 的所有功能，還有："
+          }
         }
       }
     },
@@ -32239,6 +32767,12 @@
             "state" : "translated",
             "value" : "你完成的所有事项"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你完成的所有事項"
+          }
         }
       }
     },
@@ -32275,6 +32809,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "example.com"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "example.com"
@@ -32318,6 +32858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "交易所和钱包界面。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交易所和錢包介面。"
           }
         }
       }
@@ -32957,6 +33503,12 @@
             "state" : "translated",
             "value" : "为你的简报添加额外偏好，例如“跳过行业新闻”或“更多设计灵感”。将从下次运行起生效。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為你的簡報加入額外偏好，例如「略過產業新聞」或「更多設計靈感」。將從下次執行起生效。"
+          }
         }
       }
     },
@@ -33318,6 +33870,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "反馈"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "意見回饋"
           }
         }
       }
@@ -33915,6 +34473,12 @@
             "state" : "translated",
             "value" : "完成登录"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成登入"
+          }
         }
       }
     },
@@ -34234,6 +34798,12 @@
             "state" : "translated",
             "value" : "Flow 目前受限"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow 目前受限"
+          }
         }
       }
     },
@@ -34273,6 +34843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow 暂时还不适用于你的账户。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow 暫時還不適用於你的帳號。"
           }
         }
       }
@@ -34314,6 +34890,12 @@
             "state" : "translated",
             "value" : "Flow 需要联网"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow 需要網際網路連線"
+          }
         }
       }
     },
@@ -34353,6 +34935,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow 会话进行中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow 工作階段進行中"
           }
         }
       }
@@ -34440,6 +35028,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flow 会在会话期间观察你的屏幕，帮助你保持专注，而这需要 Gemini 和本地模型目前还达不到的智能水平。要使用 Flow，请在设置中将提供商切换为 Claude、ChatGPT 或 Dayflow Pro。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow 會在工作階段期間觀察你的螢幕，幫助你保持專注，而這需要 Gemini 和本機模型目前還達不到的智慧程度。若要使用 Flow，請在設定中將供應商切換為 Claude、ChatGPT 或 Dayflow Pro。"
           }
         }
       }
@@ -35124,6 +35718,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "适用于 Claude、ChatGPT 和 Dayflow Pro 用户"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "適用於 Claude、ChatGPT 和 Dayflow Pro 使用者"
           }
         }
       }
@@ -36086,6 +36686,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini 4 Hydrogen"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gemini 4 Hydrogen"
@@ -37056,6 +37662,12 @@
             "state" : "translated",
             "value" : "开始使用"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始使用"
+          }
         }
       }
     },
@@ -37142,6 +37754,12 @@
             "state" : "translated",
             "value" : "正在准备 Privacy Shield。在完成之前，截图将照常保存。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在準備 Privacy Shield。在完成之前，截圖將照常儲存。"
+          }
         }
       }
     },
@@ -37181,6 +37799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "入门指南"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入門指南"
           }
         }
       }
@@ -37546,6 +38170,12 @@
             "state" : "translated",
             "value" : "政府和税务"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "政府與稅務"
+          }
         }
       }
     },
@@ -37679,6 +38309,12 @@
             "state" : "translated",
             "value" : "gpt-6-astra"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gpt-6-astra"
+          }
         }
       }
     },
@@ -37722,6 +38358,12 @@
             "state" : "translated",
             "value" : "授权"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "授權"
+          }
         }
       }
     },
@@ -37761,6 +38403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "授权 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "授權 %@"
           }
         }
       }
@@ -37894,6 +38542,12 @@
             "state" : "translated",
             "value" : "交接"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交接"
+          }
         }
       }
     },
@@ -37934,6 +38588,12 @@
             "state" : "translated",
             "value" : "交给智能体"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交給代理程式"
+          }
         }
       }
     },
@@ -37973,6 +38633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "交接设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交接設定"
           }
         }
       }
@@ -38103,6 +38769,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "健康"
@@ -38331,6 +39003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "帮助我们改进产品"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "協助我們改進產品"
           }
         }
       }
@@ -38650,6 +39328,12 @@
             "state" : "translated",
             "value" : "隐藏截图中的密码、API 密钥、银行卡和银行账户信息。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隱藏截圖中的密碼、API 金鑰、卡片與銀行帳戶資訊。"
+          }
         }
       }
     },
@@ -38689,6 +39373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隐藏隐私浏览窗口"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隱藏私密瀏覽視窗"
           }
         }
       }
@@ -38730,6 +39420,12 @@
             "state" : "translated",
             "value" : "按类别隐藏网站"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依類別隱藏網站"
+          }
         }
       }
     },
@@ -38770,6 +39466,12 @@
             "state" : "translated",
             "value" : "隐藏此项"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隱藏此項"
+          }
         }
       }
     },
@@ -38809,6 +39511,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在隐藏截图中的密码、API 密钥、银行卡和银行账户信息。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在隱藏截圖中的密碼、API 金鑰、卡片與銀行帳戶資訊。"
           }
         }
       }
@@ -39448,6 +40156,12 @@
             "state" : "translated",
             "value" : "今天的任务怎么样？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天的任務如何？"
+          }
         }
       }
     },
@@ -39530,6 +40244,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你想休息多久？"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "你想休息多久？"
@@ -40497,6 +41217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在你的浏览器中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你的瀏覽器中"
           }
         }
       }
@@ -42338,6 +43064,12 @@
             "state" : "translated",
             "value" : "继续"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續"
+          }
         }
       }
     },
@@ -42748,6 +43480,12 @@
             "state" : "translated",
             "value" : "识别你正在使用的应用，让卡片标注准确，并让 Dayflow 能够隐藏隐私浏览窗口。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辨識你正在使用的 App，讓卡片標示正確，並讓 Dayflow 能夠隱藏私密瀏覽視窗。"
+          }
         }
       }
     },
@@ -42787,6 +43525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "识别你正在使用的应用，让卡片标注准确。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辨識你正在使用的 App，讓卡片標示正確。"
           }
         }
       }
@@ -43612,6 +44356,12 @@
             "state" : "translated",
             "value" : "让你的智能体帮你完成这些任务。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓你的代理程式幫你完成這些任務。"
+          }
         }
       }
     },
@@ -43791,6 +44541,12 @@
             "state" : "translated",
             "value" : "链接"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連結"
+          }
         }
       }
     },
@@ -43830,6 +44586,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "链接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連結"
           }
         }
       }
@@ -44749,6 +45511,12 @@
             "state" : "translated",
             "value" : "Dayflow 所需的 macOS 访问权限。在你开启之前，它们会保持关闭。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dayflow 所需的 macOS 存取權限。在你開啟之前，它們會保持關閉。"
+          }
         }
       }
     },
@@ -45157,6 +45925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "与 Dayflow 内置的域名列表进行匹配。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "與 Dayflow 內建的網域清單進行比對。"
           }
         }
       }
@@ -45612,6 +46386,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "min"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "min"
@@ -46669,6 +47449,12 @@
             "state" : "translated",
             "value" : "用于区分隐私窗口和普通窗口。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於區分私密視窗和一般視窗。"
+          }
         }
       }
     },
@@ -46843,6 +47629,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "新"
@@ -47348,6 +48140,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下次续订"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下次續訂"
           }
         }
       }
@@ -48726,6 +49524,12 @@
             "state" : "translated",
             "value" : "暂无%@的摘要"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚無%@的摘要"
+          }
         }
       }
     },
@@ -48762,6 +49566,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不用了"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "不用了"
@@ -49498,6 +50308,12 @@
             "state" : "translated",
             "value" : "这里还没有内容"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這裡還沒有內容"
+          }
         }
       }
     },
@@ -49537,6 +50353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "尚未保存任何内容"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未儲存任何內容"
           }
         }
       }
@@ -50639,6 +51461,12 @@
             "state" : "translated",
             "value" : "在每日简报中打开图片并点按“保存”，即可保存在这里。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在每日簡報中開啟圖片並按一下「儲存」，即可保存在這裡。"
+          }
         }
       }
     },
@@ -51141,6 +51969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开今天的简报"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟今天的簡報"
           }
         }
       }
@@ -51689,6 +52523,12 @@
             "state" : "translated",
             "value" : "或在“终端”中登录"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "或在「終端機」中登入"
+          }
         }
       }
     },
@@ -51867,6 +52707,12 @@
             "state" : "translated",
             "value" : "我们的隐私模型完全在你的设备上运行，因此这些信息只会留在你自己手中，包括："
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我們的隱私模型完全在你的裝置上執行，因此這些資訊只會留在你自己手中，包括："
+          }
         }
       }
     },
@@ -51998,6 +52844,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "覆盖指令"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "覆寫指示"
           }
         }
       }
@@ -52223,6 +53075,12 @@
             "state" : "translated",
             "value" : "密码"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密碼"
+          }
         }
       }
     },
@@ -52262,6 +53120,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "密码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密碼"
           }
         }
       }
@@ -52395,6 +53259,12 @@
             "state" : "translated",
             "value" : "粘贴提示词"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "貼上提示詞"
+          }
         }
       }
     },
@@ -52526,6 +53396,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "患者门户、药房和医疗记录。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "病患入口網站、藥局和醫療紀錄。"
           }
         }
       }
@@ -52659,6 +53535,12 @@
             "state" : "translated",
             "value" : "暂停时长"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫停時長"
+          }
         }
       }
     },
@@ -52698,6 +53580,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "暂停时长"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫停時長"
           }
         }
       }
@@ -52832,6 +53720,12 @@
             "state" : "translated",
             "value" : "已暂停至 %@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已暫停至 %@"
+          }
         }
       }
     },
@@ -52871,6 +53765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "定期截屏让 Dayflow 自动为你生成时间线。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "定期擷取螢幕畫面，讓 Dayflow 自動為你撰寫時間軸。"
           }
         }
       }
@@ -53007,6 +53907,12 @@
             "state" : "translated",
             "value" : "权限"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "權限"
+          }
         }
       }
     },
@@ -53139,6 +54045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择方案，然后在 Stripe Checkout 中安全完成付款。可随时取消，无需任何理由。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇方案，然後在 Stripe Checkout 中安全完成付款。可隨時取消，無需任何理由。"
           }
         }
       }
@@ -53318,6 +54230,12 @@
             "state" : "translated",
             "value" : "选择你想完成的事并开始一次会话。会话进行期间，Flow 会关注你的屏幕，并在你走神时提醒你回到正轨。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇你想完成的事並開始一次工作階段。工作階段進行期間，Flow 會留意你的螢幕，並在你分心時提醒你回到正軌。"
+          }
         }
       }
     },
@@ -53403,6 +54321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "规划好一天，然后专注执行"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "規劃好一天，然後專注執行"
           }
         }
       }
@@ -53858,6 +54782,12 @@
             "state" : "translated",
             "value" : "Plus"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus"
+          }
         }
       }
     },
@@ -54128,6 +55058,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按 ⌘V 粘贴"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按 ⌘V 貼上"
           }
         }
       }
@@ -54539,6 +55475,12 @@
             "state" : "translated",
             "value" : "Privacy Shield"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield"
+          }
         }
       }
     },
@@ -54580,6 +55522,12 @@
             "state" : "translated",
             "value" : "Privacy Shield 无法检查此截图，因此已在不含内容的情况下保存。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield 無法檢查此螢幕截圖，因此已在不含內容的情況下儲存。"
+          }
         }
       }
     },
@@ -54620,6 +55568,12 @@
             "state" : "translated",
             "value" : "Privacy Shield 无法获取其模型。请先关闭再重新开启以重试。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield 無法取得其模型。請先關閉再重新開啟以重試。"
+          }
         }
       }
     },
@@ -54659,6 +55613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用 Privacy Shield 进一步增强安全性"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Privacy Shield 進一步加強安全性"
           }
         }
       }
@@ -55069,6 +56029,12 @@
             "state" : "translated",
             "value" : "提示词"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提示詞"
+          }
         }
       }
     },
@@ -55156,6 +56122,12 @@
             "state" : "translated",
             "value" : "提示词更改在“Restart agent”后生效（新的对话）。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提示詞更動在「Restart agent」後生效（新的對話）。"
+          }
         }
       }
     },
@@ -55195,6 +56167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "给智能体的提示词"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "給代理程式的提示詞"
           }
         }
       }
@@ -55565,6 +56543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "小问题 · 第 %1$lld/%2$lld 个"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小問題 · 第 %1$lld/%2$lld 個"
           }
         }
       }
@@ -56163,6 +57147,12 @@
             "state" : "translated",
             "value" : "Read it"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read it"
+          }
         }
       }
     },
@@ -56337,6 +57327,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "最近"
@@ -56938,6 +57934,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "录制内容保留在这台 Mac 上"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錄製內容保留在這台 Mac 上"
           }
         }
       }
@@ -57958,6 +58960,12 @@
             "state" : "translated",
             "value" : "正在重新生成…"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在重新產生…"
+          }
         }
       }
     },
@@ -58136,6 +59144,12 @@
             "state" : "translated",
             "value" : "从已保存中移除"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從已儲存中移除"
+          }
         }
       }
     },
@@ -58223,6 +59237,12 @@
             "state" : "translated",
             "value" : "重新播放欢迎导览，并在时间线上恢复首日清单。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新播放歡迎導覽，並在時間軸上恢復首日清單。"
+          }
         }
       }
     },
@@ -58308,6 +59328,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "报告错误、问题或功能需求。你也可以把截图拖放到这里。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回報錯誤、問題或功能需求。你也可以把螢幕截圖拖放到這裡。"
           }
         }
       }
@@ -58902,6 +59928,12 @@
             "state" : "translated",
             "value" : "将%@重置为默认值"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將%@重置為預設值"
+          }
         }
       }
     },
@@ -59266,6 +60298,12 @@
             "state" : "translated",
             "value" : "继续 Dayflow 以接着进行当前会话。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續 Dayflow 以接著進行目前的工作階段。"
+          }
         }
       }
     },
@@ -59305,6 +60343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "会自动重试"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "會自動重試"
           }
         }
       }
@@ -59573,6 +60617,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reviewed"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reviewed"
@@ -59938,6 +60988,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "运行提示词"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "執行提示詞"
           }
         }
       }
@@ -60592,6 +61648,12 @@
             "state" : "translated",
             "value" : "屏幕录制"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "螢幕錄製"
+          }
         }
       }
     },
@@ -60723,6 +61785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "屏幕录制通常需要重新启动 Dayflow，macOS 才会生效。辅助功能则会立即生效。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "螢幕錄製通常需要重新啟動 Dayflow，macOS 才會套用。輔助使用則會立即生效。"
           }
         }
       }
@@ -60947,6 +62015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "查看你完成的所有事项"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看你完成的所有事項"
           }
         }
       }
@@ -62646,6 +63720,12 @@
             "state" : "translated",
             "value" : "再次显示"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再次顯示"
+          }
         }
       }
     },
@@ -63299,6 +64379,12 @@
             "state" : "translated",
             "value" : "登录 %@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入 %@"
+          }
         }
       }
     },
@@ -63476,6 +64562,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "登录后进入"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入後進入"
           }
         }
       }
@@ -65319,6 +66411,12 @@
             "state" : "translated",
             "value" : "在打开 Dayflow 后一小时内开始一次专注时段，即可获得 2 倍积分。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在開啟 Dayflow 後一小時內開始一次專注時段，即可獲得 2 倍積分。"
+          }
         }
       }
     },
@@ -65588,6 +66686,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始专注时段"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始專注時段"
           }
         }
       }
@@ -65952,6 +67056,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "立即开始"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即開始"
           }
         }
       }
@@ -66500,6 +67610,12 @@
             "state" : "translated",
             "value" : "已提交"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已提交"
+          }
         }
       }
     },
@@ -66539,6 +67655,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "订阅以使用高级功能"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訂閱以使用進階功能"
           }
         }
       }
@@ -66580,6 +67702,12 @@
             "state" : "translated",
             "value" : "订阅 Plus"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訂閱 Plus"
+          }
         }
       }
     },
@@ -66619,6 +67747,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "订阅 Pro"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訂閱 Pro"
           }
         }
       }
@@ -67168,6 +68302,12 @@
             "state" : "translated",
             "value" : "切换到 Plus"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切換至 Plus"
+          }
         }
       }
     },
@@ -67207,6 +68347,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "切换到 Pro"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切換至 Pro"
           }
         }
       }
@@ -67478,6 +68624,12 @@
             "state" : "translated",
             "value" : "把这些交给我们"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把這些交給我們"
+          }
         }
       }
     },
@@ -67514,6 +68666,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在休息"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在休息"
@@ -67650,6 +68808,12 @@
             "state" : "translated",
             "value" : "任务"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任務"
+          }
         }
       }
     },
@@ -67689,6 +68853,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "任务"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任務"
           }
         }
       }
@@ -67775,6 +68945,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "报税、福利和政务服务。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "報稅、福利和政府服務。"
           }
         }
       }
@@ -67999,6 +69175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "告诉我们原因："
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "告訴我們原因："
           }
         }
       }
@@ -68869,6 +70051,12 @@
             "state" : "translated",
             "value" : "感谢你为今天的任务评分"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "感謝你為今天的任務評分"
+          }
         }
       }
     },
@@ -69001,6 +70189,12 @@
             "state" : "translated",
             "value" : "谢谢，我们会阅读每一条留言。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "謝謝，我們會閱讀每一則留言。"
+          }
         }
       }
     },
@@ -69040,6 +70234,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "验证码有误或已过期。请检查，或重新发送一个。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "驗證碼有誤或已過期。請檢查，或重新傳送一個。"
           }
         }
       }
@@ -69173,6 +70373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "简报由两次 Claude 运行同时撰写：一次负责任务清单，另一次负责其余所有部分。占位符会在运行时填入。从下一次运行开始生效，因此点击“重试”即可应用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "簡報由兩次 Claude 執行同時撰寫：一次負責任務清單，另一次負責其餘所有部分。預留位置會在執行時填入。下次執行起生效，因此按一下「重試」即可套用。"
           }
         }
       }
@@ -69535,6 +70741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上次重试失败：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次重試失敗：%@"
           }
         }
       }
@@ -69990,6 +71202,12 @@
             "state" : "translated",
             "value" : "登录未完成。请重试，或改为在“终端”中登录。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入未完成。請再試一次，或改在「終端機」中登入。"
+          }
         }
       }
     },
@@ -70030,6 +71248,12 @@
             "state" : "translated",
             "value" : "暂停 Dayflow 时显示的三个定时选项。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫停 Dayflow 時顯示的三個定時選項。"
+          }
         }
       }
     },
@@ -70069,6 +71293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这些功能需要“辅助功能”权限，Dayflow 借此读取最前面窗口的标题和地址。开启后，下方的控制项会立即生效，无需重启。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這些功能需要「輔助使用」權限，Dayflow 藉此讀取最前方視窗的標題和位址。開啟後，下方的控制項會立即生效，無需重新啟動。"
           }
         }
       }
@@ -70342,6 +71572,12 @@
             "state" : "translated",
             "value" : "主模型失败，此卡片由备用模型生成。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主要模型失敗，此卡片由備用模型產生。"
+          }
         }
       }
     },
@@ -70428,6 +71664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这是一个定制训练的机器学习模型，会在屏幕数据分享给你所选的 LLM 之前，隐藏其中的敏感信息。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是一個自訂訓練的機器學習模型，會在螢幕資料分享給你所選的 LLM 之前，隱藏其中的敏感資訊。"
           }
         }
       }
@@ -70562,6 +71804,12 @@
             "state" : "translated",
             "value" : "此屏幕"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此螢幕"
+          }
         }
       }
     },
@@ -70601,6 +71849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "由于你已禁止录制该应用，此截图在保存时不包含该应用的内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由於你已禁止錄製該 App，此截圖在儲存時不包含該 App 的內容。"
           }
         }
       }
@@ -70642,6 +71896,12 @@
             "state" : "translated",
             "value" : "此网站属于“%@”类别。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此網站屬於「%@」類別。"
+          }
         }
       }
     },
@@ -70681,6 +71941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此网站在你的隐藏列表中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此網站在你的隱藏清單中。"
           }
         }
       }
@@ -70814,6 +72080,12 @@
             "state" : "translated",
             "value" : "这段时间暂时还无法生成卡片。Dayflow 会自动重试。你的录制内容已保存。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這段時間暫時還無法產生卡片。Dayflow 會自動重試。你的錄製內容已儲存。"
+          }
         }
       }
     },
@@ -70853,6 +72125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这是一个隐私浏览窗口。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是一個隱私瀏覽視窗。"
           }
         }
       }
@@ -71773,6 +73051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用你自己的 AI 提供商生成时间线、每日回顾和周报"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用你自己的 AI 供應商產生時間軸、每日回顧和週報"
           }
         }
       }
@@ -73291,6 +74575,12 @@
             "state" : "translated",
             "value" : "试用结束于"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "試用結束於"
+          }
         }
       }
     },
@@ -73422,6 +74712,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请稍后再试，或发送邮件至 jerry@dayflow.so。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請稍後再試，或寄送電子郵件至 jerry@dayflow.so。"
           }
         }
       }
@@ -73739,6 +75035,12 @@
             "state" : "translated",
             "value" : "开启后，截图中的密码、API 密钥以及银行卡和银行账户信息会被隐藏。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟後，截圖中的密碼、API 金鑰以及銀行卡和銀行帳戶資訊會被隱藏。"
+          }
         }
       }
     },
@@ -73963,6 +75265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开 Dayflow 旁边的开关。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟 Dayflow 旁邊的開關。"
           }
         }
       }
@@ -74327,6 +75635,12 @@
             "state" : "translated",
             "value" : "撤销忽略"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復原略過"
+          }
         }
       }
     },
@@ -74458,6 +75772,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无限使用所有功能"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無限使用所有功能"
           }
         }
       }
@@ -74961,6 +76281,12 @@
             "state" : "translated",
             "value" : "直到我继续"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直到我繼續"
+          }
         }
       }
     },
@@ -75277,6 +76603,12 @@
             "state" : "translated",
             "value" : "升级或登录以使用高级功能"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升級或登入以使用進階功能"
+          }
         }
       }
     },
@@ -75316,6 +76648,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "升级订阅"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升級訂閱"
           }
         }
       }
@@ -75450,6 +76788,12 @@
             "state" : "translated",
             "value" : "升级到 Dayflow Pro 或 Plus"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升級至 Dayflow Pro 或 Plus"
+          }
         }
       }
     },
@@ -75582,6 +76926,12 @@
             "state" : "translated",
             "value" : "用量取决于你自己的 LLM 账户限额"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用量取決於你自己的 LLM 帳號額度"
+          }
         }
       }
     },
@@ -75622,6 +76972,12 @@
             "state" : "translated",
             "value" : "将 %@ 用作备用？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要將 %@ 用作備用嗎？"
+          }
         }
       }
     },
@@ -75661,6 +77017,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将 %@ 用作备用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將 %@ 用作備用"
           }
         }
       }
@@ -76718,6 +78080,12 @@
             "state" : "translated",
             "value" : "查看 %@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢視 %@"
+          }
         }
       }
     },
@@ -77036,6 +78404,12 @@
             "state" : "translated",
             "value" : "正在等待登录…"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待登入…"
+          }
         }
       }
     },
@@ -77122,6 +78496,12 @@
             "state" : "translated",
             "value" : "我们致力于保护你的隐私。了解更多，请查看我们的"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我們致力於保護你的隱私。了解更多，請查看我們的"
+          }
         }
       }
     },
@@ -77161,6 +78541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "我们致力于保护你的隐私。查看我们的隐私政策"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我們致力於保護你的隱私。檢視我們的隱私權政策"
           }
         }
       }
@@ -77247,6 +78633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "我们定制训练了一个机器学习模型，它在你的 Mac 上运行极其高效，会在任何内容发送给你的 AI 之前，隐藏截图中的密码、API 密钥以及银行卡和银行账户信息。Pro 和 Plus 可用：在时间线下方的“Privacy shield”开关中开启。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我們自訂訓練了一個機器學習模型，它在你的 Mac 上執行極為高效，會在任何內容傳送給你的 AI 之前，隱藏截圖中的密碼、API 金鑰以及銀行卡和銀行帳戶資訊。Pro 和 Plus 可用：在時間軸下方的「Privacy shield」開關中開啟。"
           }
         }
       }
@@ -77472,6 +78864,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "我们正在测试全新的晨间简报：每天它会挑选最能推动你目标的几件事，并可以交给你的 AI 智能体着手处理。想抢先体验？请在“帮助”标签页给我们留言。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我們正在測試全新的晨間簡報：每天它會挑選最能推動你目標的幾件事，並可以交給你的 AI 智慧助理著手處理。想搶先體驗？請在「幫助」分頁給我們留言。"
           }
         }
       }
@@ -78441,6 +79839,12 @@
             "state" : "translated",
             "value" : "怎样才能让它们更好？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怎樣才能讓它們更好？"
+          }
         }
       }
     },
@@ -78480,6 +79884,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你保存的内容"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你儲存的內容"
           }
         }
       }
@@ -79902,6 +81312,12 @@
             "state" : "translated",
             "value" : "一切由你掌控。你可以随时暂停或关闭 Dayflow。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切由你掌控。你可以隨時暫停或關閉 Dayflow。"
+          }
         }
       }
     },
@@ -80126,6 +81542,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你忽略了："
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你略過了："
           }
         }
       }
@@ -80398,6 +81820,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "现在结束的话，你获得的步数会更少。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在結束的話，你獲得的步數會更少。"
           }
         }
       }
@@ -80762,6 +82190,12 @@
             "state" : "translated",
             "value" : "你已划过今天的所有任务"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已滑過今天的所有任務"
+          }
         }
       }
     },
@@ -81123,6 +82557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的浏览器刚刚已打开。请在其中登录 %@ 后返回。Dayflow 会从中断的地方继续。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的瀏覽器剛剛已開啟。請在其中登入 %@ 後返回。Dayflow 會從中斷的地方繼續。"
           }
         }
       }
@@ -81948,6 +83388,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你自己添加的域名，只要上方任一类别开启，就会被隐藏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你自己新增的網域，只要上方任一類別開啟，就會被隱藏。"
           }
         }
       }
