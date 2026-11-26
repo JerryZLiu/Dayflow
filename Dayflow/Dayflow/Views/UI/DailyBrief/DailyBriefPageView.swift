@@ -673,6 +673,7 @@ private struct DailyBriefFooter: View {
       var time = (failed ? "failed after " : "generated in ") + duration(stats.durationSeconds)
       if let apiSeconds = stats.apiSeconds { time += " (\(duration(apiSeconds)) in API calls)" }
       var run: [String] = [time]
+      if let provider = stats.provider { run.append(provider) }
       if let model = stats.model { run.append(model) }
       // The CLI's own estimate at list prices, not a charge. Per model when it reports that.
       if let cost = stats.costUSD {

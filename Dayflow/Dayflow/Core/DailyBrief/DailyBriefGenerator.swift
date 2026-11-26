@@ -323,6 +323,7 @@ enum DailyBriefGenerator {
       x == nil && y == nil ? nil : (x ?? 0) + (y ?? 0)
     }
     var result = a
+    result.provider = a.provider ?? b.provider
     result.model = a.model ?? b.model
     if a.costUSD != nil || b.costUSD != nil {
       result.costUSD = (a.costUSD ?? 0) + (b.costUSD ?? 0)

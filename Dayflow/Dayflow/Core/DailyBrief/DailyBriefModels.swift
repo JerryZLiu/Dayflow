@@ -298,6 +298,8 @@ struct DailyBriefUserState: Codable, Equatable, Sendable {
 struct DailyBriefRunStats: Codable, Equatable, Sendable {
   /// Wall-clock seconds from start to finish, measured by the app.
   var durationSeconds: Double = 0
+  /// Which provider wrote the brief ("claude", "chatgpt", or "gemini").
+  var provider: String?
   var model: String?
   /// The CLI's own estimate at list prices, not a charge.
   var costUSD: Double?
@@ -342,6 +344,7 @@ struct DailyBriefRunStats: Codable, Equatable, Sendable {
   init(from decoder: Decoder) throws {
     let c = try decoder.container(keyedBy: CodingKeys.self)
     durationSeconds = try c.decodeIfPresent(Double.self, forKey: .durationSeconds) ?? 0
+    provider = try c.decodeIfPresent(String.self, forKey: .provider)
     model = try c.decodeIfPresent(String.self, forKey: .model)
     costUSD = try c.decodeIfPresent(Double.self, forKey: .costUSD)
     inputTokens = try c.decodeIfPresent(Int.self, forKey: .inputTokens)
