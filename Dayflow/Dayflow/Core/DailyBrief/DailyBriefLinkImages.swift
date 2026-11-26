@@ -51,22 +51,51 @@ enum DailyBriefLinkImages {
     let isTitleCard: Bool
   }
 
+  struct FetchOutcome: Sendable {
+    /// Page URL → saved local picture (only for pages with a usable share image).
+    let pictures: [String: SavedPicture]
+    /// Page URLs that returned a definitive HTTP 404 or 410.
+    /// Bot-blocked (403), rate-limited (429), and transient failures are excluded.
+    let deadURLs: Set<String>
+  }
+
   /// Saves one picture per link into `directory` and returns page URL → saved picture.
   /// Links with no usable picture are left out. All links are fetched at once.
   static func save(_ links: [Link], into directory: URL) -> [String: SavedPicture] {
+    fetchAndSave(links, into: directory).pictures
+  }
+
+  /// Fetches each link once to grab its share picture AND flag confirmed dead (404/410) URLs.
+  /// All links are fetched concurrently.
+  static func fetchAndSave(_ links: [Link], into directory: URL) -> FetchOutcome {
     var pictures: [String: SavedPicture] = [:]
+    var deadURLs: Set<String> = []
     let lock = NSLock()
     DispatchQueue.concurrentPerform(iterations: links.count) { index in
       let link = links[index]
-      guard let picture = savePicture(for: link, into: directory) else { return }
-      lock.withLock { pictures[link.pageURL] = picture }
+      let result = savePicture(for: link, into: directory)
+      lock.withLock {
+        if result.isDead {
+          deadURLs.insert(link.pageURL)
+        }
+        if let picture = result.picture {
+          pictures[link.pageURL] = picture
+        }
+      }
     }
-    return pictures
+    return FetchOutcome(pictures: pictures, deadURLs: deadURLs)
   }
 
-  private static func savePicture(for link: Link, into directory: URL) -> SavedPicture? {
-    guard let pageURL = URL(string: link.pageURL) else { return nil }
-    var candidates = shareImageURLs(on: pageURL)
+  private static func savePicture(for link: Link, into directory: URL) -> (
+    picture: SavedPicture?, isDead: Bool
+  ) {
+    guard let pageURL = URL(string: link.pageURL) else { return (nil, false) }
+    let page = shareImageURLs(on: pageURL)
+    if page.isDead {
+      return (nil, true)
+    }
+
+    var candidates = page.urls
     if let hint = link.hintImageURL, let hintURL = URL(string: hint) {
       candidates.append(hintURL)
     }
@@ -75,7 +104,8 @@ enum DailyBriefLinkImages {
     var titleCard: CGImage?
     var chosen: CGImage?
     for candidate in candidates.prefix(4) {
-      guard let data = fetch(candidate, maxBytes: maxImageBytes), let picture = usablePicture(data)
+      guard let data = fetch(candidate, maxBytes: maxImageBytes).data,
+        let picture = usablePicture(data)
       else { continue }
       if textShare(of: picture) < titleCardTextShare {
         chosen = picture
@@ -87,15 +117,19 @@ enum DailyBriefLinkImages {
     let file = "link-\(stableHash(link.pageURL)).jpg"
     guard let picture = chosen ?? titleCard,
       writeJPEG(picture, to: directory.appendingPathComponent(file))
-    else { return nil }
-    return SavedPicture(file: file, isTitleCard: chosen == nil)
+    else { return (nil, false) }
+    return (SavedPicture(file: file, isTitleCard: chosen == nil), false)
   }
 
   // MARK: - Finding the picture
 
-  /// The page's share pictures, best first.
-  private static func shareImageURLs(on pageURL: URL) -> [URL] {
-    guard let data = fetch(pageURL, maxBytes: maxPageBytes) else { return [] }
+  /// The page's share pictures, best first, plus whether the page returned 404 or 410.
+  private static func shareImageURLs(on pageURL: URL) -> (urls: [URL], isDead: Bool) {
+    let response = fetch(pageURL, maxBytes: maxPageBytes)
+    if let status = response.statusCode, status == 404 || status == 410 {
+      return ([], true)
+    }
+    guard let data = response.data else { return ([], false) }
     let html = String(decoding: data, as: UTF8.self)
     let names = ["og:image:secure_url", "og:image", "twitter:image", "twitter:image:src"]
 
@@ -108,7 +142,7 @@ enum DailyBriefLinkImages {
       else { continue }
       urls.append(url)
     }
-    return urls
+    return (urls, false)
   }
 
   /// The `content` of `<meta property="name" ...>` (or `name="name"`), with the
@@ -137,8 +171,9 @@ enum DailyBriefLinkImages {
 
   // MARK: - Network
 
-  /// A plain GET that waits for the answer. nil on any error, a non-200 status, or too many bytes.
-  private static func fetch(_ url: URL, maxBytes: Int) -> Data? {
+  /// A plain GET that waits for the answer. `data` is nil on any error, a non-200 status,
+  /// or too many bytes; `statusCode` carries the final HTTP status whenever the server answered.
+  private static func fetch(_ url: URL, maxBytes: Int) -> (data: Data?, statusCode: Int?) {
     var request = URLRequest(url: url, timeoutInterval: pageTimeout)
     request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
     request.setValue("text/html,image/*;q=0.9,*/*;q=0.8", forHTTPHeaderField: "Accept")
@@ -146,7 +181,9 @@ enum DailyBriefLinkImages {
     let response = FetchedData()
     let done = DispatchSemaphore(value: 0)
     let task = URLSession.shared.dataTask(with: request) { data, urlResponse, _ in
-      if let data, (urlResponse as? HTTPURLResponse)?.statusCode == 200, data.count <= maxBytes {
+      let status = (urlResponse as? HTTPURLResponse)?.statusCode
+      response.statusCode = status
+      if let data, status == 200, data.count <= maxBytes {
         response.data = data
       }
       done.signal()
@@ -154,15 +191,16 @@ enum DailyBriefLinkImages {
     task.resume()
     if done.wait(timeout: .now() + pageTimeout + 3) == .timedOut {
       task.cancel()
-      return nil
+      return (nil, nil)
     }
-    return response.data
+    return (response.data, response.statusCode)
   }
 
   /// Carries the answer out of the request's callback. It's written once, before the
   /// semaphore is signaled, and read only after the wait returns.
   private final class FetchedData: @unchecked Sendable {
     var data: Data?
+    var statusCode: Int?
   }
 
   // MARK: - Checking and saving
