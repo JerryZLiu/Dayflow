@@ -126,6 +126,10 @@ struct DailyBriefReadingItem: Codable, Hashable, Sendable {
   var hook: String?
   /// Roughly how long it takes to read or watch.
   var minutes: Int?
+  /// Short kebab-case topic key used to avoid recommending the same topic on consecutive days.
+  var topicSlug: String?
+  /// Brief description of the specific angle taken, stored for future anti-repetition.
+  var angle: String?
   /// Set by the app, not the model: the page's own picture, saved in the brief folder.
   /// A path relative to DailyBriefStore.briefDirectory(for:).
   var imageFile: String?
@@ -139,6 +143,8 @@ struct DailyBriefNewsItem: Codable, Hashable, Sendable {
   var url: String
   /// yyyy-MM-dd
   var published: String?
+  /// Short kebab-case topic key used to avoid repeating the same story on consecutive days.
+  var topicSlug: String?
   /// Set by the app, not the model: the article's own picture, saved in the brief folder.
   /// A path relative to DailyBriefStore.briefDirectory(for:).
   var imageFile: String?
