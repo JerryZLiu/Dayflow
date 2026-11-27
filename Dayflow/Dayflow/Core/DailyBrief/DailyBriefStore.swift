@@ -428,7 +428,7 @@ final class DailyBriefStore: ObservableObject {
       overrideInstructions: overrideInstructions,
       promptOverrides: promptOverrides,
       feedbackEvents: feedbackEvents,
-      recentBriefs: Self.loadAllBriefs().filter { $0.day != day }.prefix(5).map { $0 }
+      recentBriefs: Self.loadAllBriefs().filter { $0.day != day }.prefix(60).map { $0 }
     )
     AnalyticsService.shared.capture(
       "daily_brief_run_started", ["trigger": trigger, "day": day, "source_day": sourceDay])

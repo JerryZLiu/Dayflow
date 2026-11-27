@@ -102,6 +102,7 @@ enum DailyBriefGenerator {
   static let readingTopicCooldownDays = 14
   static let readingDomainCooldownDays = 7
   static let readingHardDedupeDays = 60
+  static let docketRecentBriefCount = 5
 
   /// Dayflow's own MCP tools the brief may call without asking. The hook below also
   /// allows them, and blocks the ones that change data.
@@ -244,7 +245,8 @@ enum DailyBriefGenerator {
     stats.failedParts = failures.isEmpty ? nil : failures
 
     let cleanedContent = cleaned(
-      content, candidates: candidates, candidatesDirectory: candidatesDirectory, day: input.day)
+      content, candidates: candidates, candidatesDirectory: candidatesDirectory, day: input.day,
+      recentBriefs: input.recentBriefs)
     // One run failed and the other found nothing, so this is a failure, not a quiet day.
     if !failures.isEmpty && cleanedContent.orderedKinds.isEmpty {
       throw GenerationError(message: failureMessage)
@@ -280,7 +282,14 @@ enum DailyBriefGenerator {
     // Feedback and past items only cover the sections this part writes.
     var partValues = values
     partValues["FEEDBACK_SUMMARY"] = feedbackSummary(input.feedbackEvents, kinds: part.kinds)
-    partValues["RECENT_BRIEF_ITEMS"] = recentBriefItems(input.recentBriefs, kinds: part.kinds)
+    switch part {
+    case .docket:
+      partValues["RECENT_BRIEF_ITEMS"] = recentBriefItems(
+        Array(input.recentBriefs.prefix(docketRecentBriefCount)), kinds: part.kinds)
+    case .extras:
+      partValues["RECENT_BRIEF_ITEMS"] = readingCooldownLedger(
+        from: input.recentBriefs, today: input.day)
+    }
     let prompt = DailyBriefPrompt.build(template: template, values: partValues)
 
     let options = try commandOptions(
@@ -1026,16 +1035,22 @@ enum DailyBriefGenerator {
         "imageUrl": stringSchema,
         "hook": stringSchema,
         "minutes": ["type": "integer"],
+        "topicSlug": stringSchema,
+        "angle": stringSchema,
         "why": stringSchema,
-      ], required: ["title", "url", "why"])
+      ],
+      required: [
+        "title", "source", "url", "hook", "reason", "minutes", "topicSlug", "angle", "why",
+      ])
     let newsItem = objectSchema(
       [
         "headline": stringSchema,
         "source": stringSchema,
         "url": stringSchema,
         "published": stringSchema,
+        "topicSlug": stringSchema,
         "why": stringSchema,
-      ], required: ["headline", "url", "why"])
+      ], required: ["headline", "source", "url", "topicSlug", "why"])
 
     if part == .docket {
       return objectSchema(
@@ -1368,7 +1383,8 @@ enum DailyBriefGenerator {
   /// puts the images the brief shows into `<day>/images/`: the screenshots it uses, and
   /// each reading and news link's own picture, fetched from the web.
   private static func cleaned(
-    _ content: DailyBriefContent, candidates: [Candidate], candidatesDirectory: URL, day: String
+    _ content: DailyBriefContent, candidates: [Candidate], candidatesDirectory: URL, day: String,
+    recentBriefs: [DailyBrief]
   ) -> DailyBriefContent {
     let imagesDirectory = DailyBriefStore.briefDirectory(for: day)
       .appendingPathComponent("images", isDirectory: true)
@@ -1458,19 +1474,22 @@ enum DailyBriefGenerator {
           place: clean(item.place), app: cleanApp(item.app), url: webURL(item.url))
       })
 
-    var reading = (content.relatedReading ?? []).compactMap { item -> DailyBriefReadingItem? in
+    let rawReading = (content.relatedReading ?? []).compactMap { item -> DailyBriefReadingItem? in
       guard let title = clean(item.title), let url = webURL(item.url) else { return nil }
       return DailyBriefReadingItem(
         title: title, source: clean(item.source), url: url, reason: clean(item.reason),
         imageUrl: webURL(item.imageUrl), hook: clean(item.hook),
-        minutes: item.minutes.flatMap { $0 > 0 ? $0 : nil })
+        minutes: item.minutes.flatMap { $0 > 0 ? $0 : nil },
+        topicSlug: normalizedSlug(item.topicSlug), angle: clean(item.angle))
     }
-    var news = (content.industryNews ?? []).compactMap { item -> DailyBriefNewsItem? in
+    let rawNews = (content.industryNews ?? []).compactMap { item -> DailyBriefNewsItem? in
       guard let headline = clean(item.headline), let url = webURL(item.url) else { return nil }
       return DailyBriefNewsItem(
         headline: headline, source: clean(item.source), url: url,
-        published: clean(item.published))
+        published: clean(item.published), topicSlug: normalizedSlug(item.topicSlug))
     }
+    var (reading, news) = deduplicateReadingAndNews(
+      reading: rawReading, news: rawNews, recentBriefs: recentBriefs, today: day)
 
     // Each link's own picture (the one the site shows when the page is shared), saved locally.
     let links =
