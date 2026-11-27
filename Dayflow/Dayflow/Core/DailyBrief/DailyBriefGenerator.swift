@@ -1321,12 +1321,18 @@ enum DailyBriefGenerator {
     clean(app)?.lowercased()
   }
 
-  /// The URL when it's a real http(s) link, otherwise nil.
-  private static func webURL(_ text: String?) -> String? {
+  /// The URL when it's a real direct http(s) link, otherwise nil.
+  /// Rejects Google/Vertex AI search redirect URLs so only canonical publisher links appear.
+  static func webURL(_ text: String?) -> String? {
     guard let trimmed = clean(text), let url = URL(string: trimmed),
       let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https",
-      url.host != nil
+      let host = url.host?.lowercased(), !host.isEmpty
     else { return nil }
+    if host == "vertexaisearch.cloud.google.com"
+      || ((host == "google.com" || host == "www.google.com") && url.path == "/url")
+    {
+      return nil
+    }
     return trimmed
   }
 
