@@ -51,4 +51,16 @@ final class DailyBriefCommandOptionsTests: XCTestCase {
       XCTAssertTrue(options.loadsUserMCPServers, "\(part) run should load the user's connectors")
     }
   }
+
+  func testWebURLRejectsSearchRedirectLinks() {
+    XCTAssertEqual(
+      DailyBriefGenerator.webURL("https://emilkowal.ski/ui/agents-with-taste"),
+      "https://emilkowal.ski/ui/agents-with-taste"
+    )
+    XCTAssertNil(
+      DailyBriefGenerator.webURL(
+        "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQ123"))
+    XCTAssertNil(DailyBriefGenerator.webURL("https://www.google.com/url?q=https://example.com"))
+    XCTAssertNil(DailyBriefGenerator.webURL("javascript:alert(1)"))
+  }
 }
