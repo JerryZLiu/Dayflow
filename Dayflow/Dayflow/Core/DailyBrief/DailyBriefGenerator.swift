@@ -97,6 +97,11 @@ enum DailyBriefGenerator {
   static let candidateMaxPixelSize = 1280
   static let feedbackDays = 21
   static let maxFeedbackLines = 30
+  /// Anti-repetition windows for reading and news.
+  static let readingLedgerDays = 30
+  static let readingTopicCooldownDays = 14
+  static let readingDomainCooldownDays = 7
+  static let readingHardDedupeDays = 60
 
   /// Dayflow's own MCP tools the brief may call without asking. The hook below also
   /// allows them, and blocks the ones that change data.
@@ -596,6 +601,196 @@ enum DailyBriefGenerator {
       blocks.append("#### \(brief.day)\n" + lines.joined(separator: "\n"))
     }
     return blocks.isEmpty ? "None yet." : blocks.joined(separator: "\n\n")
+  }
+
+  // MARK: - Reading anti-repetition
+
+  /// Multi-author platforms exempt from the 7-day domain cooldown (different authors/repos/papers).
+  static let multiAuthorDomains: Set<String> = [
+    "github.com", "arxiv.org", "youtube.com", "youtu.be",
+    "medium.com", "dev.to", "substack.com", "reddit.com", "news.ycombinator.com",
+  ]
+
+  private static let trackingQueryParams: Set<String> = [
+    "ref", "fbclid", "gclid", "mc_cid", "mc_eid", "s", "si", "os", "source",
+  ]
+
+  static func normalizedDomain(for urlString: String) -> String? {
+    guard
+      let host = URL(string: urlString.trimmingCharacters(in: .whitespacesAndNewlines))?.host?
+        .lowercased(), !host.isEmpty
+    else { return nil }
+    return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+  }
+
+  /// Canonical URL used for hard deduplication: lowercased host (without `www.`),
+  /// path without trailing slash, and sorted non-tracking query items (keeping e.g. `?v=` or `?p=`).
+  static func canonicalURL(_ urlString: String) -> String {
+    let trimmed = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard let components = URLComponents(string: trimmed),
+      let rawHost = components.host?.lowercased(), !rawHost.isEmpty
+    else { return trimmed.lowercased() }
+    let host = rawHost.hasPrefix("www.") ? String(rawHost.dropFirst(4)) : rawHost
+    var path = components.path
+    while path.hasSuffix("/") { path.removeLast() }
+    let keptQuery = (components.queryItems ?? [])
+      .filter { item in
+        let name = item.name.lowercased()
+        return !name.hasPrefix("utm_") && !trackingQueryParams.contains(name)
+      }
+      .sorted { ($0.name, $0.value ?? "") < ($1.name, $1.value ?? "") }
+    var result = host + path
+    if !keptQuery.isEmpty {
+      let queryString = keptQuery.map { "\($0.name)=\($0.value ?? "")" }.joined(separator: "&")
+      result += "?" + queryString
+    }
+    return result
+  }
+
+  static func normalizedSlug(_ text: String?) -> String? {
+    guard let raw = clean(text)?.lowercased() else { return nil }
+    let parts = raw.components(separatedBy: CharacterSet.alphanumerics.inverted).filter {
+      !$0.isEmpty
+    }
+    guard !parts.isEmpty else { return nil }
+    return parts.joined(separator: "-")
+  }
+
+  private static func dayDistance(from earlierDay: String, to laterDay: String) -> Int? {
+    let formatter = DateFormatter.yyyyMMdd
+    guard let earlier = formatter.date(from: earlierDay),
+      let later = formatter.date(from: laterDay)
+    else { return nil }
+    return Calendar.current.dateComponents([.day], from: earlier, to: later).day
+  }
+
+  /// Builds the 30-day anti-repetition ledger injected into the extras prompt:
+  /// 14-day cooled-down topics, 7-day cooled-down domains, and 30-day shown links.
+  static func readingCooldownLedger(from briefs: [DailyBrief], today: String) -> String {
+    let recent30 =
+      briefs
+      .filter { brief in
+        guard let days = dayDistance(from: brief.day, to: today) else { return brief.day < today }
+        return days > 0 && days <= readingLedgerDays
+      }
+      .sorted { $0.day > $1.day }
+
+    var topics14: Set<String> = []
+    var domains7: Set<String> = []
+    var historyLines: [String] = []
+
+    for brief in recent30 {
+      let age = dayDistance(from: brief.day, to: today) ?? 1
+
+      for item in brief.content.relatedReading ?? [] {
+        let slug = normalizedSlug(item.topicSlug)
+        let domain = normalizedDomain(for: item.url)
+        if age <= readingTopicCooldownDays, let slug {
+          topics14.insert(slug)
+        }
+        if age <= readingDomainCooldownDays, let domain, !multiAuthorDomains.contains(domain) {
+          domains7.insert(domain)
+        }
+        if historyLines.count < 50 {
+          var parts = ["[\(brief.day)] related_reading"]
+          if let slug { parts.append("topic=\(slug)") }
+          if let domain { parts.append(domain) }
+          parts.append("\"\(item.title)\" (\(item.url))")
+          historyLines.append("- " + parts.joined(separator: " | "))
+        }
+      }
+
+      for item in brief.content.industryNews ?? [] {
+        let slug = normalizedSlug(item.topicSlug)
+        let domain = normalizedDomain(for: item.url)
+        if age <= readingTopicCooldownDays, let slug {
+          topics14.insert(slug)
+        }
+        if age <= readingDomainCooldownDays, let domain, !multiAuthorDomains.contains(domain) {
+          domains7.insert(domain)
+        }
+        if historyLines.count < 50 {
+          var parts = ["[\(brief.day)] industry_news"]
+          if let slug { parts.append("topic=\(slug)") }
+          if let domain { parts.append(domain) }
+          parts.append("\"\(item.headline)\" (\(item.url))")
+          historyLines.append("- " + parts.joined(separator: " | "))
+        }
+      }
+    }
+
+    guard !historyLines.isEmpty else { return "None yet." }
+
+    let topicsLine = topics14.isEmpty ? "none" : topics14.sorted().joined(separator: ", ")
+    let domainsLine = domains7.isEmpty ? "none" : domains7.sorted().joined(separator: ", ")
+
+    return [
+      "**Cooled-down topics (last \(readingTopicCooldownDays) days — skip unless a genuinely new event happened yesterday, and even then take a strictly orthogonal angle):** \(topicsLine)",
+      "**Cooled-down domains (last \(readingDomainCooldownDays) days — avoid repeating):** \(domainsLine)",
+      "",
+      "**Previously recommended (last \(readingLedgerDays) days — NEVER repeat a URL or close rehash):**",
+      historyLines.joined(separator: "\n"),
+    ].joined(separator: "\n")
+  }
+
+  /// Deterministic post-filter backstop: drops any URL shown in the last 60 days and enforces
+  /// one pick per topic_slug and per non-multi-author domain within the same brief.
+  static func deduplicateReadingAndNews(
+    reading: [DailyBriefReadingItem],
+    news: [DailyBriefNewsItem],
+    recentBriefs: [DailyBrief],
+    today: String
+  ) -> ([DailyBriefReadingItem], [DailyBriefNewsItem]) {
+    var priorURLs: Set<String> = []
+    for brief in recentBriefs {
+      if let age = dayDistance(from: brief.day, to: today), age <= 0 || age > readingHardDedupeDays
+      {
+        continue
+      }
+      for item in brief.content.relatedReading ?? [] {
+        priorURLs.insert(canonicalURL(item.url))
+      }
+      for item in brief.content.industryNews ?? [] {
+        priorURLs.insert(canonicalURL(item.url))
+      }
+    }
+
+    var seenURLs = priorURLs
+    var seenTopics: Set<String> = []
+    var seenReadingDomains: Set<String> = []
+
+    let dedupedReading = reading.filter { item in
+      let canon = canonicalURL(item.url)
+      guard !seenURLs.contains(canon) else { return false }
+      let slug = normalizedSlug(item.topicSlug)
+      if let slug, seenTopics.contains(slug) { return false }
+      let domain = normalizedDomain(for: item.url)
+      if let domain, !multiAuthorDomains.contains(domain), seenReadingDomains.contains(domain) {
+        return false
+      }
+      seenURLs.insert(canon)
+      if let slug { seenTopics.insert(slug) }
+      if let domain, !multiAuthorDomains.contains(domain) { seenReadingDomains.insert(domain) }
+      return true
+    }
+
+    var seenNewsDomains: Set<String> = []
+    let dedupedNews = news.filter { item in
+      let canon = canonicalURL(item.url)
+      guard !seenURLs.contains(canon) else { return false }
+      let slug = normalizedSlug(item.topicSlug)
+      if let slug, seenTopics.contains(slug) { return false }
+      let domain = normalizedDomain(for: item.url)
+      if let domain, !multiAuthorDomains.contains(domain), seenNewsDomains.contains(domain) {
+        return false
+      }
+      seenURLs.insert(canon)
+      if let slug { seenTopics.insert(slug) }
+      if let domain, !multiAuthorDomains.contains(domain) { seenNewsDomains.insert(domain) }
+      return true
+    }
+
+    return (dedupedReading, dedupedNews)
   }
 
   // MARK: - Command
