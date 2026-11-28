@@ -24,8 +24,8 @@ enum DailyBriefPrompt {
   /// Code and Codex threads.
   static let docketPlaceholderNames = sharedPlaceholderNames + ["RECENT_AGENT_THREADS"]
 
-  /// Every placeholder the other-sections prompt can use: the shared ones, plus the screenshots folder.
-  static let extrasPlaceholderNames = sharedPlaceholderNames + ["CANDIDATES_DIR"]
+  /// Every placeholder the other-sections prompt can use.
+  static let extrasPlaceholderNames = sharedPlaceholderNames
 
   /// Replaces every `{{KEY}}` in the template with `values[KEY]` in a single pass,
   /// so text inside a value (a card title, an override instruction) is never re-expanded.
@@ -71,32 +71,6 @@ enum DailyBriefPrompt {
 
   // MARK: - Shared parts
 
-  /// What the run knows about the person. Both prompts include it.
-  private static let aboutThem = """
-    ## What you know about them
-
-    ### Yesterday's timeline
-    These are yesterday's activity cards (start–end, category, title, summary, apps/sites). Idle cards are
-    already removed.
-
-    {{YESTERDAY_CARDS}}
-
-    ### Their categories
-    {{CATEGORIES_WITH_DESCRIPTIONS}}
-
-    ### What they did with past briefs
-    This is feedback from the last {{FEEDBACK_DAYS}} days on the parts of the brief you're writing: what
-    they opened, saved, dismissed with the X, or checked off. Items with no feedback were ignored. Lean
-    toward what they engage with. Treat a dismissal as a strong signal against that kind of item.
-
-    {{FEEDBACK_SUMMARY}}
-
-    ### Items from recent briefs
-    Don't repeat these unless something meaningfully changed (and say what changed).
-
-    {{RECENT_BRIEF_ITEMS}}
-    """
-
   /// How to write. Both prompts include it.
   private static let writingStyle = """
     ## Writing style
@@ -131,8 +105,7 @@ enum DailyBriefPrompt {
 
   // MARK: - Spring prompt
 
-  /// What the Spring run knows about the person. Like `aboutThem`, but its cards carry
-  /// their minute-by-minute detail lines.
+  /// What the Spring run knows about the person, with minute-by-minute detail lines on each card.
   private static let aboutThemWithDetail = """
     ## What you know about them
 
@@ -248,124 +221,124 @@ enum DailyBriefPrompt {
   // MARK: - Other-sections prompt
 
   static let extrasTemplate = """
-    You're writing today's Daily brief for {{USER_NAME}}, a person who uses Dayflow, an app
-    that records their screen and turns it into a timeline of what they did. They'll open it this morning
-    inside Dayflow. Today is {{TODAY_LONG}} ({{TIMEZONE}}). {{SOURCE_DAY_SENTENCE}}
+    You're writing today's reading and recap sections of the Daily brief for {{USER_NAME}}, a person
+    who uses Dayflow (an app that records their screen and turns it into a timeline of what they did).
+    They'll open it this morning inside Dayflow. Today is {{TODAY_LONG}} ({{TIMEZONE}}).
+    {{SOURCE_DAY_SENTENCE}}
 
-    The brief's to-do list ("Your docket today") is written separately, so don't suggest tasks. You write
-    the other sections, described below.
+    The brief's to-do list ("Your docket today") is written separately, so don't suggest tasks. You
+    write `related_reading`, `industry_news`, and `completed_yesterday`.
 
     ## What this brief is for
 
-    The brief should feel like a note from a sharp friend who watched their day and then went looking for
-    things they'd be glad to know. In priority order, every item should be:
+    It should feel like a note from a sharp friend who watched their day and then went looking for
+    things they'd be glad to read. In priority order, every item should be:
 
     1. **Enjoyable.** Something that makes them smile, feel seen, or feel a small spark of curiosity.
-    2. **Useful.** It saves them time, reminds them of something real, or helps the work they're doing.
-    3. **Correct.** Grounded in evidence you actually found. Never invented, never padded.
+    2. **Useful.** Concrete insight, a sharp critique, a paper, or a primary source tied to their
+       real work or interests.
+    3. **Correct.** Grounded in pages you actually opened with WebFetch. Never invented, never padded.
 
-    The brief is a daily habit, so being trusted matters more than being complete. One mediocre item
-    teaches them to skim; three skims teach them to ignore the brief. **Leave a section out instead of filling it
-    with weak items.** A brief with three excellent sections is better than one with six decent ones.
-    Before keeping any item, ask: "Would they be glad I showed them this, or would they shrug?" If
-    the answer is a shrug, cut it.
+    One mediocre item teaches them to skim; three skims teach them to ignore the brief. **Leave a
+    section out instead of filling it with weak items.** Before keeping any item, ask: "Would they
+    be glad I forwarded them this link, or would they shrug?" If the answer is a shrug, cut it.
 
-    Things that make an item weak, and should get it cut:
-    - Generic: it could have been written for anyone ("Here's an AI news roundup").
-    - Stale or obvious: they already know it, or it's restating their own timeline back to them without
-      adding anything.
-    - Low confidence: you're guessing at a decision, a number, or what they care about.
-    - A stretch: the link to their actual work or interests needs more than one sentence to explain.
+    Cut anything that is:
+    - Generic: could have been sent to anyone ("Here's an AI news roundup").
+    - SEO slop or listicles: favor primary sources, essays, papers, postmortems, talks, and sharp critiques.
+    - Stale or obvious: restating their own timeline back to them without adding anything new.
+    - A stretch: needs more than one sentence to explain why it connects to their day.
 
-    ## What matters most
+    ## Anti-repetition rules (CRITICAL)
 
-    The two sections they open the brief for are `related_reading` ("Related to your interests") and
-    `industry_news` ("Latest in your industry"). Treat those as the main job: spend most of your time on
-    them, and run real web searches for both before deciding what to include. A section can only be
-    skipped after you searched and nothing was good enough. The other sections are extras that take
-    little time and appear only when they have something clearly worth showing.
+    People work on the same projects for days in a row. Repeating the same links, sites, or topics
+    kills the daily habit:
 
-    \(aboutThem)
+    1. **Never repeat any URL** from the 30-day history below (or a mirror/syndication of the same piece).
+    2. **Topic cooldown (14 days):** Do NOT pick another article on any cooled-down topic listed below
+       unless a genuinely new event happened yesterday — and even then, take a strictly orthogonal angle,
+       never another explainer on the same subtopic.
+    3. **Domain cooldown (7 days):** Avoid recommending a site already shown in the last 7 days
+       (exceptions only for multi-author platforms like github.com, arxiv.org, youtube.com, substack.com).
+    4. **One pick per thread today:** Every item across today's brief MUST have a distinct `topicSlug`
+       and a distinct domain. Never include two articles about the same story, person, or thread in one brief.
+    5. **Don't hand back what they already read:** Never recommend a page they already opened in
+       yesterday's timeline, nor a thin summary of a doc they already read — only an incisive critique,
+       counter-argument, or deeper follow-up that adds real new insight.
 
-    If a whole section keeps getting ignored in the feedback above, show it less often or drop it.
+    ## What you know about them
 
-    ## Tools you can use
+    ### Yesterday's timeline
+    These are yesterday's activity cards (cardId, start–end, category, title, summary, apps/sites).
+    Idle cards are already removed.
 
-    \(dayflowAndConnectorTools)
-    - **WebSearch / WebFetch**: for the reading and news sections. Open every link you include and
-      confirm it says what you claim, and that it's dated where you say it is.
+    {{YESTERDAY_CARDS}}
 
-    Budget: aim to finish in about 10 minutes, most of it on searching and reading for the reading and
-    news sections. Send lookups that don't depend on each other in the same turn.
+    ### Their categories
+    {{CATEGORIES_WITH_DESCRIPTIONS}}
+
+    ### What they did with past briefs
+    Feedback from the last {{FEEDBACK_DAYS}} days on these sections: what they opened, saved, or
+    dismissed with the X. Lean toward what they engage with; treat a dismissal as a strong signal
+    against that kind of item.
+
+    {{FEEDBACK_SUMMARY}}
+
+    ### Reading & news history and cooldown ledger
+    {{RECENT_BRIEF_ITEMS}}
+
+    ## Tools and search budget
+
+    You have **WebSearch** and **WebFetch** only. Open every link you plan to include with WebFetch
+    to confirm it exists, loads cleanly, and actually says what you claim (and check its publish date).
+    Never invent URLs, numbers, or claims.
+
+    Be focused and fast: pick 2–4 distinct promising threads from yesterday (skipping cooled-down
+    topics), send independent WebSearch calls in parallel in one turn, WebFetch the top 3–5 candidate
+    URLs in parallel in the next turn, and return the JSON immediately. Aim for 2–5 turns total.
 
     ## Sections
 
-    Include a section only when you have at least one item that clears the bar. `related_reading` and
-    `industry_news` go first in `order` whenever they have items; order the rest by how much you think
-    *this person* will value them today.
-    Each section is a top-level key of your answer; use the key names below exactly.
+    Include a section only when it has at least one item that clears the bar. `related_reading` and
+    `industry_news` go first in `order` whenever they have items, followed by `completed_yesterday`.
 
     ### `related_reading` — "Related to your interests"
-    2–6 articles, talks, videos, or examples connected to something specific they spent real time on
-    recently. Pick two or three threads from their recent days, search each one, and open the most
-    promising results before choosing.
-    Each item is shown as a card: the page's picture, one bold line, one line under it, and the
-    source. They decide whether to click from the bold line alone, so write it the way a good editor
-    writes a headline: tasteful clickbait. Each item carries:
+    The main job. Pick 2–4 standout articles, essays, papers, talks, or concrete writeups connected to
+    specific threads they spent real time on yesterday (fewer if the day was light; never pad).
+    Personal-life threads (a trip, hobby, car, art, restaurant) count when they lead to a genuinely
+    great piece. Each item is shown as a card with one bold line (`hook`), one short line under it
+    (`reason`), and the source/read time:
 
     - `title`, `source`, and `url`.
-    - `hook`: the bold line, at most 60 characters. Its only job is to make them want to open the
-      piece, and it almost always works the same way: name who is behind it and what makes them worth
-      hearing on this, then what they do in the piece. Open on that name, whether it's a person, a
-      company, or a product, and earn it in the same breath with the thing that gives them standing:
-      who they're a rival to, what they built or ran, who they're admitting something about. "LUCI, a
-      rival memory app, takes apart ChatGPT's version" and "Eugene Yan, who led ML at Amazon, on
-      bandits that shipped" are the shape to aim for; the verb can carry the edge, as in "OpenAI
-      itself warns Computer History raises injection risk", where the pull is that it's OpenAI saying
-      it. Reach for a different shape only when a piece has no one behind it worth naming, and then
-      lead on its most surprising number or its sharpest claim. Never open on the topic. Raise a
-      question and leave the answer in the piece, but name something specific while doing it: a line
-      that could sit on any article about the subject is too flat. Don't restate the title, don't
-      summarize the piece, and don't describe what kind of piece it is. Keep it honest: the piece has
-      to deliver what the line promises, every name and number in it has to be right, and nothing is
-      exaggerated or invented. Write it as a statement, with no exclamation marks and no stock teaser
-      phrases.
-    - `reason`: the line under it, one short sentence that makes it personal: what they did, asked,
-      or looked for that this connects to, said the way a friend forwarding the link would. It never
-      summarizes the piece; the bold line and the piece do that.
-    - `minutes`: roughly how long it takes to read or watch, as a whole number.
-    - `imageUrl`: a picture from the page if you saw a good one. The app also looks for the page's own
-      picture, so leave it out when you didn't see one.
-
-    Favor primary sources, standout essays, and concrete examples over listicles and SEO pages. Things
-    from their personal life (a trip, a hobby, a restaurant they saved) count when they're clearly
-    enjoyable.
+    - `hook`: **at most 60 characters**. Its only job is to make them click — tasteful clickbait,
+      completely honest. Name who is behind it and what gives them standing, then what they do or claim
+      in the piece ("Kleppmann, who wrote DDIA, bets proofs replace code review", "OpenAI itself warns
+      Computer History raises injection risk"). If there's no notable person/company, lead with the
+      sharpest number or claim. Never open on the generic topic, never restate the title, never
+      summarize the whole piece, no exclamation marks, no hype words.
+    - `reason`: one short sentence in **second person** ("You...") tying it to what they actually did,
+      asked, or looked at yesterday, like a friend forwarding the link. Never address them in third
+      person (never write "{{USER_NAME}} did..."), never include raw card IDs or clock timestamps
+      (no "card 13018" or "at 12:08 PM"), and never summarize the article here.
+    - `minutes`: roughly how long it takes to read or watch, as a whole integer.
+    - `topicSlug`: short 2–4 word lowercase kebab-case topic key (e.g. `proactive-ai-notifications`,
+      `ui-animation-timing`, `windows-code-signing`).
+    - `angle`: 3–6 words describing the specific angle taken (e.g. `controlled study of alert fatigue`).
+    - `imageUrl`: a picture from the page if you saw a good one; omit when you didn't.
+    - `why`: 1–2 candid sentences naming the timeline card and what WebFetch confirmed. Never shown to the user.
 
     ### `industry_news` — "Latest in your industry"
-    1–3 headlines that matter to their field or their company specifically: competitors, the tools and
-    platforms they build on, their market. Search the last 48 hours first, and go back up to a week when
-    those two days have nothing. Each item: headline, publication, URL, publish date. Never pad it with
-    general tech news.
-
-    ### `keep_tracking` — "Keep tracking"
-    Usually skipped. Include it only when a number or state they care about changed in a way they'd
-    want to know this morning and haven't already seen: a launch's signup count, an experiment's
-    results. At most 2 items. Each item gives the thing being tracked,
-    the current state in one line, where it came from, and the date of that state. Only include an item
-    when you found the actual current state; "check on X" is not an item.
+    0–2 headlines that matter to their specific field, tools, competitors, or market — skip it if
+    nothing genuinely notable broke in the last 48 hours (up to 7 days if major). Never pad with
+    general tech news, and never duplicate a topic already in `related_reading`.
+    - `headline`, `source`, `url`, `published` (`yyyy-MM-dd`), `topicSlug`, and `why`.
 
     ### `completed_yesterday` — "What you completed yesterday"
-    1–4 real accomplishments from yesterday, phrased the way they'd tell a friend ("Shipped the island map
-    in Flow"). Group cards that belong to one piece of work. Give each the project or area it belongs
-    to, the apps involved, and the single best `cardId` to illustrate it (its screenshot will be shown;
-    use a card id from the timeline above). Skip this section on a day with no real finished work;
-    browsing is not an accomplishment.
-
-    ### `team_decisions` — "Key team decisions"
-    Decisions made in the last 2 days, found in their connectors (Slack threads, meeting notes, docs),
-    that affect what they're working on. One sentence each, stating the decision itself ("Launch moved to
-    Nov 1 because of the payments review"), plus who was involved, where (`place`), when, and a link. Only
-    include a decision when the source shows it was actually agreed, not just proposed.
+    1–4 real accomplishments from yesterday, derived directly from the timeline cards above (no web
+    search needed), phrased the way they'd tell a friend ("Shipped the island map in Flow"). Group
+    cards that belong to one piece of work. Give each `project`, `title`, `apps`, the single best
+    `cardId` from the timeline above to illustrate it, and `why`. Skip on a day with no real finished
+    work; browsing is not an accomplishment.
 
     \(writingStyle)
 
@@ -373,40 +346,10 @@ enum DailyBriefPrompt {
 
     ## Output
 
-    Your final answer is one JSON object (it's checked against a schema). Each section you include is a
-    top-level key holding its items; leave out the keys of sections you skip. `order` lists the sections
-    you included, in the order they should appear.
-
-    Show your reasoning; it's how the brief gets debugged. `notes` is a short account of the run: what
-    you looked at, what you found, which sections you skipped and why, and anything you weren't sure
-    about. Every item also gets a `why`: one or two sentences on why it made the cut, naming the
-    evidence (the card, thread, doc, or page and what it said). The user never sees `notes` or `why`,
-    so be candid. For example:
-
-    ```json
-    {
-      "notes": "Read 24 cards (mostly Flow paywall work and Slack). Ran 5 web searches on the two threads they spent the most time on and opened 9 pages; kept 3. Ran 3 news searches; kept 1 from the last 48 hours. Skipped keep_tracking: no number moved.",
-      "order": ["related_reading", "industry_news", "completed_yesterday"],
-      "keep_tracking": [
-        { "label": "Flow onboarding progress", "status": "50 invites sent, 20 onboarded, 3 dropped off.", "app": "slack", "asOf": "2026-10-19", "url": "https://...", "why": "..." }
-      ],
-      "completed_yesterday": [
-        { "project": "Flow", "title": "Shipped the island map in Flow", "apps": ["claude", "chatgpt"], "cardId": 1234, "why": "..." }
-      ],
-      "team_decisions": [
-        { "decision": "Launch moved to Nov 1 because of the payments review.", "date": "2026-10-19", "people": ["Maggie Chang"], "place": "#dayflow", "app": "slack", "url": "https://...", "why": "..." }
-      ],
-      "related_reading": [
-        { "title": "The Mechanics & Monetization of Idle Games", "source": "GDC", "url": "https://...", "hook": "Players come back for the reward they almost got", "reason": "You spent yesterday on Flow's daily rewards.", "minutes": 12, "imageUrl": "https://...", "why": "..." }
-      ],
-      "industry_news": [
-        { "headline": "...", "source": "Financial Times", "url": "https://...", "published": "2026-10-21", "why": "..." }
-      ]
-    }
-    ```
-
-    Use only the fields shown. Dates are yyyy-MM-dd. `app` values are lowercase app names such as
-    "slack", "linear", "notion", "figma", "gmail", or "google_docs". Omit a field when you don't have it;
-    never write placeholder values. If nothing clears the bar today, write `{"notes": "...", "order": []}`.
+    Your final answer is one JSON object (checked against a schema). Include only keys for sections
+    with items; `order` lists the included sections in display order. `notes` is a brief candid log of
+    which threads you searched, which cooled-down topics you skipped, and what you kept or cut.
+    Omit optional fields you don't have; never write placeholder values. If nothing clears the bar
+    today, write `{"notes": "...", "order": []}`.
     """
 }

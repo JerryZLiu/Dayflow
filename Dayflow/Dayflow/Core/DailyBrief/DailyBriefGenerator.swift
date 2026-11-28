@@ -60,9 +60,10 @@ enum DailyBriefGenerator {
     var kinds: [DailyBriefSectionKind] {
       switch self {
       case .docket: return [.docket]
-      // Recent site-seeing is switched off for now.
+      // Reading and news are the main job; completed_yesterday needs no connectors.
+      // keep_tracking, team_decisions, and site_seeing are switched off for now.
       case .extras:
-        return DailyBriefSectionKind.allCases.filter { $0 != .docket && $0 != .siteSeeing }
+        return [.relatedReading, .industryNews, .completedYesterday]
       }
     }
   }
@@ -999,15 +1000,6 @@ enum DailyBriefGenerator {
         "newThreadApp": ["type": "string", "enum": ["claude", "codex"]],
         "why": stringSchema,
       ], required: ["title", "prompt", "agent", "why"])
-    let trackingItem = objectSchema(
-      [
-        "label": stringSchema,
-        "status": stringSchema,
-        "app": stringSchema,
-        "asOf": stringSchema,
-        "url": stringSchema,
-        "why": stringSchema,
-      ], required: ["label", "status", "why"])
     let completedItem = objectSchema(
       [
         "project": stringSchema,
@@ -1016,16 +1008,6 @@ enum DailyBriefGenerator {
         "cardId": ["type": "integer"],
         "why": stringSchema,
       ], required: ["title", "why"])
-    let decisionItem = objectSchema(
-      [
-        "decision": stringSchema,
-        "date": stringSchema,
-        "people": arraySchema(stringSchema),
-        "place": stringSchema,
-        "app": stringSchema,
-        "url": stringSchema,
-        "why": stringSchema,
-      ], required: ["decision", "why"])
     let readingItem = objectSchema(
       [
         "title": stringSchema,
@@ -1062,9 +1044,7 @@ enum DailyBriefGenerator {
       [
         "notes": stringSchema,
         "order": arraySchema(["type": "string", "enum": sectionNames]),
-        "keep_tracking": arraySchema(trackingItem),
         "completed_yesterday": arraySchema(completedItem),
-        "team_decisions": arraySchema(decisionItem),
         "related_reading": arraySchema(readingItem),
         "industry_news": arraySchema(newsItem),
       ], required: ["notes", "order"])
