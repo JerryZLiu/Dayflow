@@ -24,9 +24,9 @@ final class DailyBriefCommandOptionsTests: XCTestCase {
       candidatesDirectory: runDirectory.appendingPathComponent("candidates"))
   }
 
-  /// Both runs use Opus. Fable made the docket run most of a brief's cost.
-  func testBriefRunsOnOpus() {
-    XCTAssertEqual(DailyBriefGenerator.model, "opus")
+  func testModelSplitUsesOpusForDocketAndHaikuForExtras() {
+    XCTAssertEqual(DailyBriefGenerator.Part.docket.model, "opus")
+    XCTAssertEqual(DailyBriefGenerator.Part.extras.model, "haiku")
   }
 
   /// Without ToolSearch, Claude Code puts every connector tool's full definition in every

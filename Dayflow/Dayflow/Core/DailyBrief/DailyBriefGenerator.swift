@@ -66,6 +66,14 @@ enum DailyBriefGenerator {
         return [.relatedReading, .industryNews, .completedYesterday]
       }
     }
+
+    /// The Claude model alias used for this part.
+    var model: String {
+      switch self {
+      case .docket: return DailyBriefGenerator.model
+      case .extras: return DailyBriefGenerator.extrasModel
+      }
+    }
   }
 
   struct Input: Sendable {
@@ -89,9 +97,10 @@ enum DailyBriefGenerator {
     var errorDescription: String? { message }
   }
 
-  /// Both runs use Opus. Spring used to try Fable first (it wrote slightly better lists in
-  /// testing), but at Fable's price that run was most of a brief's cost.
+  /// Docket (and default structured runs) use Opus; extras (reading, news, completed)
+  /// runs on Haiku, which cuts its cost by ~10x.
   static let model = "opus"
+  static let extrasModel = "haiku"
   static let runTimeoutSeconds: TimeInterval = 20 * 60
   /// More candidates than this are evenly sampled down, to keep the run's reading sane.
   static let maxCandidates = 60
@@ -308,7 +317,7 @@ enum DailyBriefGenerator {
       )
     }
 
-    let run = try runClaude(model: model)
+    let run = try runClaude(model: part.model)
 
     var stats = run.stats
     stats.promptCharacters = prompt.count
