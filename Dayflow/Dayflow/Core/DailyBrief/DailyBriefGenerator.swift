@@ -1491,18 +1491,25 @@ enum DailyBriefGenerator {
     var (reading, news) = deduplicateReadingAndNews(
       reading: rawReading, news: rawNews, recentBriefs: recentBriefs, today: day)
 
-    // Each link's own picture (the one the site shows when the page is shared), saved locally.
+    // Fetch each link once to grab its share picture AND drop confirmed dead (404/410) URLs.
     let links =
       reading.map { DailyBriefLinkImages.Link(pageURL: $0.url, hintImageURL: $0.imageUrl) }
       + news.map { DailyBriefLinkImages.Link(pageURL: $0.url, hintImageURL: nil) }
-    let linkPictures = DailyBriefLinkImages.save(links, into: imagesDirectory)
+    let linkOutcome = DailyBriefLinkImages.fetchAndSave(links, into: imagesDirectory)
+    if !linkOutcome.deadURLs.isEmpty {
+      for dead in linkOutcome.deadURLs.sorted() {
+        print("[DailyBrief] Dropped dead link (404/410): \(dead)")
+      }
+      reading.removeAll { linkOutcome.deadURLs.contains($0.url) }
+      news.removeAll { linkOutcome.deadURLs.contains($0.url) }
+    }
     for index in reading.indices {
-      let picture = linkPictures[reading[index].url]
+      let picture = linkOutcome.pictures[reading[index].url]
       reading[index].imageFile = picture.map { "images/\($0.file)" }
       reading[index].imageIsTitleCard = picture?.isTitleCard
     }
     for index in news.indices {
-      let picture = linkPictures[news[index].url]
+      let picture = linkOutcome.pictures[news[index].url]
       news[index].imageFile = picture.map { "images/\($0.file)" }
       news[index].imageIsTitleCard = picture?.isTitleCard
     }
