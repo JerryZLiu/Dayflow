@@ -2,7 +2,7 @@ import XCTest
 
 @testable import Dayflow
 
-/// The Daily brief's `claude -p` runs: which model they use and which tools they get.
+/// The Daily brief's runs: models, tools, reading anti-repetition, and the Codex and Gemini paths.
 final class DailyBriefCommandOptionsTests: XCTestCase {
   private var runDirectory: URL!
 
@@ -29,27 +29,28 @@ final class DailyBriefCommandOptionsTests: XCTestCase {
     XCTAssertEqual(DailyBriefGenerator.Part.extras.model, "haiku")
   }
 
-  /// Without ToolSearch, Claude Code puts every connector tool's full definition in every
-  /// request, which made a brief cost about $13 for a user with many connectors.
-  func testEveryPartCanUseToolSearch() throws {
-    for part in DailyBriefGenerator.Part.allCases {
-      let options = try options(part)
-      let tools = options.tools.split(separator: ",").map(String.init)
-      XCTAssertTrue(tools.contains("ToolSearch"), "\(part) run is missing ToolSearch in --tools")
-      XCTAssertTrue(
-        options.allowedTools.contains("ToolSearch"),
-        "\(part) run is missing ToolSearch in --allowedTools")
-    }
+  /// Docket keeps ToolSearch + Read + user connectors so it can inspect Slack/email/transcripts.
+  func testDocketKeepsConnectorsAndToolSearch() throws {
+    let opts = try options(.docket)
+    let tools = Set(opts.tools.split(separator: ",").map(String.init))
+    XCTAssertEqual(tools, ["Read", "WebSearch", "WebFetch", "ToolSearch"])
+    XCTAssertTrue(opts.allowedTools.contains("ToolSearch"))
+    XCTAssertTrue(opts.loadsUserMCPServers)
+    XCTAssertNil(opts.settingSources)
   }
 
-  /// Tool search must not change what the runs could already do.
-  func testEveryPartKeepsItsOtherTools() throws {
-    for part in DailyBriefGenerator.Part.allCases {
-      let options = try options(part)
-      let tools = Set(options.tools.split(separator: ",").map(String.init))
-      XCTAssertEqual(tools, ["Read", "WebSearch", "WebFetch", "ToolSearch"], "\(part)")
-      XCTAssertTrue(options.loadsUserMCPServers, "\(part) run should load the user's connectors")
-    }
+  /// Extras (reading, news, completed) gets everything the docket run has: Read on agent
+  /// transcripts, the web, tool search, Dayflow's read-only tools, and the user's connectors.
+  func testExtrasGetsTheSameToolsAsDocket() throws {
+    let docket = try options(.docket)
+    let extras = try options(.extras)
+    XCTAssertEqual(
+      Set(extras.tools.split(separator: ",").map(String.init)),
+      Set(docket.tools.split(separator: ",").map(String.init)))
+    XCTAssertEqual(Set(extras.allowedTools), Set(docket.allowedTools))
+    XCTAssertTrue(extras.loadsUserMCPServers)
+    XCTAssertEqual(extras.mcpConfigPath == nil, docket.mcpConfigPath == nil)
+    XCTAssertNil(extras.settingSources)
   }
 
   /// The period summary passes `--setting-sources ""` so the user's Claude settings,
@@ -274,7 +275,7 @@ final class DailyBriefCommandOptionsTests: XCTestCase {
 
   func testAdaptedExtrasPromptMatchesProvider() {
     let base =
-      "You have **WebSearch** and **WebFetch** only. Open every link you plan to include with WebFetch."
+      "For the web you have **WebSearch** and **WebFetch**. Open every link you plan to include with WebFetch."
     XCTAssertEqual(DailyBriefGenerator.adaptedExtrasPrompt(base, for: .claude), base)
 
     let codexPrompt = DailyBriefGenerator.adaptedExtrasPrompt(base, for: .chatGPT)

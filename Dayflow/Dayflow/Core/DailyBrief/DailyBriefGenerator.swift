@@ -3,12 +3,14 @@
 //  Dayflow
 //
 //  Builds one day's Daily brief: gathers yesterday's cards and a screenshot per
-//  card, then runs two `claude -p` runs at the same time, each with web
-//  search, the user's own connectors (read-only), and Dayflow's MCP server. One
-//  run writes the docket; the other writes every other section and is the only
-//  one that sees the screenshots. The two answers are merged in code into one
-//  DailyBriefContent, checked, and the images it uses are copied into the brief
-//  folder. If one run fails, the brief keeps the other run's sections.
+//  card, then runs two `claude -p` runs at the same time, each with web search,
+//  the user's own connectors (read-only), recent agent transcripts, and
+//  Dayflow's MCP server. The docket run uses Opus. The extras run (reading,
+//  news, and completed yesterday) uses Haiku and gets a 30-day list of what
+//  past briefs already showed, so it doesn't repeat itself. The two answers
+//  are merged in code into one DailyBriefContent, checked and deduplicated,
+//  and the images it uses are copied into the brief folder. If one run fails,
+//  the brief keeps the other run's sections.
 //
 //  Everything here is synchronous and blocking; DailyBriefStore calls it from a
 //  detached task.
@@ -184,6 +186,8 @@ enum DailyBriefGenerator {
       "CATEGORIES_WITH_DESCRIPTIONS": categoryLines(categories),
       "FEEDBACK_DAYS": String(feedbackDays),
       "CANDIDATES_DIR": candidatesDirectory.path,
+      // Codex and Gemini runs have only web search, so their prompts leave these tools out.
+      "CONNECTOR_TOOLS": input.provider == .claude ? DailyBriefPrompt.extrasConnectorTools : "",
       "OVERRIDE_INSTRUCTIONS": DailyBriefPrompt.overrideInstructionsBlock(
         input.overrideInstructions),
     ]
@@ -843,8 +847,8 @@ enum DailyBriefGenerator {
 
   // MARK: - Command
 
-  /// The docket run can read the person's Claude Code and Codex transcripts, to check whether
-  /// a task was already started; the other run can read its screenshots.
+  /// Both runs get the same tools: the web, tool search, the user's connectors and Dayflow's
+  /// own tools (read-only), and Read on the person's Claude Code and Codex transcripts.
   static func commandOptions(part: Part, runDirectory: URL, candidatesDirectory: URL)
     throws -> ClaudeCLIStructuredOutputOptions
   {
@@ -872,17 +876,10 @@ enum DailyBriefGenerator {
     // request carries every connector tool's definition: about 250k tokens for a
     // user with many connectors, written to the 1-hour cache at double the input
     // price on each run. That was most of a brief's cost.
-    var tools = "WebSearch,WebFetch,ToolSearch"
+    let tools = "Read,WebSearch,WebFetch,ToolSearch"
     var allowedTools = ["WebSearch", "WebFetch", "ToolSearch"]
     // Claude permission rules use // for absolute paths; / is project-relative.
-    switch part {
-    case .docket:
-      tools = "Read," + tools
-      allowedTools += DailyBriefThreadIndex.transcriptFolders.map { "Read(/\($0.path)/**)" }
-    case .extras:
-      tools = "Read," + tools
-      allowedTools.append("Read(/\(candidatesDirectory.path)/**)")
-    }
+    allowedTools += DailyBriefThreadIndex.transcriptFolders.map { "Read(/\($0.path)/**)" }
     allowedTools += dayflowReadTools.map { "mcp__dayflow__\($0)" }
 
     return ClaudeCLIStructuredOutputOptions(

@@ -121,7 +121,7 @@ extension DailyBriefGenerator {
         prompt
         .replacingOccurrences(
           of:
-            "You have **WebSearch** and **WebFetch** only. Open every link you plan to include with WebFetch",
+            "For the web you have **WebSearch** and **WebFetch**. Open every link you plan to include with WebFetch",
           with:
             "You have live web search and page-opening tools only. Open every link you plan to include before citing it"
         )
@@ -144,7 +144,7 @@ extension DailyBriefGenerator {
         prompt
         .replacingOccurrences(
           of:
-            "You have **WebSearch** and **WebFetch** only. Open every link you plan to include with WebFetch",
+            "For the web you have **WebSearch** and **WebFetch**. Open every link you plan to include with WebFetch",
           with:
             "You have **Google Search** and **URL context** only. Verify every link you plan to include with URL context / Google Search"
         )

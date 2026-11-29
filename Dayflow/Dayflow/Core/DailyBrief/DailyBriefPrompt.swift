@@ -24,8 +24,9 @@ enum DailyBriefPrompt {
   /// Code and Codex threads.
   static let docketPlaceholderNames = sharedPlaceholderNames + ["RECENT_AGENT_THREADS"]
 
-  /// Every placeholder the other-sections prompt can use.
-  static let extrasPlaceholderNames = sharedPlaceholderNames
+  /// Every placeholder the other-sections prompt can use: the shared ones, plus the tools
+  /// beyond the web, which only Claude's run has.
+  static let extrasPlaceholderNames = sharedPlaceholderNames + ["CONNECTOR_TOOLS"]
 
   /// Replaces every `{{KEY}}` in the template with `values[KEY]` in a single pass,
   /// so text inside a value (a card title, an override instruction) is never re-expanded.
@@ -101,6 +102,18 @@ enum DailyBriefPrompt {
       anything, and those calls will be refused. If no connectors are available, work from the timeline.
     - **Tool search**: Dayflow and connector tools may be listed by name only. Use tool search to load a
       tool before calling it, and to find which connectors exist, before deciding there are none.
+    """
+
+  /// The other-sections run's tools beyond the web, the same ones the Spring run has. Only
+  /// Claude's run gets them; Codex and Gemini runs fill `CONNECTOR_TOOLS` with nothing.
+  static let extrasConnectorTools = """
+    Besides the web, you can look things up in their own tools, the same ones the to-do list run
+    has. Use them when they lead to better reading, news, or wins, for example a Slack thread or a
+    doc that shows what they care about right now. The web is still the main job, so keep this short.
+
+    \(dayflowAndConnectorTools)
+    - **Read**: open their Claude Code and Codex transcripts (under `~/.claude/projects` and
+      `~/.codex/sessions`) when a thread would show what they were working on.
     """
 
   // MARK: - Spring prompt
@@ -289,7 +302,9 @@ enum DailyBriefPrompt {
 
     ## Tools and search budget
 
-    You have **WebSearch** and **WebFetch** only. Open every link you plan to include with WebFetch
+    {{CONNECTOR_TOOLS}}
+
+    For the web you have **WebSearch** and **WebFetch**. Open every link you plan to include with WebFetch
     to confirm it exists, loads cleanly, and actually says what you claim (and check its publish date).
     Never invent URLs, numbers, or claims.
 
