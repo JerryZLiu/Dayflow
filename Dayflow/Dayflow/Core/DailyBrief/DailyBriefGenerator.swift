@@ -88,6 +88,8 @@ enum DailyBriefGenerator {
     let promptOverrides: [Part: String]
     let feedbackEvents: [DailyBriefFeedbackEvent]
     let recentBriefs: [DailyBrief]
+    /// Which provider generates the brief (Claude runs Docket + Extras; Codex/Gemini run Extras).
+    var provider: Provider = .claude
   }
 
   /// A failure with a short, plain message the brief can show as is.
@@ -189,8 +191,8 @@ enum DailyBriefGenerator {
     // The Spring run gets every card's full summary and detail lines; the other run keeps the short lines.
     let detailedCardLines = cardLines(cards, includesDetail: true)
 
-    // Both runs go at once, so the wait is the slower of the two, not the sum.
-    let parts = Part.allCases
+    // Run all parts for this provider in parallel (Claude runs Docket + Extras; Codex/Gemini run Extras).
+    let parts = input.provider.parts
     var outcomes: [Part: Result<PartRun, Error>] = [:]
     let outcomesLock = NSLock()
     DispatchQueue.concurrentPerform(iterations: parts.count) { index in
@@ -212,6 +214,7 @@ enum DailyBriefGenerator {
     // Merge in code: the docket goes first, then the other run's sections in its order.
     var content = DailyBriefContent(order: [])
     var stats = DailyBriefRunStats()
+    stats.provider = input.provider.rawValue
     var failures: [String: String] = [:]
     for part in parts {
       switch outcomes[part] {
@@ -300,26 +303,50 @@ enum DailyBriefGenerator {
       partValues["RECENT_BRIEF_ITEMS"] = readingCooldownLedger(
         from: input.recentBriefs, today: input.day)
     }
-    let prompt = DailyBriefPrompt.build(template: template, values: partValues)
+    let basePrompt = DailyBriefPrompt.build(template: template, values: partValues)
+    let prompt =
+      part == .extras ? adaptedExtrasPrompt(basePrompt, for: input.provider) : basePrompt
+    let transcriptURL = DailyBriefStore.transcriptURL(for: input.day, part: part)
 
-    let options = try commandOptions(
-      part: part, runDirectory: runDirectory, candidatesDirectory: candidatesDirectory)
-    func runClaude(model: String) throws -> StructuredClaudeResult {
-      try runStructuredClaude(
+    let run: StructuredClaudeResult
+    switch input.provider {
+    case .claude:
+      let options = try commandOptions(
+        part: part, runDirectory: runDirectory, candidatesDirectory: candidatesDirectory)
+      run = try runStructuredClaude(
         prompt: prompt,
         options: options,
         workingDirectory: runDirectory,
         timeoutSeconds: runTimeoutSeconds,
-        transcriptURL: DailyBriefStore.transcriptURL(for: input.day, part: part),
+        transcriptURL: transcriptURL,
         tooLongMessage:
           "Claude took longer than 20 minutes on your brief, so Dayflow stopped it. Try again.",
-        model: model
+        model: part.model
+      )
+
+    case .chatGPT:
+      run = try runStructuredCodex(
+        prompt: prompt,
+        schema: schema(for: part),
+        workingDirectory: runDirectory,
+        timeoutSeconds: runTimeoutSeconds,
+        transcriptURL: transcriptURL,
+        tooLongMessage:
+          "Codex took longer than 20 minutes on your brief, so Dayflow stopped it. Try again."
+      )
+
+    case .gemini:
+      run = try runStructuredGemini(
+        prompt: prompt,
+        schema: schema(for: part),
+        transcriptURL: transcriptURL,
+        tooLongMessage:
+          "Gemini took too long on your brief, so Dayflow stopped it. Try again."
       )
     }
 
-    let run = try runClaude(model: part.model)
-
     var stats = run.stats
+    stats.provider = input.provider.rawValue
     stats.promptCharacters = prompt.count
     stats.usedPromptOverride = usesPromptOverride
 
@@ -335,7 +362,9 @@ enum DailyBriefGenerator {
       }
     } catch {
       print("[DailyBrief] Could not decode the \(part.rawValue) answer: \(error)")
-      throw GenerationError(message: "Claude's answer came back in an unexpected shape. Try again.")
+      throw GenerationError(
+        message:
+          "\(input.provider.displayName)'s answer came back in an unexpected shape. Try again.")
     }
   }
 
