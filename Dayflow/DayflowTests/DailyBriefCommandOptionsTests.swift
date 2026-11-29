@@ -52,6 +52,28 @@ final class DailyBriefCommandOptionsTests: XCTestCase {
     }
   }
 
+  /// The period summary passes `--setting-sources ""` so the user's Claude settings,
+  /// plugins and hooks don't load; older Claude CLIs drop the flag instead of failing.
+  func testSettingSourcesFlagIsPassedAndDroppedOnOldCLIs() throws {
+    let opts = ClaudeCLIStructuredOutputOptions(
+      tools: "", jsonSchema: "{}", name: "dayflow-daily-brief-summary", settingSources: "")
+    let runner = ChatCLIProcessRunner()
+    let parts = runner.buildClaudeCommandParts(
+      prompt: "ignored",
+      imagePaths: [],
+      model: DailyBriefGenerator.model,
+      disableTools: false,
+      profile: .structuredOutput(opts)
+    )
+    let flagIndex = try XCTUnwrap(parts.firstIndex(of: "--setting-sources"))
+    XCTAssertEqual(parts[flagIndex + 1], LoginShellRunner.shellEscape(""))
+
+    // Older Claude CLIs without --setting-sources drop the flag cleanly.
+    let stripped = ChatCLIProcessRunner.removingUnsupportedClaudeFlags(
+      parts, helpText: "  --tools <tools...>  Specify tools\n")
+    XCTAssertFalse(stripped.contains("--setting-sources"))
+  }
+
   func testReadingCooldownLedgerTracksTopicsDomainsAndWindow() {
     let oldBrief = makeBrief(
       day: "2026-10-15",

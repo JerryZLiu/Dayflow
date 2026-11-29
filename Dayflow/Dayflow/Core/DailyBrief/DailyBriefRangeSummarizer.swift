@@ -42,7 +42,8 @@ enum DailyBriefRangeSummarizer {
     let options = ClaudeCLIStructuredOutputOptions(
       tools: "",
       jsonSchema: DailyBriefGenerator.jsonString(schema),
-      name: "dayflow-daily-brief-summary"
+      name: "dayflow-daily-brief-summary",
+      settingSources: ""
     )
     let run = try DailyBriefGenerator.runStructuredClaude(
       prompt: prompt(entries: ordered, range: range, startDay: startDay, endDay: endDay),
