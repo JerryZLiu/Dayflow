@@ -1260,7 +1260,7 @@ enum DailyBriefGenerator {
     .joined(separator: "\n")
   }
 
-  private static func prettyJSON(_ value: Any) -> String {
+  static func prettyJSON(_ value: Any) -> String {
     guard JSONSerialization.isValidJSONObject(value),
       let data = try? JSONSerialization.data(
         withJSONObject: value, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]),
@@ -1327,7 +1327,7 @@ enum DailyBriefGenerator {
   }
 
   /// The first JSON object in model text, ignoring ``` fences and prose around it.
-  private static func jsonObjectData(in text: String, runner: ChatCLIProcessRunner) -> Data? {
+  static func jsonObjectData(in text: String, runner: ChatCLIProcessRunner) -> Data? {
     let cleaned =
       text
       .replacingOccurrences(of: "```json", with: "")
