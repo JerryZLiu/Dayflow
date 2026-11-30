@@ -18,6 +18,8 @@ struct AppRootView: View {
   @State private var goalFlowPresentation: DayGoalFlowPresentation? = nil
   @State private var isShowingGettingStartedTour = false
   @State private var isGettingStartedTourReplay = false
+  /// Non-nil while the Spring splash is up; holds which provider made them eligible.
+  @State private var springSplash: SpringSplashPresentation? = nil
 
   var body: some View {
     ZStack {
@@ -28,6 +30,8 @@ struct AppRootView: View {
       goalFlowOverlay
 
       gettingStartedTourOverlay
+
+      springSplashOverlay
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .onAppear {
@@ -39,6 +43,10 @@ struct AppRootView: View {
           activeWhatsNewVersion = note.version
           shouldMarkWhatsNewSeen = true
         }
+      }
+      // Before the star card and surveys, which stay away while it's up.
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+        showSpringSplashIfEligible(source: "launch")
       }
       DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
         showGitHubStarPromptIfEligible(source: "launch")
@@ -73,10 +81,13 @@ struct AppRootView: View {
     .onReceive(
       NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
     ) { _ in
+      // A brief that popped up at launch skips the splash; this catches the next visit.
+      showSpringSplashIfEligible(source: "app_active")
       showSurveyIfEligible(source: "app_active")
     }
     .onChange(of: whatsNewNote == nil) { _, isDismissed in
       if isDismissed {
+        showSpringSplashIfEligible(source: "after_whats_new")
         showGitHubStarPromptIfEligible(source: "launch")
         showSurveyIfEligible(source: "launch")
       }
@@ -124,6 +135,56 @@ struct AppRootView: View {
     }
   }
 
+  @ViewBuilder
+  private var springSplashOverlay: some View {
+    if let springSplash {
+      SpringSplashOverlay(
+        provider: springSplash.provider,
+        onGet: { closeSpringSplash(clickedGet: true) },
+        onDismiss: { closeSpringSplash(clickedGet: false) }
+      )
+      .transition(.opacity)
+      .zIndex(5)
+    }
+  }
+
+  /// Once, to people with the Slack app and Claude or ChatGPT as a Dayflow provider,
+  /// and only when nothing else is on screen.
+  private func showSpringSplashIfEligible(source: String) {
+    guard springSplash == nil,
+      whatsNewNote == nil,
+      goalFlowPresentation == nil,
+      !isShowingGettingStartedTour,
+      !isShowingGitHubStarPrompt,
+      !SurveyCenter.shared.isShowingSurvey,
+      !DailyBriefStore.shared.isPresented,
+      SpringSplash.isEligible
+    else { return }
+    presentSpringSplash(provider: SpringSplash.chatProvider, source: source)
+  }
+
+  private func presentSpringSplash(provider: LLMProviderID?, source: String) {
+    AnalyticsService.shared.capture(
+      "spring_splash_shown",
+      ["source": source, "provider": provider?.providerLabel ?? "none"])
+    withAnimation(.easeOut(duration: 0.25)) {
+      springSplash = SpringSplashPresentation(provider: provider)
+    }
+  }
+
+  private func closeSpringSplash(clickedGet: Bool) {
+    SpringSplash.markSeen()
+    if clickedGet {
+      AnalyticsService.shared.capture("spring_splash_clicked", [:])
+      NSWorkspace.shared.open(SpringSplash.downloadURL)
+    } else {
+      AnalyticsService.shared.capture("spring_splash_dismissed", [:])
+    }
+    withAnimation(.easeOut(duration: 0.2)) {
+      springSplash = nil
+    }
+  }
+
   private func showGettingStartedTourIfPending() {
     guard UserDefaults.standard.bool(forKey: GettingStarted.Keys.tourPending) else { return }
     // Let the timeline's entrance animation land first.
@@ -145,6 +206,7 @@ struct AppRootView: View {
   private var canShowGitHubStarPrompt: Bool {
     !isShowingGitHubStarPrompt && whatsNewNote == nil && goalFlowPresentation == nil
       && !isShowingGettingStartedTour && !SurveyCenter.shared.isShowingSurvey
+      && springSplash == nil
   }
 
   /// Keeps the star card off the day a survey was shown.
@@ -157,7 +219,7 @@ struct AppRootView: View {
   private func showSurveyIfEligible(source: String) {
     SurveyCenter.shared.checkForSurvey(source: source) {
       whatsNewNote == nil && goalFlowPresentation == nil && !isShowingGitHubStarPrompt
-        && !isCheckingGitHubStar && !isShowingGettingStartedTour
+        && !isCheckingGitHubStar && !isShowingGettingStartedTour && springSplash == nil
     }
   }
 
