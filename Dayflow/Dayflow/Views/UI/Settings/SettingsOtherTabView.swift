@@ -126,11 +126,7 @@ struct SettingsOtherTabView: View {
         if dailyBrief.isEligible {
           SettingsRow(
             label: String(localized: "Daily brief"),
-            subtitle:
-              String(
-                localized:
-                  "Each morning, Claude Code reads yesterday's timeline and your connected apps and writes you a brief. Runs on your Claude plan."
-              )
+            subtitle: dailyBriefSubtitle
           ) {
             SettingsToggle(
               isOn: Binding(
@@ -165,6 +161,26 @@ struct SettingsOtherTabView: View {
           )
         }
       }
+    }
+  }
+
+  private var dailyBriefSubtitle: String {
+    switch dailyBrief.activeProvider {
+    case .chatGPT:
+      return String(
+        localized:
+          "Each morning, Codex reads yesterday's timeline and puts together personalized reading, news, and a recap. Runs on your ChatGPT plan."
+      )
+    case .gemini:
+      return String(
+        localized:
+          "Each morning, Gemini reads yesterday's timeline and puts together personalized reading, news, and a recap. Uses your Gemini API key."
+      )
+    case .claude, nil:
+      return String(
+        localized:
+          "Each morning, Claude Code reads yesterday's timeline and your connected apps and writes you a brief. Runs on your Claude plan."
+      )
     }
   }
 
