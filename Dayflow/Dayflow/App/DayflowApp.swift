@@ -74,6 +74,10 @@ struct AppRootView: View {
         isShowingGettingStartedTour = true
       }
     }
+    .onReceive(NotificationCenter.default.publisher(for: .showSpringSplash)) { _ in
+      // Debug: shows it even if it was seen or this Mac doesn't qualify.
+      presentSpringSplash(provider: SpringSplash.chatProvider, source: "debug")
+    }
     .onReceive(NotificationCenter.default.publisher(for: .timelineDataUpdated)) { _ in
       showGitHubStarPromptIfEligible(source: "first_card")
       showSurveyIfEligible(source: "new_card")
@@ -537,6 +541,11 @@ struct DayflowApp: App {
           FlowNudgeVariant.current = FlowNudgeVariant.current.next
           flowNudgeVariant = FlowNudgeVariant.current.rawValue
         }
+        #if DEBUG
+          Button("Show Spring Splash") {
+            NotificationCenter.default.post(name: .showSpringSplash, object: nil)
+          }
+        #endif
       }
     }
     .defaultSize(width: 1200, height: 800)
@@ -617,6 +626,8 @@ extension Notification.Name {
   static let analyticsPreferenceChanged = Notification.Name("analyticsPreferenceChanged")
   static let showWhatsNew = Notification.Name("showWhatsNew")
   static let showGettingStartedTour = Notification.Name("showGettingStartedTour")
+  /// Debug menu: shows the Spring splash regardless of who qualifies.
+  static let showSpringSplash = Notification.Name("showSpringSplash")
   static let navigateToDaily = Notification.Name("navigateToDaily")
   static let navigateToSupport = Notification.Name("navigateToSupport")
   static let navigateToWeekly = Notification.Name("navigateToWeekly")
