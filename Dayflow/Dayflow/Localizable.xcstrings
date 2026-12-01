@@ -30286,6 +30286,12 @@
         }
       }
     },
+    "Each morning, Codex reads yesterday's timeline and puts together personalized reading, news, and a recap. Runs on your ChatGPT plan." : {
+
+    },
+    "Each morning, Gemini reads yesterday's timeline and puts together personalized reading, news, and a recap. Uses your Gemini API key." : {
+
+    },
     "Each morning's brief adds what you finished the day before." : {
       "localizations" : {
         "de" : {
@@ -37578,6 +37584,9 @@
         }
       }
     },
+    "Get early access" : {
+
+    },
     "Get early access to Flow" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -42057,6 +42066,9 @@
         }
       }
     },
+    "Introducing Spring" : {
+
+    },
     "Invalid base URL" : {
       "localizations" : {
         "de" : {
@@ -42471,6 +42483,15 @@
           }
         }
       }
+    },
+    "It runs on the Claude or ChatGPT account you already use." : {
+
+    },
+    "It runs on your ChatGPT account, the same one Dayflow uses." : {
+
+    },
+    "It runs on your Claude account, the same one Dayflow uses." : {
+
     },
     "It took longer than 30 seconds, so your machine doesn't appear powerful enough to run this model locally." : {
       "localizations" : {
@@ -47733,6 +47754,9 @@
           }
         }
       }
+    },
+    "New from Dayflow" : {
+
     },
     "New reply" : {
       "localizations" : {
@@ -65913,6 +65937,9 @@
           }
         }
       }
+    },
+    "Spring gives you AI teammates in Slack that help with anything you'd ask a colleague. With autodrafts, when someone's waiting on you, a reply in your voice is already in the message box." : {
+
     },
     "Standup for %@" : {
       "localizations" : {
