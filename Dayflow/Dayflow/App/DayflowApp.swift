@@ -84,6 +84,13 @@ struct AppRootView: View {
       // A brief that popped up at launch skips the splash; this catches the next visit.
       showSpringSplashIfEligible(source: "app_active")
       showSurveyIfEligible(source: "app_active")
+      // Picks up a change to the splash's rollout without a relaunch.
+      SpringSplash.refreshRolloutIfStale()
+    }
+    .onReceive(NotificationCenter.default.publisher(for: AnalyticsService.featureFlagsDidLoad)) {
+      _ in
+      // The check at launch usually runs before PostHog's flags arrive.
+      showSpringSplashIfEligible(source: "flags_loaded")
     }
     .onChange(of: whatsNewNote == nil) { _, isDismissed in
       if isDismissed {
