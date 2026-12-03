@@ -17,9 +17,38 @@ struct ChatMarkdownContentView: View {
   let content: String
 
   var body: some View {
-    Markdown(content)
+    Markdown(MarkdownContent.chatReply(content))
       .markdownTheme(.dayflowChat(theme))
       .textSelection(.enabled)
+  }
+}
+
+extension MarkdownContent {
+  // A colon before ** and a letter after it prevent CommonMark from closing the bold span.
+  private static let unclosedLabel = try! NSRegularExpression(
+    pattern: #"(?<![\\*])\*\*([^\s*\\][^*\\\r\n]*?)(?<!\s)([:：])\*\*(?=[\p{L}\p{N}])"#)
+
+  static func chatReply(_ source: String) -> MarkdownContent {
+    let fullRange = NSRange(source.startIndex..., in: source)
+    guard unclosedLabel.firstMatch(in: source, range: fullRange) != nil,
+      let parsed = try? AttributedString(
+        markdown: source, options: .init(appliesSourcePositionAttributes: true))
+    else { return MarkdownContent(source) }
+
+    let display = NSMutableString(string: source)
+    for run in parsed.runs where run.inlinePresentationIntent == nil && run.link == nil {
+      // Source ranges let us repair literal labels in prose without rewriting code or link targets.
+      switch run.presentationIntent?.components.first?.kind {
+      case .paragraph?, .header?, .tableCell?: break
+      default: continue
+      }
+      guard let position = run.markdownSourcePosition, let range = Range(position, in: source)
+      else { continue }
+      // Moving the colon outside the markers preserves the length of every source range.
+      _ = unclosedLabel.replaceMatches(
+        in: display, range: NSRange(range, in: source), withTemplate: "**$1**$2")
+    }
+    return MarkdownContent(display as String)
   }
 }
 
