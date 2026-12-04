@@ -25,6 +25,8 @@ struct LLMProviderSetupView: View {
       return String(localized: "Connect Claude")
     case .openAICompatible:
       return String(localized: "Connect an AI endpoint")
+    case .openCode:
+      return String(localized: "Connect OpenCode")
     case .gemini:
       return String(localized: "Gemini")
     case .dayflow:
@@ -443,6 +445,18 @@ struct LLMProviderSetupView: View {
                   },
                   usesOnboardingStyle: true
                 )
+              } else if providerType == .openCode {
+                OpenCodeSetupTestView(
+                  modelID: $setupState.openCodeModelID,
+                  onTestComplete: { success in
+                    setupState.hasTestedConnection = true
+                    setupState.testSuccessful = success
+                  }
+                )
+                .onChange(of: setupState.openCodeModelID) {
+                  setupState.hasTestedConnection = false
+                  setupState.testSuccessful = false
+                }
               } else if providerType == .openAICompatible {
                 VStack(alignment: .leading, spacing: 12) {
                   Picker("Endpoint", selection: $setupState.openAICompatiblePreset) {
@@ -790,6 +804,14 @@ struct LLMProviderSetupView: View {
     // Save local endpoint for local engine selection
     if providerType == .local {
       persistLocalSettings()
+    }
+
+    if providerType == .openCode {
+      guard OpenCodePreferences.save(modelID: setupState.openCodeModelID) else {
+        setupState.saveErrorMessage = String(
+          localized: "Dayflow couldn't save the OpenCode model. Please try again.")
+        return false
+      }
     }
 
     if providerType == .openAICompatible {
