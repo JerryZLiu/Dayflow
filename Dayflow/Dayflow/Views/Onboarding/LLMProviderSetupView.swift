@@ -25,6 +25,8 @@ struct LLMProviderSetupView: View {
       return String(localized: "Connect Claude")
     case .openAICompatible:
       return String(localized: "Connect an AI endpoint")
+    case .commandCode:
+      return String(localized: "Connect Command Code")
     case .gemini:
       return String(localized: "Gemini")
     case .dayflow:
@@ -443,6 +445,18 @@ struct LLMProviderSetupView: View {
                   },
                   usesOnboardingStyle: true
                 )
+              } else if providerType == .commandCode {
+                CommandCodeSetupTestView(
+                  modelID: $setupState.commandCodeModelID,
+                  onTestComplete: { success in
+                    setupState.hasTestedConnection = true
+                    setupState.testSuccessful = success
+                  }
+                )
+                .onChange(of: setupState.commandCodeModelID) {
+                  setupState.hasTestedConnection = false
+                  setupState.testSuccessful = false
+                }
               } else if providerType == .openAICompatible {
                 VStack(alignment: .leading, spacing: 12) {
                   Picker("Endpoint", selection: $setupState.openAICompatiblePreset) {
@@ -790,6 +804,14 @@ struct LLMProviderSetupView: View {
     // Save local endpoint for local engine selection
     if providerType == .local {
       persistLocalSettings()
+    }
+
+    if providerType == .commandCode {
+      guard CommandCodePreferences.save(modelID: setupState.commandCodeModelID) else {
+        setupState.saveErrorMessage = String(
+          localized: "Dayflow couldn't save the Command Code model. Please try again.")
+        return false
+      }
     }
 
     if providerType == .openAICompatible {

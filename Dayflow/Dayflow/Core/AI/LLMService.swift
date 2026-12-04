@@ -409,6 +409,14 @@ final class LLMService: LLMServicing {
           generateActivityCards: Self.rewritingWholeWindow(provider.generateActivityCards)
         ), fallbackState: nil
       )
+    case .commandCode:
+      let provider = CommandCodeProvider.make(modelID: CommandCodePreferences.modelID())
+      return (
+        actions: BatchProviderActions(
+          transcribeScreenshots: provider.transcribeScreenshots,
+          generateActivityCards: Self.rewritingWholeWindow(provider.generateActivityCards)
+        ), fallbackState: nil
+      )
     case .chatGPT:
       let provider = CodexProvider()
       return (
@@ -519,6 +527,8 @@ final class LLMService: LLMServicing {
       let key =
         KeychainManager.shared.retrieve(for: OpenAICompatiblePreferences.keychainProvider) ?? ""
       return "\(String(describing: OpenAICompatiblePreferences.load()))|\(key.hashValue)"
+    case .commandCode:
+      return CommandCodePreferences.modelID()
     case .claude, .chatGPT:
       return ""
     }
@@ -799,6 +809,14 @@ final class LLMService: LLMServicing {
       )
     case .openAICompatible:
       guard let provider = makeOpenAICompatibleProvider() else { throw noProviderError() }
+      return TextProviderActions(
+        generateText: { prompt in
+          try await provider.generateText(prompt: prompt)
+        },
+        generateTextStreaming: nil
+      )
+    case .commandCode:
+      let provider = CommandCodeProvider.make(modelID: CommandCodePreferences.modelID())
       return TextProviderActions(
         generateText: { prompt in
           try await provider.generateText(prompt: prompt)
