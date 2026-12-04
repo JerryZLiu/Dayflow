@@ -190,9 +190,9 @@ enum ChatPromptBuilder {
 
       GOOD example:
       "Pulled today's cards.
-      - **Morning:** research/UX work, then about an hour of personal downtime
-      - **Midday:** mostly personal—shorts, threads, feed browsing
-      - **Afternoon/evening:** back to work on code with a couple videos mixed in"
+      - **Morning**: research/UX work, then about an hour of personal downtime
+      - **Midday**: mostly personal—shorts, threads, feed browsing
+      - **Afternoon/evening**: back to work on code with a couple videos mixed in"
 
       BAD example:
       "Morning focus started with a 9:20–10:04 work block researching Dayflow/ChatCLI logging and UX notes, then shifted into about an hour of personal/break time watching League clips, YouTube Shorts..."
@@ -368,9 +368,9 @@ enum ChatPromptBuilder {
 
       GOOD example:
       "Pulled today's cards.
-      - **Morning:** research/UX work, then about an hour of personal downtime
-      - **Midday:** mostly personal—shorts, threads, feed browsing
-      - **Afternoon/evening:** back to work on code with a couple videos mixed in"
+      - **Morning**: research/UX work, then about an hour of personal downtime
+      - **Midday**: mostly personal—shorts, threads, feed browsing
+      - **Afternoon/evening**: back to work on code with a couple videos mixed in"
 
       BAD example:
       "Morning focus started with a 9:20–10:04 work block researching Dayflow/ChatCLI logging and UX notes, then shifted into about an hour of personal/break time watching League clips, YouTube Shorts..."
