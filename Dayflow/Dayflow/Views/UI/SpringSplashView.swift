@@ -407,8 +407,8 @@ private struct SpringSkyBackground: View {
   }
 }
 
-/// The white "spring" wordmark. It writes itself in once, then stays put; with Reduce
-/// Motion on it shows the finished wordmark straight away.
+/// The white "spring" wordmark, writing itself in on a loop; with Reduce Motion on it
+/// shows the finished wordmark and stays still.
 private struct SpringLogo: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -441,14 +441,14 @@ private struct SpringLogoWebView: NSViewRepresentable {
     webView.setValue(false, forKey: "drawsBackground")
     webView.underPageBackgroundColor = .clear
 
-    // "capture" makes the page wait, then play the logo once and stop (see the page's
-    // last script). "t=8" draws the finished logo with nothing animating.
+    // "capture" makes the page wait, then start the logo from its last script; without
+    // "loop=0" it replays after a short hold, for as long as the card is open. "t=8"
+    // draws the finished logo with nothing animating.
     var components = URLComponents(url: pageURL, resolvingAgainstBaseURL: false)
     components?.queryItems =
       plays
       ? [
         URLQueryItem(name: "bg", value: "photo"),
-        URLQueryItem(name: "loop", value: "0"),
         URLQueryItem(name: "capture", value: "1"),
       ]
       : [

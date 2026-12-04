@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <!-- Dayflow copy of SlackBot's spring-logo-v6.html for the Spring card (SpringSplashView.swift).
      Changes: the two background images are removed, the page is transparent, and the view is
-     cropped to the card's 420x230 sky header. Dayflow loads it with ?bg=photo&loop=0&capture=1
-     (play the logo once, then stop) or ?bg=photo&t=8 (the finished logo, for Reduce Motion). -->
+     cropped to the card's 420x230 sky header. Dayflow loads it with ?bg=photo&capture=1
+     (play the logo on a loop) or ?bg=photo&t=8 (the finished logo, for Reduce Motion). -->
 <script>
 window.BGVIDEO = { make: function () { var p = document.createElement('div'); p.id = 'bgvideo'; p.style.display = 'none'; return p; },
   el: null, sync: function () {}, want: false, active: false };
@@ -929,7 +929,7 @@ const btn = $('replay'); if (btn) btn.addEventListener('click', replay);
 <script>
 // Dayflow: the sky is a native video behind this page, so skip drawing the hidden background.
 window.SPRAY.draw = function () {};
-// With ?capture the page draws one frame and waits; play the logo once from here.
+// With ?capture the page draws one frame and waits; start the logo from here.
 (function () {
   var q = new URLSearchParams(location.search);
   if (!q.has('capture') || q.has('t')) return;
