@@ -18,8 +18,8 @@ struct AppRootView: View {
   @State private var goalFlowPresentation: DayGoalFlowPresentation? = nil
   @State private var isShowingGettingStartedTour = false
   @State private var isGettingStartedTourReplay = false
-  /// Non-nil while the Spring splash is up; holds which provider made them eligible.
-  @State private var springSplash: SpringSplashPresentation? = nil
+  /// True while the Spring card (or the booking page it opens) is up.
+  @State private var isShowingSpringSplash = false
 
   var body: some View {
     ZStack {
@@ -76,7 +76,7 @@ struct AppRootView: View {
     }
     .onReceive(NotificationCenter.default.publisher(for: .showSpringSplash)) { _ in
       // Debug: shows it even if it was seen or this Mac doesn't qualify.
-      presentSpringSplash(provider: SpringSplash.chatProvider, source: "debug")
+      presentSpringSplash(source: "debug")
     }
     .onReceive(NotificationCenter.default.publisher(for: .timelineDataUpdated)) { _ in
       showGitHubStarPromptIfEligible(source: "first_card")
@@ -148,21 +148,17 @@ struct AppRootView: View {
 
   @ViewBuilder
   private var springSplashOverlay: some View {
-    if let springSplash {
-      SpringSplashOverlay(
-        provider: springSplash.provider,
-        onGet: { closeSpringSplash(clickedGet: true) },
-        onDismiss: { closeSpringSplash(clickedGet: false) }
-      )
-      .transition(.opacity)
-      .zIndex(5)
+    if isShowingSpringSplash {
+      SpringSplashOverlay(onClose: hideSpringSplash)
+        .transition(.opacity)
+        .zIndex(5)
     }
   }
 
   /// Once, to people with the Slack app and Claude or ChatGPT as a Dayflow provider,
   /// and only when nothing else is on screen.
   private func showSpringSplashIfEligible(source: String) {
-    guard springSplash == nil,
+    guard !isShowingSpringSplash,
       whatsNewNote == nil,
       goalFlowPresentation == nil,
       !isShowingGettingStartedTour,
@@ -171,28 +167,26 @@ struct AppRootView: View {
       !DailyBriefStore.shared.isPresented,
       SpringSplash.isEligible
     else { return }
-    presentSpringSplash(provider: SpringSplash.chatProvider, source: source)
+    presentSpringSplash(source: source)
   }
 
-  private func presentSpringSplash(provider: LLMProviderID?, source: String) {
+  private func presentSpringSplash(source: String) {
     AnalyticsService.shared.capture(
       "spring_splash_shown",
-      ["source": source, "provider": provider?.providerLabel ?? "none"])
+      [
+        "source": source,
+        "provider": SpringSplash.chatProvider?.providerLabel ?? "none",
+        "variant": SpringSplash.analyticsVariant,
+      ])
     withAnimation(.easeOut(duration: 0.25)) {
-      springSplash = SpringSplashPresentation(provider: provider)
+      isShowingSpringSplash = true
     }
   }
 
-  private func closeSpringSplash(clickedGet: Bool) {
-    SpringSplash.markSeen()
-    if clickedGet {
-      AnalyticsService.shared.capture("spring_splash_clicked", [:])
-      NSWorkspace.shared.open(SpringSplash.downloadURL)
-    } else {
-      AnalyticsService.shared.capture("spring_splash_dismissed", [:])
-    }
+  /// The overlay records what they picked and marks the splash seen before calling this.
+  private func hideSpringSplash() {
     withAnimation(.easeOut(duration: 0.2)) {
-      springSplash = nil
+      isShowingSpringSplash = false
     }
   }
 
@@ -217,7 +211,7 @@ struct AppRootView: View {
   private var canShowGitHubStarPrompt: Bool {
     !isShowingGitHubStarPrompt && whatsNewNote == nil && goalFlowPresentation == nil
       && !isShowingGettingStartedTour && !SurveyCenter.shared.isShowingSurvey
-      && springSplash == nil
+      && !isShowingSpringSplash
   }
 
   /// Keeps the star card off the day a survey was shown.
@@ -230,7 +224,7 @@ struct AppRootView: View {
   private func showSurveyIfEligible(source: String) {
     SurveyCenter.shared.checkForSurvey(source: source) {
       whatsNewNote == nil && goalFlowPresentation == nil && !isShowingGitHubStarPrompt
-        && !isCheckingGitHubStar && !isShowingGettingStartedTour && springSplash == nil
+        && !isCheckingGitHubStar && !isShowingGettingStartedTour && !isShowingSpringSplash
     }
   }
 

@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- Dayflow copy of SlackBot's spring-logo-v6.html for the Spring card (SpringSplashView.swift).
+     Changes: the two background images are removed, the page is transparent, and the view is
+     cropped to the card's 420x230 sky header. Dayflow loads it with ?bg=photo&loop=0&capture=1
+     (play the logo once, then stop) or ?bg=photo&t=8 (the finished logo, for Reduce Motion). -->
+<script>
+window.BGVIDEO = { make: function () { var p = document.createElement('div'); p.id = 'bgvideo'; p.style.display = 'none'; return p; },
+  el: null, sync: function () {}, want: false, active: false };
+</script>
+<style>
+  html, body { background: transparent !important; margin: 0 !important; overflow: hidden !important; }
+  #bg, #bgvideo, #spray, #replay { display: none !important; }
+  #frame { width: 100vw !important; height: 100vh !important; aspect-ratio: auto !important; background: transparent !important; }
+</style>
+<meta charset="utf-8"><title>spring logo animation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#0e1420;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #frame{position:relative;width:min(100vw, calc(100vh * 1200 / 720));aspect-ratio:1200/720}
+  #stage,#spray{position:absolute;inset:0;display:block;width:100%;height:100%}
+  #bgvideo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#6f9be0}
+  #replay{position:fixed;right:16px;bottom:14px;font:500 12px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;color:rgba(255,255,255,.55);
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;cursor:pointer;backdrop-filter:blur(8px);transition:color .2s,background .2s}
+  #replay:hover{color:#fff;background:rgba(255,255,255,.16)}
+  body.capture{background:transparent} body.capture #replay{display:none}
+  body.capture #frame{width:100vw;height:100vh;aspect-ratio:auto}
+  body.embed #replay{display:none}
+</style></head>
+<body class="capture">
+<div id="wrap"><div id="frame">
+<canvas id="spray" style="display:none"></canvas>
+<svg id="stage" viewBox="118 117 964 528" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <defs><clipPath id="frameClip"><rect width="1200" height="720"/></clipPath></defs>
+  <g clip-path="url(#frameClip)"><image id="bg" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" x="0" y="0" width="1200" height="720" preserveAspectRatio="none"/></g>
+</svg>
+</div></div>
+<button id="replay" title="Replay (space)">↻ Replay</button>
+<script>// Exact Figma vectorPaths (node-local coords), pulled read-only via Plugin API
+window.FIG = {
+spr: "M 33.153867338928485 98.9946552769327 C 27.239092353950497 98.9946552769327 21.168666566316297 98.00885658145953 14.942587694792962 96.03726503617231 C 8.716509963886084 93.96190548480114 3.7356472088523542 91.10828881062974 0 87.47640959573017 L 6.226078871523333 63.66165284105591 C 9.131581717561838 68.0199071005039 13.178531957497196 71.70367238581271 18.366930446791745 74.71294384936256 C 23.55532779546984 77.72221531291241 28.951262019025208 79.2268511872644 34.55473368776608 79.2268511872644 C 38.60168506831789 79.2268511872644 41.55907170534454 78.39670770890085 43.42689559492484 76.73642018186554 C 45.398486638750256 75.07613265483023 46.38428137648915 73.00077395892137 46.38428137648915 70.51034266836841 C 46.38428137648915 67.70860664667829 45.398486638750256 65.68512817551954 43.42689559492484 64.43991367085947 C 41.455302412443565 63.194696884966575 39.48371279438872 62.20890239551643 37.5121217505633 61.48252799256474 L 24.593009318315076 56.50166598176704 C 21.79127348394464 55.36021855644011 18.57446732166902 53.855578190911 14.942587694792962 51.987754081399544 C 11.414477645971997 50.016162963843485 8.30143821021033 47.26631643441184 5.603470528124418 43.73820479786509 C 3.0092712834771427 40.10632843450656 1.712171803730562 35.38488337351216 1.712171803730562 29.573875032809866 C 1.712171803730562 24.281708576029096 3.0092712834771427 19.404613002967793 5.603470528124418 14.942588313625947 C 8.197669772771693 10.480563624284104 11.985200772612195 6.9005690540232525 16.966062957337698 4.202605743459809 C 21.9469251420632 1.40086858115327 27.861700697349416 0 34.71038677165521 0 C 40.93646564317854 0 46.903122708219996 1.089562709399687 52.61035910739603 3.2686881281990607 C 58.31759778780497 5.344048677609607 62.623967552989285 7.938249114862948 65.52947382087716 11.05128986769024 L 59.61469769528272 34.0877823707117 C 57.435572485544114 31.078510907161846 54.8932576021932 28.484308473829778 51.987755896771155 26.305178635141797 C 49.18601892178427 24.126053216342424 46.22863228475761 22.51765225873604 43.1155939896124 21.479971984030765 C 40.00255341323428 20.33852234875953 36.99328070398657 19.76779724596981 34.087778998564524 19.76779724596981 C 30.559667809127102 19.76779724596981 27.861699556732958 20.59794314814324 25.99387566715267 22.258235095067153 C 24.229821213050414 23.81475333282502 23.34779605336661 25.630691229350184 23.34779605336661 27.706051778760727 C 23.34779605336661 29.262570016518595 23.970402685840845 30.81908939489288 25.215617091405765 32.37560763265075 C 26.460833778203593 33.828360858442736 28.484309325902444 35.07357614727658 31.286044019656426 36.11125642198186 L 43.582548678813964 40.780814557104705 C 46.79935626686015 41.922261982431635 50.32746346413998 43.53066294003802 54.166876258889836 45.60602348944857 C 58.006293330951394 47.57761460700463 61.27498898729744 50.379351769311164 63.97295666938335 54.011230413902524 C 66.77468908190443 57.643111339726715 68.17555343466321 62.62397534660314 68.17555343466321 68.9538210087613 C 68.17555343466321 74.8685969278164 66.67091722261642 80.1088815914995 63.66164593913928 84.67467243342364 C 60.652374655662136 89.13669541184086 56.50165654859637 92.66480020468912 51.209490477325524 95.2589996439031 C 46.021094269263884 97.74943121961016 40.00255341323428 98.9946552769327 33.153867338928485 98.9946552769327 Z",
+p: "M 74.48432585854378 142.8885040283203 L 74.48432585854378 2.8017325998408795 L 95.96429631140543 2.8017325998408795 L 95.96429631140543 12.763457762052706 C 99.80371110223409 8.924044816218029 104.26572967399582 5.966658139883942 109.35036115162231 3.891297590473396 C 114.43499034801587 1.7121721716740224 119.98658678039202 0.6226095335628616 126.0051316285792 0.6226095335628616 C 132.54251210541497 0.6226095335628616 138.61292705719285 1.9197084689960655 144.21639644470082 4.513907052747732 C 149.8198658322088 7.004336062067859 154.74884907356608 10.480563624284104 159.00333903991984 14.942588313625947 C 163.36159402186289 19.404613002967793 166.73405255514234 24.59301074077933 169.12071649325998 30.507784378601606 C 171.50737601148884 36.42255801642388 172.70070092298334 42.752408241047696 172.70070092298334 49.49732763846635 C 172.70070092298334 56.24224703588501 171.50737601148884 62.57209155742674 169.12071649325998 68.48686633586543 C 166.73405255514234 74.40164111430411 163.36159402186289 79.59003657088283 159.00333903991984 84.05206011960826 C 154.74884907356608 88.51408309802548 149.8198658322088 92.04219701580507 144.21639644470082 94.63639645501905 C 138.61292705719285 97.12682803072612 132.54251210541497 98.37204296311732 126.0051316285792 98.37204296311732 C 120.71296384638367 98.37204296311732 115.78398060502639 97.54189962733084 111.21818903336019 95.88161195771848 C 106.75616703974907 94.22132428810612 102.70920910065266 91.93843485538022 99.07733061439305 89.03293125533729 L 99.07733061439305 142.8885040283203 L 74.48432585854378 142.8885040283203 Z M 123.04773215961744 76.73642018186554 C 128.02859890680875 76.73642018186554 132.49062403711514 75.49120496432023 136.43380612476597 73.00077367376727 C 140.48075750531777 70.51034238321431 143.6975556832782 67.24164883708728 146.08421520150708 63.19469816816004 C 148.4708791396247 59.043979350571774 149.66420875616205 54.47819250080509 149.66420875616205 49.49732763846635 C 149.66420875616205 44.51646505736044 148.4708791396247 40.00255515307167 146.08421520150708 35.95560334352801 C 143.6975556832782 31.80488680717258 140.48075750531777 28.484310612485558 136.43380612476597 25.993877040699772 C 132.49062403711514 23.503448031379644 128.0804826977969 22.258235095067153 123.20338524350656 22.258235095067153 C 118.22252305878106 22.258235095067153 113.70861869995238 23.503448031379644 109.66166731940056 25.993877040699772 C 105.71848523174972 28.484310612485558 102.55356613973456 31.80488680717258 100.16690220161694 35.95560334352801 C 97.78023826349931 40.00255515307167 96.58690864696193 44.51646505736044 96.58690864696193 49.49732763846635 C 96.58690864696193 54.47819250080509 97.78023826349931 59.043979350571774 100.16690220161694 63.19469816816004 C 102.55356613973456 67.24164883708728 105.71848523174972 70.51034238321431 109.66166731940056 73.00077367376727 C 113.70861869995238 75.49120496432023 118.17063926779292 76.73642018186554 123.04773215961744 76.73642018186554 Z",
+r: "M 179.2867298322332 96.19291811462617 L 179.2867298322332 2.8017325998408795 L 201.5449748294721 2.8017325998408795 L 201.5449748294721 19.145194057085757 C 204.76178241751828 13.645489021750114 208.91248284502902 9.39100034457621 213.99711204142258 6.381728881026353 C 219.08174351904907 3.372457417476497 225.67432698075646 0.5977169347879139 233.7657471901462 0.5977169347879139 L 236.79170227050784 21.578468773929956 C 235.48718635999504 21.578468773929956 234.60761053157086 21.58246431758737 233.30778512107435 21.669672462471766 C 231.7277668507227 21.77567935600129 230.0978144593468 21.9951377147132 228.97526757912584 22.221368091302164 C 223.98515157310246 23.227041813940783 220.53449451433713 24.38547829303769 216.48754313378532 26.772142432968987 C 212.5443610461345 29.05503728362285 209.43132788376332 32.4274948436764 207.14843109989081 36.88951497055258 C 204.9693058901522 41.24777265184982 203.87975283794572 46.59182574934803 203.87975283794572 52.9216725521226 L 203.87975283794572 96.19291811462617 L 179.2867298322332 96.19291811462617 Z",
+coil: "M 43.78623499486678 56.18128087831724 C 43.78615565930112 46.36711049976415 41.33144744585072 39.410328259037776 37.563956547616655 34.40216624767479 C 33.614224661049505 40.23881151553661 32.37459116041393 47.76055162013867 32.3745444017972 56.18128087831724 C 32.3745444017972 65.94733067595467 34.34300756240817 72.22503692204423 36.357805833583924 75.66893715429096 C 37.311365456085326 77.2985618967797 38.10336917387385 78.07452585133551 38.58998267486567 78.43464758634386 C 38.970415107751165 78.05580756825604 39.54220068971736 77.33871271174766 40.229344420403535 76.01550598007171 C 42.07409842740399 72.46289941503787 43.78623499486678 66.02985809011186 43.78623499486678 56.18128087831724 Z M 115.84290988253471 56.18128087831724 C 115.8428527897222 46.2837046843312 114.06299224335724 38.976301727528586 110.36621042108553 33.68394795740549 C 106.47470935815788 39.82139611994006 104.52933522389327 47.78260572669417 104.52926178606891 56.18128087831724 C 104.52926178606891 66.07988577037528 106.33608310838227 72.16927514067709 108.20927549580205 75.39077007044062 C 109.93460311205901 78.35778663973208 111.16117923024778 78.21120189603785 111.24859289051967 78.21120189603785 C 111.32880822143254 78.21116492481495 111.3801582633576 78.20605948039126 111.40819695475841 78.20208166378046 C 111.4112619844232 78.19995800383492 111.41573460598863 78.19802073409593 111.41959724506118 78.19524148958742 C 111.51825168794247 78.12410714228615 112.10374352881337 77.65285138548475 112.84919364902814 76.11126841877427 C 114.44431650681409 72.81219111777703 115.84290988253471 66.53280683579027 115.84290988253471 56.18128087831724 Z M 136.8559249685945 56.18128087831724 C 136.8559249685945 67.7910693476677 135.383074260053 77.78007609269598 131.76683537743938 85.2588613729344 C 127.88730294936524 93.28178173091253 120.95418662070581 99.22384987889208 111.24859289051967 99.22421701705971 C 101.97768087382012 99.22421701705971 94.59104980815515 93.77186785410731 90.0440529273734 85.95199902449588 C 85.64505218828725 78.38630935340106 83.51624670000913 68.20676134000077 83.51624670000913 56.18128087831724 C 83.51631764604392 45.376634573010506 85.93099184264632 33.22949163804971 92.28991011701847 22.924353951752046 C 87.5305282771773 21.829524176099266 81.70436315894513 21.17326935833356 74.57385898651884 21.17326935833356 C 66.70362849685817 21.17330468240873 60.42875229421653 21.967842039345843 55.419091219810035 23.236721906567585 C 61.38927629450183 31.839603645269122 64.79916910560924 42.82435561139604 64.79925008092657 56.18128087831724 C 64.79925008092657 68.101486784061 62.7809444670201 78.18255421336607 58.87793929766949 85.69891257935336 C 55.05160219391459 93.06745682951869 48.279465701831946 99.70965383278191 38.763267087467725 99.70986938476562 C 29.674752479100043 99.70986938476562 22.541321137408275 93.66378107811357 18.222224019942477 86.2826074438262 C 13.807103114504866 78.73721841666415 11.361529315737407 68.50262114004182 11.361529315737407 56.18128087831724 C 11.361573264031376 46.47113814894998 12.708084513304147 33.96587914101928 19.781783733360975 23.156919874315438 C 14.08428881548008 21.57231083142683 7.620149424204117 20.912099763618592 0.7797798567092501 21.166429184140515 L 0 0.16937516538758976 C 12.535944026315969 -0.2966638183190573 25.942299103938588 1.6157439983743442 37.427153063983454 7.600084257930729 C 46.98499168400237 2.7328817151718283 59.23146185463445 0.16031364882564947 74.57385898651884 0.1602549331302018 C 88.29657434666244 0.1602549331302018 99.84912421023758 2.2138693035774226 109.2239013327483 6.544417374138073 C 120.72725849834316 0.07172664105598159 135.60925423836454 -1.8406914041693854 153.6531127006911 1.893099062033914 C 161.5027647757076 3.517468704875077 168.82846385031638 6.2017209174795545 175.24070241801036 10.762525349834805 C 181.73330690913605 15.38074232336917 186.76493024201937 21.55182857886527 190.52393159789955 29.363237925467946 C 197.78352958497987 44.449538248573866 200.4262237548828 66.01370619440993 200.4262237548828 95.7927296302175 L 179.41320866882302 95.7927296302175 C 179.41320866882302 66.35292272358083 176.6371845412385 48.96230754652539 171.59032946306442 38.474349950598516 C 169.1961710848934 33.499162499674426 166.3506388640774 30.225955452220038 163.0606322585343 27.885760299771096 C 159.69051439913045 25.488861227704543 155.32639865970174 23.697843610508933 149.396244301638 22.470622396946997 C 140.38943771142468 20.606796558417322 133.31510000831233 20.662459672721013 127.75621324892603 21.83904631312288 C 134.57024358125216 31.734479386125585 136.85586581601228 43.90541152065619 136.8559249685945 56.18128087831724 Z",
+g: "M 45.294718050527656 145.067626953125 C 40.41762513896691 145.067626953125 35.7480664852375 144.60067372902756 31.286042089339425 143.66676282759428 C 26.82401992006043 142.732851926161 22.62141779968968 141.33198557401104 18.678234614917645 139.46416154452524 C 14.735051430145608 137.70010465077004 11.206940657619633 135.62474189658454 8.093902297339719 133.23807996182637 L 14.164327767871276 108.48942103427109 C 17.381135483685938 112.95144349659553 21.635622281824055 116.58332553314614 26.927789275595174 119.38506157737486 C 32.32372228497242 122.18679650829397 38.39414942546829 123.5876628604439 45.1390684704637 123.5876628604439 C 51.780220386543434 123.5876628604439 57.43557678475755 122.29056030409575 62.10513543848696 119.6963607579475 C 66.77469409221638 117.10216232510888 70.35468787254541 113.52217053628125 72.84511677947408 108.95637871160696 C 75.33555013964092 104.4943556926277 76.58076904634339 99.3059538170572 76.58076904634339 93.39117920809828 L 76.58076904634339 85.60858390958239 C 72.94889058824698 89.34423113357181 68.53874641687813 92.30161648975944 63.350345438713134 94.48074415305635 C 58.265713816082894 96.65987181635326 52.71412677340353 97.74943008145365 46.69558653729411 97.74943008145365 C 40.26197110566479 97.74943008145365 34.19154619178801 96.50421805115589 28.484307342425595 94.01378647572048 C 22.880837848597935 91.41958692957223 17.95185914596027 87.8914770386455 13.697372347822151 83.42945401966625 C 9.442885549684032 78.9674304440322 6.070426583841096 73.7790291251165 3.5799948936385793 67.86425451615757 C 1.1933317239886545 61.94947990719866 0 55.61963452869802 0 48.87471504072683 C 0 42.12979555275563 1.1933317239886545 35.79994906094537 3.5799948936385793 29.88517556529607 C 6.070426583841096 23.970402069646767 9.442885549684032 18.78200297735028 13.697372347822151 14.319978288406615 C 17.95185914596027 9.857953599462949 22.880837848597935 6.381726719746727 28.484307342425595 3.8912976492579454 C 34.19154619178801 1.2970992164193151 40.26197110566479 0 46.69558653729411 0 C 52.81789612893827 0 58.421367849385014 1.089562718338842 63.505999472015255 3.2686881550165254 C 68.69439599694209 5.447818044932658 73.15642039284016 8.457089473932236 76.89206820647132 12.296502442015257 L 76.89206820647132 2.1791232100584588 L 98.37203979492188 2.1791232100584588 L 98.37203979492188 96.50421554620925 C 98.37203979492188 106.67347723272175 95.88160643475504 115.389988999219 90.90074416765955 122.65374750577216 C 86.0236512560988 129.9175048990157 79.53815114670212 135.46909675953665 71.44424829270763 139.3085119542389 C 63.35034543871314 143.14792714894114 54.63383535798648 145.067626953125 45.294718050527656 145.067626953125 Z M 49.65297309089099 76.11380749200934 C 54.63383758460556 76.11380749200934 59.095864207122716 74.86859518338417 63.03904627858521 72.37816388627617 C 67.08599770558246 69.88773258916817 70.30280319477804 66.61903886760358 72.68946719941012 62.57208828813047 C 75.07612675080404 58.42136945961713 76.26946097973915 53.85557986156206 76.26946097973915 48.87471504072683 C 76.26946097973915 43.89385244651081 75.07612675080404 39.379945303011446 72.68946719941012 35.332993610228726 C 70.30280319477804 31.18227700833461 67.08599770558246 27.861701945523937 63.03904627858521 25.371268421796707 C 59.095864207122716 22.880839351307927 54.685724488992015 21.635624816063533 49.80862712419311 21.635624816063533 C 44.82776485709761 21.635624816063533 40.31385578343217 22.880839351307927 36.26690435643492 25.371268421796707 C 32.323722284972426 27.861701945523937 29.158799246925135 31.18227700833461 26.772135242293054 35.332993610228726 C 24.385473464280054 39.379945303011446 23.192143688583094 43.89385244651081 23.192143688583094 48.87471504072683 C 23.192143688583094 53.85557986156206 24.385473464280054 58.42136945961713 26.772135242293054 62.57208828813047 C 29.158799246925135 66.61903886760358 32.323722284972426 69.88773258916817 36.26690435643492 72.37816388627617 C 40.31385578343217 74.86859518338417 44.77587795271116 76.11380749200934 49.65297309089099 76.11380749200934 Z"
+};
+// Frame-local origins of each node (abs - frame origin)
+window.ORIG = { spr:[332.2631106, 309.1441269], coil:[565.5737305, 309.6623573], g:[769.3648071, 309.6623573], dot:[604.1838150, 283.2420970], dotR:17.97255707 };
+</script>
+<script>// ---------- procedural spray-paint background (WebGL), Alexis Jamet-style airbrush grain ----------
+// All motion is periodic in the loop length P, so bg(t) == bg(t + P): seekable, deterministic, seamless at the loop.
+// Modes (uMode): 0 spray, 1 spray grain (closer to pin/ref.jpg), 2 sky (calm baseline), 3 photo spray (stippled daisy photo),
+// 4 photo spray sun (same + subtle warm light from the top-right corner).
+// 'photo' = the original SVG <image>, canvas hidden.
+// Grain lives in screen space at ~1.15 CSS px per dot (scaled by devicePixelRatio, sampled at device-pixel centres), so it
+// never resamples under the camera drift (no moire); life comes from a low-rate (10fps, ~12%/s) deterministic boil only.
+// API: SPRAY.draw(t), SPRAY.setMode(m), SPRAY.mode, SPRAY.ok, SPRAY.MODES, SPRAY.ready (resolves once the photo texture is in)
+// photo spray daisies, measured on bg_skysoft3@2x.png (texture px / 2 = 1200x720 space). Per flower:
+// [head cx, cy, radius, nod amp (rad), stem pivot x, y, stem half-width, sway amp (rad), f1, f2 (Hz, snapped to integer
+//  cycles per loop in the shader), phase1, phase2]. Kept JSON-literal: build_v3.sh copies it into v3 next to the shader.
+const SPRAY_FLOWERS = [[570,588,112,0.022,566,775,9,0.055,0.34,0.71,0.3,1.9],[930,662,128,0.02,912,835,10,0.058,0.27,0.58,2.4,4.1],[712,668,76,0.03,684,792,7,0.07,0.52,0.95,4.6,0.7],[632,700,58,0.03,634,805,7,0.066,0.44,0.83,1.2,3.3],[352,702,104,0.025,348,862,9,0.06,0.31,0.66,5.5,2.6],[535,712,70,0.03,540,835,7,0.066,0.58,1.07,3.7,5.2]];
+function setFlowers(gl, prog, F = SPRAY_FLOWERS) {
+  for (const [n, o] of [['uFH', 0], ['uFP', 4], ['uFM', 8]]) gl.uniform4fv(gl.getUniformLocation(prog, n + '[0]'), new Float32Array(F.flatMap(f => f.slice(o, o + 4))));
+}
+// BGVIDEO-BEGIN
+// 'video' bg: looping muted <video> (bg_video.mp4, a seamless 7.33s crossfaded loop, 1920px h264) behind the transparent logo layer, object-fit cover.
+// Independent of the animation clock; the embed hook pauses/resumes it with the animation (SPRAY.videoPlay(bool)).
+window.BGVIDEO = window.BGVIDEO || (() => {
+  let el = null, want = true, active = true;
+  const FILTER = ''; // optional CSS filter for the video layer only; not needed: contrast vs the white wordmark is >= 3.4:1 (median) on every frame
+  function make(src) {
+    el = document.createElement('video');
+    el.muted = true; el.defaultMuted = true; el.loop = true; el.autoplay = true; el.playsInline = true; el.preload = 'auto'; el.controls = false; el.disablePictureInPicture = true;
+    el.setAttribute('muted', ''); el.setAttribute('loop', ''); el.setAttribute('autoplay', ''); el.setAttribute('playsinline', ''); el.setAttribute('aria-hidden', 'true');
+    el.id = 'bgvideo'; if (FILTER && FILTER.indexOf('/*') < 0) el.style.filter = FILTER;
+    if (src) el.src = src;
+    else for (const [f, t] of [['bg_video.mp4', 'video/mp4']]) { const s = document.createElement('source'); s.src = f; s.type = t; el.appendChild(s); }
+    return el;
+  }
+  const sync = () => { if (!el) return; if (want && active) { const p = el.play(); p && p.catch && p.catch(() => {}); } else el.pause(); };
+  return { make, get el() { return el; }, sync, set want(v) { want = !!v; sync(); }, set active(v) { active = !!v; sync(); }, get want() { return want; } };
+})();
+// BGVIDEO-END
+window.SPRAY = (() => {
+  const cv = document.getElementById('spray'), bgImg = document.getElementById('bg');
+  const MODES = { spray: 0, grain: 1, sky: 2, photospray: 3, photospraysun: 4 };
+  const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const FS = `
+precision highp float;
+uniform vec2 uRes; uniform float uT, uP, uN, uK, uMode, uDot; uniform sampler2D uTex;
+// photo spray daisies (texture px, 1200x720 space), see FLOWERS in spray.js:
+// uFH = head centre xy, radius, nod amp (rad); uFP = stem pivot xy, stem half-width, sway amp (rad); uFM = f1, f2 (Hz), phase1, phase2
+uniform vec4 uFH[6], uFP[6], uFM[6];
+vec2 rot(vec2 v, float a){ float c=cos(a), s=sin(a); return vec2(c*v.x - s*v.y, s*v.x + c*v.y); }
+float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+vec2 h22(vec2 p){ float n=h21(p); return vec2(n, h21(p+n*17.13+3.7)); }
+float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x), mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x), f.y); }
+float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<3;i++){ s+=a*vn(p); p=p*2.03+17.1; a*=.5; } return s/.875; }
+// airbrush falloff: dense core, sparse sprayed edge
+float spray(float d, float a, float b){ return 1. - smoothstep(a, b, d); }
+float lum(vec3 c){ c = pow(c, vec3(2.2)); return dot(c, vec3(.2126,.7152,.0722)); }
+void main(){
+  float TAU = 6.2831853, ph = TAU*uT/uP;
+  bool G1 = uMode > .5 && uMode < 1.5;
+  vec2 p0 = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) * (1200./uRes.x);
+  // gentle camera drift (circular, loops)
+  vec2 p = (p0 - vec2(600.,360.))/1.012 + vec2(600.,360.) + vec2(5.*cos(ph), 3.*sin(ph));
+
+  // ---- grain: screen-space, device-pixel snapped, uDot device px per dot. No drift; staggered 10fps re-seed of ~12%/s.
+  vec2 gp = floor(gl_FragCoord.xy) / uDot;
+  vec2 cell = floor(gp/2.);
+  float tq = floor(uT*10.)/10.;
+  float ep = mod(floor(tq*uN/uP + h21(cell+3.1)*uN), uN);
+  float boil = step(.88, h21(cell+ep*.37));             // only some grains boil
+  vec2 eo = ep*vec2(31.7, 17.3)*boil;
+  vec2 gs = floor(gp) + eo;
+  #define GN(o) smoothstep(.18, .82, vn(gp + o + eo))
+  float n1=GN(vec2(1.3,7.1)), n2=GN(vec2(5.7,2.9)), n3=GN(vec2(9.1,4.3)), n4=GN(vec2(2.2,11.7)), n5=GN(vec2(13.3,6.1));
+  float n6=h21(gs+6.6), n7=GN(vec2(17.9,3.3));
+  n1 = fract(n1 + .37*step(.88,h21(cell+ep))*h21(gs)); // boiling grains get re-thresholded
+  vec3 paper = vec3(.952,.946,.925);
+  vec3 col = paper;
+
+  if (uMode > 1.5 && uMode < 2.5) {
+    // ---- sky: calm vertical gradient, two soft drifting haze bands kept away from the wordmark band, very light grain
+    float y = p.y/720.;
+    vec3 top = vec3(.20,.37,.77), midc = vec3(.24,.44,.85), bot = vec3(.42,.60,.91);
+    col = y < .66 ? mix(top, midc, smoothstep(0., .66, y)) : mix(midc, bot, smoothstep(.66, 1., y));
+    vec2 dr = vec2(18.*cos(ph), 6.*sin(ph));
+    float haze = fbm((p + dr)*vec2(.0022,.006) + 4.) ;
+    float band = smoothstep(.30, .05, y) + smoothstep(.70, .98, y);
+    col = mix(col, vec3(.62,.75,.95), .22*band*smoothstep(.45,.8,haze));
+    col *= .975 + .05*n6;
+    gl_FragColor = vec4(col, 1.); return;
+  }
+
+  if (uMode > 2.5) {
+    // ---- photo spray: Figma "uniform sky soft 3" photo -> stippled pigment ramp. Sky = an even grainy blue: 3 close tones
+    //      (~±7% lightness around the base, no pale/white dots); blurry white daisies = sprayed off-white/lavender speckle
+    //      (thinning out through their halos, never above them), yellow centres = sparse warm dots.
+    // ---- breeze: each daisy sways independently as a rotation about its own stem pivot (2 layered sines, integer cycles
+    //      per loop -> seamless), + a gust that travels left -> right (integer gusts per loop), + tiny bob and head nod.
+    //      Built as a smooth UV displacement field: per-flower inverse map, weighted by a soft falloff around the head and
+    //      along the stem (evaluated at the source point so the head moves rigidly), normalised so overlaps blend without
+    //      tearing. No camera drift any more: the open sky (and everything above y~500) never moves; grain stays on screen.
+    bool SUN = uMode > 3.5;
+    vec2 tp = (p0 - vec2(600.,360.))/1.018 + vec2(600.,360.);
+    float G = max(1., floor(uP/3.6 + .5));
+    vec2 LS = vec2(1290., -90.);                                              // sun (off-frame, top right)
+    vec2 dsum = vec2(0.); float wsum = 0., hdn = 9., hside = 0.;
+    for (int i=0;i<6;i++){
+      vec4 H = uFH[i], F = uFP[i], M = uFM[i];
+      float k1 = max(1., floor(M.x*uP + .5)), k2 = max(k1 + 1., floor(M.y*uP + .5));
+      float s1 = sin(ph*k1 + M.z), s2 = sin(ph*k2 + M.w);
+      float gu = .5 + .5*cos(TAU*(G*uT/uP - H.x/1200.*.55 - .1)); gu = gu*gu*gu;   // mean 5/16
+      float a = F.w*(.78*s1 + .22*s2 + .6*(gu - .3125));
+      float nod = H.w*sin(ph*k2 + M.w + 1.9) + .35*a;                         // head trails the lean a little
+      vec2 sp = tp - vec2(0., 1.6*sin(ph*k1 + M.z + 1.2) - 2.5*gu);           // undo bob
+      sp = F.xy + rot(sp - F.xy, -a);                                          // undo sway about the stem pivot
+      sp = H.xy + rot(sp - H.xy, -nod);                                        // undo head nod
+      vec2 hv = (sp - H.xy)/vec2(H.z, H.z*.74);
+      float dn = length(hv);
+      float wh = 1. - smoothstep(.8, 1.5, dn);
+      vec2 sa = F.xy - H.xy; float sh = clamp(dot(sp - H.xy, sa)/dot(sa, sa), 0., 1.);
+      float ws = 1. - smoothstep(F.z, F.z*3., length(sp - H.xy - sa*sh));
+      float w = max(wh, ws);
+      dsum += w*(sp - tp); wsum += w;
+      if (dn < hdn) { hdn = dn; hside = dot(normalize(sp - H.xy + vec2(0., .001)), normalize(LS - H.xy)); }
+    }
+    vec2 dsp = dsum/max(wsum, 1.) * smoothstep(468., 520., tp.y);            // hard guarantee: sky above ~y500 is static
+    vec2 uv = (tp + dsp)/vec2(1200.,720.);
+    vec2 jit = (vec2(vn(gp*.7+11.), vn(gp*.7-23.)) - .5)*vec2(9.,9.)/vec2(1200.,720.); // spray scatter of the sample point
+    vec3 c = texture2D(uTex, clamp(uv + jit, .001, .999)).rgb;
+    float l0 = dot(c, vec3(.299,.587,.114));
+    float fl = smoothstep(.30, .06, c.b - c.r) * smoothstep(.50, .70, l0);   // daisy petals + soft halo
+    float warm = smoothstep(.05, .20, c.r - c.b);                            // yellow centres
+    float mott = vn(p0*.085 + 5.) - .5, mott2 = fbm(p0*.012 - 3.) - .5;
+    // sun (mode 4 only): radial warm wash from the top-right corner + a lower-right lobe, kept off the wordmark band,
+    //      faint breathing rays, light breathes +-5% over the loop. Expressed as dot probabilities, never a smooth overlay.
+    float sun = 0., ray = 0., lit = 0.;
+    if (SUN) {
+      float br = 1. + .05*sin(ph + .7);
+      float wm = smoothstep(1., 1.45, length((p0 - vec2(600.,360.))/vec2(360.,165.)));
+      float dL = length((p0 - LS)*vec2(1., 1.15));
+      sun = (smoothstep(760., 140., dL) + .4*smoothstep(330., 0., length((p0 - vec2(1240.,720.))*vec2(1., 1.3)))) * wm * br;
+      vec2 rv = p0 - LS; float ra = atan(rv.y, rv.x);
+      float rb = .5 + .5*sin(ra*34. + .9*sin(ph + ra*6.) - ph);
+      ray = smoothstep(.6, 1., rb) * (.55 + .45*sin(ph*2. + ra*11.)) * smoothstep(1250., 250., dL) * wm * br;
+      lit = smoothstep(.0, .9, hside) * (1. - smoothstep(.6, 1.3, hdn)) * br;  // daisy side facing the sun
+    }
+    float thr = .55*n1 + .45*h21(gs+1.7);
+    // sky: dithered pick between deep / base / light tone, gently mottled so the grain reads even, not blotchy
+    float vs = clamp(1. + .55*mott + .2*mott2 + .45*sun, 0., 1.999);
+    float si = floor(vs) + step(thr, fract(vs));
+    vec3 S0=vec3(.212,.392,.792), S1=vec3(.235,.425,.830), S2=vec3(.268,.463,.862);
+    col = si < .5 ? S0 : si < 1.5 ? S1 : S2;
+    if (SUN) {                                                              // warm-tinted dots blended into the stipple
+      float hw = h21(gs+12.3), pw = .12*sun + .05*ray;
+      if (hw < pw) col = hw < .025*sun*sun ? vec3(.90,.84,.80) : hw < .35*pw ? vec3(.56,.62,.88) : vec3(.33,.50,.86);
+      float glow = (1. - smoothstep(1.0, 1.45, hdn)) * (.2 + .8*smoothstep(-.2, .8, hside)) * smoothstep(1., 1.45, length((p0 - vec2(600.,360.))/vec2(360.,165.)));
+      float hg = h21(gs+13.9);                                              // soft glow around the heads
+      if (hg < .10*glow) col = hg < .015*glow ? vec3(.90,.86,.86) : vec3(.48,.60,.90);
+    }
+    // daisies: original pale ramp, only where the photo actually has petals/halo (fl is 0 in the open sky)
+    float fsel = smoothstep(.02, .40, fl);
+    if (h21(gs+4.2) < fsel) {
+      float v = clamp(mix(1.2 + .5*mott, 3.62 + .5*(vn(p0*.11 - 9.) - .5), fl) + .25*lit*fl, 0., 3.999);
+      vec3 P0=S0, P1=S1, P2=vec3(.50,.67,.94), P3=vec3(.80,.81,.95), P4=vec3(.955,.94,.905);
+      float i = floor(v) + step(thr, fract(v));
+      if (SUN) { P3 = mix(P3, vec3(.88,.85,.90), .5*lit); P4 = mix(P4, vec3(.99,.94,.85), .55*lit); }
+      col = i < .5 ? P0 : i < 1.5 ? P1 : i < 2.5 ? P2 : i < 3.5 ? P3 : P4;
+      if (fl > .6 && h21(gs+7.7) < .05) col = P2;                          // a few blue dots sprayed into the white
+    }
+    float hy = h21(gs+5.1);
+    if (hy < warm*(.8 + .15*lit)) col = hy < warm*(.28 + .12*lit) ? mix(vec3(.86,.62,.22), vec3(.93,.56,.10), lit) : mix(vec3(.97,.80,.33), vec3(1.,.78,.18), lit);
+    col *= .965 + .07*n6;
+    gl_FragColor = vec4(col, 1.); return;
+  }
+
+  // ---- spray (0) / spray grain (1)
+  vec2 q = p + (vec2(vn(gp*.9+11.), vn(gp*.9-23.)) - .5)*10. + (h22(gs) - .5)*3.; // spray scatter
+  if (G1) q += (h22(gs+4.4) - .5)*16.;                 // grain: extra per-dot fuzz -> rougher sprayed edges
+  float w = fbm(q*.010 + 3.), w2 = fbm(q*.028 - 7.);
+  float hs = h21(gs+2.9);
+  float t1 = G1 ? .5*n1 + .5*hs : n1;                  // grain: crisper speckle threshold
+
+  if (n6 < .05) col = mix(col, vec3(.55,.66,.86), .35);
+
+  // sky: central band wrapping the wordmark + spray from the top right, slowly drifting
+  vec2 sd = vec2(14.*cos(ph), 9.*sin(ph + .6));
+  float dc = length((q - vec2(610.,318.) - sd*.6)/vec2(770.,330.)) + (w-.5)*.38;
+  float dtr = length((q - vec2(1180.,10.) - sd)/vec2(640.,470.)) + (w-.5)*.42;
+  float sky = G1 ? max(spray(dc, .5, 1.18), spray(dtr, .3, 1.2)) : max(spray(dc, .58, 1.06), spray(dtr, .35, 1.08));
+  float deep = smoothstep(.35, .95, spray(dc, .2, 1.0) + (w2-.5)*.35);
+  if (!G1) {
+    vec3 skyC = mix(vec3(.43,.61,.91), vec3(.235,.43,.83), deep);
+    if (n1 < sky) col = (n7 < .22) ? skyC*1.08 : skyC;
+  } else {
+    // coarse speckled stipple instead of a smooth blend: each dot picks deep / mid / light pigment
+    float mott = vn(p*.085 + 5.) - .5;                 // ~12-unit clumps -> mottled, not blurry
+    float pd = clamp(deep*.62 + mott*.6, 0., 1.);
+    vec3 cD = vec3(.16,.33,.76), cM = vec3(.25,.44,.85), cL = vec3(.50,.67,.94);
+    vec3 sc = hs < pd ? cD : (h21(gs+5.1) < .74 - .3*(1.-deep) ? cM : cL);
+    if (t1 < sky) col = sc;
+    else if (h21(gs+8.8) < .10*smoothstep(1.6, .9, min(dc, dtr))) col = cL; // stray overspray dots out on the paper
+    if (t1 < sky && h21(gs+9.3) < .03) col = mix(col, paper, .75);           // paper flecks inside the blue
+  }
+
+  // yellow-green wash bottom left
+  float dy = length((q - vec2(40.,720.))/vec2(430.,250.)) + (w2-.5)*.3;
+  if ((G1 ? .5*n2 + .5*h21(gs+.7) : n2) < spray(dy, .35, G1 ? 1.15 : 1.05)) col = mix(vec3(.90,.91,.45), vec3(.80,.87,.40), step(.6, n7));
+
+  // deeper blue patch bottom right
+  float db = length((q - vec2(1130.,715.) - sd*.3)/vec2(300.,170.)) + (w-.5)*.35;
+  if ((G1 ? .5*n3 + .5*h21(gs+1.1) : n3) < spray(db, .3, G1 ? 1.15 : 1.05)) col = vec3(.17,.35,.74);
+
+  // red-orange blooms (bob + breathe)
+  for (int i=0;i<2;i++){
+    vec2 c = i==0 ? vec2(165.,150.) : vec2(1000.,585.);
+    float r = (i==0 ? 122. : 100.) * (1. + .025*sin(ph*uK + float(i)*2.1));
+    c.y += 5.*sin(ph*uK + float(i)*1.9); c.x += 2.5*cos(ph*uK + float(i));
+    vec2 v = (q - c)/r;
+    float d = length(v*vec2(1., 1.05)) + (w2-.5)*.32;
+    float dens = spray(d, .25, 1.05) * (.82 + .18*smoothstep(-.6,.6,v.y));
+    if ((G1 ? .5*n4 + .5*h21(gs+3.3) : n4) < dens) col = (n7 < .3) ? vec3(.93,.33,.16) : vec3(.86,.13,.10);
+  }
+
+  // grass blades sweeping up from the bottom, swaying (taller at the sides, short under the wordmark)
+  float gr = 0.; float gsh = 0.; float gss = 0.;
+  if (q.y > 350.) {
+    if (!G1) {
+      for (int i=0;i<40;i++){
+        float fi = float(i);
+        float bx = -40. + fi*32. + (h21(vec2(fi,1.))-.5)*34.;
+        float mid = 1. - smoothstep(250., 420., abs(bx - 600.));
+        float hh = mix(150. + 170.*h21(vec2(fi,2.)), 80. + 70.*h21(vec2(fi,2.)), mid);
+        float lean = (h21(vec2(fi,3.)) - .42)*190. + 12.*sin(ph*uK + fi*1.7) + 4.*sin(2.*ph*uK + fi*.6);
+        float s = (740. - q.y)/hh;
+        if (s < 0. || s > 1.) continue;
+        float xc = bx + lean*s*s;
+        float wd = (10. + 10.*h21(vec2(fi,4.))) * (1. - .78*s);
+        float d = abs(q.x - xc)/wd + (w2-.5)*.45;
+        float dens = (1. - smoothstep(.4, 1.3, d)) * (1. - smoothstep(.8, 1., s));
+        if (dens > gr) { gr = dens; gsh = h21(vec2(fi,5.)); }
+      }
+    } else {
+      // finer, more natural blades: ~2x as many, thinner, tapered, curved with a slight S, crisper sprayed edges
+      for (int i=0;i<72;i++){
+        float fi = float(i);
+        float bx = -50. + fi*18. + (h21(vec2(fi,1.))-.5)*26.;
+        float mid = 1. - smoothstep(250., 420., abs(bx - 600.));
+        float hh = mix(170. + 210.*h21(vec2(fi,2.)), 85. + 95.*h21(vec2(fi,2.)), mid);
+        float lean = (h21(vec2(fi,3.)) - .45)*210. + 10.*sin(ph*uK + fi*1.7) + 3.5*sin(2.*ph*uK + fi*.6);
+        float s = (742. - q.y)/hh;
+        if (s < 0. || s > 1.) continue;
+        float xc = bx + lean*s*s + 9.*sin(s*3.1 + fi)*s;
+        float wd = (6.5 + 6.5*h21(vec2(fi,4.))) * (1. - .8*s);
+        float d = abs(q.x - xc)/wd + (w2-.5)*.25;
+        float dens = (1. - smoothstep(.75, 1.2, d)) * (1. - smoothstep(.88, 1., s));
+        if (dens > gr) { gr = dens; gsh = h21(vec2(fi,5.)); gss = s; }
+      }
+    }
+  }
+  float t5 = G1 ? .6*n5 + .4*h21(gs+7.7) : n5;
+  if (t5 < gr) {
+    vec3 gc = mix(vec3(.22,.47,.17), vec3(.36,.62,.22), gsh);
+    if (G1) gc = mix(gc*.82, gc*1.05, gss);           // darker at the base
+    col = mix(gc, vec3(.55,.74,.30), step(.82, n7));
+  }
+
+  col *= .965 + .07*n6;                        // frosted per-grain value jitter
+  gl_FragColor = vec4(col, 1.);
+}`;
+  let gl = null, prog, U = {}, tex = null, texReady = false, resolveReady;
+  const ready = new Promise(r => { resolveReady = r; });
+  try {
+    gl = cv.getContext('webgl', { antialias: false, preserveDrawingBuffer: true, alpha: false });
+    if (gl) {
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+      prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      gl.useProgram(prog);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+      const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+      for (const n of ['uRes','uT','uP','uN','uK','uMode','uDot','uTex']) U[n] = gl.getUniformLocation(prog, n);
+      setFlowers(gl, prog);
+      // photo texture (1x1 placeholder until the embedded photo decodes)
+      tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([107, 143, 194, 255]));
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      gl.uniform1i(U.uTex, 0);
+      const img = new Image();
+      img.onload = () => { try { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); texReady = true; } catch (e) { console.warn('photo spray texture unavailable:', e.message); } resolveReady(); draw(lastT); };
+      img.onerror = () => resolveReady();
+      // photo spray source: Figma 394:28386 "uniform sky soft 3" (inlined by the build; falls back to the file next to the page)
+      const SKYSOFT3 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+      img.src = SKYSOFT3.startsWith('data:') ? SKYSOFT3 : 'bg_skysoft3@2x.png';
+    }
+  } catch (e) { console.warn('spray bg unavailable, using photo:', e.message); gl = null; }
+  if (!gl) resolveReady();
+  const P = () => window.LOOP_LEN || window.DURATION || 5;
+  let dpr = 1;
+  function size() {
+    const r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  }
+  let mode = 'photo', lastT = 0;
+  function draw(t) {
+    lastT = t; if (mode === 'photo' || mode === 'video' || !gl) return;
+    size(); gl.viewport(0, 0, cv.width, cv.height);
+    const p = P(); const tt = ((t % p) + p) % p;
+    gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uT, tt); gl.uniform1f(U.uP, p);
+    gl.uniform1f(U.uN, Math.max(1, Math.round(p * 1.2))); gl.uniform1f(U.uK, Math.max(1, Math.round(p / 4.5)));
+    gl.uniform1f(U.uMode, MODES[mode]); gl.uniform1f(U.uDot, 1.15 * dpr); // ~1.15 CSS px per dot (half the old ~2.3px)
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function setMode(m) {
+    const vid = m === 'video';
+    mode = vid ? 'video' : (m in MODES && gl) ? m : 'photo';
+    cv.style.display = (mode === 'photo' || vid) ? 'none' : '';
+    bgImg.style.display = mode === 'photo' ? '' : 'none';
+    // video bg: a <video> layered under the transparent logo svg, the WebGL canvas hidden; created on first use
+    let v = BGVIDEO.el;
+    if (vid && !v) { v = BGVIDEO.make(); cv.parentNode.insertBefore(v, cv); }
+    if (v) v.style.display = vid ? '' : 'none';
+    BGVIDEO.active = vid;
+    draw(lastT);
+  }
+  addEventListener('resize', () => draw(lastT));
+  return { draw, setMode, get mode() { return mode; }, ok: !!gl, MODES: Object.keys(MODES).concat('photo', 'video'), videoPlay: v => { BGVIDEO.want = v; }, ready, get texReady() { return texReady; } };
+})();
+</script>
+<script>(() => {
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const O = ORIG, R = O.dotR;
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const lerp = (a,b,u) => a + (b-a)*u;
+const seg = (t,a,b) => clamp((t-a)/(b-a));
+const E = {
+  inOutSine: u => -(Math.cos(Math.PI*u)-1)/2,
+  outCubic: u => 1 - Math.pow(1-u,3),
+  inOutCubic: u => u<.5 ? 4*u*u*u : 1 - Math.pow(-2*u+2,3)/2,
+  outQuart: u => 1 - Math.pow(1-u,4),
+  inQuad: u => u*u,
+  outQuad: u => 1-(1-u)*(1-u),
+  outBack: (u,s=1.4) => 1 + (s+1)*Math.pow(u-1,3) + s*Math.pow(u-1,2),
+};
+// damped spring 0 -> 1
+function spring(t, f, z) {
+  if (t <= 0) return 0;
+  const w = 2*Math.PI*f, wd = w*Math.sqrt(1-z*z);
+  return 1 - Math.exp(-z*w*t)*(Math.cos(wd*t) + (z*w/wd)*Math.sin(wd*t));
+}
+const pulse = (t, a, d) => (t < a || t > a+d) ? 0 : Math.sin(Math.PI*(t-a)/d);
+// springy impulse response (peak normalised to 1, small upward rebound, dies out by ~0.9s)
+const bodyImp = dt => (dt <= 0 || dt > 0.9) ? 0 : Math.exp(-7.5*dt) * Math.sin(2*Math.PI*2.6*dt) / 0.539;
+function setRC(v) { // v = impulse level; dip + slight vertical squash about the baseline
+  if (Math.abs(v) < 1e-4) { RC.removeAttribute('transform'); return; }
+  RC.setAttribute('transform', `translate(0 ${(3.0*v).toFixed(3)}) translate(0 ${RC_BASE}) scale(1 ${(1 - 0.022*v).toFixed(5)}) translate(0 ${-RC_BASE})`);
+}
+
+// ---------- centerlines (node-local coords) ----------
+const CL = {
+  s:   "M62.6,22.6 C56,14.5 45,9.9 34.4,9.9 C20,9.9 12.5,18.5 12.5,28.5 C12.5,40 22,44 28,46.3 L40,51 C48,54 57.3,58 57.3,69.7 C57.3,81 48,89.1 34,89.1 C22,89.1 9.5,83 3.1,75.6",
+  p:   "M85.2,141 L85.2,49.5 A37.97,38.05 0 0 1 161.13,49.5 A37.97,38.05 0 0 1 85.2,49.5 L85.2,3",
+  rs:  "M190.42,3.5 L190.42,95.5",
+  ra:  "M190.42,55 C190.42,40 196,28 205,21 C212,15.5 223,11.5 238.5,11.1",
+  coil:"M0.4,10.67 C12,10.5 23,12 32.6,16.9 C46,24 54.29,38 54.29,56.18 C54.29,74 48,89.07 38.6,89.07 C29,89.07 21.87,74 21.87,56.18 C21.87,42 26,30 36,22 C46,14 58,10.67 74.57,10.67 C86,10.67 96,12 104.7,16.9 C118,24 126.4,38 126.4,56.18 C126.4,74 120.1,88.7 110.7,88.7 C101.1,88.7 94,74 94,56.18 C94,42 98,30 108,22 C117,15.5 127,10.5 142,10.5 C158,10.5 173,19 181.06,33.9 C187.21,46.7 189.92,66.18 189.92,95.79",
+  g:   "M87.63,2.6 L87.63,48.87 A38.03,38.03 0 0 1 11.57,48.87 A38.03,38.03 0 0 1 87.63,48.87 L87.63,94.95 C87.48,102.99 85.61,109.94 81.88,115.8 C78.19,121.72 73.16,126.29 66.78,129.5 C60.4,132.72 53.2,134.33 45.2,134.33 C38.5,134.33 31.5,133 24.5,130 C18,127 13.5,124 11.1,120.9",
+};
+const COIL_W = 21.02;
+// v6 "no spring": the r arm and the rin coil are written at their TRUE Figma geometry (no even compression, no release)
+
+
+// ---------- build SVG ----------
+const svg = $('stage');
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+const defs = el('defs', {}, svg);
+// v6: the whole logo (letters, coil, dot, masks, dents - everything below) lives in ONE group scaled 0.9 about the frame
+// centre; the background (#bg, spray canvas) stays unscaled. All app coordinates stay in the original frame units.
+const LOGO_S = 0.9;
+const LOGO = el('g', { id: 'logo', transform: `translate(600 360) scale(${LOGO_S}) translate(-600 -360)` }, svg);
+const bg = $('bg');
+function glyphGroup(name, origin) {
+  return el('g', { id: 'grp_'+name, transform: `translate(${origin[0]},${origin[1]})` }, LOGO);
+}
+// Reveal masks are true-width pen strokes (round caps) instead of one fat 30u stroke: the leading edge reads as a clean
+// round pen head, and the band never reaches a neighbouring stroke (no bowl sliver beside the stem, no stepped seams).
+// Stems/bowls/tails are separate pieces with widths measured from the glyph outlines (stems 22-25.6u, curves 24-24.5u);
+// at full reveal the pens cover >=99.9% of each fill. CL[k] stays the timing/dot path (probe only, not rendered).
+const PM = 3; // body mask is the measured glyph width + margin: the fill's own outline gives the true edges, the mask only has to cover it without reaching neighbouring strokes
+const PENS = {
+  s:  [[CL.s, 24, 0]],
+  p:  [['M86.9,141 L86.9,49.5', 25, 1.2], ['M85.2,49.5 A37.97,38.05 0 0 1 161.13,49.5 A37.97,38.05 0 0 1 85.2,49.5', 24.5], ['M85.25,49.5 L85.25,3', 21.7, 1.2]],
+  rs: [['M191.6,3.5 L191.6,95.5', 24.4, 1.2]],
+  ra: [[CL.ra, 26]],
+  g:  [['M87.55,2.6 L87.55,48.87', 22, 1.2], ['M87.63,48.87 A38.03,38.03 0 0 1 11.57,48.87 A38.03,38.03 0 0 1 87.63,48.87', 24.5],
+       ['M87.55,48.87 L87.55,94.95', 22, 1.2], ['M87.63,94.95 C87.48,102.99 85.61,109.94 81.88,115.8 C78.19,121.72 73.16,126.29 66.78,129.5 C60.4,132.72 53.2,134.33 45.2,134.33 C38.5,134.33 31.5,133 24.5,130 C18,127 13.5,124 11.1,120.9', 24.5]],
+};
+// Leading head: a round pen head (circle of ~half glyph width) sits at the pen; the body is a butt-capped stroke
+// running up to it. Letters that start free (s, p stem, r stem, g stem) get a flat butt start: the head is clipped at the start line.
+// the r stem's right edge: the fill is only 22.2u wide at the top, flares into the arm junction at y 38-50 and is 24.4u below.
+// Clip the stem pen to that profile (+0.6) so no wedge of the arm junction shows beside the stem while it is being written.
+const CLIPS = { rs: '150,0 202.0,0 204.4,55 204.4,120 150,120' };
+// the p's stem top (above the bowl start) is reached by the bowl's first quarter, so it is revealed with that quarter instead of after the bowl
+const VMIN = 6; // a stroke starts with a small slab, never a hairline
+const EARLY = { p2: 0.1, g2: 0.1 };
+const SWIPE = { s: { RD: 10, D0: 6.5, phi0: 104.3 * Math.PI / 180 } }; // terminal edge direction of the s fill (from (65.5,11.1) to (59.7,33.9))
+const FLAT = { s: true, p: true, rs: true, g: true };
+function maskedGlyph(name, origin, fillD, keys, parentGrp) {
+  const grp = parentGrp || glyphGroup(name, origin);
+  const m = el('mask', { id: 'm_'+name, maskUnits: 'userSpaceOnUse', x: -60, y: -60, width: 400, height: 300 }, defs);
+  const strokes = {};
+  for (const k of keys) {
+    const p = el('path', { d: CL[k] }, defs); // timing / dot path
+    const L = p.getTotalLength();
+    let acc = 0;
+    const pieces = PENS[k].map(([d, w, mg = PM]) => {
+      const e = el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': w + mg, 'stroke-linecap': 'butt', 'stroke-linejoin': 'round' }, m);
+      if (CLIPS[k]) { const cid = 'pc_' + name + '_' + k, cp = el('clipPath', { id: cid, clipPathUnits: 'userSpaceOnUse' }, defs); el('polygon', { points: CLIPS[k] }, cp); e.setAttribute('clip-path', `url(#${cid})`); }
+      const l = e.getTotalLength(); e.setAttribute('stroke-dasharray', `${l} ${l+10}`); e.setAttribute('stroke-dashoffset', l); e.style.visibility = 'hidden';
+      const pc = { e, l, a: acc, hw: (w + mg) / 2, hr: w / 2 }; acc += l; return pc;
+    });
+    const head = null;
+    pieces.forEach((pc, j) => { if (EARLY[k + j]) pc.early = { a: pieces[j-1].a, l: pieces[j-1].l * EARLY[k + j] }; });
+    // end extension: the fill's terminal reaches past the centreline end, so the last hw of the pen runs on along the end tangent
+    const last = pieces[pieces.length - 1], E = last.hw, qa = last.e.getPointAtLength(Math.max(0, last.l - 1)), qb = last.e.getPointAtLength(last.l);
+    const tl = Math.hypot(qb.x - qa.x, qb.y - qa.y) || 1, tx = (qb.x - qa.x) / tl, ty = (qb.y - qa.y) / tl;
+    const ext = el('path', { d: `M${qb.x},${qb.y} L${qb.x + tx * E},${qb.y + ty * E}`, fill: 'none', stroke: '#fff', 'stroke-width': last.hw * 2, 'stroke-linecap': 'butt' }, m);
+    ext.setAttribute('stroke-dasharray', `${E} ${E+10}`); ext.setAttribute('stroke-dashoffset', E); ext.style.visibility = 'hidden';
+    pieces.push({ e: ext, l: E, a: acc, hw: last.hw, hr: last.hr });
+    if (CLIPS[k]) ext.setAttribute('clip-path', last.e.getAttribute('clip-path'));
+    // abutting AA butt edges would leave a hairline at every piece joint: a short bridge across each joint (shown once the next piece starts)
+    for (let j = 1; j < pieces.length; j++) {
+      const pj = pieces[j], a0 = pj.e.getPointAtLength(0), a1 = pj.e.getPointAtLength(Math.min(1, pj.l)), dl = Math.hypot(a1.x - a0.x, a1.y - a0.y) || 1, ux = (a1.x - a0.x) / dl, uy = (a1.y - a0.y) / dl;
+      const br = el('path', { d: `M${a0.x - ux * 2},${a0.y - uy * 2} L${a0.x + ux * 2},${a0.y + uy * 2}`, fill: 'none', stroke: '#fff', 'stroke-width': pj.e.getAttribute('stroke-width'), 'stroke-linecap': 'butt' }, m);
+      br.style.visibility = 'hidden'; if (pj.e.getAttribute('clip-path')) br.setAttribute('clip-path', pj.e.getAttribute('clip-path')); pj.bridge = br;
+    }
+    // oblique true terminal (s only): the fill's start edge is ~34deg off the pen's perpendicular, so a perpendicular cut leaves a sliver wedge.
+    // Instead the leading cut starts ON the terminal edge and rotates to the perpendicular over the first RD units (a polygon half-plane through the pen point)
+    let sw = null;
+    if (SWIPE[k]) { sw = { el: el('path', { fill: '#fff' }, m), RD: SWIPE[k].RD, phi0: SWIPE[k].phi0, D0: SWIPE[k].D0 }; sw.el.style.visibility = 'hidden'; }
+    strokes[k] = { p, L, origin, pieces, PL: acc, head, E, sw };
+  }
+  const fill = el('path', { d: fillD, fill: '#fff', mask: `url(#m_${name})` }, grp);
+  return { grp, fill, strokes, m };
+}
+function penTo(s, D) { // reveal the pen pieces up to distance D along their chain; the body is a butt-capped stroke up to the pen, the round head (stadium front) sits on its end
+  D += 0.5 * clamp(D - (s.PL - 2 * s.E), 0, 2 * s.E); // over the last 2 hw the pen runs on 1.5x so the fill's terminal (which reaches past the centreline end) is covered by the time the pen arrives
+  const B = (s.sw && D < s.sw.RD) ? -1 : D; // s: the main body waits until the rotating start cut is perpendicular
+  if (s.sw) {
+    const sw = s.sw, on = D > 0;
+    if (D > 0) {
+      const Dc = Math.min(D, sw.RD), q = Dc / sw.RD, ease = q * q * (3 - 2 * q), Dp = Dc + sw.D0 * (1 - ease), P = s.p.getPointAtLength(Dp), P2 = s.p.getPointAtLength(Dp + 0.5), tl = Math.hypot(P2.x - P.x, P2.y - P.y) || 1;
+      const tx = (P2.x - P.x) / tl, ty = (P2.y - P.y) / tl;
+      let phiN = Math.atan2(tx, -ty); // direction perpendicular to the tangent, same hand as the terminal edge direction
+      if (Math.cos(phiN - sw.phi0) < 0) phiN += Math.PI; while (phiN - sw.phi0 > Math.PI / 2) phiN -= Math.PI; while (phiN - sw.phi0 < -Math.PI / 2) phiN += Math.PI;
+      const phi = sw.phi0 + (phiN - sw.phi0) * ease, ux = Math.cos(phi), uy = Math.sin(phi), H = 18, BK = 34;
+      const A = [P.x - ux * H, P.y - uy * H], Bp = [P.x + ux * H, P.y + uy * H];
+      sw.el.setAttribute('d', `M${A[0]},${A[1]} L${Bp[0]},${Bp[1]} L${Bp[0] - tx * BK},${Bp[1] - ty * BK} L${A[0] - tx * BK},${A[1] - ty * BK} Z`);
+    }
+    sw.el.style.visibility = on ? 'visible' : 'hidden';
+  }
+  for (const [pi, pc] of s.pieces.entries()) { let v = clamp(B - pc.a, 0, pc.l); if (pi === 0 && v > 0 && !s.sw) v = Math.max(v, Math.min(VMIN, pc.l)); if (pc.early) v = Math.max(v, pc.l * clamp((D - pc.early.a) / pc.early.l)); pc.e.setAttribute('stroke-dashoffset', pc.l - v); pc.e.style.visibility = v > 0 ? 'visible' : 'hidden'; if (pc.bridge) pc.bridge.style.visibility = v > 0.3 ? 'visible' : 'hidden'; }
+}
+// s, p and r each get their own mask so one letter's round cap can't leak onto its neighbour
+const sprGrp = glyphGroup('spr', O.spr);
+const SP_S = maskedGlyph('s', O.spr, FIG.spr, ['s'], sprGrp);
+const SP_P = maskedGlyph('p', O.spr, FIG.p, ['p'], sprGrp);
+// r + rin coil form ONE connected body (RC): the dot's contacts dip/squash them together, pivoting on the baseline
+const RC = el('g', { id: 'grp_rc' }, LOGO);
+const RC_BASE = O.coil[1] + 99.71; // frame-space baseline of the coil
+const rGrp = el('g', { id: 'grp_r', transform: `translate(${O.spr[0]},${O.spr[1]})` }, RC);
+const SP_R = maskedGlyph('r', O.spr, FIG.r, ['rs','ra'], rGrp);
+const SPR = { strokes: { ...SP_S.strokes, ...SP_P.strokes, ...SP_R.strokes } };
+const COIL = { grp: el('g', { id: 'grp_coil', transform: `translate(${O.coil[0]},${O.coil[1]})` }, RC) };
+COIL.fill = el('path', { d: FIG.coil, fill: '#fff', opacity: 0 }, COIL.grp);
+// stroked coil rendered through a mask as a single continuous path (strands overlap solid, no separation)
+const coilMask = el('mask', { id: 'm_coil', maskUnits: 'userSpaceOnUse', x: -80, y: -80, width: 440, height: 280 }, defs);
+el('rect', { x: -80, y: -80, width: 440, height: 280, fill: '#000' }, coilMask);
+const coilPool = [];
+COIL.stroke = el('rect', { x: -80, y: -80, width: 440, height: 280, fill: '#fff', mask: 'url(#m_coil)' }, COIL.grp);
+function poolPath(i) {
+  while (coilPool.length <= i) coilPool.push(el('path', { fill: 'none', 'stroke-linecap': 'butt', 'stroke-linejoin': 'round' }, coilMask));
+  return coilPool[i];
+}
+function drawCoil(pts) {
+  // ONE continuous stroked path: strands overlap as solid white (no crossing-gap knockout, no per-segment butt seams)
+  let n = 0;
+  if (pts.length >= 2) pts = [[pts[0][0] - 4, pts[0][1]], ...pts]; // tuck the butt start under the r arm (no hairline at the join)
+  const put = (d, color, w) => { const e = poolPath(n++); e.setAttribute('d', d); e.setAttribute('stroke', color); e.setAttribute('stroke-width', w); e.style.display = ''; };
+  if (pts.length >= 2) put(ptsToD(pts), '#fff', COIL_W);
+  for (let i = n; i < coilPool.length; i++) coilPool[i].style.display = 'none';
+}
+const G = maskedGlyph('g', O.g, FIG.g, ['g']);
+// ---------- top-only dent: baseline + bottom stay put, only the top of the letter gives ----------
+// dy(x,y) = sum_i A_i * exp(-((x-cx_i)/SIG)^2) * smoothstep(H0, 1, heightAboveBaseline / XH)
+const DENT_YB = 409.4, DENT_XH = 89, DENT_SIG = 62, DENT_H0 = 0.42;
+function dentDy(hits, x, y) {
+  if (window.DENT_OFF) return 0; // debug: compare against the undented frame
+  const r = (DENT_YB - y) / DENT_XH; if (r <= DENT_H0) return 0;
+  const u = Math.min(1, (r - DENT_H0) / (1 - DENT_H0)), h = u*u*(3-2*u);
+  let s = 0; for (const [cx, a, sg = DENT_SIG] of hits) { const dx = (x - cx) / sg; s += a * Math.exp(-dx*dx); }
+  return s * h;
+}
+function warpable(elm, ox, oy) {
+  const d0 = elm.getAttribute('d');
+  const parts = d0.trim().split(/\s+/);
+  const nums = parts.map(p => /^[A-Za-z]$/.test(p) ? null : parseFloat(p));
+  const out = parts.slice();
+  return (hits) => {
+    if (!hits || !hits.length) { if (elm.getAttribute('d') !== d0) elm.setAttribute('d', d0); return; }
+    // coordinates come in x y pairs after each command letter (absolute M/L/C/Z only)
+    let i = 0;
+    while (i < parts.length) {
+      if (nums[i] === null) { i++; continue; }
+      const x = nums[i], y = nums[i+1];
+      out[i] = x.toFixed(3); out[i+1] = (y + dentDy(hits, x + ox, y + oy)).toFixed(3);
+      i += 2;
+    }
+    elm.setAttribute('d', out.join(' '));
+  };
+}
+const warpPts = (pts, hits, ox, oy) => (!hits || !hits.length) ? pts : pts.map(([x, y]) => [x, y + dentDy(hits, x + ox, y + oy)]);
+const WARP_R = warpable(SP_R.fill, O.spr[0], O.spr[1]), WARP_COIL = warpable(COIL.fill, O.coil[0], O.coil[1]), WARP_G = warpable(G.fill, O.g[0], O.g[1]);
+// intro: just the plain solid dot popping in (no glow, no ripple ring)
+const DOT = el('circle', { cx: 0, cy: 0, r: R, fill: '#fff' }, LOGO);
+
+// helpers for point-at-length in frame coords
+function ptOn(s, len) { const q = s.p.getPointAtLength(clamp(len, 0, s.L)); return [q.x + s.origin[0], q.y + s.origin[1]]; }
+function reveal(s, u) { penTo(s, s.PL * clamp(u)); }
+
+// coil centerline sampled by arc length
+const coilProbe = el('path', { d: CL.coil }, defs);
+const COIL_L = coilProbe.getTotalLength();
+const COIL_N = 520;
+const coilPts = [];
+for (let i = 0; i <= COIL_N; i++) { const q = coilProbe.getPointAtLength(COIL_L * i / COIL_N); coilPts.push([q.x, q.y]); }
+function coilShape() { // true (uncompressed) coil centreline
+  const pts = coilPts;
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+  return { pts, cum, L: cum[cum.length-1] };
+}
+function coilPrefix(shape, u) {
+  const target = shape.L * clamp(u); const out = [shape.pts[0]];
+  let i = 1;
+  for (; i < shape.pts.length && shape.cum[i] <= target; i++) out.push(shape.pts[i]);
+  if (i < shape.pts.length && target > shape.cum[i-1]) {
+    const a = shape.pts[i-1], b = shape.pts[i], f = (target - shape.cum[i-1]) / (shape.cum[i] - shape.cum[i-1]);
+    out.push([lerp(a[0], b[0], f), lerp(a[1], b[1], f)]);
+  }
+  return out;
+}
+const ptsToD = pts => pts.length < 2 ? '' : 'M' + pts.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join('L');
+
+// cubic bezier chains in frame coords
+function bez(P, u) { const [a,b,c,d] = P, v = 1-u; return [v*v*v*a[0]+3*v*v*u*b[0]+3*v*u*u*c[0]+u*u*u*d[0], v*v*v*a[1]+3*v*v*u*b[1]+3*v*u*u*c[1]+u*u*u*d[1]]; }
+function makeChain(segs) { // arc-length parametrized chain of cubics
+  const samples = [[...bez(segs[0], 0)]], cum = [0];
+  for (const S of segs) for (let i = 1; i <= 80; i++) { const q = bez(S, i/80); const p = samples[samples.length-1]; cum.push(cum[cum.length-1] + Math.hypot(q[0]-p[0], q[1]-p[1])); samples.push(q); }
+  const L = cum[cum.length-1];
+  const f = u => { const t = clamp(u) * L; let lo = 0, hi = cum.length-1; while (hi - lo > 1) { const m = (lo+hi) >> 1; cum[m] <= t ? lo = m : hi = m; } const f = cum[hi] === cum[lo] ? 0 : (t - cum[lo]) / (cum[hi] - cum[lo]); return [lerp(samples[lo][0], samples[hi][0], f), lerp(samples[lo][1], samples[hi][1], f)]; };
+  f.L = L; return f;
+}
+function hop(A, B, h, u) { return [lerp(A[0], B[0], u), lerp(A[1], B[1], u) - 4*h*u*(1-u)]; }
+
+
+// ---------- key positions ----------
+const S = SPR.strokes, GS = G.strokes.g;
+const P_sStart = ptOn(S.s, 0), P_sEnd = ptOn(S.s, S.s.L);
+const P_pStart = ptOn(S.p, 0), P_pEnd = ptOn(S.p, S.p.L);
+const P_rsStart = ptOn(S.rs, 0), P_rsEnd = ptOn(S.rs, S.rs.L);
+const P_raStart = ptOn(S.ra, 0);
+const P_gStart = ptOn(GS, 0), P_gEnd = ptOn(GS, GS.L);
+const REST = [O.dot[0], O.dot[1]];
+const TOP_Y = 309.66 - R; // dot center when sitting on the x-height line
+const LEG = [O.coil[0] + coilPts[COIL_N][0], O.coil[1] + coilPts[COIL_N][1]]; // end of the coil's final leg (baseline)
+
+// ---------- the writing sweep: ONE continuous path (s, p, r stem, r arm, coil, g) joined by G1 pen-up arcs ----------
+const COIL_SHAPE = coilShape();
+const vnorm = v => { const m = Math.hypot(v[0], v[1]) || 1; return [v[0]/m, v[1]/m]; };
+const tan0 = sg => { const a = sg.f(0), b = sg.f(Math.min(3, sg.L)); return vnorm([b[0]-a[0], b[1]-a[1]]); };
+const tan1 = sg => { const a = sg.f(Math.max(0, sg.L-3)), b = sg.f(sg.L); return vnorm([b[0]-a[0], b[1]-a[1]]); };
+const pt1 = sg => sg.f(sg.L), pt0 = sg => sg.f(0);
+function coilAt(c) { const cum = COIL_SHAPE.cum, pts = COIL_SHAPE.pts; c = clamp(c, 0, COIL_SHAPE.L);
+  let lo = 0, hi = cum.length - 1; while (hi - lo > 1) { const m = (lo+hi) >> 1; cum[m] <= c ? lo = m : hi = m; }
+  const f = cum[hi] === cum[lo] ? 0 : (c - cum[lo]) / (cum[hi] - cum[lo]);
+  return [O.coil[0] + lerp(pts[lo][0], pts[hi][0], f), O.coil[1] + lerp(pts[lo][1], pts[hi][1], f)]; }
+// Hermite chain through [x, y, dirx, diry] waypoints: position and direction are continuous at every join
+function hermite(wp, hf) {
+  const segs = [];
+  for (let i = 0; i + 1 < wp.length; i++) { const A = wp[i], B = wp[i+1], k = hf * Math.hypot(B[0]-A[0], B[1]-A[1]);
+    segs.push([[A[0], A[1]], [A[0]+A[2]*k, A[1]+A[3]*k], [B[0]-B[2]*k, B[1]-B[3]*k], [B[0], B[1]]]); }
+  const ch = makeChain(segs); return { L: ch.L, f: d => ch(d / ch.L) };
+}
+// the dot rides the centreline inset ~INS from each free terminal (so the pen-sized dot sits fully inside the stroke at both ends);
+// the reveal itself still runs over the full stroke. Joined ends (r arm start/end, coil start) are not inset.
+const INS = 9.5, INSET = { s: [INS, INS], p: [INS, INS], rs: [INS, INS], ra: [0, 0], g: [INS, 22] };
+const inset = (L, k, d) => { const [a, b] = INSET[k]; return a + d * (L - a - b) / L; };
+const WSR = {
+  s:  { L: S.s.L,  f: d => ptOn(S.s, d) },
+  p:  { L: S.p.L,  f: d => ptOn(S.p, d) },
+  rs: { L: S.rs.L, f: d => ptOn(S.rs, d) },
+  ra: { L: S.ra.L, f: d => ptOn(S.ra, d) },
+  g:  { L: GS.L,   f: d => ptOn(GS, d) },
+};
+// the coil starts ~5u left of the arm end (tucked under it): the pen joins the coil centreline just past the arm end
+let COIL_I0 = 0; { const AE = pt1(WSR.ra); while (O.coil[0] + COIL_SHAPE.pts[COIL_I0][0] <= AE[0] + 0.5) COIL_I0++; }
+const COIL_C0 = COIL_SHAPE.cum[COIL_I0];
+const COIL_J = (() => { const a = pt1(WSR.ra), b = coilAt(COIL_C0); return [a[0]-b[0], a[1]-b[1]]; })(); // sub-pixel arm/coil join gap, blended out over 30u
+WSR.coil = { L: COIL_SHAPE.L - COIL_C0, f: d => { const q = coilAt(COIL_C0 + d), u = clamp(d / 30), w = 1 - u*u*(3-2*u); return [q[0] + COIL_J[0]*w, q[1] + COIL_J[1]*w]; } };
+const wp = (pt, t) => [pt[0], pt[1], t[0], t[1]];
+{ const A = pt1(WSR.s), B = pt0(WSR.p);   // s -> p: a low open swash round the left of the s foot and under, rising into the foot of the p stem
+  WSR.c1 = hermite([wp(A, tan1(WSR.s)), [A[0] - 33, A[1] + 8, 0, 1], [A[0] + 45, A[1] + 90, 1, 0], wp(B, tan0(WSR.p))], 0.55); }
+WSR.c2 = hermite([wp(pt1(WSR.p), tan1(WSR.p)), wp(pt0(WSR.rs), tan0(WSR.rs))], 0.5);   // p -> r: low arch over to the r stem
+{ const A = pt1(WSR.rs), B = pt0(WSR.ra);   // r stem -> arm: round the foot of the stem and come back up the stem line
+  WSR.c3 = hermite([wp(A, tan1(WSR.rs)), [A[0] + 30, A[1] + 4, 0, -1], wp(B, tan0(WSR.ra))], 0.6); }
+{ const A = pt1(WSR.coil), G0 = pt0(WSR.g);   // coil leg -> g: tuck out and right, then a low arch over into the g stem
+  WSR.c4 = hermite([wp(A, tan1(WSR.coil)), [A[0] + 30, A[1] + 22, 0.75, -0.66], [G0[0] - 22, G0[1] - 42, 1, 0], wp(G0, tan0(WSR.g))], 0.5); }
+// the dot's own path: the same pieces, inset at the free terminals; connectors keep their original geometry (timing unchanged) and the dot is
+// offset by the inset vectors at their ends, blended out towards the middle
+const WS = {
+  s:  { L: S.s.L,  f: d => ptOn(S.s, inset(S.s.L, 's', d)) },
+  p:  { L: S.p.L,  f: d => ptOn(S.p, inset(S.p.L, 'p', d)) },
+  rs: { L: S.rs.L, f: d => ptOn(S.rs, inset(S.rs.L, 'rs', d)) },
+  ra: WSR.ra,
+  g:  { L: GS.L,   f: d => ptOn(GS, inset(GS.L, 'g', d)) },
+  coil: { L: WSR.coil.L, f: d => { const q = coilAt(COIL_C0 + d * (1 - INS / WSR.coil.L)), u = clamp(d / 30), w = 1 - u*u*(3-2*u); return [q[0] + COIL_J[0]*w, q[1] + COIL_J[1]*w]; } },
+};
+const sm01 = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const wrapC = (c, pk, nk) => { const e0 = WSR[pk].f(WSR[pk].L), i0 = WS[pk].f(WS[pk].L), e1 = WSR[nk].f(0), i1 = WS[nk].f(0), o0 = [i0[0]-e0[0], i0[1]-e0[1]], o1 = [i1[0]-e1[0], i1[1]-e1[1]];
+  return { L: c.L, f: d => { const q = c.f(d), u = d / c.L, w0 = 1 - sm01(u / 0.45), w1 = sm01((u - 0.55) / 0.45); return [q[0] + o0[0]*w0 + o1[0]*w1, q[1] + o0[1]*w0 + o1[1]*w1]; } }; };
+WS.c1 = wrapC(WSR.c1, 's', 'p'); WS.c2 = wrapC(WSR.c2, 'p', 'rs'); WS.c3 = wrapC(WSR.c3, 'rs', 'ra'); WS.c4 = wrapC(WSR.c4, 'coil', 'g');
+const ORDER = ['s', 'c1', 'p', 'c2', 'rs', 'c3', 'ra', 'coil', 'c4', 'g'];
+const ST = {}; let LT = 0; for (const k of ORDER) { ST[k] = LT; LT += WS[k].L; }
+ST.end = LT;
+function posAtD(D) { D = clamp(D, 0, LT); let k = ORDER[0]; for (const n of ORDER) { if (D >= ST[n]) k = n; } return WS[k].f(clamp(D - ST[k], 0, WS[k].L)); }
+
+// ---------- timeline (seconds) ----------
+// one global time-parametrisation over the whole writing path: speed ramps 0 -> VC (sin^2), cruises at VC, then eases
+// down to FEX*VC at the g end (the bounce launch carries on from that velocity). Distance D(t) is closed-form.
+const VC = 850, TA = 0.40, TB = 0.30, FEX = 0.72, W0 = 1.16;
+const dA = VC * TA / 2, dB = VC * (TB - (1 - FEX) * TB / 2), TC = (LT - dA - dB) / VC, WT = TA + TC + TB;
+function Dof(t) {
+  let u = t - W0; if (u <= 0) return 0;
+  if (u < TA) return VC * (u/2 - TA/(2*Math.PI) * Math.sin(Math.PI*u/TA));
+  u -= TA; if (u < TC) return dA + VC * u;
+  u -= TC; if (u < TB) return dA + VC * TC + VC * (u - (1 - FEX) * (u/2 - TB/(2*Math.PI) * Math.sin(Math.PI*u/TB)));
+  return LT;
+}
+function tAtD(D) { let lo = W0, hi = W0 + WT; for (let i = 0; i < 50; i++) { const m = (lo+hi)/2; Dof(m) < D ? lo = m : hi = m; } return (lo+hi)/2; }
+const CENTER = [600, 360];
+const T = { appear: 0.12, antic: [0.46, 0.64], enter: [0.64, 1.08], plant: 1.08, s0: W0, g: [0, W0 + WT] };
+T.g[0] = tAtD(ST.g);
+const TW = {}; for (const k of ORDER) TW[k] = [tAtD(ST[k]), tAtD(ST[k] + WS[k].L)]; // time window of each piece
+// bounce ending: starts the instant the g is finished (no pause); hop durations grow geometrically (x1.27) while heights decay
+{ let t = T.g[1]; [0.30, 0.38, 0.48, 0.62].forEach((d, i) => { T['b' + (i+1)] = [+t.toFixed(4), +(t + d).toFixed(4)]; t += d; }); T.end = +(t + 0.2).toFixed(4); }
+const DIP = { down: 0.12, up: 0.46, amp: 6.4, sig: 96, over: 0.45, squash: 0.07, hold: 0.10 }; // landing dip: tops sink ~6u in 0.12s, recover over 0.46s with one slight overshoot
+T.end = +(T.b4[1] + DIP.down + DIP.up + DIP.hold).toFixed(4);
+T.total = +(T.end + 0.4).toFixed(4); // still frames to DURATION, then the 0.6 loop pad (1.0s hold in all)
+const T0_TOTAL = 7.95;                // v1's original (pre-intro) duration: the procedural bg clock is kept on it
+
+// pen-sized dot: while it writes, the dot shrinks to fit INSIDE the stroke (so it never adds silhouette outside the letter) and
+// only swells back to full size when airborne: mid pen-up connector arc, and after the g for the bounces
+const PEN_R = 8.4, PK = PEN_R / R;
+function penK(t) {
+  if (t >= T.g[1]) return lerp(PK, 1, E.inOutSine(seg(t, T.g[1], T.g[1] + 0.14)));
+  if (t >= T.s0) { for (const c of ['c1', 'c2', 'c3', 'c4']) if (t >= TW[c][0] && t < TW[c][1]) { const u = seg(t, TW[c][0], TW[c][1]), sn = Math.sin(Math.PI * u); return lerp(PK, 1, sn * sn); } return PK; }
+  if (t > T.enter[1] - 0.10) return lerp(1, PK, E.inOutSine(seg(t, T.enter[1] - 0.10, T.s0)));
+  return 1;
+}
+// hop from the centre up and over to the s start (the s isn't drawn yet, so crossing the letters is fine)
+const enterPath = makeChain([[CENTER, [CENTER[0] - 20, CENTER[1] - 150], [P_sStart[0] + 70, P_sStart[1] - 170], P_sStart]]);
+const hopEase = u => 0.55*u + 0.45*E.inOutSine(u);
+// pop-in scale: damped spring 0 -> 1 with ~15% overshoot peaking ~0.18s after appearing
+const popScale = t => t < T.appear ? 0 : spring(t - T.appear, 3.2, 0.52);
+
+// bounce contacts (dot centers)
+const C1 = [819.0, TOP_Y], C2 = [705.0, TOP_Y - 0.2], C3 = [640.1, TOP_Y + 0.15];
+// [window, A, B, apex height above the higher end, horizontal velocity at A, at B (px/s), soft landing]
+// x is a cubic Hermite so horizontal velocity is continuous through each contact (the same vx leaves as arrived);
+// y is a ballistic parabola (vertical velocity reflects at the contact), except the last hop, which rises and then
+// eases out (cosine) onto the rest spot with zero velocity: a soft, slow settle.
+const VX = [130, -60, -218, -97, 0];
+const bounces = [
+  [T.b1, pt1(WS.g), C1, 120, VX[0], VX[1]], [T.b2, C1, C2, 70, VX[1], VX[2]], [T.b3, C2, C3, 38, VX[2], VX[3]], [T.b4, C3, REST, 18, VX[3], VX[4], true],
+];
+const SOFT_K = 0.45; // final hop arrives with a small downward speed instead of exactly zero
+function hopAt(b, u) {
+  const [win, A, B, h, va, vb, soft] = b, D = win[1] - win[0], u2 = u*u, u3 = u2*u;
+  const x = (2*u3 - 3*u2 + 1) * A[0] + (u3 - 2*u2 + u) * va * D + (-2*u3 + 3*u2) * B[0] + (u3 - u2) * vb * D;
+  const top = Math.min(A[1], B[1]) - h;
+  const ua = soft ? 0.42 : 1 / (1 + Math.sqrt((B[1]-top) / (A[1]-top)));
+  const y = u < ua ? top + (A[1]-top) * Math.pow((ua-u)/ua, 2)
+    : soft ? top + (B[1]-top) * (SOFT_K * ((u-ua)/(1-ua)) ** 2 + (1 - SOFT_K) * (1 - Math.cos(Math.PI * (u-ua)/(1-ua))) / 2) : top + (B[1]-top) * Math.pow((u-ua)/(1-ua), 2);
+  return [x, y];
+}
+// impact speed at each landing (|v| just before contact), used to scale squash + dent strength
+const impact = bounces.map(b => { const D = b[0][1] - b[0][0], e = 1e-4, p = hopAt(b, 1 - e), q = hopAt(b, 1); return Math.hypot(q[0]-p[0], q[1]-p[1]) / (e * D); });
+const imp = i => Math.sqrt(impact[i] / impact[0]); // relative impact strength (1 for the first, snappy landing)
+
+// first bounce launches with the g's exit velocity: a displacement c(w) = dv*w*(1-w/W)^2 (c(0)=0, c'(0)=dv, c(W)=c'(W)=0)
+// swaps the nominal launch velocity for the pen's exit velocity and fades back to the nominal arc within BL_W seconds
+const BL_W = 0.09;
+const EXIT_V = (() => { const d = tan1(WSR.g), sp = FEX * VC; return [d[0]*sp, d[1]*sp]; })();
+const BL_DV = (() => { const b = bounces[0], D = b[0][1] - b[0][0], e = 1e-4, p0 = hopAt(b, 0), p1 = hopAt(b, e);
+  return [EXIT_V[0] - (p1[0]-p0[0])/(e*D), EXIT_V[1] - (p1[1]-p0[1])/(e*D)]; })();
+function dotPos(t) {
+  if (t < T.enter[0]) return CENTER;
+  if (t < T.enter[1]) return enterPath(hopEase(seg(t, T.enter[0], T.enter[1])));
+  if (t < T.s0) return P_sStart;
+  if (t < T.g[1]) return posAtD(Dof(t));   // the whole writing sweep: one path, one time-parametrisation
+  for (const b of bounces) {
+    if (t < b[0][0]) return b[1];
+    if (t < b[0][1]) { const q = hopAt(b, seg(t, ...b[0])); if (b !== bounces[0]) return q;
+      const w = t - b[0][0], f = Math.max(0, 1 - w / BL_W); return [q[0] + BL_DV[0] * w * f * f, q[1] + BL_DV[1] * w * f * f]; }
+  }
+  return REST; // the last hop already eased into rest
+}
+
+// squash events (time, duration, amount, angleDeg of compression axis)
+const contacts = [
+  [T.plant, 0.12, 0.22, 0],
+  // landings: squash scales with impact speed (fast first landing hits hardest); the final soft landing has no squash
+  [T.b1[1], 0.11, 0.30 * imp(0), 90], [T.b2[1], 0.11, 0.30 * imp(1), 90], [T.b3[1], 0.12, 0.30 * imp(2), 90],
+];
+// top-only dents [time, x, amplitude]: g on the first landing, then the r+coil body; strength ~ impact speed
+const DENTS = [[T.b1[1], C1[0], 3.8 * imp(0)], [T.b2[1], C2[0], 3.8 * imp(1)], [T.b3[1], C3[0], 3.8 * imp(2)]];
+// landing dip profile v(t): 0 -> 1 in DIP.down (ease-out), then back to 0 over DIP.up with one slight overshoot (v dips to about -0.08 on the way)
+const dipV = t => { const u = t - T.b4[1]; if (u <= 0 || u >= DIP.down + DIP.up) return 0;
+  if (u < DIP.down) return Math.sin(Math.PI / 2 * u / DIP.down);
+  const q = (u - DIP.down) / DIP.up, sm = q * q * (3 - 2 * q), sn = Math.sin(Math.PI * q); return (1 - sm) - DIP.over * sn * sn; };
+const DIP_X = REST[0], DIP_YTOP = REST[1] + R;
+// coil stroke -> true fill swap: opaque fill appears under the stroke as the dot leaves the leg, stroke fades off it
+const SWAP = [TW.coil[1] + 0.03, TW.coil[1] + 0.21];
+
+function renderAt(t) {
+  t = clamp(t, 0, T.total);
+  // top-only dent under each contact (baseline + descenders fixed), springy recovery
+  const hits = [];
+  if (t < T.end) {
+    for (const [tc, cx, a] of DENTS) { const v = bodyImp(t - tc + 0.03); if (Math.abs(v) > 1e-4) hits.push([cx, a * v]); }
+    { const v = dipV(t); if (Math.abs(v) > 1e-5) hits.push([DIP_X, DIP.amp * v, DIP.sig]); }
+  }
+  WARP_G(hits); WARP_R(hits); WARP_COIL(hits); // r + coil dent together as one body
+  // background: very slow settle, ends exactly at identity
+  const bu = E.outCubic(seg(t, 0, T.end)); const bs = lerp(1.035, 1, bu);
+  bg.setAttribute('transform', `translate(600 360) scale(${bs}) translate(-600 -360) translate(${lerp(-10, 0, bu)} 0)`);
+
+  // spr
+  const D = Dof(t), fr = k => clamp((D - ST[k]) / WS[k].L);
+  reveal(S.s, fr('s')); reveal(S.p, fr('p')); reveal(S.rs, fr('rs')); reveal(S.ra, fr('ra'));
+  for (const [Gx, done] of [[SP_S, t >= TW.s[1]], [SP_P, t >= TW.p[1]], [SP_R, t >= TW.ra[1]]]) {
+    if (done) Gx.fill.removeAttribute('mask'); else Gx.fill.setAttribute('mask', `url(#${Gx.m.id})`);
+  }
+  const coilU = D >= ST.coil ? (COIL_C0 + clamp(D - ST.coil, 0, WS.coil.L)) / COIL_SHAPE.L : 0;
+
+  // coil: true-geometry stroke while writing, then the exact Figma fill
+  const cf = seg(t, SWAP[0], SWAP[1]);
+  if (cf < 1) drawCoil(coilU > 0 ? coilPrefix(COIL_SHAPE, coilU) : []);
+  COIL.fill.setAttribute('opacity', t >= SWAP[0] ? 1 : 0); COIL.stroke.setAttribute('opacity', 1 - cf); // opaque true fill underneath, stroke fades off it
+  COIL.stroke.style.display = cf >= 1 ? 'none' : '';
+
+  // g
+  reveal(GS, fr('g'));
+  if (t >= T.g[1]) G.fill.removeAttribute('mask'); else G.fill.setAttribute('mask', 'url(#m_g)');
+
+  // dot + squash/stretch
+  let p = dotPos(t);
+  if (t >= T.b4[1] && t < T.end) p = [p[0], p[1] + dentDy([[DIP_X, DIP.amp * dipV(t), DIP.sig]], DIP_X, DIP_YTOP)]; // the dot rides the dip
+  const pk = penK(t);
+  let tf = `translate(${p[0].toFixed(3)} ${p[1].toFixed(3)})` + (pk < 0.9999 ? ` scale(${pk.toFixed(5)})` : '');
+  if (t < T.antic[0]) { // pop-in (frame empty before T.appear)
+    const k = popScale(t);
+    DOT.style.display = k > 1e-4 ? '' : 'none';
+    DOT.setAttribute('transform', tf + ` scale(${k.toFixed(5)})`);
+    return;
+  }
+  DOT.style.display = '';
+  if (t < T.antic[1]) { // anticipation: squash onto its base, snap release into the hop
+    const a = 0.2 * E.outQuad(seg(t, T.antic[0], T.antic[1] - 0.05)) * (1 - E.inQuad(seg(t, T.antic[1] - 0.05, T.antic[1])));
+    const k = popScale(t);
+    DOT.setAttribute('transform', tf + ` scale(${k.toFixed(5)}) translate(0 ${R}) scale(${(1 + 0.9*a).toFixed(5)} ${(1 - a).toFixed(5)}) translate(0 ${-R})`);
+    return;
+  }
+  let sq = null;
+  for (const [tc, d, a, ang] of contacts) { const v = pulse(t, tc - d*0.35, d); if (v > 0) { sq = [a*v, ang]; break; } }
+  const dv = dipV(t);
+  if (t >= T.end) { /* exact final */ }
+  else if (t >= T.b4[1] && dv !== 0) { const a = DIP.squash * dv; tf += ` translate(0 ${R}) scale(${1 + 0.9*a} ${1 - a}) translate(0 ${-R})`; }
+  else if (sq) {
+    const [a, ang] = sq;
+    if (ang === 90) tf += ` translate(0 ${R}) scale(${1 + 0.9*a} ${1 - a}) translate(0 ${-R})`;
+    else tf += ` scale(${1 - a} ${1 + 0.8*a})`;
+  } else {
+    const h = 1/120, p0 = dotPos(Math.max(0, t-h)), p1 = dotPos(t+h);
+    const vx = (p1[0]-p0[0])/(2*h), vy = (p1[1]-p0[1])/(2*h), sp = Math.hypot(vx, vy);
+    const cap = t > T.g[1] || (t > T.enter[0] && t < T.enter[1]) ? 0.32 : 0.10;
+    const s = 1 + Math.min(cap, sp / 5200);
+    if (s > 1.004 && pk >= 0.9999) { const ang = Math.atan2(vy, vx) * 180 / Math.PI; tf += ` rotate(${ang.toFixed(2)}) scale(${s.toFixed(4)} ${(1/s).toFixed(4)}) rotate(${(-ang).toFixed(2)})`; }
+  }
+  DOT.setAttribute('transform', tf);
+}
+
+window.TIMELINE = T; window.WRITE = { dotPos, LT, VC, Dof, posAtD, ST, TW, EXIT_V, BL_DV };
+// per-hop speed log (debug/verification): mean path speed, peak speed, impact speed, apex height, duration
+window.HOP_LOG = bounces.map((b, i) => { const D = b[0][1] - b[0][0]; let L = 0, pk = 0, p = hopAt(b, 0);
+  for (let j = 1; j <= 400; j++) { const q = hopAt(b, j / 400), d = Math.hypot(q[0]-p[0], q[1]-p[1]); L += d; pk = Math.max(pk, d * 400 / D); p = q; }
+  return { hop: i + 1, dur: +D.toFixed(3), height: b[3], mean: +(L / D).toFixed(0), peak: +pk.toFixed(0), impact: +impact[i].toFixed(0), squashDent: +imp(i).toFixed(3) }; });
+window.renderAt = renderAt;
+window.DURATION = T.total;
+window.LOOP_LEN = T.total + 0.6; // includes the end hold (viewer scrubber reads this via the embed hook's postMessage 'loop')
+
+// procedural bg (spray.js) keeps v1's ORIGINAL clock: period = 7.95 + 0.6 and bg time is the v6 timeline time-warped so
+// t = DURATION maps to 7.95 (final frame pixel-identical to v1's), and one v6 loop (0..LOOP_LEN) maps to exactly one bg
+// period, so the loop seam stays seamless. spray.js reads window.LOOP_LEN as its period, so it's swapped per bg draw.
+const BG_P = T0_TOTAL + 0.6;
+const bgTime = t => { const L = window.LOOP_LEN, n = Math.floor(t / L), r = t - n * L;
+  return n * BG_P + (r <= T.total ? r * T0_TOTAL / T.total : T0_TOTAL + (r - T.total) * (BG_P - T0_TOTAL) / (L - T.total)); };
+if (window.SPRAY && SPRAY.draw) {
+  const rawDraw = SPRAY.draw; let lastIn = 0;
+  const drawBg = t => { const L = window.LOOP_LEN, bt = bgTime(t); window.LOOP_LEN = BG_P; try { rawDraw(bt); } finally { window.LOOP_LEN = L; } }; // bgTime needs the real LOOP_LEN
+  SPRAY.draw = t => { lastIn = t; drawBg(t); };
+  addEventListener('resize', () => drawBg(lastIn)); // runs after spray.js's own resize redraw (which would use the new LOOP_LEN)
+}
+
+// ---------- playback ----------
+const qs = new URLSearchParams(location.search);
+const fixedT = qs.has('t') ? parseFloat(qs.get('t')) : null;
+const loop = qs.get('loop') !== '0';
+let start = null, raf = null;
+function tick(now) {
+  if (start === null) start = now;
+  let t = (now - start) / 1000;
+  if (t > T.total + 0.6) { if (loop) { start = now; t = 0; } else { renderAt(T.total); raf = null; return; } }
+  renderAt(t);
+  raf = requestAnimationFrame(tick);
+}
+function replay() { start = null; if (!raf) raf = requestAnimationFrame(tick); }
+window.replay = replay;
+if (fixedT !== null || qs.has('capture')) { renderAt(fixedT ?? 0); document.body.classList.add('capture'); }
+else { renderAt(0); if (document.readyState === 'complete') replay(); else window.addEventListener('load', replay); }
+addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); replay(); } });
+const btn = $('replay'); if (btn) btn.addEventListener('click', replay);
+})();
+</script>
+<script>// background wiring: ?bg=spray (default) | grain | sky | photospray | photospraysun | photo | video. renderAt(t) also draws the bg at t (deterministic stills/scrubbing).
+(() => { const q = new URLSearchParams(location.search);
+  SPRAY.setMode(q.get('bg') || 'video');
+  const raw = window.renderAt; window.renderAt = t => { raw(t); SPRAY.draw(t); };
+  if (q.has('embed')) return; // embed hook drives it
+  if (q.has('t') || q.has('capture')) { SPRAY.draw(q.has('t') ? parseFloat(q.get('t')) : 0); return; }
+  const f = now => { SPRAY.draw(now / 1000); requestAnimationFrame(f); }; requestAnimationFrame(f); // standalone: own continuous clock (bg is periodic in the loop length)
+})();</script>
+<script>// embed hooks for viewer.html (inactive unless ?embed=1)
+// viewer loads us with ?embed=1&t=<start> so the app's own loop never starts; this hook owns a
+// time-based clock (speed-scaled dt) and reports state to the parent each frame.
+(() => { const q = new URLSearchParams(location.search); if (!q.has('embed')) return;
+  document.body.classList.add('embed'); document.body.classList.remove('capture');
+  const DUR = window.DURATION, LOOP = window.LOOP_LEN || (DUR + (parseFloat(q.get('pad')) || 0));
+  let t = clamp0(parseFloat(q.get('t')) || 0), playing = q.get('play') !== '0', speed = parseFloat(q.get('speed')) || 1, last = null;
+  function clamp0(v) { return Math.min(Math.max(v, 0), window.LOOP_LEN || (DUR + (parseFloat(q.get('pad')) || 0))); }
+  const post = () => parent.postMessage({ cmd: 'state', t, loop: LOOP, playing, speed }, '*');
+  const draw = () => { window.renderAt(Math.min(t, DUR)); post(); };
+  function tick(now) {
+    if (playing) {
+      if (last !== null) { t += Math.min(0.1, (now - last) / 1000) * speed; if (t >= LOOP) t %= LOOP; }
+      last = now; draw();
+    } else last = null;
+    requestAnimationFrame(tick);
+  }
+  SPRAY.videoPlay(playing); draw(); requestAnimationFrame(tick);
+  addEventListener('message', e => { const m = e.data || {};
+    if (m.cmd === 'replay') { t = 0; playing = true; last = null; SPRAY.videoPlay(true); draw(); }
+    else if (m.cmd === 'play') { playing = true; last = null; SPRAY.videoPlay(true); post(); }
+    else if (m.cmd === 'pause') { playing = false; SPRAY.videoPlay(false); post(); }
+    else if (m.cmd === 'seek') { t = clamp0(+m.t); if (m.pause) { playing = false; SPRAY.videoPlay(false); } last = null; draw(); }
+    else if (m.cmd === 'speed') { speed = +m.speed || 1; post(); }
+    else if (m.cmd === 'bg') { SPRAY.setMode(m.mode); SPRAY.draw(Math.min(t, DUR)); post(); } // no clock change: playhead untouched
+  });
+  // keys land in the parent normally; if this frame ever gets focus, forward them instead of using the app's own handler
+  addEventListener('keydown', e => { e.stopImmediatePropagation(); e.preventDefault(); parent.postMessage({ cmd: 'key', key: e.key, code: e.code, shiftKey: e.shiftKey }, '*'); }, true);
+})();</script>
+<script>
+// Dayflow: the sky is a native video behind this page, so skip drawing the hidden background.
+window.SPRAY.draw = function () {};
+// With ?capture the page draws one frame and waits; play the logo once from here.
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (!q.has('capture') || q.has('t')) return;
+  if (document.readyState === 'complete') window.replay();
+  else window.addEventListener('load', function () { window.replay(); }, { once: true });
+})();
+</script>
+</body></html>
