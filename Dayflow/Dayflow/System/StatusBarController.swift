@@ -213,6 +213,9 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     }
 
     menu.addItem(.separator())
+    addMeetingItems(to: menu)
+
+    menu.addItem(.separator())
     menu.addItem(
       actionItem(String(localized: "Open Dayflow"), #selector(openDayflow), symbol: "macwindow"))
     menu.addItem(actionItem(String(localized: "Open Recordings"), #selector(openRecordingsFolder)))
@@ -236,6 +239,30 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     return actionItem(
       parts.joined(separator: " · "), #selector(fixProviderProblem),
       symbol: "exclamationmark.triangle.fill", tint: .systemOrange)
+  }
+
+  /// Manual meeting recording, for calls the automatic detection misses.
+  /// While recording, a status line and Stop replace Start.
+  private func addMeetingItems(to menu: NSMenu) {
+    let controller = MeetingAudioController.shared
+    if controller.isCapturing {
+      let status =
+        String(localized: "Recording meeting")
+        + (controller.currentSource.map { " · " + $0 } ?? "")
+      menu.addItem(infoItem(status))
+      menu.addItem(
+        actionItem(
+          String(localized: "Stop Meeting Recording"), #selector(toggleMeetingRecording),
+          symbol: "stop.circle.fill", tint: .systemRed))
+    } else {
+      menu.addItem(
+        actionItem(
+          String(localized: "Start Meeting Recording"), #selector(toggleMeetingRecording),
+          symbol: "mic.circle"))
+      if let error = controller.lastError {
+        menu.addItem(infoItem(error))
+      }
+    }
   }
 
   private func resumeItem() -> NSMenuItem {
@@ -337,6 +364,17 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     NSApp.unhide(nil)
     MainWindowController.shared.showMainWindow()
     NSApp.activate(ignoringOtherApps: true)
+  }
+
+  /// Meeting recording is opt-in, so until it's turned on this opens the
+  /// Privacy settings where it's set up instead of recording.
+  @objc private func toggleMeetingRecording() {
+    guard MeetingAudioPreferences.isEnabled else {
+      openDayflow()
+      NotificationCenter.default.post(name: .navigateToPrivacySettings, object: nil)
+      return
+    }
+    MeetingAudioController.shared.toggleManualCapture()
   }
 
   @objc private func openRecordingsFolder() {
