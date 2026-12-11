@@ -512,6 +512,12 @@ final class StorageManager: StorageManaging, @unchecked Sendable {
                   video_summary_url TEXT,    -- Link to video summary on filesystem
                   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
               );
+              CREATE TABLE IF NOT EXISTS meeting_card_fields (
+                card_id INTEGER NOT NULL REFERENCES timeline_cards(id) ON DELETE CASCADE,
+                column_name TEXT NOT NULL,
+                state BLOB NOT NULL,
+                PRIMARY KEY (card_id, column_name)
+              );
               CREATE INDEX IF NOT EXISTS idx_timeline_cards_day ON timeline_cards(day);
               CREATE INDEX IF NOT EXISTS idx_timeline_cards_start_ts ON timeline_cards(start_ts);
               CREATE INDEX IF NOT EXISTS idx_timeline_cards_time_range ON timeline_cards(start_ts, end_ts);

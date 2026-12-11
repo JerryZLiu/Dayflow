@@ -219,6 +219,7 @@ extension ClaudeProvider {
     if let accessibilityLog {
       text += ClaudeTimelinePrompt.accessibilityLogSection(accessibilityLog)
     }
+    text += MeetingTranscriptPrompt.section(windowStart: frames.windowStart, windowEnd: frames.windowEnd)
     return text
   }
 
