@@ -460,6 +460,36 @@ struct LLMProviderSetupView: View {
                     setupState.testSuccessful = false
                   }
 
+                  Toggle(
+                    "Omit temperature",
+                    isOn: $setupState.openAICompatibleOmitTemperature
+                  )
+                  .toggleStyle(.switch)
+                  .help(
+                    "Let the endpoint use its default temperature. Enable this for reasoning models or providers that reject sampling parameters."
+                  )
+                  .onChange(of: setupState.openAICompatibleOmitTemperature) {
+                    setupState.hasTestedConnection = false
+                    setupState.testSuccessful = false
+                  }
+
+                  Picker("API", selection: $setupState.openAICompatibleAPIStyle) {
+                    Text("Chat Completions").tag(OpenAICompatibleAPIStyle.chatCompletions)
+                    Text("Responses").tag(OpenAICompatibleAPIStyle.responses)
+                  }
+                  .pickerStyle(.segmented)
+                  .frame(maxWidth: 380)
+                  .help(
+                    String(
+                      localized:
+                        "Use Responses for gateways or reasoning models that only support /v1/responses."
+                    )
+                  )
+                  .onChange(of: setupState.openAICompatibleAPIStyle) {
+                    setupState.hasTestedConnection = false
+                    setupState.testSuccessful = false
+                  }
+
                   LocalLLMTestView(
                     baseURL: $setupState.openAICompatibleBaseURL,
                     modelId: $setupState.openAICompatibleModelID,
@@ -475,6 +505,7 @@ struct LLMProviderSetupView: View {
                       ),
                     requiresMeaningfulResponse: true,
                     enforcesLocalLatencyLimit: false,
+                    apiStyle: setupState.openAICompatibleAPIStyle,
                     onTestComplete: { success in
                       setupState.hasTestedConnection = true
                       setupState.testSuccessful = success
@@ -844,7 +875,9 @@ struct LLMProviderSetupView: View {
     let configuration = OpenAICompatibleConfiguration(
       preset: setupState.openAICompatiblePreset,
       baseURL: setupState.openAICompatibleBaseURL,
-      modelID: setupState.openAICompatibleModelID
+      modelID: setupState.openAICompatibleModelID,
+      omitTemperature: setupState.openAICompatibleOmitTemperature,
+      apiStyle: setupState.openAICompatibleAPIStyle
     )
     guard configuration.isComplete else { return false }
 
