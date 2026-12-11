@@ -10,6 +10,8 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
   private let configuration: OpenAICompatibleRuntimeConfiguration
   private let completion: Completion?
 
+  var modelID: String { configuration.modelID }
+
   init(configuration: OpenAICompatibleRuntimeConfiguration, completion: Completion? = nil) {
     self.configuration = configuration
     self.transport = OllamaProvider(openAICompatible: configuration)
@@ -319,14 +321,23 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
   }
 
   func generateText(prompt: String) async throws -> (text: String, log: LLMCall) {
-    // A provider built with its own completion has no HTTP endpoint to send this to.
-    guard let completion else { return try await transport.generateText(prompt: prompt) }
+    if completion == nil, configuration.apiStyle == .chatCompletions {
+      return try await transport.generateText(prompt: prompt)
+    }
     let startedAt = Date()
     let request = ChatRequest(
       model: configuration.modelID,
       messages: [.init(role: "user", content: [.init(type: "text", text: prompt, image_url: nil)])],
+      temperature: transport.temperature,
       max_tokens: 4000)
-    let output = try await completion(request, "generate_text", nil)
+    let output: String
+    if let completion {
+      output = try await completion(request, "generate_text", nil)
+    } else {
+      output = try await complete(
+        request, operation: "generate_text", batchId: nil,
+        callGroupId: UUID().uuidString, attempt: 1)
+    }
     let text = output.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !text.isEmpty else { throw emptyReply() }
     return (

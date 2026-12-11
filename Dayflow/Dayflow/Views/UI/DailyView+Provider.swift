@@ -94,54 +94,60 @@ extension DailyView {
         }
       }
 
-      VStack(spacing: 8 * scale) {
-        ForEach(DailyRecapProvider.allCases, id: \.self) { provider in
-          let availability =
-            providerAvailability[provider]
-            ?? DailyRecapProviderAvailability(isAvailable: true, detail: provider.pickerSubtitle)
-          let isSelected = dailyRecapProvider == provider
+      ScrollView {
+        VStack(spacing: 8 * scale) {
+          ForEach(DailyRecapProvider.allCases, id: \.self) { provider in
+            let availability =
+              providerAvailability[provider]
+              ?? DailyRecapProviderAvailability(isAvailable: true, detail: provider.pickerSubtitle)
+            let isSelected = dailyRecapProvider == provider
 
-          Button {
-            selectDailyRecapProvider(provider)
-          } label: {
-            HStack(alignment: .top, spacing: 10 * scale) {
-              VStack(alignment: .leading, spacing: 2 * scale) {
-                Text(provider.displayName)
-                  .font(.custom("Figtree-SemiBold", size: 13 * scale))
-                  .foregroundStyle(theme.textPrimary)
+            Button {
+              selectDailyRecapProvider(provider)
+            } label: {
+              HStack(alignment: .top, spacing: 10 * scale) {
+                VStack(alignment: .leading, spacing: 2 * scale) {
+                  Text(provider.displayName)
+                    .font(.custom("Figtree-SemiBold", size: 13 * scale))
+                    .foregroundStyle(theme.textPrimary)
 
-                Text(availability.detail)
-                  .font(.custom("Figtree-Regular", size: 12 * scale))
-                  .foregroundStyle(availability.isAvailable ? theme.textSecondary : theme.textMuted)
-                  .multilineTextAlignment(.leading)
+                  Text(availability.detail)
+                    .font(.custom("Figtree-Regular", size: 12 * scale))
+                    .foregroundStyle(
+                      availability.isAvailable ? theme.textSecondary : theme.textMuted
+                    )
+                    .multilineTextAlignment(.leading)
+                }
+
+                Spacer(minLength: 0)
+
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                  .font(.system(size: 14 * scale, weight: .semibold))
+                  .foregroundStyle(isSelected ? theme.accent : theme.textMuted)
               }
-
-              Spacer(minLength: 0)
-
-              Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                .font(.system(size: 14 * scale, weight: .semibold))
-                .foregroundStyle(isSelected ? theme.accent : theme.textMuted)
+              .padding(.horizontal, 12 * scale)
+              .padding(.vertical, 10 * scale)
+              .background(
+                RoundedRectangle(cornerRadius: 14 * scale, style: .continuous)
+                  .fill(isSelected ? theme.controlFill : theme.chipFill)
+              )
+              .overlay(
+                RoundedRectangle(cornerRadius: 14 * scale, style: .continuous)
+                  .stroke(
+                    isSelected ? theme.controlBorder : theme.chipBorder,
+                    lineWidth: max(1, 1.2 * scale)
+                  )
+              )
+              .contentShape(RoundedRectangle(cornerRadius: 14 * scale, style: .continuous))
             }
-            .padding(.horizontal, 12 * scale)
-            .padding(.vertical, 10 * scale)
-            .background(
-              RoundedRectangle(cornerRadius: 14 * scale, style: .continuous)
-                .fill(isSelected ? theme.controlFill : theme.chipFill)
-            )
-            .overlay(
-              RoundedRectangle(cornerRadius: 14 * scale, style: .continuous)
-                .stroke(
-                  isSelected ? theme.controlBorder : theme.chipBorder,
-                  lineWidth: max(1, 1.2 * scale)
-                )
-            )
-            .contentShape(RoundedRectangle(cornerRadius: 14 * scale, style: .continuous))
+            .buttonStyle(.plain)
+            .disabled(!availability.isAvailable)
+            .pointingHandCursorOnHover(enabled: availability.isAvailable, reassertOnPressEnd: true)
           }
-          .buttonStyle(.plain)
-          .disabled(!availability.isAvailable)
-          .pointingHandCursorOnHover(enabled: availability.isAvailable, reassertOnPressEnd: true)
         }
       }
+      .scrollBounceBehavior(.basedOnSize)
+      .frame(maxHeight: 520 * scale)
     }
   }
   func selectDailyRecapProvider(_ provider: DailyRecapProvider) {

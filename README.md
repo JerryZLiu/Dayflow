@@ -33,6 +33,12 @@ Dayflow turns raw screen activity into a chronological timeline of what you actu
 
 See a GitHub-style activity grid of your day, plus yesterday's highlights, today's priorities, and blockers, so you can walk into standup with the update already written.
 
+The Daily recap provider picker also supports **GitHub Copilot** and **Custom endpoint**.
+Copilot uses the installed, signed-in Copilot CLI and the model selected in Settings.
+Custom endpoint reuses Settings' OpenAI-compatible endpoint, model, API style, temperature
+option, and Keychain credential (not the meeting transcription endpoint). Choosing either
+does not change your main AI provider; existing Daily selections stay unchanged.
+
 Meeting summaries enrich overlapping timeline cards with the meeting title, a compact summary,
 and detailed decisions/action items used by Daily Brief. Re-summarizing replaces only that
 meeting's contribution; deleting it removes that contribution. Original card text is retained.

@@ -76,6 +76,17 @@ enum OpenAICompatiblePreferences {
     return try? JSONDecoder().decode(OpenAICompatibleConfiguration.self, from: data)
   }
 
+  static func runtimeConfiguration(
+    from defaults: UserDefaults = .standard,
+    retrieveCredential: (String) -> String? = { KeychainManager.shared.retrieve(for: $0) }
+  ) -> OpenAICompatibleRuntimeConfiguration? {
+    guard let configuration = load(from: defaults), configuration.isComplete else { return nil }
+    return OpenAICompatibleRuntimeConfiguration(
+      configuration: configuration,
+      bearerToken: retrieveCredential(keychainProvider)
+    )
+  }
+
   @discardableResult
   static func save(
     _ configuration: OpenAICompatibleConfiguration,

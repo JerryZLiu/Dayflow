@@ -251,15 +251,10 @@ final class LLMService: LLMServicing {
   }
 
   private func makeOpenAICompatibleProvider() -> OpenAICompatibleProvider? {
-    guard let configuration = OpenAICompatiblePreferences.load(), configuration.isComplete else {
+    guard let runtimeConfiguration = OpenAICompatiblePreferences.runtimeConfiguration() else {
       print("❌ [LLMService] OpenAI-compatible provider unavailable: incomplete configuration")
       return nil
     }
-    let apiKey = KeychainManager.shared.retrieve(for: OpenAICompatiblePreferences.keychainProvider)
-    let runtimeConfiguration = OpenAICompatibleRuntimeConfiguration(
-      configuration: configuration,
-      bearerToken: apiKey
-    )
     return OpenAICompatibleProvider(configuration: runtimeConfiguration)
   }
 

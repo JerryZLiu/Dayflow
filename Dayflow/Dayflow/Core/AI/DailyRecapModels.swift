@@ -6,6 +6,8 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
   case gemini
   case chatgpt
   case claude
+  case copilot
+  case custom
   case none
 
   private static let storageKey = "dailyRecapProvider_v1"
@@ -15,6 +17,8 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
     .chatgpt,
     .gemini,
     .local,
+    .copilot,
+    .custom,
     .none,
   ]
 
@@ -75,6 +79,10 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
       return String(localized: "ChatGPT")
     case .claude:
       return String(localized: "Claude")
+    case .copilot:
+      return String(localized: "GitHub Copilot")
+    case .custom:
+      return String(localized: "Custom endpoint")
     case .none:
       return String(localized: "No provider")
     }
@@ -92,6 +100,8 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
       return String(localized: "GPT-6 Astra")
     case .claude:
       return String(localized: "Claude Opus")
+    case .copilot, .custom:
+      return modelOrTool.map { "\(displayName) · \($0)" } ?? displayName
     case .none:
       return String(localized: "No provider selected (Daily off)")
     }
@@ -110,6 +120,10 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
       return String(localized: "GPT-6 Astra")
     case .claude:
       return String(localized: "Claude Opus")
+    case .copilot:
+      return modelOrTool ?? String(localized: "Uses the GitHub Copilot CLI default model.")
+    case .custom:
+      return modelOrTool ?? String(localized: "Uses the OpenAI-compatible provider in Settings.")
     case .none:
       return String(localized: "Turns off Daily recap generation until you pick another provider.")
     }
@@ -125,6 +139,10 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
       return "gemini_direct"
     case .chatgpt, .claude:
       return "chat_cli"
+    case .copilot:
+      return LLMProviderID.copilot.rawValue
+    case .custom:
+      return LLMProviderID.openAICompatible.rawValue
     case .none:
       return "disabled"
     }
@@ -142,6 +160,11 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
       return "gpt-6-astra"
     case .claude:
       return "opus"
+    case .copilot:
+      let model = CopilotPreferences.modelID()
+      return model.isEmpty ? nil : model
+    case .custom:
+      return OpenAICompatiblePreferences.load()?.modelID
     case .none:
       return nil
     }
@@ -218,6 +241,8 @@ struct DailyStandupGenerationMetadata: Codable, Equatable, Sendable {
         ? String(localized: "GPT-5.6 Sol") : String(localized: "GPT-6 Astra")
     case .claude:
       return String(localized: "Claude Opus")
+    case .copilot, .custom:
+      return modelOrTool.map { "\(provider.displayName) · \($0)" } ?? provider.displayName
     case .none:
       return String(localized: "No provider")
     }
