@@ -13,6 +13,14 @@ Only Anarlog's MIT-licensed community code is used; nothing from its
 | `crates/db-app/migrations/20260524000000_default_templates.sql` | `Dayflow/Dayflow/Core/Meetings/MeetingTemplates.swift` |
 | `crates/agent-access/src/lib.rs` (`MeetingExport::to_markdown`) | `Dayflow/Dayflow/Core/Meetings/Meeting.swift` (`MeetingMarkdownExport`) |
 | `crates/owhisper-client/src/adapter/openai/batch.rs`, `crates/owhisper-client/src/adapter/openai_compatible_batch.rs`, `crates/openai-transcription/src/batch/{request,response,model}.rs` | `Dayflow/Dayflow/Core/MeetingAudio/MeetingSpeechToText.swift` |
+| `crates/db-app/src/session_audio_ops.rs` (recording ownership and confirmed unlink), `crates/db-app/src/session_purge.rs` (meeting-owned content deletion) | `Dayflow/Dayflow/Core/MeetingAudio/MeetingRecording.swift` (Swift local-file lifecycle adaptation) |
+
+Dayflow uses Anarlog's **Forever** recording-retention behavior: recordings
+belong to their meeting, remain available after transcription failures, and
+are removed only with explicit meeting deletion. The user can choose not to
+retain new recordings. This adapts the community lifecycle to Dayflow's
+compressed, separate microphone/system tracks and JSON store; it does not
+port Anarlog's cloud-sync, replica, or retention-period machinery.
 
 ```
 MIT License

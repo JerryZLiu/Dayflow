@@ -22,6 +22,7 @@ final class MeetingAudioController: ObservableObject {
   @Published private(set) var isManual = false
   @Published private(set) var currentSource: String?
   @Published private(set) var lastError: String?
+  @Published private(set) var processingMeetings: Set<UUID> = []
 
   private static let pollInterval: TimeInterval = 5
 
@@ -33,6 +34,10 @@ final class MeetingAudioController: ObservableObject {
   private var isTransitioning = false
   /// The meeting being captured; every chunk of one capture shares it.
   private var sessionId: UUID?
+  var activeMeetingId: UUID? { sessionId }
+  func hasPendingAudio(id: UUID) -> Bool {
+    activeMeetingId == id || processingMeetings.contains(id)
+  }
   private let pendingChunks = PendingChunkTasks()
   /// Set when the user stops a capture by hand, so auto-detect doesn't start
   /// it again until the microphone has gone quiet.
@@ -43,6 +48,8 @@ final class MeetingAudioController: ObservableObject {
   /// Called once at launch.
   func start() {
     MeetingAudioRecorder.removeLeftoverAudio()
+    do { try MeetingTranscriptStore.shared.cleanupPartialRecordings() }
+    catch { lastError = error.localizedDescription }
     preferencesObserver = NotificationCenter.default.addObserver(
       forName: MeetingAudioPreferences.didChange, object: nil, queue: .main
     ) { [weak self] _ in
@@ -204,10 +211,16 @@ final class MeetingAudioController: ObservableObject {
     let recorder = MeetingAudioRecorder()
     let sessionId = UUID()
     let pendingChunks = self.pendingChunks
-    recorder.onChunk = { chunk in
+    recorder.onChunk = { [weak self] chunk in
+      guard let self else { return }
       pendingChunks.add(
         Task.detached(priority: .utility) {
-          await MeetingTranscriber.shared.process(chunk, source: source, sessionId: sessionId)
+          do {
+            try await MeetingTranscriber.shared.process(
+              chunk, source: source, sessionId: sessionId)
+          } catch {
+            await MainActor.run { self.lastError = error.localizedDescription }
+          }
         })
     }
     recorder.onUnexpectedStop = { [weak self] in
@@ -240,10 +253,12 @@ final class MeetingAudioController: ObservableObject {
 
   private func didStop() {
     if let sessionId {
+      processingMeetings.insert(sessionId)
       // Summarize once the last chunk has been transcribed.
       let tasks = pendingChunks.drain()
       Task { @MainActor in
         for task in tasks { await task.value }
+        processingMeetings.remove(sessionId)
         MeetingInsights.shared.meetingDidEnd(id: sessionId)
       }
     }

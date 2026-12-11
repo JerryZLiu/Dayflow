@@ -29,7 +29,7 @@ struct MeetingRecord: Codable, Equatable, Sendable {
   /// new summary replaces it instead of adding a second one.
   var linkedCardIds: [Int64]
   var linkedText: String?
-  /// End of the meeting, so pruning doesn't have to read the transcripts.
+  /// Last known end of the meeting.
   var endTs: Int
 
   init(
@@ -75,19 +75,26 @@ enum MeetingAssembly {
   /// Groups transcript chunks into meetings by capture session, newest
   /// first. Chunks saved before sessions existed form a meeting each.
   static func meetings(
-    from transcripts: [MeetingTranscript], records: [UUID: MeetingRecord]
+    from transcripts: [MeetingTranscript], records: [UUID: MeetingRecord],
+    recordings: [MeetingRecording] = []
   ) -> [Meeting] {
     let groups = Dictionary(grouping: transcripts) { $0.sessionId ?? $0.id }
-    return groups.map { id, chunks in
+    let audioGroups = Dictionary(grouping: recordings, by: \.meetingId)
+    return Set(groups.keys).union(audioGroups.keys).union(records.keys).map { id in
+      let chunks = groups[id] ?? []
+      let audio = audioGroups[id] ?? []
       let sorted = chunks.sorted { $0.startTs < $1.startTs }
-      let startTs = sorted.first?.startTs ?? 0
-      let endTs = sorted.map(\.endTs).max() ?? startTs
+      let startTs = (chunks.map(\.startTs)
+        + audio.map { Int($0.startedAt.timeIntervalSince1970) }).min() ?? records[id]?.endTs ?? 0
+      let endTs = (chunks.map(\.endTs)
+        + audio.map { Int($0.endedAt.timeIntervalSince1970.rounded(.up)) }).max()
+        ?? records[id]?.endTs ?? startTs
       let all = sorted.flatMap(\.segments)
       let lines = MeetingTranscriptMerge.interleave(
         me: all.filter { $0.speaker == .me }, others: all.filter { $0.speaker == .others })
       return Meeting(
         id: id, startTs: startTs, endTs: endTs,
-        source: sorted.compactMap(\.source).first,
+        source: sorted.compactMap(\.source).first ?? audio.compactMap(\.source).first,
         lines: lines,
         record: records[id] ?? MeetingRecord(id: id, endTs: endTs))
     }

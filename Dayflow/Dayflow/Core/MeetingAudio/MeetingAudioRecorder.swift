@@ -8,8 +8,8 @@
 //  from ScreenCaptureKit on macOS 15 and from AVAudioEngine before that.
 //
 //  Audio is written as compressed files to a temporary folder and handed to
-//  the transcriber every `chunkDuration`; the transcriber deletes them as
-//  soon as it's done. Nothing here keeps audio around.
+//  the transcriber every `chunkDuration`; finalized chunks are retained with
+//  their meeting unless the user disables recording retention.
 //
 
 import AVFoundation
@@ -38,7 +38,8 @@ final class MeetingAudioRecorder: NSObject, @unchecked Sendable {
       "DayflowMeetingAudio", isDirectory: true)
   }
 
-  /// Removes audio left behind by a crash or force quit.
+  /// Removes unfinished temporary chunks left behind by a crash or force quit.
+  /// Retained recordings under Application Support are never touched here.
   static func removeLeftoverAudio() {
     try? FileManager.default.removeItem(at: temporaryRoot)
   }

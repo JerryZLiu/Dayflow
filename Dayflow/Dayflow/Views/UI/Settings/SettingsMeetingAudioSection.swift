@@ -25,6 +25,7 @@ struct SettingsMeetingAudioSection: View {
   @State private var autoSummarize = MeetingAudioPreferences.autoSummarize
   @State private var templateId = MeetingAudioPreferences.defaultTemplateId ?? ""
   @State private var showsMeetings = false
+  @State private var keepRecordings = MeetingAudioPreferences.keepRecordings
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
@@ -37,6 +38,20 @@ struct SettingsMeetingAudioSection: View {
       }
 
       if isEnabled {
+        SettingsRow(
+          label: String(localized: "Keep meeting recordings"),
+          subtitle: String(
+            localized:
+              "Stores compressed microphone and system audio on this Mac until you delete the meeting. Turning off deletes new chunks after transcription, including failures; existing recordings are kept.")
+        ) {
+          SettingsToggle(
+            isOn: Binding(
+              get: { keepRecordings },
+              set: {
+                keepRecordings = $0
+                MeetingAudioPreferences.keepRecordings = $0
+              }))
+        }
         engineRows
         summaryRows
 
@@ -122,15 +137,22 @@ struct SettingsMeetingAudioSection: View {
   private var usesAPI: Bool { provider == .openAICompatible }
 
   private var enableSubtitle: String {
-    usesAPI
+    let capture = usesAPI
       ? String(
         localized:
-          "Records your microphone and the call's audio while you're on a call. Each 5-minute chunk of compressed audio is uploaded to the transcription endpoint below, then deleted from this Mac. Transcripts stay on your Mac and are added to the timeline cards for the same minutes."
+          "Records your microphone and the call's audio. Each 5-minute chunk is uploaded to the transcription endpoint below."
       )
       : String(
         localized:
-          "Records your microphone and the call's audio while you're on a call, transcribes it with Apple's on-device speech recognition, and deletes the audio right after. Transcripts stay on your Mac and are added to the timeline cards for the same minutes."
+          "Records your microphone and the call's audio and transcribes it with Apple's on-device speech recognition."
       )
+    let retention = keepRecordings
+      ? String(localized: "Recordings are stored on this Mac until you delete the meeting.")
+      : String(localized: "New audio chunks are deleted after transcription, including failures.")
+    return capture + " " + retention + " "
+      + String(
+        localized:
+          "Transcripts, notes and summaries stay until you delete the meeting. Get participants' permission before recording.")
   }
 
   @ViewBuilder private var engineRows: some View {

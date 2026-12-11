@@ -114,7 +114,7 @@ final class MeetingTranscriptTests: XCTestCase {
 
   // MARK: Store
 
-  func testStoreReadsByWindowAndPrunes() throws {
+  func testStoreReadsByWindowAndKeepsOldTranscripts() throws {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: root) }
     let store = MeetingTranscriptStore(rootURL: root)
@@ -127,8 +127,8 @@ final class MeetingTranscriptTests: XCTestCase {
     XCTAssertEqual(store.transcripts(from: 0, to: 2_000), [old, new])
     XCTAssertEqual(store.transcripts(from: 1_200, to: 1_250), [new])
 
-    store.prune(before: Date(timeIntervalSince1970: 500))
-    XCTAssertEqual(store.transcripts(from: 0, to: 2_000), [new])
+    try store.cleanupPartialRecordings()
+    XCTAssertEqual(store.transcripts(from: 0, to: 2_000), [old, new])
   }
 }
 

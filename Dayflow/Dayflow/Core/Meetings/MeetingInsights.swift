@@ -20,6 +20,9 @@ final class MeetingInsights: ObservableObject {
   @Published private(set) var meetings: [Meeting] = []
   @Published private(set) var summarizing: Set<UUID> = []
   @Published private(set) var errors: [UUID: String] = [:]
+  @Published private(set) var recordings: [MeetingRecording] = []
+  @Published private(set) var retranscribing: Set<UUID> = []
+  @Published private(set) var recordingError: String?
 
   private let store: MeetingTranscriptStore
   private let generateText: (String) async throws -> String
@@ -41,7 +44,14 @@ final class MeetingInsights: ObservableObject {
 
   func reload() {
     let transcripts = store.transcripts(from: 0, to: Int.max)
-    meetings = MeetingAssembly.meetings(from: transcripts, records: store.records())
+    do {
+      recordings = try store.recordings()
+      recordingError = nil
+    } catch {
+      recordingError = error.localizedDescription
+    }
+    meetings = MeetingAssembly.meetings(
+      from: transcripts, records: store.records(), recordings: recordings)
   }
 
   func meeting(id: UUID) -> Meeting? { meetings.first { $0.id == id } }
@@ -71,13 +81,49 @@ final class MeetingInsights: ObservableObject {
   }
 
   func delete(id: UUID) {
+    guard !retranscribing.contains(id), !summarizing.contains(id) else { return }
+    guard !MeetingAudioController.shared.hasPendingAudio(id: id) else { return }
     guard let meeting = meeting(id: id) else { return }
     guard unlink(meeting) else { return }
     let transcriptIds = store.transcripts(from: meeting.startTs, to: meeting.endTs + 1)
       .filter { ($0.sessionId ?? $0.id) == id }
       .map(\.id)
-    store.deleteMeeting(id: id, transcriptIds: transcriptIds)
-    reload()
+    do {
+      try store.deleteMeeting(id: id, transcriptIds: transcriptIds)
+      errors[id] = nil
+      reload()
+    } catch {
+      errors[id] = error.localizedDescription
+    }
+  }
+
+  func recordingChunk(_ recording: MeetingRecording) -> MeetingAudioChunk {
+    store.chunk(for: recording)
+  }
+
+  func audioSize(id: UUID) throws -> Int64 { try store.audioSize(id: id) }
+
+  func showAudioInFinder(id: UUID) {
+    NSWorkspace.shared.activateFileViewerSelecting([store.audioDirectory(id: id)])
+  }
+
+  func retranscribe(id: UUID) async {
+    guard MeetingAudioPreferences.isEnabled,
+      !retranscribing.contains(id), !summarizing.contains(id),
+      !MeetingAudioController.shared.hasPendingAudio(id: id)
+    else { return }
+    retranscribing.insert(id)
+    errors[id] = nil
+    defer { retranscribing.remove(id) }
+    do {
+      let retained = try store.recordings(id: id)
+      let transcriber = MeetingTranscriber(store: store)
+      for recording in retained { try await transcriber.retranscribe(recording) }
+      reload()
+    } catch {
+      reload()
+      errors[id] = error.localizedDescription
+    }
   }
 
   private func update(_ id: UUID, _ change: (inout MeetingRecord) -> Void) {
@@ -92,7 +138,9 @@ final class MeetingInsights: ObservableObject {
   // MARK: Summary
 
   func summarize(id: UUID) async {
-    guard let meeting = meeting(id: id), !summarizing.contains(id) else { return }
+    guard let meeting = meeting(id: id), !summarizing.contains(id),
+      !retranscribing.contains(id)
+    else { return }
     guard !meeting.lines.isEmpty || !meeting.record.notes.isEmpty else { return }
     summarizing.insert(id)
     errors[id] = nil

@@ -509,9 +509,6 @@ extension StorageManager {
       cutoff = max(cutoff, Date(timeIntervalSince1970: TimeInterval(oldestScreenshotTs)))
     }
     AccessibilityLogStore.shared.prune(before: cutoff)
-    MeetingTranscriptStore.shared.prune(
-      before: max(
-        cutoff, Date().addingTimeInterval(-MeetingAudioPreferences.maxRetention)))
   }
 
   func cleanupRecordingStragglers() {

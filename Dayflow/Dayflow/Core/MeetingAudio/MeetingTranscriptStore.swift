@@ -7,9 +7,9 @@
 //
 //    Application Support/Dayflow/meetings/<startTs>-<endTs>-<uuid>.json
 //
-//  The time window is in the file name so reads and pruning never have to
-//  open files outside the window. Audio never lands here; it lives in a
-//  temporary folder only until it has been transcribed.
+//  The time window is in the file name so reads never have to open files
+//  outside the window. Recordings live under audio/<meeting id>/.
+//  Meeting data stays until the user deletes the meeting.
 //
 
 import Foundation
@@ -20,7 +20,7 @@ final class MeetingTranscriptStore: @unchecked Sendable {
       .appendingPathComponent("Dayflow/meetings", isDirectory: true))
 
   let rootURL: URL
-  private let queue = DispatchQueue(label: "com.dayflow.meetings.store", qos: .utility)
+  let queue = DispatchQueue(label: "com.dayflow.meetings.store", qos: .utility)
 
   init(rootURL: URL) {
     self.rootURL = rootURL
@@ -39,6 +39,21 @@ final class MeetingTranscriptStore: @unchecked Sendable {
     }
   }
 
+  func replaceTranscript(_ transcript: MeetingTranscript) throws {
+    try queue.sync {
+      let url = fileURL(for: transcript)
+      if transcript.segments.isEmpty {
+        if FileManager.default.fileExists(atPath: url.path) {
+          try FileManager.default.removeItem(at: url)
+        }
+      } else {
+        try FileManager.default.createDirectory(at: rootURL, withIntermediateDirectories: true)
+        try JSONEncoder().encode(transcript).write(
+          to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+      }
+    }
+  }
+
   /// Transcripts whose window overlaps `[start, end)`.
   func transcripts(from start: Int, to end: Int) -> [MeetingTranscript] {
     queue.sync {
@@ -49,19 +64,6 @@ final class MeetingTranscriptStore: @unchecked Sendable {
         return try? JSONDecoder().decode(MeetingTranscript.self, from: data)
       }
       .sorted { $0.startTs < $1.startTs }
-    }
-  }
-
-  /// Deletes every transcript and meeting record whose window ended before `cutoff`.
-  func prune(before cutoff: Date) {
-    let cutoffTs = Int(cutoff.timeIntervalSince1970)
-    queue.sync {
-      for (url, window) in files() where window.end < cutoffTs {
-        try? FileManager.default.removeItem(at: url)
-      }
-      for (url, record) in recordFiles() where record.endTs < cutoffTs {
-        try? FileManager.default.removeItem(at: url)
-      }
     }
   }
 
@@ -96,14 +98,22 @@ final class MeetingTranscriptStore: @unchecked Sendable {
     }
   }
 
-  /// Deletes a meeting: its record and every transcript chunk.
-  func deleteMeeting(id: UUID, transcriptIds: [UUID]) {
-    queue.sync {
-      try? FileManager.default.removeItem(at: recordURL(id: id))
+  /// Called only after the meeting's timeline text has been safely unlinked.
+  func deleteMeeting(id: UUID, transcriptIds: [UUID]) throws {
+    try queue.sync {
+      let manager = FileManager.default
+      let audio = audioDirectory(id: id)
+      if manager.fileExists(atPath: audio.path) { try manager.removeItem(at: audio) }
       let ids = Set(transcriptIds.map(\.uuidString))
-      for (url, _) in files() where ids.contains(where: { url.lastPathComponent.contains($0) }) {
-        try? FileManager.default.removeItem(at: url)
+      if manager.fileExists(atPath: rootURL.path) {
+        for url in try manager.contentsOfDirectory(
+          at: rootURL, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)
+        where ids.contains(where: { url.lastPathComponent.hasSuffix("-\($0).json") }) {
+          try manager.removeItem(at: url)
+        }
       }
+      let record = recordURL(id: id)
+      if manager.fileExists(atPath: record.path) { try manager.removeItem(at: record) }
     }
   }
 

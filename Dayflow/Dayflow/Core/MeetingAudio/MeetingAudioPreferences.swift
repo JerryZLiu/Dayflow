@@ -12,11 +12,18 @@ enum MeetingAudioPreferences {
   static let autoDetectKey = "meetingAudioAutoDetectCalls"
   static let autoSummarizeKey = "meetingAutoSummarize"
   static let defaultTemplateKey = "meetingSummaryTemplateId"
+  static let keepRecordingsKey = "meetingKeepRecordings"
   static let didChange = Notification.Name("MeetingAudioPreferencesDidChange")
 
-  /// Transcripts are deleted once the screenshots from the same time are
-  /// gone, and never kept longer than this.
-  static let maxRetention: TimeInterval = 7 * 24 * 60 * 60
+  static func keepsRecordings(in defaults: UserDefaults = .standard) -> Bool {
+    defaults.object(forKey: keepRecordingsKey) as? Bool ?? true
+  }
+
+  /// Applies to new chunks; switching off does not erase existing recordings.
+  static var keepRecordings: Bool {
+    get { keepsRecordings() }
+    set { UserDefaults.standard.set(newValue, forKey: keepRecordingsKey) }
+  }
 
   static var isEnabled: Bool {
     get { UserDefaults.standard.bool(forKey: enabledKey) }

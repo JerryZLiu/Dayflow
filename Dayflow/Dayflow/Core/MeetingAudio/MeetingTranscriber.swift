@@ -4,7 +4,7 @@
 //
 //  Turns a recorded chunk into a transcript, with the API engine or Apple's
 //  Speech framework on the Mac only (`requiresOnDeviceRecognition`), then
-//  deletes the audio whether or not that worked.
+//  retains audio with the meeting unless the user disables recording retention.
 //
 
 import Foundation
@@ -27,9 +27,22 @@ actor MeetingTranscriber {
   static let shared = MeetingTranscriber()
 
   private let store: MeetingTranscriptStore
+  private let keepsRecordings: @Sendable () -> Bool
+  private let recognize: @Sendable (URL, Date, MeetingSpeaker) async throws
+    -> [MeetingTranscriptSegment]
 
-  init(store: MeetingTranscriptStore = .shared) {
+  init(
+    store: MeetingTranscriptStore = .shared,
+    keepsRecordings: @escaping @Sendable () -> Bool = { MeetingAudioPreferences.keepRecordings },
+    recognize: @escaping @Sendable (URL, Date, MeetingSpeaker) async throws
+      -> [MeetingTranscriptSegment] = { url, date, speaker in
+        try await MeetingTranscriber.transcribe(
+          url: url, startedAt: date, speaker: speaker, engine: MeetingSpeechEngine.current())
+      }
+  ) {
     self.store = store
+    self.keepsRecordings = keepsRecordings
+    self.recognize = recognize
   }
 
   static var isOnDeviceRecognitionAvailable: Bool {
@@ -37,32 +50,42 @@ actor MeetingTranscriber {
     return recognizer.supportsOnDeviceRecognition
   }
 
-  /// Transcribes every track of `chunk`, saves the merged transcript and
-  /// deletes the audio, whether or not transcription worked.
-  func process(_ chunk: MeetingAudioChunk, source: String?, sessionId: UUID? = nil) async {
+  func process(_ chunk: MeetingAudioChunk, source: String?, sessionId: UUID? = nil) async throws {
+    if keepsRecordings() {
+      let recording = try store.retain(chunk, meetingId: sessionId ?? UUID(), source: source)
+      try await retranscribe(recording)
+      return
+    }
     defer {
       for track in chunk.tracks {
-        try? FileManager.default.removeItem(at: track.url)
+        do { try FileManager.default.removeItem(at: track.url) }
+        catch { print("[MeetingTranscriber] Could not remove temporary track: \(error)") }
       }
     }
+    try await transcribeChunk(chunk, id: UUID(), source: source, sessionId: sessionId)
+  }
 
+  /// A successful retry replaces the same chunk, rather than duplicating its transcript.
+  func retranscribe(_ recording: MeetingRecording) async throws {
+    try await transcribeChunk(
+      store.chunk(for: recording), id: recording.id, source: recording.source,
+      sessionId: recording.meetingId)
+  }
+
+  private func transcribeChunk(
+    _ chunk: MeetingAudioChunk, id: UUID, source: String?, sessionId: UUID?
+  ) async throws {
     var bySpeaker: [MeetingSpeaker: [MeetingTranscriptSegment]] = [:]
     for track in chunk.tracks {
-      do {
-        let segments = try await Self.transcribe(
-          url: track.url, startedAt: track.startedAt, speaker: track.speaker,
-          engine: MeetingSpeechEngine.current())
-        bySpeaker[track.speaker, default: []] += segments
-      } catch {
-        print("⚠️ [MeetingTranscriber] \(track.speaker.rawValue) track failed: \(error)")
-      }
+      let segments = try await recognize(track.url, track.startedAt, track.speaker)
+      bySpeaker[track.speaker, default: []] += segments
     }
 
     let segments = MeetingTranscriptMerge.interleave(
       me: bySpeaker[.me] ?? [], others: bySpeaker[.others] ?? [])
-    guard !segments.isEmpty else { return }
-    store.save(
+    try store.replaceTranscript(
       MeetingTranscript(
+        id: id,
         startTs: Int(chunk.startedAt.timeIntervalSince1970),
         endTs: Int(chunk.endedAt.timeIntervalSince1970.rounded(.up)),
         source: source,

@@ -29,6 +29,12 @@ struct MeetingsView: View {
 
       Divider()
 
+      if let error = insights.recordingError {
+        Text(error)
+          .foregroundColor(SettingsStyle.destructive)
+          .padding(12)
+      }
+
       if insights.meetings.isEmpty {
         VStack(spacing: 8) {
           Image(systemName: "person.2.wave.2")
@@ -38,7 +44,7 @@ struct MeetingsView: View {
             .font(.custom("Figtree", size: 14))
             .fontWeight(.semibold)
             .foregroundColor(SettingsStyle.text)
-          Text("Meetings appear here after Dayflow has transcribed a call.")
+          Text("Meetings appear here after Dayflow has recorded a call.")
             .font(.custom("Figtree", size: 12))
             .foregroundColor(SettingsStyle.secondary)
         }
@@ -87,6 +93,10 @@ private struct MeetingDetailView: View {
   @State private var notes: String
   @State private var templateId: String
   @State private var confirmsDelete = false
+  @State private var recordingId: UUID?
+  @State private var audioBytes: Int64 = 0
+  @StateObject private var player = MeetingRecordingPlayer()
+  @ObservedObject private var capture = MeetingAudioController.shared
 
   init(meeting: Meeting) {
     self.meeting = meeting
@@ -97,11 +107,19 @@ private struct MeetingDetailView: View {
   }
 
   private var isSummarizing: Bool { insights.summarizing.contains(meeting.id) }
+  private var isRetranscribing: Bool { insights.retranscribing.contains(meeting.id) }
+  private var isBusy: Bool {
+    isSummarizing || isRetranscribing || capture.hasPendingAudio(id: meeting.id)
+  }
+  private var retainedRecordings: [MeetingRecording] {
+    insights.recordings.filter { $0.meetingId == meeting.id }
+  }
 
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 18) {
         header
+        recordingSection
         notesSection
         summarySection
         transcriptSection
@@ -112,9 +130,68 @@ private struct MeetingDetailView: View {
     .confirmationDialog(
       "Delete this meeting?", isPresented: $confirmsDelete, titleVisibility: .visible
     ) {
-      Button("Delete", role: .destructive) { insights.delete(id: meeting.id) }
+      Button("Delete", role: .destructive) {
+        player.stop()
+        insights.delete(id: meeting.id)
+      }
     } message: {
-      Text("Its transcript, notes and summary are removed from this Mac.")
+      Text("Its recordings, transcript, notes and summary are removed from this Mac.")
+    }
+    .onDisappear { player.stop() }
+    .task(id: retainedRecordings.map(\.id)) {
+      if recordingId == nil { recordingId = retainedRecordings.first?.id }
+      do {
+        audioBytes = try insights.audioSize(id: meeting.id)
+        audioReadError = nil
+      }
+      catch { audioReadError = error.localizedDescription }
+    }
+  }
+
+  @State private var audioReadError: String?
+
+  @ViewBuilder private var recordingSection: some View {
+    if !retainedRecordings.isEmpty {
+      section("Recording") {
+        HStack(spacing: 8) {
+          Picker("Recording chunk", selection: $recordingId) {
+            ForEach(retainedRecordings) { recording in
+              Text(recording.startedAt.formatted(date: .omitted, time: .shortened))
+                .tag(Optional(recording.id))
+            }
+          }
+          .frame(width: 140)
+          .onChange(of: recordingId) { player.stop() }
+          SettingsSecondaryButton(
+            title: player.isPlaying ? String(localized: "Stop") : String(localized: "Play"),
+            systemImage: player.isPlaying ? "stop.fill" : "play.fill",
+            action: {
+              if player.isPlaying { player.stop() }
+              else if let recording = retainedRecordings.first(where: { $0.id == recordingId }) {
+                player.play(insights.recordingChunk(recording))
+              }
+            })
+          SettingsSecondaryButton(
+            title: String(localized: "Show in Finder"),
+            action: { insights.showAudioInFinder(id: meeting.id) })
+          Text(ByteCountFormatter.string(fromByteCount: audioBytes, countStyle: .file))
+            .foregroundColor(SettingsStyle.secondary)
+        }
+        Text("Play both microphone and system tracks for the selected chunk.")
+          .font(.custom("Figtree", size: 11))
+          .foregroundColor(SettingsStyle.meta)
+        SettingsSecondaryButton(
+          title: isRetranscribing
+            ? String(localized: "Retranscribing…") : String(localized: "Retranscribe"),
+          isDisabled: isBusy || !MeetingAudioPreferences.isEnabled,
+          action: { Task { await insights.retranscribe(id: meeting.id) } })
+        Text("Retranscription uses the current engine and replaces the transcript. The API engine uploads the kept audio again.")
+          .font(.custom("Figtree", size: 11))
+          .foregroundColor(SettingsStyle.meta)
+        if let error = player.errorMessage ?? audioReadError {
+          Text(error).foregroundColor(SettingsStyle.destructive)
+        }
+      }
     }
   }
 
@@ -137,6 +214,7 @@ private struct MeetingDetailView: View {
           action: { insights.exportMarkdown(id: meeting.id) })
         SettingsSecondaryButton(
           title: String(localized: "Delete"), systemImage: "trash",
+          isDisabled: isBusy,
           action: { confirmsDelete = true })
       }
       .font(.custom("Figtree", size: 12))
@@ -182,7 +260,7 @@ private struct MeetingDetailView: View {
         SettingsSecondaryButton(
           title: summarizeTitle,
           systemImage: "sparkles",
-          isDisabled: isSummarizing || meeting.lines.isEmpty,
+          isDisabled: isBusy || meeting.lines.isEmpty,
           action: { Task { await insights.summarize(id: meeting.id) } })
         if isSummarizing { ProgressView().controlSize(.small) }
       }

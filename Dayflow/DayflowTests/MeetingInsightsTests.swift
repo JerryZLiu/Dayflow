@@ -285,7 +285,7 @@ final class MeetingInsightsTests: XCTestCase {
     let insights = MeetingInsights(store: store, updateCardLinks: { _, _ in [] })
     insights.reload()
     insights.updateNotes("User notes", for: meeting.id)
-    store.prune(before: Date(timeIntervalSince1970: 500))
+    try store.cleanupPartialRecordings()
     XCTAssertEqual(store.record(id: meeting.id)?.notes, "User notes")
     XCTAssertEqual(store.record(id: meeting.id)?.endTs, 700)
     XCTAssertEqual(store.transcripts(from: 0, to: 1000).count, 1)
