@@ -256,7 +256,7 @@ extension StorageManager {
     }
   }
 
-  /// Writes one text column of a card. `column` must be `summary` or `detailed_summary`.
+  /// Writes one text column of a card: `title`, `summary` or `detailed_summary`.
   /// With `expected`, the write only applies while the column still holds that text, so a card
   /// regenerated in the meantime isn't overwritten with stale content. Returns whether a row changed.
   @discardableResult
@@ -273,7 +273,7 @@ extension StorageManager {
   static func updateTimelineCardText(
     cardId: Int64, column: String, value: String, expected: String? = nil, in db: Database
   ) throws -> Bool {
-    guard column == "summary" || column == "detailed_summary" else { return false }
+    guard ["title", "summary", "detailed_summary"].contains(column) else { return false }
 
     if let expected {
       try db.execute(
@@ -311,30 +311,69 @@ extension StorageManager {
       cardIds = MeetingCardLink.overlappingCardIds(
         meetingStart: meeting.startTs, meetingEnd: meeting.endTs,
         cards: rows.map {
-          (id: $0["id"], startTs: $0["start_ts"], endTs: $0["end_ts"], category: $0["category"] ?? "")
+          (
+            id: $0["id"], startTs: $0["start_ts"], endTs: $0["end_ts"],
+            category: $0["category"] ?? ""
+          )
         })
     }
     for cardId in Set(cardIds + meeting.record.linkedCardIds).sorted() {
-      guard let existing = try String.fetchOne(
-        db,
-        sql: """
-              SELECT COALESCE(detailed_summary, '') FROM timeline_cards
-              WHERE id = ? AND is_deleted = 0
-          """, arguments: [cardId])
+      guard
+        let row = try Row.fetchOne(
+          db,
+          sql: """
+                SELECT title, summary, detailed_summary FROM timeline_cards
+                WHERE id = ? AND is_deleted = 0
+            """, arguments: [cardId])
       else { continue }
-      let value: String
-      if let block, cardIds.contains(cardId) {
-        value = MeetingCardLink.merged(
-          existing: existing, previousBlock: meeting.record.linkedText, block: block)
-      } else if let previous = meeting.record.linkedText, existing.contains(previous) {
-        value = MeetingCardLink.removed(existing: existing, block: previous)
-      } else {
-        continue
-      }
-      if value != existing {
-        guard try updateTimelineCardText(
-          cardId: cardId, column: "detailed_summary", value: value, expected: existing, in: db)
-        else { throw MeetingInsightsError.cardLinkConflict(cardId) }
+      let linking = block != nil && cardIds.contains(cardId)
+      for column in ["title", "summary", "detailed_summary"] {
+        let existing: String = row[column] ?? ""
+        let data = try Data.fetchOne(
+          db, sql: "SELECT state FROM meeting_card_fields WHERE card_id = ? AND column_name = ?",
+          arguments: [cardId, column])
+        var state =
+          try data.map { try JSONDecoder().decode(MeetingCardLink.FieldState.self, from: $0) }
+          ?? MeetingCardLink.FieldState()
+        var base = existing
+        // Adopt pre-enrichment links once; new links are keyed by meeting ID, not text equality.
+        if data == nil, column == "detailed_summary",
+          meeting.record.linkedCardIds.contains(cardId), let previous = meeting.record.linkedText
+        {
+          if base == previous {
+            base = ""
+          } else if base.hasSuffix("\n\n" + previous) {
+            base = String(base.dropLast(previous.count + 2))
+          } else {
+            // Legacy links have no per-card ownership. Don't guess after an edit or regeneration.
+            state.detached = true
+          }
+        }
+        let text: String?
+        switch column {
+        case "title": text = linking ? MeetingCardLink.singleLine(meeting.displayTitle) : nil
+        case "summary":
+          text =
+            linking
+            ? MeetingCardLink.summaryLine(
+              title: meeting.displayTitle, summary: meeting.record.summary ?? "") : nil
+        default: text = linking ? block : nil
+        }
+        let value = state.update(
+          existing: base, meetingId: meeting.id, text: text,
+          separator: column == "detailed_summary" ? "\n\n" : " · ")
+        if value != existing {
+          guard
+            try updateTimelineCardText(
+              cardId: cardId, column: column, value: value, expected: existing, in: db)
+          else { throw MeetingInsightsError.cardLinkConflict(cardId) }
+        }
+        try db.execute(
+          sql: """
+            INSERT INTO meeting_card_fields (card_id, column_name, state) VALUES (?, ?, ?)
+            ON CONFLICT(card_id, column_name) DO UPDATE SET state = excluded.state
+            """,
+          arguments: [cardId, column, try JSONEncoder().encode(state)])
       }
     }
     return cardIds

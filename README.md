@@ -33,6 +33,12 @@ Dayflow turns raw screen activity into a chronological timeline of what you actu
 
 See a GitHub-style activity grid of your day, plus yesterday's highlights, today's priorities, and blockers, so you can walk into standup with the update already written.
 
+Meeting summaries enrich overlapping timeline cards with the meeting title, a compact summary,
+and detailed decisions/action items used by Daily Brief. Re-summarizing replaces only that
+meeting's contribution; deleting it removes that contribution. Original card text is retained.
+If you edit or regenerate a field's meeting-generated portion, that field becomes user-owned
+and subsequent meeting updates or deletion leave it untouched.
+
 <p align="center">
   <img src="docs/images/daily.png" alt="Dayflow daily workflow and standup view" width="900">
 </p>

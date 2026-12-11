@@ -115,30 +115,223 @@ final class MeetingInsightsTests: XCTestCase {
   }
 
   func testLinkingIsIdempotentAndReplacesPreviousBlock() {
+    let id = UUID()
+    var state = MeetingCardLink.FieldState()
     let first = MeetingCardLink.block(title: "Sync", summary: "v1")
-    let once = MeetingCardLink.merged(existing: "Coding.", previousBlock: nil, block: first)
-    XCTAssertEqual(once, "Coding.\n\n" + first)
-    XCTAssertEqual(MeetingCardLink.merged(existing: once, previousBlock: first, block: first), once)
+    let original = " Coding. \n"
+    let once = state.update(existing: original, meetingId: id, text: first, separator: "\n\n")
+    XCTAssertEqual(once, original + "\n\n" + first)
+    XCTAssertEqual(
+      state.update(existing: once, meetingId: id, text: first, separator: "\n\n"), once)
 
     let second = MeetingCardLink.block(title: "Sync", summary: "v2")
-    let replaced = MeetingCardLink.merged(existing: once, previousBlock: first, block: second)
-    XCTAssertEqual(replaced, "Coding.\n\n" + second)
-    XCTAssertEqual(MeetingCardLink.removed(existing: replaced, block: second), "Coding.")
+    let replaced = state.update(existing: once, meetingId: id, text: second, separator: "\n\n")
+    XCTAssertEqual(replaced, original + "\n\n" + second)
+    XCTAssertEqual(
+      state.update(existing: replaced, meetingId: id, text: nil, separator: "\n\n"), original)
+    var empty = MeetingCardLink.FieldState()
+    let linked = empty.update(existing: "", meetingId: id, text: first, separator: "\n\n")
+    XCTAssertEqual(linked, first)
+    XCTAssertEqual(
+      empty.update(existing: linked, meetingId: id, text: nil, separator: "\n\n"), "")
+  }
+
+  func testMeetingUpdatesPreserveUserTextAddedBeforeAndAfterGeneratedContent() {
+    let id = UUID()
+    var state = MeetingCardLink.FieldState()
+    let linked = state.update(existing: "Original", meetingId: id, text: "Meeting v1", separator: "\n\n")
+    let edited = "User prefix\n" + linked + "\nUser notes"
+    let updated = state.update(existing: edited, meetingId: id, text: "Meeting v2", separator: "\n\n")
+    XCTAssertEqual(updated, "User prefix\nOriginal\n\nMeeting v2\nUser notes")
+    XCTAssertEqual(
+      state.update(existing: updated, meetingId: id, text: nil, separator: "\n\n"),
+      "User prefix\nOriginal\nUser notes")
   }
 
   private func meetingDatabase() throws -> DatabaseQueue {
     let queue = try DatabaseQueue()
     try queue.write { db in
-      try db.execute(sql: """
-        CREATE TABLE timeline_cards (
-          id INTEGER PRIMARY KEY, start_ts INTEGER, end_ts INTEGER,
-          category TEXT, detailed_summary TEXT, is_deleted INTEGER DEFAULT 0
-        );
-        INSERT INTO timeline_cards VALUES (1, 100, 700, 'Work', NULL, 0);
-        INSERT INTO timeline_cards VALUES (2, 100, 700, 'Work', 'Coding.', 0);
-        """)
+      try db.execute(
+        sql: """
+          CREATE TABLE timeline_cards (
+            id INTEGER PRIMARY KEY, start_ts INTEGER, end_ts INTEGER,
+            category TEXT, detailed_summary TEXT, is_deleted INTEGER DEFAULT 0,
+            title TEXT, summary TEXT
+          );
+          CREATE TABLE meeting_card_fields (
+            card_id INTEGER NOT NULL REFERENCES timeline_cards(id) ON DELETE CASCADE,
+            column_name TEXT NOT NULL, state BLOB NOT NULL,
+            PRIMARY KEY (card_id, column_name)
+          );
+          INSERT INTO timeline_cards VALUES (1, 100, 700, 'Work', NULL, 0, 'User title', 'User summary');
+          INSERT INTO timeline_cards VALUES (2, 100, 700, 'Work', 'Coding.', 0, 'Coding', 'Writing code');
+          """)
     }
     return queue
+  }
+
+  private func linkedMeeting(id: UUID = UUID(), title: String = "Roadmap", summary: String)
+    -> Meeting
+  {
+    Meeting(
+      id: id, startTs: 100, endTs: 700, source: nil, lines: [],
+      record: MeetingRecord(id: id, title: title, summary: summary, endTs: 700))
+  }
+
+  func testEnrichedFieldsReachDailyBriefAndUnlinkRestoresOriginalContent() throws {
+    let queue = try meetingDatabase()
+    var meeting = linkedMeeting(
+      summary: "## Decisions\n- Ship Friday\n## Actions\n- Alice sends plan")
+    let block = MeetingCardLink.block(title: meeting.displayTitle, summary: meeting.record.summary!)
+    try queue.write { db in
+      meeting.record.linkedCardIds = try StorageManager.updateMeetingCardLinks(
+        meeting, block: block, in: db)
+      meeting.record.linkedText = block
+    }
+    try queue.read { db in
+      let row = try XCTUnwrap(Row.fetchOne(db, sql: "SELECT * FROM timeline_cards WHERE id = 2"))
+      let card = TimelineCard(
+        recordId: 2, batchId: nil, startTimestamp: "9 AM", endTimestamp: "10 AM",
+        category: "Work", subcategory: "", title: row["title"], summary: row["summary"],
+        detailedSummary: row["detailed_summary"], day: "2026-12-11", distractions: nil,
+        videoSummaryURL: nil, otherVideoSummaryURLs: nil, appSites: nil)
+      XCTAssertEqual(card.title, "Coding · Roadmap")
+      XCTAssertTrue(card.summary.hasPrefix("Writing code · Roadmap: "))
+      XCTAssertFalse(card.summary.contains("\n"))
+      let compactInput = DailyBriefGenerator.cardLines([card])
+      XCTAssertTrue(compactInput.contains("Roadmap"))
+      XCTAssertTrue(compactInput.contains("Ship Friday"))
+      XCTAssertTrue(compactInput.contains("Alice sends plan"))
+      let input = DailyBriefGenerator.cardLines([card], includesDetail: true)
+      XCTAssertTrue(input.contains("Coding · Roadmap"))
+      XCTAssertTrue(input.contains("Ship Friday"))
+      XCTAssertTrue(input.contains("Alice sends plan"))
+      XCTAssertTrue(input.contains("    ## Actions"))
+    }
+    try queue.write { db in
+      _ = try StorageManager.updateMeetingCardLinks(meeting, block: nil, in: db)
+      let row = try XCTUnwrap(Row.fetchOne(db, sql: "SELECT * FROM timeline_cards WHERE id = 2"))
+      XCTAssertEqual(row["title"] as String, "Coding")
+      XCTAssertEqual(row["summary"] as String, "Writing code")
+      XCTAssertEqual(row["detailed_summary"] as String, "Coding.")
+    }
+  }
+
+  func testIdenticalOverlappingMeetingsReplaceAndDeleteOnlyTheirOwnContribution() throws {
+    let queue = try meetingDatabase()
+    var first = linkedMeeting(summary: "Ship Friday")
+    var second = linkedMeeting(summary: "Ship Friday")
+    try queue.write { db in
+      for _ in 0..<2 {
+        let block = MeetingCardLink.block(title: first.displayTitle, summary: first.record.summary!)
+        first.record.linkedCardIds = try StorageManager.updateMeetingCardLinks(
+          first, block: block, in: db)
+        first.record.linkedText = block
+      }
+      let block = MeetingCardLink.block(title: second.displayTitle, summary: second.record.summary!)
+      second.record.linkedCardIds = try StorageManager.updateMeetingCardLinks(
+        second, block: block, in: db)
+      second.record.linkedText = block
+      XCTAssertEqual(
+        try String.fetchOne(db, sql: "SELECT title FROM timeline_cards WHERE id = 2"),
+        "Coding · Roadmap · Roadmap")
+      first.record.title = "Revised plan"
+      first.record.summary = "Ship Monday"
+      _ = try StorageManager.updateMeetingCardLinks(
+        first,
+        block: MeetingCardLink.block(title: first.displayTitle, summary: first.record.summary!),
+        in: db)
+      _ = try StorageManager.updateMeetingCardLinks(second, block: nil, in: db)
+      let row = try XCTUnwrap(Row.fetchOne(db, sql: "SELECT * FROM timeline_cards WHERE id = 2"))
+      XCTAssertEqual(row["title"] as String, "Coding · Revised plan")
+      XCTAssertEqual(row["summary"] as String, "Writing code · Revised plan: Ship Monday")
+      XCTAssertFalse((row["detailed_summary"] as String).contains("Ship Friday"))
+      XCTAssertTrue((row["detailed_summary"] as String).contains("Ship Monday"))
+      _ = try StorageManager.updateMeetingCardLinks(first, block: nil, in: db)
+      XCTAssertEqual(
+        try String.fetchOne(db, sql: "SELECT detailed_summary FROM timeline_cards WHERE id = 2"),
+        "Coding.")
+    }
+  }
+
+  func testUserEditsAndRegeneratedCardsAreNotOverwrittenOrReenriched() throws {
+    let queue = try meetingDatabase()
+    var meeting = linkedMeeting(summary: "Ship Friday")
+    try queue.write { db in
+      let block = MeetingCardLink.block(
+        title: meeting.displayTitle, summary: meeting.record.summary!)
+      meeting.record.linkedCardIds = try StorageManager.updateMeetingCardLinks(
+        meeting, block: block, in: db)
+      meeting.record.linkedText = block
+      try db.execute(
+        sql: """
+          UPDATE timeline_cards SET title = 'User replacement', summary = 'Regenerated summary' WHERE id = 1;
+          UPDATE timeline_cards SET title = 'Edited base · Roadmap' WHERE id = 2;
+          """)
+      meeting.record.title = "New meeting title"
+      let revised = MeetingCardLink.block(title: meeting.displayTitle, summary: "Ship Monday")
+      _ = try StorageManager.updateMeetingCardLinks(meeting, block: revised, in: db)
+      XCTAssertEqual(
+        try String.fetchOne(db, sql: "SELECT title FROM timeline_cards WHERE id = 1"),
+        "User replacement")
+      XCTAssertEqual(
+        try String.fetchOne(db, sql: "SELECT summary FROM timeline_cards WHERE id = 1"),
+        "Regenerated summary")
+      XCTAssertEqual(
+        try String.fetchOne(db, sql: "SELECT title FROM timeline_cards WHERE id = 2"),
+        "Edited base · New meeting title")
+      _ = try StorageManager.updateMeetingCardLinks(meeting, block: nil, in: db)
+      XCTAssertEqual(
+        try String.fetchOne(db, sql: "SELECT title FROM timeline_cards WHERE id = 2"), "Edited base"
+      )
+    }
+  }
+
+  func testFailedLinkAndUnlinkRollBackEnrichedFieldsAndOwnership() throws {
+    let queue = try meetingDatabase()
+    var meeting = linkedMeeting(summary: "Ship Friday")
+    try queue.write { db in
+      let block = MeetingCardLink.block(
+        title: meeting.displayTitle, summary: meeting.record.summary!)
+      meeting.record.linkedCardIds = try StorageManager.updateMeetingCardLinks(
+        meeting, block: block, in: db)
+      meeting.record.linkedText = block
+      try db.execute(
+        sql: """
+          CREATE TRIGGER reject_summary BEFORE UPDATE OF summary ON timeline_cards
+          WHEN OLD.id = 2 BEGIN SELECT RAISE(IGNORE); END
+          """)
+    }
+    let before = try queue.read { db in
+      try Row.fetchAll(db, sql: "SELECT * FROM timeline_cards ORDER BY id")
+    }
+    let ownership = try queue.read { db in
+      try Data.fetchAll(
+        db, sql: "SELECT state FROM meeting_card_fields ORDER BY card_id, column_name")
+    }
+    meeting.record.title = "Revised title"
+    meeting.record.summary = "Ship Monday"
+    let updated = MeetingCardLink.block(title: meeting.displayTitle, summary: meeting.record.summary!)
+    for block in [updated, nil] {
+      XCTAssertThrowsError(
+        try queue.write { db in
+          _ = try StorageManager.updateMeetingCardLinks(meeting, block: block, in: db)
+        })
+    }
+    try queue.read { db in
+      XCTAssertEqual(try Row.fetchAll(db, sql: "SELECT * FROM timeline_cards ORDER BY id"), before)
+      XCTAssertEqual(
+        try Data.fetchAll(
+          db, sql: "SELECT state FROM meeting_card_fields ORDER BY card_id, column_name"),
+        ownership)
+    }
+    try queue.write { db in
+      try db.execute(sql: "DROP TRIGGER reject_summary")
+      _ = try StorageManager.updateMeetingCardLinks(meeting, block: nil, in: db)
+      XCTAssertEqual(
+        try String.fetchAll(db, sql: "SELECT title FROM timeline_cards ORDER BY id"),
+        ["User title", "Coding"])
+    }
   }
 
   private func storedMeeting(in store: MeetingTranscriptStore) -> Meeting {
@@ -212,6 +405,13 @@ final class MeetingInsightsTests: XCTestCase {
         XCTAssertEqual(
           try String.fetchAll(db, sql: "SELECT detailed_summary FROM timeline_cards ORDER BY id"),
           ["Coding.\n\n" + previous, "Coding.\n\n" + previous])
+        XCTAssertEqual(
+          try String.fetchAll(db, sql: "SELECT title FROM timeline_cards ORDER BY id"),
+          ["User title", "Coding"])
+        XCTAssertEqual(
+          try String.fetchAll(db, sql: "SELECT summary FROM timeline_cards ORDER BY id"),
+          ["User summary", "Writing code"])
+        XCTAssertEqual(try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM meeting_card_fields"), 0)
       }
       try queue.write { db in try db.execute(sql: "DROP TRIGGER reject_link") }
     }

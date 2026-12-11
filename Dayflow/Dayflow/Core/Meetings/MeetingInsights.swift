@@ -190,8 +190,7 @@ final class MeetingInsights: ObservableObject {
 
   // MARK: Timeline cards
 
-  /// Puts the summary into every overlapping card's detailed summary,
-  /// replacing the meeting's earlier text there.
+  /// Enriches overlapping cards without replacing their original or user-edited content.
   func link(_ meeting: Meeting) {
     guard let summary = meeting.record.summary, !summary.isEmpty else { return }
     let block = MeetingCardLink.block(title: meeting.displayTitle, summary: summary)

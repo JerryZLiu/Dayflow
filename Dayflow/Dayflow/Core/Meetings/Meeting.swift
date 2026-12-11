@@ -102,9 +102,66 @@ enum MeetingAssembly {
   }
 }
 
-/// Puts a meeting's summary into the detailed summary of the timeline cards
-/// it overlaps.
+/// Adds independently owned meeting contributions without replacing the card's original content.
 enum MeetingCardLink {
+  struct Contribution: Codable {
+    let meetingId: UUID
+    let text: String
+  }
+
+  struct FieldState: Codable {
+    var contributions: [Contribution] = []
+    var generatedText = ""
+    var detached = false
+
+    mutating func update(
+      existing: String, meetingId: UUID, text: String?, separator: String
+    ) -> String {
+      var range = existing.endIndex..<existing.endIndex
+      if !generatedText.isEmpty {
+        if existing.hasSuffix(generatedText) {
+          range = existing.index(existing.endIndex, offsetBy: -generatedText.count)..<existing.endIndex
+        } else if let match = existing.range(of: generatedText),
+          match == existing.range(of: generatedText, options: .backwards)
+        {
+          range = match
+        } else {
+          // Edited or ambiguous generated text belongs to the user; never restore a stale version.
+          detached = true
+        }
+      }
+      let index = contributions.firstIndex { $0.meetingId == meetingId }
+      if let text {
+        let contribution = Contribution(meetingId: meetingId, text: text)
+        if let index {
+          contributions[index] = contribution
+        } else {
+          contributions.append(contribution)
+        }
+      } else if let index {
+        contributions.remove(at: index)
+      }
+      guard !detached else {
+        contributions = []
+        generatedText = ""
+        return existing
+      }
+      let base = String(existing[..<range.lowerBound])
+      let trailing = String(existing[range.upperBound...])
+      let body = contributions.map(\.text).joined(separator: separator)
+      generatedText = body.isEmpty ? "" : (base.isEmpty ? "" : separator) + body
+      return base + generatedText + trailing
+    }
+  }
+
+  static func singleLine(_ text: String) -> String {
+    text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+  }
+
+  static func summaryLine(title: String, summary: String) -> String {
+    singleLine(title) + ": " + String(singleLine(summary).prefix(400))
+  }
+
   static let maxSummaryCharacters = 4_000
 
   /// Cards that share at least a minute with the meeting. System cards
@@ -128,23 +185,6 @@ enum MeetingCardLink {
       body = String(body.prefix(maxSummaryCharacters - 1)) + "…"
     }
     return String(localized: "Meeting summary: \(title)") + "\n" + body
-  }
-
-  /// Adds `block` to a card's detailed summary. A previous block from the
-  /// same meeting is replaced in place; running it twice changes nothing.
-  static func merged(existing: String, previousBlock: String?, block: String) -> String {
-    if existing.contains(block) { return existing }
-    if let previousBlock, !previousBlock.isEmpty, existing.contains(previousBlock) {
-      return existing.replacingOccurrences(of: previousBlock, with: block)
-    }
-    let base = existing.trimmingCharacters(in: .whitespacesAndNewlines)
-    return base.isEmpty ? block : base + "\n\n" + block
-  }
-  /// Takes a meeting's block back out of a card's detailed summary.
-  static func removed(existing: String, block: String) -> String {
-    existing.replacingOccurrences(of: "\n\n" + block, with: "")
-      .replacingOccurrences(of: block, with: "")
-      .trimmingCharacters(in: .whitespacesAndNewlines)
   }
 }
 
