@@ -35,6 +35,13 @@ struct SettingsRecordingPrivacyTabView: View {
           blockedAppsTray
         }
       }
+
+      SettingsSection(
+        title: String(localized: "Meeting transcription"),
+        subtitle: String(localized: "Optional. Off unless you turn it on.")
+      ) {
+        SettingsMeetingAudioSection()
+      }
     }
     .onAppear {
       viewModel.handleOnAppear()

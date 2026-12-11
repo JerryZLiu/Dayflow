@@ -451,7 +451,7 @@ enum DailyBriefGenerator {
   /// One compact line per card:
   /// `[cardId 123] 9:05 AM–10:20 AM · Work · Title — summary · apps: figma.com, slack`
   /// With `includesDetail`, the summary isn't cut and the card's detail lines follow it, indented.
-  private static func cardLines(_ cards: [TimelineCard], includesDetail: Bool = false) -> String {
+  static func cardLines(_ cards: [TimelineCard], includesDetail: Bool = false) -> String {
     cards.map { card in
       var line = "[cardId \(card.recordId.map { String($0) } ?? "?")] "
       line += "\(card.startTimestamp)–\(card.endTimestamp) · \(card.category) · \(card.title)"
@@ -945,7 +945,8 @@ enum DailyBriefGenerator {
     case "$lower" in
       mcp__dayflow__create_category | mcp__dayflow__delete_category | \
       mcp__dayflow__update_category | mcp__dayflow__delete_activity | \
-      mcp__dayflow__update_activity | mcp__dayflow__set_day_goal)
+      mcp__dayflow__update_activity | mcp__dayflow__update_activity_summary | \
+      mcp__dayflow__set_day_goal)
         deny ;;
       mcp__dayflow__*)
         allow ;;

@@ -11,11 +11,36 @@ struct OpenAICompatibleConfiguration: Codable, Equatable {
   let preset: OpenAICompatiblePreset
   let baseURL: String
   let modelID: String
+  let omitTemperature: Bool
+  let apiStyle: OpenAICompatibleAPIStyle
 
-  init(preset: OpenAICompatiblePreset, baseURL: String, modelID: String) {
+  init(
+    preset: OpenAICompatiblePreset, baseURL: String, modelID: String,
+    omitTemperature: Bool = false,
+    apiStyle: OpenAICompatibleAPIStyle = .chatCompletions
+  ) {
     self.preset = preset
     self.baseURL = baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
     self.modelID = modelID.trimmingCharacters(in: .whitespacesAndNewlines)
+    self.omitTemperature = omitTemperature
+    self.apiStyle = apiStyle
+  }
+
+  private enum CodingKeys: String, CodingKey {
+    case preset, baseURL, modelID, omitTemperature, apiStyle
+  }
+
+  /// Configurations saved before these options existed decode with their defaults.
+  init(from decoder: Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    self.init(
+      preset: try container.decode(OpenAICompatiblePreset.self, forKey: .preset),
+      baseURL: try container.decode(String.self, forKey: .baseURL),
+      modelID: try container.decode(String.self, forKey: .modelID),
+      omitTemperature: try container.decodeIfPresent(Bool.self, forKey: .omitTemperature) ?? false,
+      apiStyle: try container.decodeIfPresent(OpenAICompatibleAPIStyle.self, forKey: .apiStyle)
+        ?? .chatCompletions
+    )
   }
 
   static func openRouter(modelID: String = "") -> OpenAICompatibleConfiguration {
@@ -30,8 +55,15 @@ struct OpenAICompatibleConfiguration: Codable, Equatable {
     LocalEndpointUtilities.chatCompletionsURL(baseURL: baseURL)
   }
 
+  var requestURL: URL? {
+    switch apiStyle {
+    case .chatCompletions: return chatCompletionsURL
+    case .responses: return OpenAIResponsesAPI.url(baseURL: baseURL)
+    }
+  }
+
   var isComplete: Bool {
-    !baseURL.isEmpty && !modelID.isEmpty && chatCompletionsURL != nil
+    !baseURL.isEmpty && !modelID.isEmpty && requestURL != nil
   }
 }
 
@@ -71,8 +103,10 @@ enum OpenAICompatiblePreferences {
 struct OpenAICompatibleRuntimeConfiguration: Sendable {
   let endpoint: String
   let modelID: String
+  let apiStyle: OpenAICompatibleAPIStyle
   let bearerToken: String?
   let analyticsProvider: String
+  let omitTemperature: Bool
 
   init(
     configuration: OpenAICompatibleConfiguration,
@@ -81,6 +115,8 @@ struct OpenAICompatibleRuntimeConfiguration: Sendable {
   ) {
     endpoint = configuration.baseURL
     modelID = configuration.modelID
+    omitTemperature = configuration.omitTemperature
+    apiStyle = configuration.apiStyle
 
     let trimmedToken = bearerToken?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     self.bearerToken = trimmedToken.isEmpty ? nil : trimmedToken
