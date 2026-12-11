@@ -30,12 +30,39 @@ enum AgentWriteHandlers {
     }
   }
 
+  enum SummaryField: String, Equatable {
+    case summary
+    case detailedSummary = "detailed_summary"
+  }
+
+  enum SummaryWriteMode: String, Equatable {
+    case replace
+    case append
+  }
+
+  enum ActivityTarget: Equatable {
+    case recordId(Int64)
+    case at(Date)
+  }
+
+  struct ActivitySummaryUpdateRequest: Equatable {
+    let target: ActivityTarget
+    let field: SummaryField
+    let mode: SummaryWriteMode
+    let text: String
+  }
+
+  /// Caps for agent-written text: one write, and the field after an append.
+  static let maxSummaryInputLength = 10_000
+  static let maxSummaryFieldLength = 50_000
+
   static func handle(operation: String, arguments: [String: Any]) throws -> [String: Any] {
     switch operation {
     case "category_add": return try categoryAdd(arguments)
     case "category_update": return try categoryUpdate(arguments)
     case "category_remove": return try categoryRemove(arguments)
     case "activity_update": return try activityUpdate(arguments)
+    case "activity_summary_update": return try activitySummaryUpdate(arguments)
     case "activity_delete": return try activityDelete(arguments)
     case "goal_set": return try goalSet(arguments)
     default:
@@ -194,6 +221,146 @@ enum AgentWriteHandlers {
       title: title,
       category: category
     )
+  }
+
+  private static func activitySummaryUpdate(_ arguments: [String: Any]) throws -> [String: Any] {
+    let request = try validatedActivitySummaryUpdate(arguments)
+
+    let cardId: Int64
+    switch request.target {
+    case .recordId(let id):
+      cardId = id
+    case .at(let date):
+      let matches = StorageManager.shared.timelineCardIds(containing: date)
+      guard let first = matches.first else {
+        throw AgentWriteError(
+          code: "not_found", message: "No activity covers \(isoString(date)).")
+      }
+      guard matches.count == 1 else {
+        throw AgentWriteError(
+          code: "ambiguous",
+          message:
+            "\(matches.count) activities cover \(isoString(date)): \(matches.map(String.init).joined(separator: ", ")). Pass record_id instead."
+        )
+      }
+      cardId = first
+    }
+
+    guard let card = StorageManager.shared.fetchTimelineCard(byId: cardId) else {
+      throw AgentWriteError(code: "not_found", message: "No activity with ID \(cardId).")
+    }
+    let existing = request.field == .summary ? card.summary : card.detailedSummary
+    let newValue = try mergedSummaryText(
+      existing: existing, text: request.text, mode: request.mode)
+
+    try StorageManager.shared.updateTimelineCardText(
+      cardId: cardId, column: request.field.rawValue, value: newValue)
+    NotificationCenter.default.post(name: .timelineCardUpdatedExternally, object: nil)
+
+    guard let updated = StorageManager.shared.fetchTimelineCard(byId: cardId) else {
+      throw AgentWriteError(code: "not_found", message: "No activity with ID \(cardId).")
+    }
+    let verb = request.mode == .append ? "Appended to" : "Replaced"
+    return [
+      "message": "\(verb) \(request.field.rawValue) of \(cardId)",
+      "activity": [
+        "record_id": updated.id,
+        "start": isoString(Date(timeIntervalSince1970: TimeInterval(updated.startTs))),
+        "end": isoString(Date(timeIntervalSince1970: TimeInterval(updated.endTs))),
+        "title": updated.title,
+        "category": updated.category,
+        "summary": updated.summary,
+        "detailed_summary": updated.detailedSummary,
+      ] as [String: Any],
+    ]
+  }
+
+  static func validatedActivitySummaryUpdate(
+    _ arguments: [String: Any]
+  ) throws -> ActivitySummaryUpdateRequest {
+    let target: ActivityTarget
+    switch (arguments["record_id"], arguments["at"]) {
+    case (let id as Int, nil):
+      target = .recordId(Int64(id))
+    case (nil, let at as String):
+      guard let date = parseISODate(at.trimmingCharacters(in: .whitespacesAndNewlines)) else {
+        throw AgentWriteError(
+          code: "invalid_argument",
+          message: "at must be an ISO 8601 timestamp like 2026-08-12T14:30:00+02:00.")
+      }
+      target = .at(date)
+    default:
+      throw AgentWriteError(
+        code: "invalid_argument", message: "Pass exactly one of record_id or at.")
+    }
+
+    let field: SummaryField
+    if let rawField = arguments["field"] {
+      guard let name = rawField as? String, let parsed = SummaryField(rawValue: name) else {
+        throw AgentWriteError(
+          code: "invalid_argument", message: "field must be summary or detailed_summary.")
+      }
+      field = parsed
+    } else {
+      field = .detailedSummary
+    }
+
+    let mode: SummaryWriteMode
+    if let rawMode = arguments["mode"] {
+      guard let name = rawMode as? String, let parsed = SummaryWriteMode(rawValue: name) else {
+        throw AgentWriteError(code: "invalid_argument", message: "mode must be replace or append.")
+      }
+      mode = parsed
+    } else {
+      mode = .append
+    }
+
+    guard
+      let text = (arguments["text"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),
+      !text.isEmpty
+    else {
+      throw AgentWriteError(code: "invalid_argument", message: "text is required.")
+    }
+    guard text.count <= maxSummaryInputLength else {
+      throw AgentWriteError(
+        code: "invalid_argument",
+        message: "text is \(text.count) characters; the limit is \(maxSummaryInputLength).")
+    }
+
+    return ActivitySummaryUpdateRequest(target: target, field: field, mode: mode, text: text)
+  }
+
+  /// Append keeps the existing text and adds the new text as its own section.
+  static func mergedSummaryText(
+    existing: String, text: String, mode: SummaryWriteMode
+  ) throws -> String {
+    let base = existing.trimmingCharacters(in: .whitespacesAndNewlines)
+    let merged: String
+    switch mode {
+    case .replace: merged = text
+    case .append: merged = base.isEmpty ? text : "\(base)\n\n\(text)"
+    }
+    guard merged.count <= maxSummaryFieldLength else {
+      throw AgentWriteError(
+        code: "invalid_argument",
+        message:
+          "The result would be \(merged.count) characters; the limit is \(maxSummaryFieldLength). Use mode replace."
+      )
+    }
+    return merged
+  }
+
+  private static func parseISODate(_ text: String) -> Date? {
+    let formatter = ISO8601DateFormatter()
+    if let date = formatter.date(from: text) { return date }
+    formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    return formatter.date(from: text)
+  }
+
+  private static func isoString(_ date: Date) -> String {
+    let formatter = ISO8601DateFormatter()
+    formatter.timeZone = .current
+    return formatter.string(from: date)
   }
 
   private static func activityDelete(_ arguments: [String: Any]) throws -> [String: Any] {

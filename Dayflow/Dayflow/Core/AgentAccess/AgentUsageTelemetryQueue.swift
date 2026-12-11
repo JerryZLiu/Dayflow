@@ -45,6 +45,7 @@ enum AgentUsageTelemetryQueue {
     "update_category",
     "delete_category",
     "update_activity",
+    "update_activity_summary",
     "delete_activity",
     "set_day_goal",
   ]
