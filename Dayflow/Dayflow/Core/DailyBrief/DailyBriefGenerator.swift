@@ -945,7 +945,8 @@ enum DailyBriefGenerator {
     case "$lower" in
       mcp__dayflow__create_category | mcp__dayflow__delete_category | \
       mcp__dayflow__update_category | mcp__dayflow__delete_activity | \
-      mcp__dayflow__update_activity | mcp__dayflow__set_day_goal)
+      mcp__dayflow__update_activity | mcp__dayflow__update_activity_summary | \
+      mcp__dayflow__set_day_goal)
         deny ;;
       mcp__dayflow__*)
         allow ;;
