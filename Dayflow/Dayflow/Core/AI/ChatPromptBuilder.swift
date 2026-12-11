@@ -201,6 +201,8 @@ enum ChatPromptBuilder {
 
       \(languageSection)
 
+      \(meetingsSection())
+
       \(metadataSection)
 
       """
@@ -379,6 +381,8 @@ enum ChatPromptBuilder {
 
       \(languageSection)
 
+      \(meetingsSection())
+
       \(metadataSection)
 
       """
@@ -492,6 +496,8 @@ enum ChatPromptBuilder {
 
       ---
 
+      \(meetingsSection())
+
       ## RESPONSE FORMAT
 
       For substantive responses (data summaries, standups, analysis), end with exactly these two fenced blocks in this order, and nothing after them:
@@ -556,6 +562,14 @@ enum ChatPromptBuilder {
 
       \(instruction)
       """
+  }
+
+  private static func meetingsSection() -> String {
+    """
+    ## MEETINGS
+
+    Meeting summaries can appear in timeline cards' detailed summaries. When a user message ends with a "## Meeting context" section, Dayflow attached those meetings' notes, summary and transcript because the user allowed it: answer from them and cite the meeting title and start time. Without that section you only have what the timeline cards say; if the user asks what was said or decided in a meeting and the cards don't cover it, say so and mention they can turn on "Use meeting transcripts in Chat" under Settings → Privacy → Meeting transcription. Never store meeting content in memory.
+    """
   }
 
   private static func metadataContractSection() -> String {
