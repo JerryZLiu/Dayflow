@@ -52,13 +52,74 @@ final class MeetingTranscriptStore: @unchecked Sendable {
     }
   }
 
-  /// Deletes every transcript whose window ended before `cutoff`.
+  /// Deletes every transcript and meeting record whose window ended before `cutoff`.
   func prune(before cutoff: Date) {
     let cutoffTs = Int(cutoff.timeIntervalSince1970)
     queue.sync {
       for (url, window) in files() where window.end < cutoffTs {
         try? FileManager.default.removeItem(at: url)
       }
+      for (url, record) in recordFiles() where record.endTs < cutoffTs {
+        try? FileManager.default.removeItem(at: url)
+      }
+    }
+  }
+
+  // MARK: Meeting records
+
+  /// Titles, notes and summaries, one file per meeting:
+  /// `meetings/records/<meeting id>.json`.
+  var recordsURL: URL { rootURL.appendingPathComponent("records", isDirectory: true) }
+
+  func records() -> [UUID: MeetingRecord] {
+    queue.sync {
+      Dictionary(recordFiles().map { ($0.1.id, $0.1) }, uniquingKeysWith: { first, _ in first })
+    }
+  }
+
+  func record(id: UUID) -> MeetingRecord? {
+    queue.sync {
+      guard let data = try? Data(contentsOf: recordURL(id: id)) else { return nil }
+      return try? JSONDecoder().decode(MeetingRecord.self, from: data)
+    }
+  }
+
+  func save(_ record: MeetingRecord) {
+    queue.sync {
+      do {
+        try FileManager.default.createDirectory(at: recordsURL, withIntermediateDirectories: true)
+        let data = try JSONEncoder().encode(record)
+        try data.write(to: recordURL(id: record.id), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+      } catch {
+        print("⚠️ [MeetingTranscriptStore] Could not save meeting: \(error)")
+      }
+    }
+  }
+
+  /// Deletes a meeting: its record and every transcript chunk.
+  func deleteMeeting(id: UUID, transcriptIds: [UUID]) {
+    queue.sync {
+      try? FileManager.default.removeItem(at: recordURL(id: id))
+      let ids = Set(transcriptIds.map(\.uuidString))
+      for (url, _) in files() where ids.contains(where: { url.lastPathComponent.contains($0) }) {
+        try? FileManager.default.removeItem(at: url)
+      }
+    }
+  }
+
+  private func recordURL(id: UUID) -> URL {
+    recordsURL.appendingPathComponent("\(id.uuidString).json")
+  }
+
+  private func recordFiles() -> [(URL, MeetingRecord)] {
+    let urls =
+      (try? FileManager.default.contentsOfDirectory(
+        at: recordsURL, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)) ?? []
+    return urls.compactMap { url in
+      guard url.pathExtension == "json", let data = try? Data(contentsOf: url),
+        let record = try? JSONDecoder().decode(MeetingRecord.self, from: data)
+      else { return nil }
+      return (url, record)
     }
   }
 

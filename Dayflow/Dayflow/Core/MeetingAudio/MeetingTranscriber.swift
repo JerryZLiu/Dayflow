@@ -2,8 +2,9 @@
 //  MeetingTranscriber.swift
 //  Dayflow
 //
-//  Turns a recorded chunk into a transcript with Apple's Speech framework,
-//  on the Mac only (`requiresOnDeviceRecognition`), then deletes the audio.
+//  Turns a recorded chunk into a transcript, with the API engine or Apple's
+//  Speech framework on the Mac only (`requiresOnDeviceRecognition`), then
+//  deletes the audio whether or not that worked.
 //
 
 import Foundation
@@ -38,7 +39,7 @@ actor MeetingTranscriber {
 
   /// Transcribes every track of `chunk`, saves the merged transcript and
   /// deletes the audio, whether or not transcription worked.
-  func process(_ chunk: MeetingAudioChunk, source: String?) async {
+  func process(_ chunk: MeetingAudioChunk, source: String?, sessionId: UUID? = nil) async {
     defer {
       for track in chunk.tracks {
         try? FileManager.default.removeItem(at: track.url)
@@ -49,7 +50,8 @@ actor MeetingTranscriber {
     for track in chunk.tracks {
       do {
         let segments = try await Self.transcribe(
-          url: track.url, startedAt: track.startedAt, speaker: track.speaker)
+          url: track.url, startedAt: track.startedAt, speaker: track.speaker,
+          engine: MeetingSpeechEngine.current())
         bySpeaker[track.speaker, default: []] += segments
       } catch {
         print("⚠️ [MeetingTranscriber] \(track.speaker.rawValue) track failed: \(error)")
@@ -64,7 +66,8 @@ actor MeetingTranscriber {
         startTs: Int(chunk.startedAt.timeIntervalSince1970),
         endTs: Int(chunk.endedAt.timeIntervalSince1970.rounded(.up)),
         source: source,
-        segments: segments))
+        segments: segments,
+        sessionId: sessionId))
     AnalyticsService.shared.capture(
       "meeting_transcript_saved",
       [
@@ -77,7 +80,25 @@ actor MeetingTranscriber {
     SFSpeechRecognizer(locale: Locale.current) ?? SFSpeechRecognizer()
   }
 
-  private static func transcribe(url: URL, startedAt: Date, speaker: MeetingSpeaker)
+  /// Mic and system audio are separate files, so each is sent on its own and
+  /// keeps its Me/Others label.
+  private static func transcribe(
+    url: URL, startedAt: Date, speaker: MeetingSpeaker, engine: MeetingSpeechEngine
+  ) async throws -> [MeetingTranscriptSegment] {
+    guard case .api(let endpoint) = engine else {
+      return try await transcribeOnDevice(url: url, startedAt: startedAt, speaker: speaker)
+    }
+    do {
+      let words = try await OpenAITranscriptionClient.transcribe(url: url, endpoint: endpoint)
+      return MeetingTranscriptMerge.phrases(
+        from: words, fileStartedAt: startedAt.timeIntervalSince1970, speaker: speaker)
+    } catch where MeetingSpeechEngine.shouldFallBack(after: error) {
+      MeetingSpeechPreferences.markUnsupported(endpoint.url)
+      return try await transcribeOnDevice(url: url, startedAt: startedAt, speaker: speaker)
+    }
+  }
+
+  private static func transcribeOnDevice(url: URL, startedAt: Date, speaker: MeetingSpeaker)
     async throws -> [MeetingTranscriptSegment]
   {
     guard let recognizer = makeRecognizer(), recognizer.supportsOnDeviceRecognition else {

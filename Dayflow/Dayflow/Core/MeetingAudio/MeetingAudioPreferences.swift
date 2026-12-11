@@ -10,6 +10,8 @@ import Foundation
 enum MeetingAudioPreferences {
   static let enabledKey = "meetingAudioCaptureEnabled"
   static let autoDetectKey = "meetingAudioAutoDetectCalls"
+  static let autoSummarizeKey = "meetingAutoSummarize"
+  static let defaultTemplateKey = "meetingSummaryTemplateId"
   static let didChange = Notification.Name("MeetingAudioPreferencesDidChange")
 
   /// Transcripts are deleted once the screenshots from the same time are
@@ -32,5 +34,18 @@ enum MeetingAudioPreferences {
       UserDefaults.standard.set(newValue, forKey: autoDetectKey)
       NotificationCenter.default.post(name: didChange, object: nil)
     }
+  }
+
+  /// Summarize each meeting with the configured AI provider when it ends.
+  /// Off by default: it sends the transcript and notes to that provider.
+  static var autoSummarize: Bool {
+    get { UserDefaults.standard.bool(forKey: autoSummarizeKey) }
+    set { UserDefaults.standard.set(newValue, forKey: autoSummarizeKey) }
+  }
+
+  /// The summary template new meetings use; nil lets the model pick sections.
+  static var defaultTemplateId: String? {
+    get { UserDefaults.standard.string(forKey: defaultTemplateKey) }
+    set { UserDefaults.standard.set(newValue, forKey: defaultTemplateKey) }
   }
 }

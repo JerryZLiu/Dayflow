@@ -31,6 +31,9 @@ final class MeetingAudioController: ObservableObject {
   private var preferencesObserver: NSObjectProtocol?
   private var recordingSub: AnyCancellable?
   private var isTransitioning = false
+  /// The meeting being captured; every chunk of one capture shares it.
+  private var sessionId: UUID?
+  private let pendingChunks = PendingChunkTasks()
   /// Set when the user stops a capture by hand, so auto-detect doesn't start
   /// it again until the microphone has gone quiet.
   private var suppressAutoStart = false
@@ -72,7 +75,7 @@ final class MeetingAudioController: ObservableObject {
 
   /// Asks for the microphone and speech recognition, one prompt each.
   /// Returns true when both are granted.
-  static func requestPermissions() async -> Bool {
+  static func requestPermissions(needsSpeechRecognition: Bool = true) async -> Bool {
     let mic: Bool
     switch AVCaptureDevice.authorizationStatus(for: .audio) {
     case .authorized: mic = true
@@ -80,6 +83,7 @@ final class MeetingAudioController: ObservableObject {
     default: mic = false
     }
     guard mic else { return false }
+    guard needsSpeechRecognition else { return true }
 
     let speech: SFSpeechRecognizerAuthorizationStatus =
       SFSpeechRecognizer.authorizationStatus() == .notDetermined
@@ -182,12 +186,14 @@ final class MeetingAudioController: ObservableObject {
 
   private func startCapture(source: String?, manual: Bool) async {
     guard MeetingAudioPreferences.isEnabled, !isCapturing, !isTransitioning else { return }
-    guard Self.microphoneAuthorized, Self.speechAuthorized else {
+    let usesOnDevice: Bool
+    if case .onDevice = MeetingSpeechEngine.current() { usesOnDevice = true } else { usesOnDevice = false }
+    guard Self.microphoneAuthorized, !usesOnDevice || Self.speechAuthorized else {
       lastError = String(localized: "Meeting transcription needs Microphone and Speech Recognition access.")
       detector.reset()
       return
     }
-    guard MeetingTranscriber.isOnDeviceRecognitionAvailable else {
+    guard !usesOnDevice || MeetingTranscriber.isOnDeviceRecognitionAvailable else {
       lastError = MeetingTranscriberError.onDeviceRecognitionUnavailable.errorDescription
       detector.reset()
       return
@@ -196,10 +202,13 @@ final class MeetingAudioController: ObservableObject {
     isTransitioning = true
     defer { isTransitioning = false }
     let recorder = MeetingAudioRecorder()
+    let sessionId = UUID()
+    let pendingChunks = self.pendingChunks
     recorder.onChunk = { chunk in
-      Task.detached(priority: .utility) {
-        await MeetingTranscriber.shared.process(chunk, source: source)
-      }
+      pendingChunks.add(
+        Task.detached(priority: .utility) {
+          await MeetingTranscriber.shared.process(chunk, source: source, sessionId: sessionId)
+        })
     }
     recorder.onUnexpectedStop = { [weak self] in
       Task { @MainActor in self?.didStop() }
@@ -207,6 +216,7 @@ final class MeetingAudioController: ObservableObject {
     do {
       try await recorder.start()
       self.recorder = recorder
+      self.sessionId = sessionId
       isCapturing = true
       isManual = manual
       currentSource = source
@@ -229,10 +239,39 @@ final class MeetingAudioController: ObservableObject {
   }
 
   private func didStop() {
+    if let sessionId {
+      // Summarize once the last chunk has been transcribed.
+      let tasks = pendingChunks.drain()
+      Task { @MainActor in
+        for task in tasks { await task.value }
+        MeetingInsights.shared.meetingDidEnd(id: sessionId)
+      }
+    }
+    sessionId = nil
     recorder = nil
     isCapturing = false
     isManual = false
     currentSource = nil
     detector.reset()
+  }
+}
+
+/// Transcription tasks for the current capture's chunks.
+private final class PendingChunkTasks: @unchecked Sendable {
+  private let lock = NSLock()
+  private var tasks: [Task<Void, Never>] = []
+
+  func add(_ task: Task<Void, Never>) {
+    lock.lock()
+    tasks.append(task)
+    lock.unlock()
+  }
+
+  func drain() -> [Task<Void, Never>] {
+    lock.lock()
+    defer { lock.unlock() }
+    let drained = tasks
+    tasks.removeAll()
+    return drained
   }
 }

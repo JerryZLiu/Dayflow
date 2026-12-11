@@ -15,21 +15,31 @@ struct SettingsMeetingAudioSection: View {
   @State private var autoDetect = MeetingAudioPreferences.autoDetectCalls
   @State private var isRequesting = false
   @State private var permissionMessage: String?
+  @State private var provider = MeetingSpeechPreferences.provider()
+  @State private var usesLLMEndpoint = MeetingSpeechPreferences.usesLLMEndpoint()
+  @State private var sttBaseURL = MeetingSpeechPreferences.baseURL()
+  @State private var sttModel = MeetingSpeechPreferences.model()
+  @State private var sttKey = ""
+  @State private var sttKeySaved = KeychainManager.shared.exists(
+    for: MeetingSpeechPreferences.keychainProvider)
+  @State private var autoSummarize = MeetingAudioPreferences.autoSummarize
+  @State private var templateId = MeetingAudioPreferences.defaultTemplateId ?? ""
+  @State private var showsMeetings = false
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
       SettingsRow(
-        label: String(localized: "Transcribe meetings on this Mac"),
-        subtitle: String(
-          localized:
-            "Records your microphone and the call's audio while you're on a call, transcribes it with Apple's on-device speech recognition, and deletes the audio right after. Transcripts stay on your Mac and are added to the timeline cards for the same minutes."
-        )
+        label: String(localized: "Transcribe meetings"),
+        subtitle: enableSubtitle
       ) {
         SettingsToggle(isOn: enabledBinding)
           .disabled(isRequesting)
       }
 
       if isEnabled {
+        engineRows
+        summaryRows
+
         SettingsRow(
           label: String(localized: "Start automatically during calls"),
           subtitle: String(
@@ -44,8 +54,7 @@ struct SettingsMeetingAudioSection: View {
           label: controller.isCapturing
             ? String(localized: "Transcribing") + (controller.currentSource.map { " · " + $0 } ?? "")
             : String(localized: "Not transcribing"),
-          subtitle: controller.lastError,
-          showsDivider: false
+          subtitle: controller.lastError
         ) {
           SettingsSecondaryButton(
             title: controller.isCapturing
@@ -54,6 +63,18 @@ struct SettingsMeetingAudioSection: View {
             action: controller.toggleManualCapture)
         }
       }
+
+      SettingsRow(
+        label: String(localized: "Meetings"),
+        subtitle: String(
+          localized: "Transcripts, notes and AI summaries of your recorded meetings."),
+        showsDivider: false
+      ) {
+        SettingsSecondaryButton(
+          title: String(localized: "Open meetings"), systemImage: "person.2.wave.2",
+          action: { showsMeetings = true })
+      }
+      .sheet(isPresented: $showsMeetings) { MeetingsView() }
 
       if let permissionMessage {
         Text(permissionMessage)
@@ -77,7 +98,10 @@ struct SettingsMeetingAudioSection: View {
         }
         isRequesting = true
         Task { @MainActor in
-          let granted = await MeetingAudioController.requestPermissions()
+          let needsSpeech: Bool
+          if case .onDevice = MeetingSpeechEngine.current() { needsSpeech = true } else { needsSpeech = false }
+          let granted = await MeetingAudioController.requestPermissions(
+            needsSpeechRecognition: needsSpeech)
           isRequesting = false
           if granted {
             permissionMessage = nil
@@ -93,6 +117,139 @@ struct SettingsMeetingAudioSection: View {
           }
         }
       })
+  }
+
+  private var usesAPI: Bool { provider == .openAICompatible }
+
+  private var enableSubtitle: String {
+    usesAPI
+      ? String(
+        localized:
+          "Records your microphone and the call's audio while you're on a call. Each 5-minute chunk of compressed audio is uploaded to the transcription endpoint below, then deleted from this Mac. Transcripts stay on your Mac and are added to the timeline cards for the same minutes."
+      )
+      : String(
+        localized:
+          "Records your microphone and the call's audio while you're on a call, transcribes it with Apple's on-device speech recognition, and deletes the audio right after. Transcripts stay on your Mac and are added to the timeline cards for the same minutes."
+      )
+  }
+
+  @ViewBuilder private var engineRows: some View {
+    SettingsRow(
+      label: String(localized: "Transcription engine"),
+      subtitle: MeetingSpeechEngine.current().fallbackMessage
+        ?? (usesAPI
+          ? String(localized: "Meeting audio is sent to the endpoint below for transcription.")
+          : String(localized: "Audio never leaves this Mac."))
+    ) {
+      Picker("Transcription engine", selection: $provider) {
+        ForEach(MeetingSpeechProvider.allCases) { Text($0.title).tag($0) }
+      }
+      .pickerStyle(.menu)
+      .labelsHidden()
+      .frame(width: 240)
+      .onChange(of: provider) { _, newValue in
+        MeetingSpeechPreferences.setProvider(newValue)
+        if newValue == .onDevice {
+          Task { _ = await MeetingAudioController.requestPermissions() }
+        }
+      }
+    }
+
+    if usesAPI {
+      SettingsRow(
+        label: String(localized: "Use the AI provider's endpoint"),
+        subtitle: String(
+          localized:
+            "Uses the base URL and API key of the OpenAI-compatible AI provider. Turn off if that gateway doesn't serve /audio/transcriptions."
+        )
+      ) {
+        SettingsToggle(
+          isOn: Binding(
+            get: { usesLLMEndpoint },
+            set: {
+              usesLLMEndpoint = $0
+              UserDefaults.standard.set($0, forKey: MeetingSpeechPreferences.useLLMEndpointKey)
+              MeetingSpeechPreferences.markUnsupported(nil)
+            }))
+      }
+
+      if !usesLLMEndpoint {
+        SettingsRow(label: String(localized: "Transcription base URL")) {
+          TextField("https://example.com/v1", text: $sttBaseURL)
+            .textFieldStyle(.roundedBorder)
+            .frame(width: 260)
+            .onSubmit { saveEndpoint() }
+        }
+        SettingsRow(label: String(localized: "Transcription API key")) {
+          HStack(spacing: 6) {
+            SecureField(
+              sttKeySaved ? String(localized: "Saved in Keychain") : String(localized: "API key"),
+              text: $sttKey
+            )
+            .textFieldStyle(.roundedBorder)
+            .frame(width: 180)
+            SettingsSecondaryButton(title: String(localized: "Save"), action: saveEndpoint)
+          }
+        }
+      }
+
+      SettingsRow(
+        label: String(localized: "Transcription model"),
+        subtitle: String(localized: "The speech-to-text model name your endpoint expects.")
+      ) {
+        TextField(MeetingSpeechPreferences.defaultModel, text: $sttModel)
+          .textFieldStyle(.roundedBorder)
+          .frame(width: 180)
+          .onSubmit { saveEndpoint() }
+      }
+    }
+  }
+
+  @ViewBuilder private var summaryRows: some View {
+    SettingsRow(
+      label: String(localized: "Summarize meetings automatically"),
+      subtitle: String(
+        localized:
+          "When a meeting ends, sends its transcript and your notes to the AI provider set up for Dayflow and adds the summary to the meeting and its timeline cards."
+      )
+    ) {
+      SettingsToggle(
+        isOn: Binding(
+          get: { autoSummarize },
+          set: {
+            autoSummarize = $0
+            MeetingAudioPreferences.autoSummarize = $0
+          }))
+    }
+
+    SettingsRow(label: String(localized: "Summary template")) {
+      Picker("Summary template", selection: $templateId) {
+        Text("Automatic").tag("")
+        ForEach(MeetingTemplates.all) { Text(verbatim: $0.title).tag($0.id) }
+      }
+      .pickerStyle(.menu)
+      .labelsHidden()
+      .frame(width: 240)
+      .onChange(of: templateId) { _, newValue in
+        MeetingAudioPreferences.defaultTemplateId = newValue.isEmpty ? nil : newValue
+      }
+    }
+  }
+
+  private func saveEndpoint() {
+    let defaults = UserDefaults.standard
+    defaults.set(
+      sttBaseURL.trimmingCharacters(in: .whitespacesAndNewlines),
+      forKey: MeetingSpeechPreferences.baseURLKey)
+    defaults.set(
+      sttModel.trimmingCharacters(in: .whitespacesAndNewlines),
+      forKey: MeetingSpeechPreferences.modelKey)
+    let key = sttKey.trimmingCharacters(in: .whitespacesAndNewlines)
+    if !key.isEmpty, KeychainManager.shared.store(key, for: MeetingSpeechPreferences.keychainProvider) {
+      sttKey = ""
+      sttKeySaved = true
+    }
+    MeetingSpeechPreferences.markUnsupported(nil)
   }
 
   private var autoDetectBinding: Binding<Bool> {
