@@ -24,6 +24,7 @@ struct SettingsMeetingAudioSection: View {
     for: MeetingSpeechPreferences.keychainProvider)
   @State private var autoSummarize = MeetingAudioPreferences.autoSummarize
   @State private var templateId = MeetingAudioPreferences.defaultTemplateId ?? ""
+  @State private var chatUsesTranscripts = MeetingAudioPreferences.chatUsesTranscripts
   @State private var showsMeetings = false
   @State private var keepRecordings = MeetingAudioPreferences.keepRecordings
 
@@ -255,6 +256,22 @@ struct SettingsMeetingAudioSection: View {
       .onChange(of: templateId) { _, newValue in
         MeetingAudioPreferences.defaultTemplateId = newValue.isEmpty ? nil : newValue
       }
+    }
+
+    SettingsRow(
+      label: String(localized: "Use meeting transcripts in Chat"),
+      subtitle: String(
+        localized:
+          "When you ask Chat about a meeting, sends the title, time, app, your notes, the summary and the transcript of up to three matching meetings (about 24,000 characters in all) to the AI provider set up for Chat. Never audio. Chat shows which meetings it shared."
+      )
+    ) {
+      SettingsToggle(
+        isOn: Binding(
+          get: { chatUsesTranscripts },
+          set: {
+            chatUsesTranscripts = $0
+            MeetingAudioPreferences.chatUsesTranscripts = $0
+          }))
     }
   }
 

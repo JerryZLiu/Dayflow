@@ -42,6 +42,8 @@ enum AgentUsageTelemetryQueue {
     "list_categories",
     "search_activities",
     "search_screen_text",
+    "list_meetings",
+    "get_meeting",
     "create_category",
     "update_category",
     "delete_category",

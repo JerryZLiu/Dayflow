@@ -13,6 +13,7 @@ enum MeetingAudioPreferences {
   static let autoSummarizeKey = "meetingAutoSummarize"
   static let defaultTemplateKey = "meetingSummaryTemplateId"
   static let keepRecordingsKey = "meetingKeepRecordings"
+  static let chatTranscriptsKey = "meetingChatUsesTranscripts"
   static let didChange = Notification.Name("MeetingAudioPreferencesDidChange")
 
   static func keepsRecordings(in defaults: UserDefaults = .standard) -> Bool {
@@ -48,6 +49,14 @@ enum MeetingAudioPreferences {
   static var autoSummarize: Bool {
     get { UserDefaults.standard.bool(forKey: autoSummarizeKey) }
     set { UserDefaults.standard.set(newValue, forKey: autoSummarizeKey) }
+  }
+
+  /// Let Chat attach the notes, summary and transcript of the meetings a
+  /// message asks about. Off by default: it sends that text to the chat
+  /// provider.
+  static var chatUsesTranscripts: Bool {
+    get { UserDefaults.standard.bool(forKey: chatTranscriptsKey) }
+    set { UserDefaults.standard.set(newValue, forKey: chatTranscriptsKey) }
   }
 
   /// The summary template new meetings use; nil lets the model pick sections.

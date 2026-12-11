@@ -106,7 +106,7 @@ private let dateProperty: [String: Any] = [
   "description": "Day as YYYY-MM-DD. Omit for the current Dayflow day (days start at 4 AM).",
 ]
 
-private func toolDefinitions() -> [[String: Any]] {
+func toolDefinitions() -> [[String: Any]] {
   var tools: [[String: Any]] = [
     [
       "name": "get_time_breakdown",
@@ -144,6 +144,7 @@ private func toolDefinitions() -> [[String: Any]] {
       "annotations": ["readOnlyHint": true, "idempotentHint": true],
     ],
     searchScreenTextToolDefinition,
+  ] + meetingToolDefinitions + [
     [
       "name": "get_daily",
       "description":
@@ -292,7 +293,7 @@ private func toolError(
   return result
 }
 
-private func callTool(name: String, arguments: [String: Any]) -> [String: Any] {
+func callTool(name: String, arguments: [String: Any]) -> [String: Any] {
   do {
     switch name {
     case "get_time_breakdown":
@@ -305,6 +306,10 @@ private func callTool(name: String, arguments: [String: Any]) -> [String: Any] {
       return try runSearchTool(arguments)
     case "search_screen_text":
       return try runScreenTextTool(arguments)
+    case "list_meetings":
+      return runListMeetingsTool(arguments)
+    case "get_meeting":
+      return runGetMeetingTool(arguments)
     case "get_daily":
       return try runDailyTool(arguments)
     case "get_weekly":
@@ -385,6 +390,41 @@ private func runScreenTextTool(_ arguments: [String: Any]) throws -> [String: An
   }
   let matches = try searchScreenText(db: openDB(), query: query)
   return toolResult(screenTextEnvelope(matches, query: query))
+}
+
+private func runListMeetingsTool(_ arguments: [String: Any]) -> [String: Any] {
+  let search: MeetingSearch
+  do {
+    search = try meetingSearch(from: arguments)
+  } catch MeetingArgumentError.invalid(let message) {
+    return toolError(message, failureCategory: "invalid_input")
+  } catch {
+    return toolError("\(error)", failureCategory: "invalid_input")
+  }
+  let meetings = MeetingQuery.search(
+    MeetingFiles(rootURL: MeetingFiles.defaultRoot()).meetings(), search)
+  return toolResult(meetingListEnvelope(meetings, search: search))
+}
+
+private func runGetMeetingTool(_ arguments: [String: Any]) -> [String: Any] {
+  let request: MeetingDetailRequest
+  do {
+    request = try meetingDetailRequest(from: arguments)
+  } catch MeetingArgumentError.invalid(let message) {
+    return toolError(message, failureCategory: "invalid_input")
+  } catch {
+    return toolError("\(error)", failureCategory: "invalid_input")
+  }
+  guard
+    let meeting = MeetingFiles(rootURL: MeetingFiles.defaultRoot()).meetings()
+      .first(where: { $0.id == request.id })
+  else {
+    return toolError(
+      "No meeting with ID \(request.id.uuidString). It may have been deleted or aged out.",
+      failureCategory: "not_found")
+  }
+  return toolResult(
+    meetingDetail(meeting, maxTranscriptCharacters: request.maxTranscriptCharacters))
 }
 
 private func runTimeBreakdownTool(_ arguments: [String: Any]) throws -> [String: Any] {
