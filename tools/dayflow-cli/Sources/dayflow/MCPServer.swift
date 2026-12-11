@@ -143,6 +143,7 @@ private func toolDefinitions() -> [[String: Any]] {
         ["query": ["type": "string"]], required: ["query"]),
       "annotations": ["readOnlyHint": true, "idempotentHint": true],
     ],
+    searchScreenTextToolDefinition,
     [
       "name": "get_daily",
       "description":
@@ -302,6 +303,8 @@ private func callTool(name: String, arguments: [String: Any]) -> [String: Any] {
       return try runActivityDetailTool(arguments)
     case "search_activities":
       return try runSearchTool(arguments)
+    case "search_screen_text":
+      return try runScreenTextTool(arguments)
     case "get_daily":
       return try runDailyTool(arguments)
     case "get_weekly":
@@ -371,6 +374,17 @@ private func runSearchTool(_ arguments: [String: Any]) throws -> [String: Any] {
     "query": query,
     "matches": matches.map { json(for: $0, detailed: false) },
   ])
+}
+
+private func runScreenTextTool(_ arguments: [String: Any]) throws -> [String: Any] {
+  let query: ScreenTextQuery
+  do {
+    query = try screenTextQuery(from: arguments)
+  } catch ScreenTextArgumentError.invalid(let message) {
+    return toolError(message, failureCategory: "invalid_input")
+  }
+  let matches = try searchScreenText(db: openDB(), query: query)
+  return toolResult(screenTextEnvelope(matches, query: query))
 }
 
 private func runTimeBreakdownTool(_ arguments: [String: Any]) throws -> [String: Any] {

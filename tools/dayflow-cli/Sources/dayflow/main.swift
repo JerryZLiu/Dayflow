@@ -16,7 +16,7 @@ let flags = Set(arguments.filter { $0.hasPrefix("--") })
 let valueTakingFlags: Set<String> = [
   "--category", "--from", "--to", "--color", "--title",
   "--focus-minutes", "--distraction-limit-minutes",
-  "--focus-category", "--distraction-category", "--at", "--field",
+  "--focus-category", "--distraction-category", "--at", "--field", "--app", "--limit",
 ]
 let positional: [String] = {
   var result: [String] = []
@@ -355,6 +355,52 @@ func runSearch(text: String?) {
   }
 }
 
+func runScreenText(text: String?) {
+  var toolArguments: [String: Any] = [:]
+  if let text { toolArguments["query"] = text }
+  for (flag, key) in [
+    ("--from", "from"), ("--to", "to"), ("--category", "category"), ("--app", "app"),
+    ("--limit", "limit"),
+  ] {
+    if let value = flagValue(flag) { toolArguments[key] = value }
+  }
+  let query: ScreenTextQuery
+  do {
+    query = try screenTextQuery(from: toolArguments)
+  } catch ScreenTextArgumentError.invalid(let message) {
+    let usage =
+      "\(message)\nUsage: dayflow screen-text <text> [--from <date>] [--to <date>] [--category <name>] [--app <name>] [--limit <n>]"
+    wantsJSON ? failJSON("invalid_input", message, exitCode: 2) : fail(usage, code: 2)
+  } catch {
+    fail("\(error)", code: 2)
+  }
+
+  let (db, _) = openDatabase()
+  do {
+    let matches = try searchScreenText(db: db, query: query)
+    if wantsJSON {
+      printJSON(screenTextEnvelope(matches, query: query))
+      return
+    }
+    guard !matches.isEmpty else {
+      print("No screen text matching \"\(query.text)\".")
+      return
+    }
+    print("\(matches.count) match\(matches.count == 1 ? "" : "es")")
+    print("")
+    for match in matches {
+      let day = dayWindow(containing: match.start).dayKey
+      let start = clockFormatter.string(from: match.start)
+      print(
+        "  \(Style.dim)\(day)  \(start.padded(to: 9))\(Style.reset) \(match.cardTitle)  \(Style.dim)#\(match.cardId) · \(match.cardCategory)\(Style.reset)"
+      )
+      print("    \(match.snippet)")
+    }
+  } catch {
+    fail("Query failed: \(error)", code: 1)
+  }
+}
+
 func runStatus() {
   let (db, path) = openDatabase()
   _ = path
@@ -452,6 +498,11 @@ let helpText = """
     weekly [YYYY-MM-DD]        The week containing that date
     categories                 Category names and colors
     search <text>              Find activities by title or summary
+    screen-text <text>         Search transcribed on-screen text; snippets + card IDs
+      --from/--to <date>       YYYY-MM-DD or ISO 8601 date-time
+      --category <name>        Only one category
+      --app <name>             Only activities in a matching app/site
+      --limit <n>              Max matches (default 20, max 100)
 
   Editing (needs Dayflow running, with edits enabled in Settings → AI Tools)
     timeline update <id> --title <text> | --category <name>
@@ -515,6 +566,8 @@ case "goal":
   runGoalSet(dayKey: positional.count > 2 ? positional[2] : nil)
 case "search":
   runSearch(text: positional.count > 1 ? positional[1...].joined(separator: " ") : nil)
+case "screen-text":
+  runScreenText(text: positional.count > 1 ? positional[1...].joined(separator: " ") : nil)
 case "link":
   runLink(remove: false)
 case "unlink":

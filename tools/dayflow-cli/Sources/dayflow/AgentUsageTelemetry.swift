@@ -39,6 +39,7 @@ enum AgentUsageTelemetry {
     "get_weekly",
     "list_categories",
     "search_activities",
+    "search_screen_text",
     "create_category",
     "update_category",
     "delete_category",
@@ -91,6 +92,7 @@ enum AgentUsageTelemetry {
       }
     case "goal": return positional.dropFirst().first == "set" ? "set_day_goal" : nil
     case "search": return "search_activities"
+    case "screen-text": return "search_screen_text"
     default: return nil
     }
   }
