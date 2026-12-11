@@ -77,8 +77,21 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
       return output
     }
 
-    let urlRequest = try transport.makeChatURLRequest(
-      request, timeoutInterval: Self.requestTimeout)
+    let usesResponsesAPI = configuration.apiStyle == .responses
+    var urlRequest: URLRequest
+    if usesResponsesAPI {
+      guard let url = OpenAIResponsesAPI.url(baseURL: configuration.endpoint) else {
+        throw NSError(
+          domain: "OllamaProvider", code: 15,
+          userInfo: [NSLocalizedDescriptionKey: "Invalid local endpoint URL"])
+      }
+      urlRequest = try transport.makeChatURLRequest(
+        request, url: url, timeoutInterval: Self.requestTimeout)
+      urlRequest.httpBody = try JSONEncoder().encode(OpenAIResponsesAPI.makeRequest(from: request))
+    } else {
+      urlRequest = try transport.makeChatURLRequest(
+        request, timeoutInterval: Self.requestTimeout)
+    }
     let ctx = LLMCallContext(
       batchId: batchId,
       callGroupId: callGroupId,
@@ -130,8 +143,11 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
         ])
     }
 
-    let reply = try? JSONDecoder().decode(ChatReply.self, from: data)
-    guard let output = reply?.choices?.first?.message?.content,
+    let reply =
+      usesResponsesAPI
+      ? OpenAIResponsesAPI.outputText(from: data)
+      : (try? JSONDecoder().decode(ChatReply.self, from: data))?.choices?.first?.message?.content
+    guard let output = reply,
       !output.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     else {
       let error = emptyReply()

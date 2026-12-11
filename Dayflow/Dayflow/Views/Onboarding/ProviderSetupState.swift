@@ -25,6 +25,7 @@ class ProviderSetupState: ObservableObject {
   @Published var openAICompatibleModelID: String = ""
   @Published var openAICompatibleAPIKey: String = ""
   @Published var openAICompatibleOmitTemperature: Bool = false
+  @Published var openAICompatibleAPIStyle: OpenAICompatibleAPIStyle = .chatCompletions
   // CLI detection
   @Published var codexCLIStatus: CLIDetectionState = .unknown
   @Published var claudeCLIStatus: CLIDetectionState = .unknown
@@ -69,6 +70,7 @@ class ProviderSetupState: ObservableObject {
       openAICompatibleBaseURL = configuration.baseURL
       openAICompatibleModelID = configuration.modelID
       openAICompatibleOmitTemperature = configuration.omitTemperature
+      openAICompatibleAPIStyle = configuration.apiStyle
     }
     openAICompatibleAPIKey =
       KeychainManager.shared.retrieve(for: OpenAICompatiblePreferences.keychainProvider) ?? ""

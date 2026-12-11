@@ -67,6 +67,7 @@ struct LocalLLMTestView: View {
   let credentialStorageDescription: String
   let requiresMeaningfulResponse: Bool
   let enforcesLocalLatencyLimit: Bool
+  let apiStyle: OpenAICompatibleAPIStyle
   let onTestComplete: (Bool) -> Void
 
   init(
@@ -84,6 +85,7 @@ struct LocalLLMTestView: View {
       ),
     requiresMeaningfulResponse: Bool = false,
     enforcesLocalLatencyLimit: Bool = true,
+    apiStyle: OpenAICompatibleAPIStyle = .chatCompletions,
     onTestComplete: @escaping (Bool) -> Void
   ) {
     _baseURL = baseURL
@@ -97,6 +99,7 @@ struct LocalLLMTestView: View {
     self.credentialStorageDescription = credentialStorageDescription
     self.requiresMeaningfulResponse = requiresMeaningfulResponse
     self.enforcesLocalLatencyLimit = enforcesLocalLatencyLimit
+    self.apiStyle = apiStyle
     self.onTestComplete = onTestComplete
   }
 
@@ -177,7 +180,12 @@ struct LocalLLMTestView: View {
     success = false
     resultMessage = nil
 
-    guard let url = LocalEndpointUtilities.chatCompletionsURL(baseURL: baseURL) else {
+    let usesResponsesAPI = apiStyle == .responses
+    let resolvedURL =
+      usesResponsesAPI
+      ? OpenAIResponsesAPI.url(baseURL: baseURL)
+      : LocalEndpointUtilities.chatCompletionsURL(baseURL: baseURL)
+    guard let url = resolvedURL else {
       resultMessage = String(localized: "Invalid base URL")
       isTesting = false
       onTestComplete(false)
@@ -210,6 +218,13 @@ struct LocalLLMTestView: View {
     let encoder = JSONEncoder()
     encoder.keyEncodingStrategy = .convertToSnakeCase
     request.httpBody = try? encoder.encode(payload)
+    if usesResponsesAPI {
+      request.httpBody = try? JSONEncoder().encode(
+        OpenAIResponsesAPI.makeSetupTestRequest(
+          model: modelId,
+          prompt: LocalLLMTestConstants.prompt,
+          imageDataURL: LocalLLMTestConstants.blankImageDataURL))
+    }
     request.timeoutInterval = 35
 
     let startedAt = Date()
@@ -238,9 +253,15 @@ struct LocalLLMTestView: View {
         }
         if http.statusCode == 200 {
           if requiresMeaningfulResponse {
-            let decoded = try? JSONDecoder().decode(OllamaProvider.ChatResponse.self, from: data)
-            let content = decoded?.choices.first?.message.content?.trimmingCharacters(
-              in: .whitespacesAndNewlines)
+            let content: String?
+            if usesResponsesAPI {
+              content = OpenAIResponsesAPI.outputText(from: data)?.trimmingCharacters(
+                in: .whitespacesAndNewlines)
+            } else {
+              let decoded = try? JSONDecoder().decode(OllamaProvider.ChatResponse.self, from: data)
+              content = decoded?.choices.first?.message.content?.trimmingCharacters(
+                in: .whitespacesAndNewlines)
+            }
             guard let content, !content.isEmpty else {
               self.resultMessage = String(
                 localized: "The endpoint returned an empty or unsupported response.")
