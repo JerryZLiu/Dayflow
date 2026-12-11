@@ -868,6 +868,29 @@ final class LLMService: LLMServicing {
     .standard
   }
 
+  /// On-device meeting transcripts for the card-generation window, for users who opted in to
+  /// meeting transcription. They ride along as extra observations, kept inside the span the
+  /// screenshot observations cover so they never stretch the timeline on their own.
+  static func meetingTranscriptObservations(
+    alongside observations: [Observation],
+    windowStart: Date,
+    windowEnd: Date,
+    batchId: Int64
+  ) -> [Observation] {
+    guard MeetingAudioPreferences.isEnabled,
+      let lower = observations.map(\.startTs).min(),
+      let upper = observations.map(\.endTs).max(), lower < upper
+    else { return [] }
+    let start = Int(windowStart.timeIntervalSince1970)
+    let end = Int(windowEnd.timeIntervalSince1970)
+    return MeetingTranscriptMerge.observations(
+      from: MeetingTranscriptStore.shared.transcripts(from: start, to: end),
+      windowStart: start,
+      windowEnd: end,
+      bounds: lower...upper,
+      batchId: batchId)
+  }
+
   /// The stretch of timeline a batch's new cards replace. Providers that were shown only the
   /// cards connected to this batch report the span they rewrote; the rest rewrote the whole
   /// lookback window, so every card in it is replaced.
@@ -1272,10 +1295,19 @@ final class LLMService: LLMServicing {
           }
 
           // Fetch observations from the recent batching window (instead of just current batch).
-          let recentObservations = StorageManager.shared.fetchObservationsByTimeRange(
+          var recentObservations = StorageManager.shared.fetchObservationsByTimeRange(
             from: windowStartTime,
             to: currentTime
           )
+          let meetingObservations = Self.meetingTranscriptObservations(
+            alongside: recentObservations,
+            windowStart: windowStartTime,
+            windowEnd: currentTime,
+            batchId: batchId)
+          if !meetingObservations.isEmpty {
+            recentObservations = (recentObservations + meetingObservations)
+              .sorted { $0.startTs < $1.startTs }
+          }
           print("[DEBUG] LLMService fetched \(recentObservations.count) observations")
 
           let context = makeGenerationContext(batchObservations: observations)
