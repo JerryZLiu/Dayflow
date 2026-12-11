@@ -195,7 +195,7 @@ struct LocalLLMTestView: View {
           ]
         )
       ],
-      maxTokens: 10
+      maxTokens: 32
     )
 
     var request = URLRequest(url: url)
