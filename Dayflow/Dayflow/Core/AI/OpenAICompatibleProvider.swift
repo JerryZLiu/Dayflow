@@ -319,6 +319,21 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
   }
 
   func generateText(prompt: String) async throws -> (text: String, log: LLMCall) {
-    try await transport.generateText(prompt: prompt)
+    // A provider built with its own completion has no HTTP endpoint to send this to.
+    guard let completion else { return try await transport.generateText(prompt: prompt) }
+    let startedAt = Date()
+    let request = ChatRequest(
+      model: configuration.modelID,
+      messages: [.init(role: "user", content: [.init(type: "text", text: prompt, image_url: nil)])],
+      max_tokens: 4000)
+    let output = try await completion(request, "generate_text", nil)
+    let text = output.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !text.isEmpty else { throw emptyReply() }
+    return (
+      text,
+      LLMCall(
+        timestamp: startedAt, latency: Date().timeIntervalSince(startedAt), input: prompt,
+        output: output)
+    )
   }
 }

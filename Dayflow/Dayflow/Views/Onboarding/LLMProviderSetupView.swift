@@ -25,6 +25,8 @@ struct LLMProviderSetupView: View {
       return String(localized: "Connect Claude")
     case .openAICompatible:
       return String(localized: "Connect an AI endpoint")
+    case .copilot:
+      return String(localized: "Connect GitHub Copilot")
     case .gemini:
       return String(localized: "Gemini")
     case .dayflow:
@@ -443,6 +445,18 @@ struct LLMProviderSetupView: View {
                   },
                   usesOnboardingStyle: true
                 )
+              } else if providerType == .copilot {
+                CopilotSetupTestView(
+                  modelID: $setupState.copilotModelID,
+                  onTestComplete: { success in
+                    setupState.hasTestedConnection = true
+                    setupState.testSuccessful = success
+                  }
+                )
+                .onChange(of: setupState.copilotModelID) {
+                  setupState.hasTestedConnection = false
+                  setupState.testSuccessful = false
+                }
               } else if providerType == .openAICompatible {
                 VStack(alignment: .leading, spacing: 12) {
                   Picker("Endpoint", selection: $setupState.openAICompatiblePreset) {
@@ -821,6 +835,14 @@ struct LLMProviderSetupView: View {
     // Save local endpoint for local engine selection
     if providerType == .local {
       persistLocalSettings()
+    }
+
+    if providerType == .copilot {
+      guard CopilotPreferences.save(modelID: setupState.copilotModelID) else {
+        setupState.saveErrorMessage = String(
+          localized: "Dayflow couldn't save the GitHub Copilot model. Please try again.")
+        return false
+      }
     }
 
     if providerType == .openAICompatible {
