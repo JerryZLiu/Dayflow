@@ -54,6 +54,15 @@ final class MeetingInsights: ObservableObject {
       from: transcripts, records: store.records(), recordings: recordings)
   }
 
+  /// `reload()` with the disk reads off the main thread.
+  func refresh() async {
+    let store = store
+    meetings = await Task.detached(priority: .userInitiated) {
+      MeetingAssembly.meetings(
+        from: store.transcripts(from: 0, to: Int.max), records: store.records())
+    }.value
+  }
+
   func meeting(id: UUID) -> Meeting? { meetings.first { $0.id == id } }
 
   /// Called by the capture controller once a meeting's last chunk is saved.

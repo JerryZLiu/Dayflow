@@ -239,6 +239,8 @@ struct WeeklyView: View {
                 )
               }
 
+              WeeklyMeetingInsightsSection(weekRange: weekRange)
+
               WeeklyWorkflowInsightsSection(candidates: workflowCandidates)
                 .id(weekRange.weekStart)
             }

@@ -14,6 +14,10 @@ struct MeetingsView: View {
   @Environment(\.dismiss) private var dismiss
   @State private var selection: UUID?
 
+  init(initialSelection: UUID? = nil) {
+    _selection = State(initialValue: initialSelection)
+  }
+
   var body: some View {
     VStack(spacing: 0) {
       HStack {
