@@ -143,6 +143,7 @@ private func toolDefinitions() -> [[String: Any]] {
         ["query": ["type": "string"]], required: ["query"]),
       "annotations": ["readOnlyHint": true, "idempotentHint": true],
     ],
+    searchScreenTextToolDefinition,
     [
       "name": "get_daily",
       "description":
@@ -221,6 +222,24 @@ private func toolDefinitions() -> [[String: Any]] {
         "annotations": ["readOnlyHint": false, "destructiveHint": false],
       ],
       [
+        "name": "update_activity_summary",
+        "description":
+          "Replace or append to one activity's summary text. Target it by record_id, or by `at` (an ISO 8601 moment inside the activity). field defaults to detailed_summary (the long write-up); mode defaults to append, which adds the text as a new paragraph-separated section — use it for meeting notes or other external context. Max \(summaryTextLimit) characters per call. Returns the updated activity.",
+        "inputSchema": schema(
+          [
+            "record_id": ["type": "integer", "description": "ID from get_timeline."],
+            "at": [
+              "type": "string",
+              "description":
+                "ISO 8601 timestamp, e.g. 2026-08-12T14:30:00+02:00. Use instead of record_id to pick the activity covering that moment.",
+            ],
+            "field": ["type": "string", "enum": ["detailed_summary", "summary"]],
+            "mode": ["type": "string", "enum": ["append", "replace"]],
+            "text": ["type": "string", "maxLength": summaryTextLimit],
+          ], required: ["text"]),
+        "annotations": ["readOnlyHint": false, "destructiveHint": false],
+      ],
+      [
         "name": "delete_activity",
         "description":
           "Delete one activity. This also removes its underlying observations and cannot be fully undone. Destructive — confirm with the user before calling.",
@@ -284,6 +303,8 @@ private func callTool(name: String, arguments: [String: Any]) -> [String: Any] {
       return try runActivityDetailTool(arguments)
     case "search_activities":
       return try runSearchTool(arguments)
+    case "search_screen_text":
+      return try runScreenTextTool(arguments)
     case "get_daily":
       return try runDailyTool(arguments)
     case "get_weekly":
@@ -300,7 +321,7 @@ private func callTool(name: String, arguments: [String: Any]) -> [String: Any] {
     case "get_status":
       return try runStatusTool()
     case "create_category", "update_category", "delete_category",
-      "update_activity", "delete_activity", "set_day_goal":
+      "update_activity", "update_activity_summary", "delete_activity", "set_day_goal":
       return runWriteTool(name: name, arguments: arguments)
     default:
       return toolError("Unknown tool: \(name)", failureCategory: "invalid_input")
@@ -353,6 +374,17 @@ private func runSearchTool(_ arguments: [String: Any]) throws -> [String: Any] {
     "query": query,
     "matches": matches.map { json(for: $0, detailed: false) },
   ])
+}
+
+private func runScreenTextTool(_ arguments: [String: Any]) throws -> [String: Any] {
+  let query: ScreenTextQuery
+  do {
+    query = try screenTextQuery(from: arguments)
+  } catch ScreenTextArgumentError.invalid(let message) {
+    return toolError(message, failureCategory: "invalid_input")
+  }
+  let matches = try searchScreenText(db: openDB(), query: query)
+  return toolResult(screenTextEnvelope(matches, query: query))
 }
 
 private func runTimeBreakdownTool(_ arguments: [String: Any]) throws -> [String: Any] {
@@ -473,6 +505,7 @@ private func runWriteTool(name: String, arguments: [String: Any]) -> [String: An
   case "update_category": operation = "category_update"
   case "delete_category": operation = "category_remove"
   case "update_activity": operation = "activity_update"
+  case "update_activity_summary": operation = "activity_summary_update"
   case "delete_activity": operation = "activity_delete"
   case "set_day_goal": operation = "goal_set"
   default: return toolError("Unknown write tool: \(name)", failureCategory: "invalid_input")
