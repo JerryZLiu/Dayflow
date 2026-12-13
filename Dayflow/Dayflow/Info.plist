@@ -24,7 +24,9 @@
 	<key>NSAppleEventsUsageDescription</key>
 	<string>Dayflow uses Automation to focus or reopen your agent sessions in the terminal.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Dayflow listens while you talk to Flow about your plan. Audio is only used for that conversation.</string>
+	<string>Dayflow listens while you talk to Flow about your plan, and, only if you turn on meeting transcription, during your calls. Audio stays on your Mac and is deleted once it has been transcribed.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>If you turn on meeting transcription, Dayflow transcribes your calls on this Mac so your timeline can say what each meeting was about. Nothing is sent to Apple or anyone else.</string>
 	<key>NSScreenCaptureUsageDescription</key>
 	<string>Dayflow uses screen access to create your timeline. Recordings stay on your Mac and you can pause or delete them anytime.</string>
 	<key>PHPostHogApiKey</key>

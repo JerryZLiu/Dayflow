@@ -144,59 +144,63 @@ struct DailyProviderOnboardingView: View {
             .tint(theme.accent)
         }
 
-        VStack(spacing: 6) {
-          ForEach(DailyRecapProvider.allCases, id: \.self) { provider in
-            let availability =
-              providerAvailability[provider]
-              ?? DailyRecapProviderAvailability(
-                isAvailable: true,
-                detail: provider.pickerSubtitle
-              )
-            let isSelected = selectedProvider == provider
+        ScrollView {
+          VStack(spacing: 6) {
+            ForEach(DailyRecapProvider.allCases, id: \.self) { provider in
+              let availability =
+                providerAvailability[provider]
+                ?? DailyRecapProviderAvailability(
+                  isAvailable: true,
+                  detail: provider.pickerSubtitle
+                )
+              let isSelected = selectedProvider == provider
 
-            Button {
-              onSelectProvider(provider)
-            } label: {
-              HStack(alignment: .top, spacing: 10) {
-                VStack(alignment: .leading, spacing: 3) {
-                  Text(provider.displayName)
-                    .font(.custom("Figtree-SemiBold", size: 13))
-                    .foregroundStyle(theme.textPrimary)
+              Button {
+                onSelectProvider(provider)
+              } label: {
+                HStack(alignment: .top, spacing: 10) {
+                  VStack(alignment: .leading, spacing: 3) {
+                    Text(provider.displayName)
+                      .font(.custom("Figtree-SemiBold", size: 13))
+                      .foregroundStyle(theme.textPrimary)
 
-                  Text(availability.detail)
-                    .font(.custom("Figtree-Regular", size: 11))
-                    .foregroundStyle(
-                      availability.isAvailable ? theme.textSecondary : theme.textMuted
-                    )
-                    .multilineTextAlignment(.leading)
+                    Text(availability.detail)
+                      .font(.custom("Figtree-Regular", size: 11))
+                      .foregroundStyle(
+                        availability.isAvailable ? theme.textSecondary : theme.textMuted
+                      )
+                      .multilineTextAlignment(.leading)
+                  }
+
+                  Spacer(minLength: 0)
+
+                  Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(isSelected ? theme.accent : theme.textMuted)
                 }
-
-                Spacer(minLength: 0)
-
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                  .font(.system(size: 13, weight: .semibold))
-                  .foregroundStyle(isSelected ? theme.accent : theme.textMuted)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(
+                  RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(isSelected ? theme.controlFill : theme.chipFill)
+                )
+                .overlay(
+                  RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .stroke(
+                      isSelected ? theme.controlBorder : theme.chipBorder,
+                      lineWidth: 1
+                    )
+                )
+                .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
               }
-              .padding(.horizontal, 12)
-              .padding(.vertical, 10)
-              .background(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                  .fill(isSelected ? theme.controlFill : theme.chipFill)
-              )
-              .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                  .stroke(
-                    isSelected ? theme.controlBorder : theme.chipBorder,
-                    lineWidth: 1
-                  )
-              )
-              .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+              .buttonStyle(AccessButtonStyle())
+              .disabled(!availability.isAvailable)
+              .pointingHandCursor(enabled: availability.isAvailable)
             }
-            .buttonStyle(AccessButtonStyle())
-            .disabled(!availability.isAvailable)
-            .pointingHandCursor(enabled: availability.isAvailable)
           }
         }
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(maxHeight: 420)
 
         DayflowSurfaceButton(
           action: onContinue,
