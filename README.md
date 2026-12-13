@@ -94,6 +94,10 @@ You choose how AI analysis runs:
 
 If you choose a cloud provider, activity data needed for analysis is sent to that provider. If you choose local models, analysis stays on your machine.
 
+For OpenAI-compatible endpoints, enable **Omit temperature** during provider setup if your
+model requires its default temperature or rejects sampling parameters. Otherwise, Dayflow
+continues to send `temperature: 0.7`.
+
 ## Install
 
 ### Download
