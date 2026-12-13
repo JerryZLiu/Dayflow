@@ -143,7 +143,8 @@ enum DailyBriefAgent: String, Codable, CaseIterable, Sendable {
   fileprivate var runCommand: String {
     switch self {
     case .claude: return "claude -p --permission-mode acceptEdits"
-    case .chatgpt: return "codex exec --full-auto --skip-git-repo-check -"
+    // `-s workspace-write` is what `--full-auto` meant; Codex 0.175+ no longer accepts `--full-auto`.
+    case .chatgpt: return "codex exec -s workspace-write --skip-git-repo-check -"
     }
   }
 }

@@ -456,7 +456,10 @@ struct ChatCLIProcessRunner {
       cmdParts.append("--ignore-rules")
     }
     let webSearchMode = options?.webSearch ?? "disabled"
-    cmdParts.append(contentsOf: ["-c", "rmcp_client=false", "-c", "web_search=\(webSearchMode)"])
+    // Don't pass `-c rmcp_client=false` here: Codex 0.175 removed that setting and now
+    // rejects any unknown `-c` key, which failed every run. The user's MCP servers are
+    // already kept out by `--ignore-user-config` or the per-server flags above.
+    cmdParts.append(contentsOf: ["-c", "web_search=\(webSearchMode)"])
     for path in imagePaths {
       cmdParts.append(contentsOf: ["--image", LoginShellRunner.shellEscape(path)])
     }
@@ -852,7 +855,8 @@ struct ChatCLIProcessRunner {
           cmdParts.append(contentsOf: ["--config", "mcp_servers.\(serverName).enabled=false"])
         }
       }
-      cmdParts.append(contentsOf: ["-c", "rmcp_client=false", "-c", "web_search=disabled"])
+      // No `-c rmcp_client=false`: Codex 0.175+ rejects it (see buildCodexCommandParts).
+      cmdParts.append(contentsOf: ["-c", "web_search=disabled"])
       cmdParts.append("--")
       cmdParts.append(LoginShellRunner.shellEscape(prompt))
 
