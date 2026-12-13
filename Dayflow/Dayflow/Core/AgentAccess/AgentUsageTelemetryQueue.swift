@@ -41,10 +41,12 @@ enum AgentUsageTelemetryQueue {
     "get_weekly",
     "list_categories",
     "search_activities",
+    "search_screen_text",
     "create_category",
     "update_category",
     "delete_category",
     "update_activity",
+    "update_activity_summary",
     "delete_activity",
     "set_day_goal",
   ]
