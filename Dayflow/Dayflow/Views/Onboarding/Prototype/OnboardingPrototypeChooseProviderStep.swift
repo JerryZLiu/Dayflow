@@ -120,6 +120,15 @@ struct OnboardingPrototypeChooseProviderStep: View {
       notes: String(localized: "Uses OpenRouter or any OpenAI-compatible endpoint.")
     ),
     ComparisonProvider(
+      providerID: .copilot,
+      title: String(localized: "GitHub Copilot"),
+      accuracy: RatedValue(text: String(localized: "Varies"), rating: .medium),
+      subscription: String(localized: "GitHub Copilot plan"),
+      ease: RatedValue(text: String(localized: "Install Copilot CLI"), rating: .medium),
+      notes: String(
+        localized: "Uses the GitHub Copilot CLI. Screenshots go to the model you pick.")
+    ),
+    ComparisonProvider(
       providerID: .local,
       title: String(localized: "Local AI"),
       accuracy: RatedValue(text: String(localized: "Passable"), rating: .basic),
@@ -361,6 +370,8 @@ struct OnboardingPrototypeChooseProviderStep: View {
       iconCircle(imageName: "GeminiLogo")
     case .openAICompatible:
       iconCircle(systemName: "network")
+    case .copilot:
+      iconCircle(systemName: "terminal")
     case .local:
       iconCircle(systemName: "laptopcomputer")
     }
