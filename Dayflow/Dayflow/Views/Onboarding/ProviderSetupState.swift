@@ -24,6 +24,7 @@ class ProviderSetupState: ObservableObject {
   @Published var openAICompatibleBaseURL: String = OpenAICompatibleConfiguration.openRouterBaseURL
   @Published var openAICompatibleModelID: String = ""
   @Published var openAICompatibleAPIKey: String = ""
+  @Published var openAICompatibleOmitTemperature: Bool = false
   // CLI detection
   @Published var codexCLIStatus: CLIDetectionState = .unknown
   @Published var claudeCLIStatus: CLIDetectionState = .unknown
@@ -67,6 +68,7 @@ class ProviderSetupState: ObservableObject {
       openAICompatiblePreset = configuration.preset
       openAICompatibleBaseURL = configuration.baseURL
       openAICompatibleModelID = configuration.modelID
+      openAICompatibleOmitTemperature = configuration.omitTemperature
     }
     openAICompatibleAPIKey =
       KeychainManager.shared.retrieve(for: OpenAICompatiblePreferences.keychainProvider) ?? ""

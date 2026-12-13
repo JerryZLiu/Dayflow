@@ -460,6 +460,19 @@ struct LLMProviderSetupView: View {
                     setupState.testSuccessful = false
                   }
 
+                  Toggle(
+                    "Omit temperature",
+                    isOn: $setupState.openAICompatibleOmitTemperature
+                  )
+                  .toggleStyle(.switch)
+                  .help(
+                    "Let the endpoint use its default temperature. Enable this for reasoning models or providers that reject sampling parameters."
+                  )
+                  .onChange(of: setupState.openAICompatibleOmitTemperature) {
+                    setupState.hasTestedConnection = false
+                    setupState.testSuccessful = false
+                  }
+
                   LocalLLMTestView(
                     baseURL: $setupState.openAICompatibleBaseURL,
                     modelId: $setupState.openAICompatibleModelID,
@@ -844,7 +857,8 @@ struct LLMProviderSetupView: View {
     let configuration = OpenAICompatibleConfiguration(
       preset: setupState.openAICompatiblePreset,
       baseURL: setupState.openAICompatibleBaseURL,
-      modelID: setupState.openAICompatibleModelID
+      modelID: setupState.openAICompatibleModelID,
+      omitTemperature: setupState.openAICompatibleOmitTemperature
     )
     guard configuration.isComplete else { return false }
 

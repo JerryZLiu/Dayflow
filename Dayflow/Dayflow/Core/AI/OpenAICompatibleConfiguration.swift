@@ -11,11 +11,30 @@ struct OpenAICompatibleConfiguration: Codable, Equatable {
   let preset: OpenAICompatiblePreset
   let baseURL: String
   let modelID: String
+  let omitTemperature: Bool
 
-  init(preset: OpenAICompatiblePreset, baseURL: String, modelID: String) {
+  init(
+    preset: OpenAICompatiblePreset, baseURL: String, modelID: String,
+    omitTemperature: Bool = false
+  ) {
     self.preset = preset
     self.baseURL = baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
     self.modelID = modelID.trimmingCharacters(in: .whitespacesAndNewlines)
+    self.omitTemperature = omitTemperature
+  }
+
+  private enum CodingKeys: String, CodingKey {
+    case preset, baseURL, modelID, omitTemperature
+  }
+
+  init(from decoder: Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    self.init(
+      preset: try container.decode(OpenAICompatiblePreset.self, forKey: .preset),
+      baseURL: try container.decode(String.self, forKey: .baseURL),
+      modelID: try container.decode(String.self, forKey: .modelID),
+      omitTemperature: try container.decodeIfPresent(Bool.self, forKey: .omitTemperature) ?? false
+    )
   }
 
   static func openRouter(modelID: String = "") -> OpenAICompatibleConfiguration {
@@ -73,6 +92,7 @@ struct OpenAICompatibleRuntimeConfiguration: Sendable {
   let modelID: String
   let bearerToken: String?
   let analyticsProvider: String
+  let omitTemperature: Bool
 
   init(
     configuration: OpenAICompatibleConfiguration,
@@ -81,6 +101,7 @@ struct OpenAICompatibleRuntimeConfiguration: Sendable {
   ) {
     endpoint = configuration.baseURL
     modelID = configuration.modelID
+    omitTemperature = configuration.omitTemperature
 
     let trimmedToken = bearerToken?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     self.bearerToken = trimmedToken.isEmpty ? nil : trimmedToken

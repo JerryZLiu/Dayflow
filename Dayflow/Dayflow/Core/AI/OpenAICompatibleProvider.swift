@@ -28,6 +28,7 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
           ]),
         .init(role: "user", content: content),
       ],
+      temperature: transport.temperature,
       max_tokens: 8000
     )
     // Other compatible endpoints may not accept OpenRouter's reasoning object.
