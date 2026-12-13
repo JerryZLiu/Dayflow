@@ -37,6 +37,8 @@ final class ChatService: ObservableObject {
   private var recentSuggestionHistory: [String] = []
   private var currentSessionId: String?
   private var currentConversationCreatedAt: Date?
+  /// Meetings whose text this conversation already sent to the provider.
+  private var sharedMeetingIds: Set<UUID> = []
 
   // MARK: - Debug Logging
 
@@ -72,8 +74,26 @@ final class ChatService: ObservableObject {
     // Add user message
     let userMessage = ChatMessage.user(content)
     messages.append(userMessage)
-    conversationHistory.append(.user(content))
     log(.user, content)
+
+    // Meeting text rides along with this turn only; the stored message stays
+    // what the user typed.
+    let alreadyShared = sharedMeetingIds
+    let meetingContext = await Task.detached(priority: .userInitiated) {
+      MeetingChatContext.attachment(for: content, alreadyShared: alreadyShared)
+    }.value
+    if let meetingContext {
+      conversationHistory.append(.user(content + "\n\n" + meetingContext.text))
+      if !meetingContext.shared.isEmpty {
+        sharedMeetingIds.formUnion(meetingContext.shared.map(\.id))
+        let summary = Self.meetingContextSummary(meetingContext.shared)
+        messages.append(
+          ChatMessage(role: .toolCall, content: summary, toolStatus: .completed(summary: summary)))
+        log(.info, "🎙️ \(summary)")
+      }
+    } else {
+      conversationHistory.append(.user(content))
+    }
 
     // Process with potential tool calls
     await processConversation(provider: provider)
@@ -95,6 +115,16 @@ final class ChatService: ObservableObject {
     currentSessionId = nil
     currentConversationID = nil
     currentConversationCreatedAt = nil
+    sharedMeetingIds = []
+  }
+
+  static func meetingContextSummary(_ meetings: [MeetingDigest]) -> String {
+    let formatter = DateFormatter()
+    formatter.dateStyle = .medium
+    formatter.timeStyle = .short
+    let names = meetings.map { "\($0.title) (\(formatter.string(from: $0.startDate)))" }
+      .joined(separator: ", ")
+    return String(localized: "Shared meeting transcript with the AI provider: \(names)")
   }
 
   // MARK: - Chat History
@@ -123,6 +153,8 @@ final class ChatService: ObservableObject {
     currentConversationID = record.id
     currentConversationCreatedAt = record.createdAt
     currentSessionId = record.cliSessionId
+    // Restored history holds only what the user typed, so meetings are attached again if asked.
+    sharedMeetingIds = []
     recentSuggestionHistory = []
     streamingText = ""
     error = nil

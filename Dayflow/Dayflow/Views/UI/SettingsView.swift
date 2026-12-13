@@ -132,6 +132,12 @@ struct SettingsView: View {
         selectedTab = .account
       }
     }
+    .onReceive(NotificationCenter.default.publisher(for: .openPrivacySettings)) { _ in
+      guard selectedTab != .privacy else { return }
+      withAnimation(.easeOut(duration: 0.18)) {
+        selectedTab = .privacy
+      }
+    }
   }
 
   private var mainContent: some View {

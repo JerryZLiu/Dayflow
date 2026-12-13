@@ -16,7 +16,7 @@ let flags = Set(arguments.filter { $0.hasPrefix("--") })
 let valueTakingFlags: Set<String> = [
   "--category", "--from", "--to", "--color", "--title",
   "--focus-minutes", "--distraction-limit-minutes",
-  "--focus-category", "--distraction-category",
+  "--focus-category", "--distraction-category", "--at", "--field", "--app", "--limit", "--max-chars",
 ]
 let positional: [String] = {
   var result: [String] = []
@@ -355,6 +355,138 @@ func runSearch(text: String?) {
   }
 }
 
+func runScreenText(text: String?) {
+  var toolArguments: [String: Any] = [:]
+  if let text { toolArguments["query"] = text }
+  for (flag, key) in [
+    ("--from", "from"), ("--to", "to"), ("--category", "category"), ("--app", "app"),
+    ("--limit", "limit"),
+  ] {
+    if let value = flagValue(flag) { toolArguments[key] = value }
+  }
+  let query: ScreenTextQuery
+  do {
+    query = try screenTextQuery(from: toolArguments)
+  } catch ScreenTextArgumentError.invalid(let message) {
+    let usage =
+      "\(message)\nUsage: dayflow screen-text <text> [--from <date>] [--to <date>] [--category <name>] [--app <name>] [--limit <n>]"
+    wantsJSON ? failJSON("invalid_input", message, exitCode: 2) : fail(usage, code: 2)
+  } catch {
+    fail("\(error)", code: 2)
+  }
+
+  let (db, _) = openDatabase()
+  do {
+    let matches = try searchScreenText(db: db, query: query)
+    if wantsJSON {
+      printJSON(screenTextEnvelope(matches, query: query))
+      return
+    }
+    guard !matches.isEmpty else {
+      print("No screen text matching \"\(query.text)\".")
+      return
+    }
+    print("\(matches.count) match\(matches.count == 1 ? "" : "es")")
+    print("")
+    for match in matches {
+      let day = dayWindow(containing: match.start).dayKey
+      let start = clockFormatter.string(from: match.start)
+      print(
+        "  \(Style.dim)\(day)  \(start.padded(to: 9))\(Style.reset) \(match.cardTitle)  \(Style.dim)#\(match.cardId) · \(match.cardCategory)\(Style.reset)"
+      )
+      print("    \(match.snippet)")
+    }
+  } catch {
+    fail("Query failed: \(error)", code: 1)
+  }
+}
+
+func runMeetings(text: String?) {
+  var toolArguments: [String: Any] = [:]
+  if let text { toolArguments["query"] = text }
+  for (flag, key) in [("--from", "from"), ("--to", "to"), ("--limit", "limit")] {
+    if let value = flagValue(flag) { toolArguments[key] = value }
+  }
+  let search: MeetingSearch
+  do {
+    search = try meetingSearch(from: toolArguments)
+  } catch MeetingArgumentError.invalid(let message) {
+    let usage =
+      "\(message)\nUsage: dayflow meetings [text] [--from <date>] [--to <date>] [--limit <n>]"
+    wantsJSON ? failJSON("invalid_input", message, exitCode: 2) : fail(usage, code: 2)
+  } catch {
+    fail("\(error)", code: 2)
+  }
+
+  let meetings = MeetingQuery.search(
+    MeetingFiles(rootURL: MeetingFiles.defaultRoot()).meetings(), search)
+  if wantsJSON {
+    printJSON(meetingListEnvelope(meetings, search: search))
+    return
+  }
+  guard !meetings.isEmpty else {
+    print(search.text.map { "No meetings matching \"\($0)\"." } ?? "No meetings.")
+    return
+  }
+  for meeting in meetings {
+    let day = dayWindow(containing: meeting.startDate).dayKey
+    let start = clockFormatter.string(from: meeting.startDate)
+    let app = meeting.source.map { " · \($0)" } ?? ""
+    print(
+      "  \(Style.dim)\(day)  \(start.padded(to: 9))\(Style.reset) \(meeting.title)  \(Style.dim)\(meeting.id.uuidString)\(app)\(Style.reset)"
+    )
+    if let snippet = MeetingQuery.snippet(meeting, text: search.text) { print("    \(snippet)") }
+  }
+}
+
+func runMeeting(id: String?) {
+  var toolArguments: [String: Any] = [:]
+  if let id { toolArguments["meeting_id"] = id }
+  if let chars = flagValue("--max-chars") { toolArguments["max_transcript_chars"] = chars }
+  let request: MeetingDetailRequest
+  do {
+    request = try meetingDetailRequest(from: toolArguments)
+  } catch MeetingArgumentError.invalid(let message) {
+    let usage = "\(message)\nUsage: dayflow meeting <id> [--max-chars <n>]"
+    wantsJSON ? failJSON("invalid_input", message, exitCode: 2) : fail(usage, code: 2)
+  } catch {
+    fail("\(error)", code: 2)
+  }
+  guard
+    let meeting = MeetingFiles(rootURL: MeetingFiles.defaultRoot()).meetings()
+      .first(where: { $0.id == request.id })
+  else {
+    let message = "No meeting with ID \(request.id.uuidString)."
+    wantsJSON ? failJSON("not_found", message, exitCode: 1) : fail(message, code: 1)
+  }
+  let detail = meetingDetail(meeting, maxTranscriptCharacters: request.maxTranscriptCharacters)
+  if wantsJSON {
+    printJSON(detail)
+    return
+  }
+  let start = clockFormatter.string(from: meeting.startDate)
+  let end = clockFormatter.string(from: meeting.endDate)
+  print("\(meeting.title)")
+  print(
+    "\(Style.dim)\(dayWindow(containing: meeting.startDate).dayKey)  \(start)–\(end)\(meeting.source.map { " · \($0)" } ?? "")  \(meeting.id.uuidString)\(Style.reset)"
+  )
+  for (title, key) in [("Notes", "notes"), ("Summary", "summary")] {
+    if let text = detail[key] as? String, !text.isEmpty { print("\n\(title)\n\(text)") }
+  }
+  if let lines = detail["transcript"] as? [[String: Any]], !lines.isEmpty {
+    print("\nTranscript")
+    var previous = 0
+    for line in lines {
+      let number = line["line"] as? Int ?? 0
+      if previous > 0, number > previous + 1 {
+        print("  \(Style.dim)[… \(number - previous - 1) lines omitted …]\(Style.reset)")
+      }
+      previous = number
+      print("  \(line["speaker"] as? String ?? ""): \(line["text"] as? String ?? "")")
+    }
+  }
+}
+
 func runStatus() {
   let (db, path) = openDatabase()
   _ = path
@@ -452,9 +584,22 @@ let helpText = """
     weekly [YYYY-MM-DD]        The week containing that date
     categories                 Category names and colors
     search <text>              Find activities by title or summary
+    screen-text <text>         Search transcribed on-screen text; snippets + card IDs
+      --from/--to <date>       YYYY-MM-DD or ISO 8601 date-time
+      --category <name>        Only one category
+      --app <name>             Only activities in a matching app/site
+      --limit <n>              Max matches (default 20, max 100)
+    meetings [text]            List or search transcribed meetings (no audio)
+      --from/--to <date>       YYYY-MM-DD or ISO 8601 date-time
+      --limit <n>              Max meetings (default 10, max 50)
+    meeting <id>               One meeting: notes, summary, transcript
+      --max-chars <n>          Transcript budget (default 20000, max 100000)
 
   Editing (needs Dayflow running, with edits enabled in Settings → AI Tools)
     timeline update <id> --title <text> | --category <name>
+    timeline summary <id> <text|-> [--replace] [--field summary|detailed_summary]
+                               Appends to the detailed summary by default;
+                               `-` reads stdin. --at <ISO time> replaces <id>.
     timeline delete <id>       Asks first; also removes its observations
     categories add <name> [--color <hex>]
     categories rename <old> <new>
@@ -483,7 +628,7 @@ case "status":
   runStatus()
 case "timeline":
   let sub = positional.count > 1 ? positional[1] : nil
-  if sub == "update" || sub == "delete" {
+  if sub == "update" || sub == "delete" || sub == "summary" {
     runTimelineWrite(subcommand: sub!, rest: Array(positional.dropFirst(2)))
   } else {
     runTimeline(dayKey: sub)
@@ -512,6 +657,12 @@ case "goal":
   runGoalSet(dayKey: positional.count > 2 ? positional[2] : nil)
 case "search":
   runSearch(text: positional.count > 1 ? positional[1...].joined(separator: " ") : nil)
+case "screen-text":
+  runScreenText(text: positional.count > 1 ? positional[1...].joined(separator: " ") : nil)
+case "meetings":
+  runMeetings(text: positional.count > 1 ? positional[1...].joined(separator: " ") : nil)
+case "meeting":
+  runMeeting(id: positional.count > 1 ? positional[1] : nil)
 case "link":
   runLink(remove: false)
 case "unlink":

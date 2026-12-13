@@ -223,6 +223,7 @@ extension GeminiDirectProvider {
     if let accessibilityLog {
       text += ClaudeTimelinePrompt.accessibilityLogSection(accessibilityLog)
     }
+    text += MeetingTranscriptPrompt.section(windowStart: windowStart, windowEnd: windowEnd)
     return text
   }
 

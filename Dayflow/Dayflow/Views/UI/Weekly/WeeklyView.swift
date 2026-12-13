@@ -76,6 +76,7 @@ struct WeeklyView: View {
   @State private var weeklyAccessProgress: WeeklyAccessProgressSnapshot
   @State private var notificationState: WeeklyAccessNotificationState = .idle
   @State private var weeklyLoadGeneration = 0
+  @State private var workflowCandidates: [WorkflowCandidate] = []
 
   init() {
     let initialWeekRange = WeeklyDateRange.containing(Date())
@@ -237,6 +238,11 @@ struct WeeklyView: View {
                   width: width
                 )
               }
+
+              WeeklyMeetingInsightsSection(weekRange: weekRange)
+
+              WeeklyWorkflowInsightsSection(candidates: workflowCandidates)
+                .id(weekRange.weekStart)
             }
           }
           .frame(width: layout.contentWidth, alignment: .top)
@@ -484,7 +490,11 @@ struct WeeklyView: View {
         ).rounded(.down)
       )
 
-      return (snapshot: snapshot, selectedWeekRecordedMinutes: recordedMinutes)
+      return (
+        snapshot: snapshot,
+        selectedWeekRecordedMinutes: recordedMinutes,
+        workflowCandidates: WorkflowInsightsDetector.detect(cards: cards)
+      )
     }.value
 
     guard !Task.isCancelled, range == weekRange, loadGeneration == weeklyLoadGeneration else {
@@ -492,6 +502,7 @@ struct WeeklyView: View {
     }
     dashboardSnapshot = loadResult.snapshot
     selectedWeekRecordedMinutes = loadResult.selectedWeekRecordedMinutes
+    workflowCandidates = loadResult.workflowCandidates
     isLoading = false
   }
 }
