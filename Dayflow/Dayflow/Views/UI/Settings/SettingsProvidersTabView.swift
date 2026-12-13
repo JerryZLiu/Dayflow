@@ -152,6 +152,18 @@ struct SettingsProvidersTabView: View {
           text: hasKey
             ? String(localized: "Stored safely in Keychain") : String(localized: "Not set"))
       }
+    case .copilot:
+      SettingsRow(label: String(localized: "CLI")) {
+        SettingsMetadata(
+          text: CopilotCLI.isInstalled()
+            ? String(localized: "GitHub Copilot CLI detected")
+            : String(localized: "GitHub Copilot CLI not detected"))
+      }
+      SettingsRow(label: String(localized: "Model"), showsDivider: false) {
+        SettingsMetadata(
+          text: CopilotPreferences.modelID().isEmpty
+            ? String(localized: "Default") : CopilotPreferences.modelID())
+      }
     case .dayflow:
       SettingsRow(label: String(localized: "Status"), showsDivider: false) {
         SettingsMetadata(
@@ -211,6 +223,10 @@ struct SettingsProvidersTabView: View {
             SettingsSecondaryButton(title: String(localized: "Test connection")) {
               viewModel.editProviderConfiguration(.openAICompatible)
             }
+          }
+        case .copilot:
+          SettingsSecondaryButton(title: String(localized: "Test connection")) {
+            viewModel.editProviderConfiguration(.copilot)
           }
         case .dayflow:
           Text("Hosted cards and transcription run through your Dayflow account.")
@@ -454,7 +470,7 @@ struct SettingsProvidersTabView: View {
         ],
         onReset: viewModel.resetOllamaPromptOverrides
       )
-    case .dayflow, .chatGPT, .claude, .openAICompatible:
+    case .dayflow, .chatGPT, .claude, .openAICompatible, .copilot:
       EmptyView()
     }
   }

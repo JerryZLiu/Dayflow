@@ -18,6 +18,11 @@ write-up. The Dayflow tools read that timeline from this Mac.
   Fetch detail only for the few activities that matter to the question.
 - Finding something by name ("when did I work on the pricing page"):
   `search_activities`.
+- Finding exact text that was on screen ("where did I see that error message",
+  "when was invoice 4711 open"): `search_screen_text`. It searches Dayflow's
+  transcriptions of screen captures (not raw OCR or screenshots) and returns
+  snippets with the `record_id` of the linked activity. Narrow with `from`,
+  `to`, `category`, `app`, and `limit`.
 - Standups and status updates: `get_daily`. Week summaries: `get_weekly`.
 
 ## Things to know
