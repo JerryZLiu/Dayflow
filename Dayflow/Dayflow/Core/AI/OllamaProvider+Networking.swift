@@ -9,7 +9,7 @@ extension OllamaProvider {
   struct ChatRequest: Codable {
     let model: String
     let messages: [ChatMessage]
-    var temperature: Double = 0.7
+    var temperature: Double? = 0.7
     var max_tokens: Int = 4000
     var stream: Bool = false
     var reasoning: Reasoning? = nil
@@ -271,7 +271,7 @@ extension OllamaProvider {
         ChatMessage(
           role: "user", content: [MessageContent(type: "text", text: prompt, image_url: nil)]),
       ],
-      temperature: 0.7,
+      temperature: temperature,
       max_tokens: maxTokens,
       stream: false
     )
