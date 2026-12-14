@@ -112,7 +112,6 @@ struct DailyBriefRangeSummaryView: View {
   private func copyText(_ summary: DailyBriefRangeSummary) {
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(Self.plainText(summary), forType: .string)
-    AnalyticsService.shared.capture("daily_brief_summary_copied", ["range": range.rawValue])
     didCopy = true
     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
       didCopy = false
@@ -139,7 +138,6 @@ struct DailyBriefRangeSummaryView: View {
 
     do {
       try pngData.write(to: url, options: .atomic)
-      AnalyticsService.shared.capture("daily_brief_summary_exported", ["range": range.rawValue])
     } catch {
       print("[DailyBrief] Failed to save the summary image: \(error)")
     }

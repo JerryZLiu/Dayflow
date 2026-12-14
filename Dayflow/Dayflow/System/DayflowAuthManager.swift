@@ -150,25 +150,6 @@ struct DayflowAuthActionResult: Equatable {
   let errorType: String?
   let backendDetailBucket: String?
 
-  var analyticsProps: [String: Any] {
-    var props: [String: Any] = [
-      "outcome": succeeded ? "success" : "failure"
-    ]
-    if let endpoint {
-      props["endpoint"] = endpoint
-    }
-    if let httpStatus {
-      props["http_status"] = httpStatus
-    }
-    if let errorType {
-      props["error_type"] = errorType
-    }
-    if let backendDetailBucket {
-      props["backend_detail_bucket"] = backendDetailBucket
-    }
-    return props
-  }
-
   static func success(endpoint: String) -> DayflowAuthActionResult {
     DayflowAuthActionResult(
       succeeded: true,
@@ -290,7 +271,6 @@ final class DayflowAuthManager: ObservableObject {
   nonisolated private static let sessionAccount = "session_token"
   private static let rememberedEmailKey = "dayflowAccountEmail"
   private static let pendingReferralCodeKey = "dayflowPendingReferralCode"
-  private static let aliasedUserIdKey = "dayflowAnalyticsAliasedUserId"
 
   @Published private(set) var user: DayflowAuthUser?
   @Published private(set) var entitlements = DayflowEntitlement.free
@@ -437,7 +417,6 @@ final class DayflowAuthManager: ObservableObject {
       }
 
       user = response.user
-      linkAnalyticsIdentity(to: response.user)
       entitlements = response.entitlements
       flowEnabled = response.flowEnabled ?? false
       pendingEmail = nil
@@ -497,7 +476,6 @@ final class DayflowAuthManager: ObservableObject {
 
       let response: MeResponse = try await send(request)
       user = response.user
-      linkAnalyticsIdentity(to: response.user)
       entitlements = response.entitlements
       flowEnabled = response.flowEnabled ?? false
       referralSummary = try? await fetchReferralSummary(token: token)
@@ -805,20 +783,6 @@ final class DayflowAuthManager: ObservableObject {
     }
   }
 
-  /// Adds an email to the Flow early-access waitlist. Works signed out.
-  /// Doesn't go through `perform` so it can't clash with account requests
-  /// or overwrite the account screen's error text.
-  func joinFlowWaitlist(email emailAddress: String) async throws {
-    let email = normalizedEmail(emailAddress)
-    guard isLikelyEmail(email) else {
-      throw DayflowAuthError.message(String(localized: "Enter a valid email address."))
-    }
-
-    var request = try makeRequest(path: "/v1/flow/waitlist", method: "POST")
-    request.httpBody = try JSONEncoder().encode(FlowWaitlistRequest(email: email))
-    let _: FlowWaitlistResponse = try await send(request)
-  }
-
   /// Redeems a Flow access code for the signed-in account. On success the
   /// backend whitelists the account, so Flow unlocks right away.
   func redeemFlowAccessCode(_ code: String) async throws {
@@ -839,16 +803,6 @@ final class DayflowAuthManager: ObservableObject {
 
   func sessionToken() -> String? {
     Self.storedSessionToken()
-  }
-
-  /// Aliases the Dayflow account id onto this install's PostHog person, once per account.
-  /// Every Mac signed into the same account merges into one PostHog person, so support
-  /// tickets and analytics show one history per account.
-  private func linkAnalyticsIdentity(to user: DayflowAuthUser) {
-    let defaults = UserDefaults.standard
-    guard defaults.string(forKey: Self.aliasedUserIdKey) != user.id else { return }
-    AnalyticsService.shared.alias(user.id)
-    defaults.set(user.id, forKey: Self.aliasedUserIdKey)
   }
 
   nonisolated static func storedSessionToken() -> String? {
@@ -1183,14 +1137,6 @@ private struct ReferralUsageResponse: Codable {
     case usageHours = "usage_hours"
     case unlocked
   }
-}
-
-private struct FlowWaitlistRequest: Codable {
-  let email: String
-}
-
-private struct FlowWaitlistResponse: Codable {
-  let ok: Bool
 }
 
 private struct FlowAccessCodeRequest: Codable {

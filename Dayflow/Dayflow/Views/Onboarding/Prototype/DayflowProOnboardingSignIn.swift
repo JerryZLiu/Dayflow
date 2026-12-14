@@ -15,23 +15,6 @@ enum DayflowProOnboardingStep {
   case freeMonthActive
   case trialOffer
   case trialActive
-
-  var analyticsName: String {
-    switch self {
-    case .email:
-      return "email"
-    case .code:
-      return "code"
-    case .referralCode:
-      return "referral_code"
-    case .freeMonthActive:
-      return "free_month_active"
-    case .trialOffer:
-      return "trial_offer"
-    case .trialActive:
-      return "trial_active"
-    }
-  }
 }
 
 private struct DayflowProReferralFieldShake: GeometryEffect {
@@ -46,8 +29,6 @@ private struct DayflowProReferralFieldShake: GeometryEffect {
 }
 
 struct DayflowProOnboardingSignInPanel: View {
-  let flowID: String
-  let flowVariant: String
   let layoutScale: CGFloat
   let textScale: CGFloat
   // Captured by the parent at click time, before it signs out the current session.
@@ -149,11 +130,6 @@ struct DayflowProOnboardingSignInPanel: View {
     .shadow(color: Color(hex: "AF7246").opacity(0.15), radius: 8, x: 0, y: 2)
     .onAppear {
       dayflowProReferralCode = initialReferralCode
-      trackDayflowProStepViewed(dayflowProStep)
-    }
-    .onChange(of: dayflowProStep) { oldStep, newStep in
-      guard oldStep != newStep else { return }
-      trackDayflowProStepViewed(newStep)
     }
   }
 
@@ -425,30 +401,6 @@ struct DayflowProOnboardingSignInPanel: View {
     dayflowProStep == .referralCode || dayflowProStep == .trialOffer
   }
 
-  private func trackDayflowProStepViewed(_ step: DayflowProOnboardingStep) {
-    OnboardingPrototypeAnalytics.trackDayflowProStepViewed(
-      step: step,
-      flowID: flowID,
-      flowVariant: flowVariant
-    )
-  }
-
-  private func trackDayflowProAPIOutcome(
-    _ eventName: String,
-    action: String,
-    result: DayflowAuthActionResult,
-    step: DayflowProOnboardingStep? = nil
-  ) {
-    OnboardingPrototypeAnalytics.trackDayflowProAPIOutcome(
-      eventName,
-      action: action,
-      result: result,
-      step: step ?? dayflowProStep,
-      flowID: flowID,
-      flowVariant: flowVariant
-    )
-  }
-
   private var trimmedDayflowProEmail: String {
     dayflowProEmail.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
   }
@@ -569,12 +521,6 @@ struct DayflowProOnboardingSignInPanel: View {
 
     Task {
       let result = await authManager.sendCode(to: trimmedDayflowProEmail)
-      trackDayflowProAPIOutcome(
-        "dayflow_pro_auth_code_requested",
-        action: "auth_code_request",
-        result: result,
-        step: .email
-      )
       guard result.succeeded, authManager.canVerifyCode else { return }
 
       dayflowProVerificationEmail = authManager.pendingEmail ?? trimmedDayflowProEmail
@@ -590,12 +536,6 @@ struct DayflowProOnboardingSignInPanel: View {
 
     Task {
       let result = await authManager.verifyCode(dayflowProCode, for: dayflowProVerificationTarget)
-      trackDayflowProAPIOutcome(
-        "dayflow_pro_auth_code_verified",
-        action: "auth_code_verify",
-        result: result,
-        step: .code
-      )
       guard result.succeeded else { return }
 
       await authManager.refreshAccount()
@@ -639,24 +579,12 @@ struct DayflowProOnboardingSignInPanel: View {
 
   private func applyDayflowProReferralCode() {
     guard let referralCode = normalizedDayflowProReferralCode else {
-      trackDayflowProAPIOutcome(
-        "dayflow_pro_referral_code_submitted",
-        action: "referral_code_submit",
-        result: .localFailure(errorType: "missing_referral_code", endpoint: "/v1/referrals/claim"),
-        step: .referralCode
-      )
       shakeDayflowProReferralField()
       return
     }
 
     Task {
       let result = await authManager.claimReferralCode(referralCode)
-      trackDayflowProAPIOutcome(
-        "dayflow_pro_referral_code_submitted",
-        action: "referral_code_submit",
-        result: result,
-        step: .referralCode
-      )
       guard result.succeeded, authManager.errorText == nil else {
         shakeDayflowProReferralField()
         return
@@ -694,12 +622,6 @@ struct DayflowProOnboardingSignInPanel: View {
   private func startDayflowProTrial() {
     Task {
       let result = await authManager.startNoCardTrial()
-      trackDayflowProAPIOutcome(
-        "dayflow_pro_trial_started",
-        action: "trial_start",
-        result: result,
-        step: .trialOffer
-      )
       guard result.succeeded, authManager.errorText == nil else { return }
 
       if hasActiveTrialReward || isDayflowProActive {
@@ -711,11 +633,6 @@ struct DayflowProOnboardingSignInPanel: View {
   }
 
   private func continueWithDayflowPro() {
-    OnboardingPrototypeAnalytics.trackDayflowProSelected(
-      flowID: flowID,
-      flowVariant: flowVariant,
-      selectionStage: "continued"
-    )
     onComplete()
   }
 

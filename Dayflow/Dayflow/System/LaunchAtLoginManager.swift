@@ -8,10 +8,6 @@ final class LaunchAtLoginManager: ObservableObject {
 
   @Published private(set) var isEnabled: Bool = false
 
-  /// Last known login-item status, reported on every heartbeat.
-  /// One of: enabled, not_registered, requires_approval, not_found, unknown.
-  private(set) var statusName: String = "unknown"
-
   /// Set once launch at login has been turned on by default for this install, so we never
   /// turn it back on after someone switches it off.
   private static let defaultAppliedKey = "launchAtLoginDefaultApplied"
@@ -61,7 +57,6 @@ final class LaunchAtLoginManager: ObservableObject {
       )
     }
     isEnabled = enabled
-    statusName = Self.name(for: status)
   }
 
   /// Register or unregister the main app as a login item from the Settings toggle.
@@ -76,18 +71,10 @@ final class LaunchAtLoginManager: ObservableObject {
       }
       isEnabled = enabled
       logger.info("Launch at login \(enabled ? "enabled" : "disabled") successfully")
-      AnalyticsService.shared.capture(
-        "launch_at_login_changed", ["enabled": enabled, "source": "settings", "success": true])
     } catch {
       logger.error(
         "Failed to \(enabled ? "enable" : "disable") launch at login: \(error.localizedDescription, privacy: .public)"
       )
-      AnalyticsService.shared.capture(
-        "launch_at_login_changed",
-        [
-          "enabled": enabled, "source": "settings", "success": false,
-          "error": error.localizedDescription,
-        ])
     }
     refreshStatusInBackground()
   }
@@ -102,42 +89,25 @@ final class LaunchAtLoginManager: ObservableObject {
     defaults.set(true, forKey: Self.defaultAppliedKey)
 
     Task {
-      let result = await Task.detached(priority: .utility) { () -> (String, String?) in
+      let result = await Task.detached(priority: .utility) { () -> String in
         switch SMAppService.mainApp.status {
         case .enabled:
-          return ("already_enabled", nil)
+          return "already_enabled"
         case .requiresApproval:
-          return ("skipped_user_disabled", nil)
+          return "skipped_user_disabled"
         default:
           do {
             try SMAppService.mainApp.register()
-            return ("registered", nil)
+            return "registered"
           } catch {
-            return ("failed", error.localizedDescription)
+            return "failed"
           }
         }
       }.value
 
       await refreshStatusAsync()
 
-      var props: [String: Any] = [
-        "source": source, "result": result.0, "status_after": statusName,
-      ]
-      if let error = result.1 {
-        props["error"] = error
-      }
-      AnalyticsService.shared.capture("launch_at_login_default_applied", props)
-      logger.info("Launch at login default applied: \(result.0, privacy: .public)")
-    }
-  }
-
-  private static func name(for status: SMAppService.Status) -> String {
-    switch status {
-    case .enabled: return "enabled"
-    case .notRegistered: return "not_registered"
-    case .requiresApproval: return "requires_approval"
-    case .notFound: return "not_found"
-    @unknown default: return "unknown"
+      logger.info("Launch at login default applied: \(result, privacy: .public)")
     }
   }
 }

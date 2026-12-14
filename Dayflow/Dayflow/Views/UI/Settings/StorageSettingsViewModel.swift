@@ -104,14 +104,12 @@ final class StorageSettingsViewModel: ObservableObject {
     guard height != captureHeight else { return }
     ScreenshotConfig.captureHeight = height
     captureHeight = height
-    AnalyticsService.shared.capture("capture_height_changed", ["height": height])
   }
 
   func setCaptureInterval(_ interval: TimeInterval) {
     guard interval != captureInterval else { return }
     ScreenshotConfig.interval = interval
     captureInterval = interval
-    AnalyticsService.shared.capture("capture_interval_changed", ["interval_seconds": interval])
   }
 
   /// "≈ 10 MB per hour · ≈ 2.5 GB per month at 8 h/day"
@@ -167,8 +165,6 @@ final class StorageSettingsViewModel: ObservableObject {
     guard Self.storageOptions.indices.contains(index) else { return }
     let option = Self.storageOptions[index]
     let newBytes = option.resolvedBytes
-    let previousBytes = limitBytes(for: category)
-
     switch category {
     case .recordings:
       StorageManager.shared.updateStorageLimit(bytes: newBytes)
@@ -182,14 +178,6 @@ final class StorageSettingsViewModel: ObservableObject {
 
     pendingLimit = nil
     showLimitConfirmation = false
-
-    AnalyticsService.shared.capture(
-      "storage_limit_changed",
-      [
-        "category": category.analyticsKey,
-        "previous_limit_bytes": previousBytes,
-        "new_limit_bytes": newBytes,
-      ])
 
     refreshStorageMetrics()
   }
@@ -285,13 +273,6 @@ struct StorageLimitOption: Identifiable {
 enum StorageCategory {
   case recordings
   case timelapses
-
-  var analyticsKey: String {
-    switch self {
-    case .recordings: return "recordings"
-    case .timelapses: return "timelapses"
-    }
-  }
 
   var displayName: String {
     switch self {

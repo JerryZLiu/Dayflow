@@ -268,8 +268,6 @@ extension DailyBriefGenerator {
     {
       let nextEffort = fallbackReasoningEffort ?? reasoningEffort
       print("[DailyBrief] Codex model \(activeModel) unavailable; retrying with \(fallbackModel)")
-      CodexProvider.recordModelFallback(
-        from: activeModel, to: fallbackModel, operation: "daily_brief")
       activeModel = fallbackModel
       run = try invoke(model: activeModel, effort: nextEffort)
     }

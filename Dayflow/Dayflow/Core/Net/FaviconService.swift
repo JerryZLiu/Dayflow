@@ -232,36 +232,9 @@ final class FaviconService {
       guard let self = self else { return nil }
       defer { self.removeTask(for: resolvedHost) }
 
-      // Race Google S2 with direct site favicon (slight head-start to S2)
-      let siteURL = self.buildSiteFaviconURL(for: resolvedHost)
-      let s2URL = self.buildS2URL(for: resolvedHost)
-
-      let result = await withTaskGroup(of: NSImage?.self) { group -> NSImage? in
-        // Aggregator fetch first (preferred default)
-        group.addTask { [s2URL] in
-          await self.requestURL(s2URL)
-        }
-        // Direct site fetch with a small delay
-        group.addTask { [siteURL] in
-          // 150ms head-start for S2
-          try? await Task.sleep(nanoseconds: 150_000_000)
-          return await self.requestURL(siteURL)
-        }
-
-        for await img in group {
-          if let img {
-            group.cancelAll()
-            return img
-          }
-        }
-        return nil
-      }
-
+      let result = await self.requestURL(self.buildSiteFaviconURL(for: resolvedHost))
       if let result {
         self.cache.setObject(result, forKey: key)
-      } else {
-        // Both S2 and direct fetch failed — log to PostHog for visibility
-        AnalyticsService.shared.capture("favicon_fetch_failed", ["host": resolvedHost])
       }
       return result
     }
@@ -272,19 +245,6 @@ final class FaviconService {
 
   private func resolvedHostAlias(for host: String) -> String {
     hostAliases[host.lowercased()] ?? host
-  }
-
-  private func buildS2URL(for host: String) -> URL? {
-    var comps = URLComponents()
-    comps.scheme = "https"
-    comps.host = "www.google.com"
-    comps.path = "/s2/favicons"
-    comps.queryItems = [
-      // Use domain to avoid requiring scheme; sz kept modest since UI scales to 16
-      URLQueryItem(name: "domain", value: host),
-      URLQueryItem(name: "sz", value: "64"),
-    ]
-    return comps.url
   }
 
   private func buildSiteFaviconURL(for host: String) -> URL? {

@@ -45,65 +45,12 @@ final class NotificationService: NSObject, ObservableObject {
     }
   }
 
-  func clearSupportReplyNotification() {
-    center.removeDeliveredNotifications(withIdentifiers: ["support.reply"])
-    center.removePendingNotificationRequests(withIdentifiers: ["support.reply"])
-  }
-
-  func notifySupportReply() {
-    notifyChatReply()
-  }
-
-  func clearFlowWaitlistReplyNotification() {
-    center.removeDeliveredNotifications(withIdentifiers: ["flow.waitlist.reply"])
-    center.removePendingNotificationRequests(withIdentifiers: ["flow.waitlist.reply"])
-  }
-
-  func notifyFlowWaitlistReply(sessionKey: String) {
-    notifyChatReply(flowSessionKey: sessionKey)
-  }
-
-  private func notifyChatReply(flowSessionKey: String? = nil) {
-    Task {
-      var status = await authorizationStatus()
-      if status == .notDetermined {
-        await requestPermission()
-        status = await authorizationStatus()
-      }
-      guard Self.canScheduleNotifications(for: status) else { return }
-      let badges = NotificationBadgeManager.shared
-      if let flowSessionKey {
-        guard badges.flowWaitlistSessionKey == flowSessionKey, badges.flowWaitlistUnreadCount > 0
-        else { return }
-      } else {
-        guard badges.supportUnreadCount > 0 else { return }
-      }
-      let isFlow = flowSessionKey != nil
-      let identifier = isFlow ? "flow.waitlist.reply" : "support.reply"
-      let content = UNMutableNotificationContent()
-      content.title = String(localized: "New reply from Dayflow")
-      content.body =
-        isFlow
-        ? String(localized: "You have a new reply about Flow. Open Flow to read it.")
-        : String(localized: "You have a new support reply. Open Support to read it.")
-      content.sound = .default
-      do {
-        try await center.add(
-          UNNotificationRequest(identifier: identifier, content: content, trigger: nil))
-      } catch {
-        print("[NotificationService] Chat notification failed (\(identifier)): \(error)")
-      }
-    }
-  }
-
   // MARK: - Provider problems
 
   private static let providerProblemIdentifier = "provider.problem"
   private static let providerProblemSignInCategory = "provider_problem_sign_in"
   private static let providerProblemLastSentDayByKindKey =
     "providerProblemNotificationLastDayByKind"
-  private static let providerProblemLastSkippedDayByKindKey =
-    "providerProblemNotificationLastSkippedDayByKind"
 
   /// Adds the Sign in and Later buttons to the signed-out notification.
   private func registerProviderProblemActions() {
@@ -138,25 +85,15 @@ final class NotificationService: NSObject, ObservableObject {
     let windowIsOnScreen = NSApp.windows.contains {
       $0.isVisible && !$0.isMiniaturized && $0.canBecomeMain
     }
-    guard !(NSApp.isActive && windowIsOnScreen) else {
-      noteProviderProblemNotificationSkipped(payload, reason: "app_in_front", day: logicalDay)
-      return
-    }
+    guard !(NSApp.isActive && windowIsOnScreen) else { return }
 
     Task {
       var status = await authorizationStatus()
       if status == .notDetermined {
-        let granted = await requestPermission()
-        var props = payload.analyticsProps
-        props["granted"] = granted
-        AnalyticsService.shared.capture("provider_problem_notification_permission_asked", props)
+        _ = await requestPermission()
         status = await authorizationStatus()
       }
-      guard Self.canScheduleNotifications(for: status) else {
-        noteProviderProblemNotificationSkipped(
-          payload, reason: "permission_\(Self.authorizationStatusName(status))", day: logicalDay)
-        return
-      }
+      guard Self.canScheduleNotifications(for: status) else { return }
 
       // Checked again here because another batch may have sent it while permission was read.
       var sentDayByKind =
@@ -187,29 +124,10 @@ final class NotificationService: NSObject, ObservableObject {
         try await center.add(
           UNNotificationRequest(
             identifier: Self.providerProblemIdentifier, content: content, trigger: nil))
-        AnalyticsService.shared.capture(
-          "provider_problem_notification_sent", payload.analyticsProps)
       } catch {
         print("[NotificationService] Provider problem notification failed: \(error)")
       }
     }
-  }
-
-  /// Records why a provider problem notification was not sent, once a day per kind of problem.
-  private func noteProviderProblemNotificationSkipped(
-    _ payload: TimelineFailureToastPayload, reason: String, day: String
-  ) {
-    var skippedDayByKind =
-      UserDefaults.standard.dictionary(forKey: Self.providerProblemLastSkippedDayByKindKey)
-      as? [String: String] ?? [:]
-    guard skippedDayByKind[payload.failureKind] != day else { return }
-    skippedDayByKind[payload.failureKind] = day
-    UserDefaults.standard.set(
-      skippedDayByKind, forKey: Self.providerProblemLastSkippedDayByKindKey)
-
-    var props = payload.analyticsProps
-    props["reason"] = reason
-    AnalyticsService.shared.capture("provider_problem_notification_skipped", props)
   }
 
   func clearProviderProblemNotification() {
@@ -232,7 +150,6 @@ final class NotificationService: NSObject, ObservableObject {
         try await center.add(
           UNNotificationRequest(
             identifier: "gettingStarted.firstCards", content: content, trigger: nil))
-        AnalyticsService.shared.capture("getting_started_first_cards_notification_sent")
       } catch {
         print("[NotificationService] First cards notification failed: \(error)")
       }
@@ -302,14 +219,6 @@ final class NotificationService: NSObject, ObservableObject {
           "[NotificationService] daily recap permission prompt result day=\(trimmedDay) "
             + "granted=\(granted) final_status=\(Self.authorizationStatusName(status))"
         )
-
-        AnalyticsService.shared.capture(
-          "daily_auto_generation_notification_permission_prompt_result",
-          [
-            "target_day": trimmedDay,
-            "granted": granted,
-            "authorization_status": Self.authorizationStatusName(status),
-          ])
       }
 
       guard Self.canScheduleNotifications(for: status) else {
@@ -317,13 +226,6 @@ final class NotificationService: NSObject, ObservableObject {
           "[NotificationService] Skipping daily recap notification (\(trimmedDay)): "
             + "permission_status=\(Self.authorizationStatusName(status))"
         )
-        AnalyticsService.shared.capture(
-          "daily_auto_generation_notification_skipped",
-          [
-            "target_day": trimmedDay,
-            "reason": "permission_not_authorized",
-            "authorization_status": Self.authorizationStatusName(status),
-          ])
         return
       }
 
@@ -392,22 +294,10 @@ final class NotificationService: NSObject, ObservableObject {
       trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
     )
 
-    let authStatus = Self.authorizationStatusName(settings.authorizationStatus)
-    let alertSetting = Self.notificationSettingName(settings.alertSetting)
-    let soundSetting = Self.notificationSettingName(settings.soundSetting)
     center.add(request) { error in
       if let error {
         print(
           "[NotificationService] Failed to schedule daily recap notification (\(day)): \(error)")
-        AnalyticsService.shared.capture(
-          "daily_auto_generation_notification_failed",
-          [
-            "target_day": day,
-            "error_message": String(error.localizedDescription.prefix(500)),
-            "authorization_status": authStatus,
-            "alert_setting": alertSetting,
-            "sound_setting": soundSetting,
-          ])
         return
       }
       print(
@@ -418,15 +308,6 @@ final class NotificationService: NSObject, ObservableObject {
       Task { @MainActor in
         NotificationBadgeManager.shared.registerDailyRecapReady(forDay: day)
       }
-
-      AnalyticsService.shared.capture(
-        "daily_auto_generation_notification_scheduled",
-        [
-          "target_day": day,
-          "authorization_status": authStatus,
-          "alert_setting": alertSetting,
-          "sound_setting": soundSetting,
-        ])
     }
   }
 
@@ -538,8 +419,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
     let isDailyRecapNotification = identifier.hasPrefix("daily.")
     let isWeeklyUnlockNotification = identifier.hasPrefix("weekly.")
 
-    let isSupportNotification = identifier.hasPrefix("support.")
-    let isFlowNotification = identifier == "flow.waitlist.reply"
     let isGettingStartedNotification = identifier.hasPrefix("gettingStarted.")
     let isProviderProblemNotification = identifier.hasPrefix("provider.")
     let actionIdentifier = response.actionIdentifier
@@ -547,8 +426,8 @@ extension NotificationService: UNUserNotificationCenterDelegate {
       (response.notification.request.content.userInfo["sign_in_provider"]
       as? String).flatMap(LLMProviderID.init(rawValue:))
     guard
-      isDailyRecapNotification || isWeeklyUnlockNotification || isSupportNotification
-        || isFlowNotification || isGettingStartedNotification || isProviderProblemNotification
+      isDailyRecapNotification || isWeeklyUnlockNotification || isGettingStartedNotification
+        || isProviderProblemNotification
     else {
       completionHandler()
       return
@@ -556,8 +435,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
 
     Task { @MainActor in
       if isProviderProblemNotification {
-        AnalyticsService.shared.capture(
-          "provider_problem_notification_clicked", ["action": actionIdentifier])
         guard actionIdentifier != providerProblemLaterAction,
           actionIdentifier != UNNotificationDismissActionIdentifier
         else { return }
@@ -573,31 +450,14 @@ extension NotificationService: UNUserNotificationCenterDelegate {
         // If the main window is still opening, it picks the request up when it appears.
         ProviderProblemCenter.shared.showCardAgain()
       } else if isGettingStartedNotification {
-        AnalyticsService.shared.capture("getting_started_first_cards_notification_clicked")
         AppDelegate.pendingNotificationNavigationDestination = .timeline
-        activateAppForNotificationTap()
-      } else if isFlowNotification {
-        AppDelegate.pendingNotificationNavigationDestination = .flow
-        activateAppForNotificationTap()
-      } else if isSupportNotification {
-        AppDelegate.pendingNotificationNavigationDestination = .support
         activateAppForNotificationTap()
       } else if isDailyRecapNotification {
         AppDelegate.pendingNotificationNavigationDestination = .daily(day: day)
 
         if let day, !day.isEmpty {
-          AnalyticsService.shared.capture(
-            "daily_auto_generation_notification_clicked",
-            [
-              "target_day": day
-            ])
           print("[NotificationService] didReceive daily notification navigation target_day=\(day)")
         } else {
-          AnalyticsService.shared.capture(
-            "daily_auto_generation_notification_clicked",
-            [
-              "target_day": "unknown"
-            ])
           print("[NotificationService] didReceive daily notification navigation target_day=unknown")
         }
 
@@ -627,11 +487,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
 
     if identifier.hasPrefix("daily.") {
       print("[NotificationService] willPresent options=banner,sound identifier=\(identifier)")
-      completionHandler([.banner, .sound])
-      return
-    }
-
-    if identifier.hasPrefix("support.") || identifier == "flow.waitlist.reply" {
       completionHandler([.banner, .sound])
       return
     }

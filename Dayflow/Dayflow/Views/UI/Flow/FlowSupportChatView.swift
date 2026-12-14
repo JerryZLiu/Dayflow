@@ -90,7 +90,6 @@ struct FlowSupportChatView: View {
     }
     .onAppear {
       session.setVisible(true)
-      AnalyticsService.shared.screen("flow_support_chat")
     }
     .onDisappear { session.setVisible(false) }
   }

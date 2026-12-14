@@ -10,7 +10,6 @@ enum GitHubStarPromptState {
   /// After that we never ask again, even if the browser star can't be verified.
   private static let isDoneKey = "gitHubStarPromptDone"
   private static let lastAttemptAtKey = "gitHubStarPromptLastAttemptAt"
-  private static let lastShownAtKey = "gitHubStarPromptLastShownAt"
   private static let shownCountKey = "gitHubStarPromptShownCount"
   /// The one-time prompt for people without gh. Reuses the original first-card key so
   /// anyone who already saw the old prompt isn't asked again.
@@ -22,11 +21,6 @@ enum GitHubStarPromptState {
 
   static var hasShownBrowserPrompt: Bool {
     UserDefaults.standard.bool(forKey: hasShownBrowserPromptKey)
-  }
-
-  /// When either version of the card last appeared. Surveys use it to stay off the same day.
-  static var lastShownAt: Date? {
-    UserDefaults.standard.object(forKey: lastShownAtKey) as? Date
   }
 
   static var shownCount: Int {
@@ -54,12 +48,10 @@ enum GitHubStarPromptState {
   static func markShown() {
     markAttempted()
     UserDefaults.standard.set(shownCount + 1, forKey: shownCountKey)
-    UserDefaults.standard.set(Date(), forKey: lastShownAtKey)
   }
 
   static func markBrowserPromptShown() {
     UserDefaults.standard.set(true, forKey: hasShownBrowserPromptKey)
-    UserDefaults.standard.set(Date(), forKey: lastShownAtKey)
   }
 }
 
@@ -190,7 +182,7 @@ struct GitHubStarPromptCard: View {
   }
 }
 
-/// The floating bottom-right card look shared by the star prompt and surveys.
+/// The floating bottom-right card look shared by the prompt cards.
 struct PromptCardStyle: ViewModifier {
   @Environment(\.dayflowTheme) private var theme
   let width: CGFloat

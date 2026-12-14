@@ -175,8 +175,6 @@ extension DailyView {
     }
   }
   func completeDailyUnlock() {
-    AnalyticsService.shared.capture("daily_unlocked")
-
     withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
       isUnlocked = true
     }
@@ -212,11 +210,6 @@ extension DailyView {
   func startDailyAccessFlow() {
     refreshDailyAccessProgress()
     guard hasDailyMinimumAccess else { return }
-
-    AnalyticsService.shared.capture(
-      "daily_access_requested",
-      ["source": "daily_intro"]
-    )
 
     refreshProviderAvailability()
 

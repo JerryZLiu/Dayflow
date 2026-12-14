@@ -140,43 +140,25 @@ final class AgentsRecapStore: ObservableObject {
     let prompt = AgentsRecapPrompt.build(day: day, outputPath: outputURL.path)
     let startedAt = Date()
     runState = .running(startedAt: startedAt)
-    AnalyticsService.shared.capture("agents_recap_run_started", ["day": day])
 
     Task.detached(priority: .userInitiated) {
       let result = AgentsRecapStore.executeRecapRun(
         prompt: prompt, outputURL: outputURL, startedAt: startedAt)
       await MainActor.run {
-        AgentsRecapStore.shared.completeRun(startedAt: startedAt, day: day, result: result)
+        AgentsRecapStore.shared.completeRun(day: day, result: result)
       }
     }
   }
 
-  private func completeRun(
-    startedAt: Date, day: String, result: Result<AgentsDayRecap, RecapRunError>
-  ) {
-    let durationSeconds = Int(Date().timeIntervalSince(startedAt))
+  private func completeRun(day: String, result: Result<AgentsDayRecap, RecapRunError>) {
     switch result {
     case .success(let newRecap):
       recap = newRecap
       loadedDay = day
       refreshAvailableDays()
       runState = .idle
-      AnalyticsService.shared.capture(
-        "agents_recap_run_completed",
-        [
-          "day": day,
-          "duration_seconds": durationSeconds,
-          "workstreams": newRecap.workstreams.count,
-          "threads": newRecap.workstreams.reduce(0) { $0 + $1.threads.count },
-        ])
     case .failure(let error):
       runState = .failed(error.message)
-      AnalyticsService.shared.capture(
-        "agents_recap_run_failed",
-        [
-          "day": day,
-          "duration_seconds": durationSeconds,
-        ])
     }
   }
 

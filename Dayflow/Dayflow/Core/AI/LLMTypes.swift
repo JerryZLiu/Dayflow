@@ -23,10 +23,6 @@ enum DashboardChatProvider: String, Codable, CaseIterable {
     return DashboardChatProvider(rawValue: value) ?? .gemini
   }
 
-  var analyticsProvider: String {
-    rawValue
-  }
-
   var runtimeLabel: String {
     switch self {
     case .gemini:

@@ -229,7 +229,6 @@ final class DayflowBackendProvider {
     -> DayflowDailyGenerationResponse
   {
     let requestId = UUID().uuidString
-    let startedAt = Date()
     let normalizedEndpoint = resolvedEndpointString()
 
     let endpointHost: String = {
@@ -239,21 +238,6 @@ final class DayflowBackendProvider {
       }
       return host
     }()
-
-    let baseProps: [String: Any] = [
-      "daily_request_id": requestId,
-      "day": request.day,
-      "endpoint_host": endpointHost,
-      "cards_text_chars": request.cardsText.count,
-      "observations_text_chars": request.observationsText.count,
-      "prior_daily_text_chars": request.priorDailyText.count,
-      "preferences_text_chars": request.preferencesText.count,
-    ]
-
-    AnalyticsService.shared.capture("daily_generation_request_started", baseProps)
-
-    var httpStatusCode: Int? = nil
-    var responseByteCount = 0
 
     do {
       guard let url = URL(string: "\(normalizedEndpoint)/v1/daily") else {
@@ -275,9 +259,7 @@ final class DayflowBackendProvider {
           + "url=\(url.absoluteString) endpoint_host=\(endpointHost) auth_id_length=\(token.count)"
       )
 
-      let requestByteCount = urlRequest.httpBody?.count ?? 0
       let (data, response) = try await URLSession.shared.data(for: urlRequest)
-      responseByteCount = data.count
 
       guard let httpResponse = response as? HTTPURLResponse else {
         throw NSError(
@@ -289,7 +271,6 @@ final class DayflowBackendProvider {
         )
       }
 
-      httpStatusCode = httpResponse.statusCode
       print(
         "[DayflowBackendProvider] daily response request_id=\(requestId) "
           + "status=\(httpResponse.statusCode) bytes=\(data.count)"
@@ -328,35 +309,14 @@ final class DayflowBackendProvider {
         )
       }
 
-      var successProps = baseProps
-      successProps["latency_ms"] = Int(Date().timeIntervalSince(startedAt) * 1000)
-      successProps["http_status"] = httpResponse.statusCode
-      successProps["request_bytes"] = requestByteCount
-      successProps["response_bytes"] = responseByteCount
-      successProps["highlights_count"] = decoded.highlights.count
-      successProps["unfinished_count"] = decoded.unfinished.count
-      successProps["blockers_count"] = decoded.blockers.count
-      AnalyticsService.shared.capture("daily_generation_request_succeeded", successProps)
-
       return decoded
     } catch {
       let nsError = error as NSError
-      var failureProps = baseProps
-      failureProps["latency_ms"] = Int(Date().timeIntervalSince(startedAt) * 1000)
-      failureProps["response_bytes"] = responseByteCount
-      failureProps["error_domain"] = nsError.domain
-      failureProps["error_code"] = nsError.code
-      if let httpStatusCode {
-        failureProps["http_status"] = httpStatusCode
-      } else if nsError.code >= 100, nsError.code <= 599 {
-        failureProps["http_status"] = nsError.code
-      }
       print(
         "[DayflowBackendProvider] daily failure request_id=\(requestId) "
           + "error_domain=\(nsError.domain) error_code=\(nsError.code) "
           + "error_message=\(nsError.localizedDescription)"
       )
-      AnalyticsService.shared.capture("daily_generation_request_failed", failureProps)
       throw error
     }
   }
@@ -381,7 +341,6 @@ final class DayflowBackendProvider {
     async throws -> (observations: [Observation], log: LLMCall)
   {
     let requestId = UUID().uuidString
-    let startedAt = Date()
     let normalizedEndpoint = resolvedEndpointString()
     guard let url = URL(string: "\(normalizedEndpoint)/v1/dayflow/transcribe") else {
       throw NSError(
@@ -416,22 +375,6 @@ final class DayflowBackendProvider {
       batchId: batchId
     )
 
-    let endpointHost: String = {
-      guard let parsed = URL(string: normalizedEndpoint), let host = parsed.host, !host.isEmpty
-      else {
-        return "invalid_host"
-      }
-      return host
-    }()
-
-    let baseProps: [String: Any] = [
-      "transcribe_request_id": requestId,
-      "endpoint_host": endpointHost,
-      "screenshots_count": screenshots.count,
-      "loaded_screenshots_count": screenshotPayloads.count,
-      "batch_id": batchId as Any,
-    ]
-    AnalyticsService.shared.capture("backend_transcription_request_started", baseProps)
     print(
       "🌐 [DayflowBackendProvider] transcribe start request_id=\(requestId) "
         + "endpoint=\(url.absoluteString) screenshots=\(screenshots.count) "
@@ -439,7 +382,6 @@ final class DayflowBackendProvider {
         + "token_length=\(token.count)"
     )
 
-    var httpStatusCode: Int? = nil
     var responseByteCount = 0
 
     do {
@@ -450,7 +392,6 @@ final class DayflowBackendProvider {
       urlRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
       urlRequest.httpBody = try JSONEncoder().encode(payload)
 
-      let requestByteCount = urlRequest.httpBody?.count ?? 0
       let (data, response) = try await URLSession.shared.data(for: urlRequest)
       responseByteCount = data.count
 
@@ -464,7 +405,6 @@ final class DayflowBackendProvider {
         )
       }
 
-      httpStatusCode = httpResponse.statusCode
       print(
         "🌐 [DayflowBackendProvider] transcribe response request_id=\(requestId) "
           + "status=\(httpResponse.statusCode) bytes=\(responseByteCount)"
@@ -512,15 +452,6 @@ final class DayflowBackendProvider {
         )
       }
 
-      var successProps = baseProps
-      successProps["latency_ms"] = Int(Date().timeIntervalSince(startedAt) * 1000)
-      successProps["http_status"] = httpResponse.statusCode
-      successProps["request_bytes"] = requestByteCount
-      successProps["response_bytes"] = responseByteCount
-      successProps["observations_count"] = observations.count
-      successProps["provider"] = decoded.provider
-      successProps["model"] = decoded.model
-      AnalyticsService.shared.capture("backend_transcription_request_succeeded", successProps)
       print(
         "✅ [DayflowBackendProvider] transcribe succeeded request_id=\(requestId) "
           + "observations=\(observations.count) provider=\(decoded.provider) model=\(decoded.model)"
@@ -535,17 +466,6 @@ final class DayflowBackendProvider {
       return (observations, log)
     } catch {
       let nsError = error as NSError
-      var failureProps = baseProps
-      failureProps["latency_ms"] = Int(Date().timeIntervalSince(startedAt) * 1000)
-      failureProps["response_bytes"] = responseByteCount
-      failureProps["error_domain"] = nsError.domain
-      failureProps["error_code"] = nsError.code
-      if let httpStatusCode {
-        failureProps["http_status"] = httpStatusCode
-      } else if nsError.code >= 100, nsError.code <= 599 {
-        failureProps["http_status"] = nsError.code
-      }
-      AnalyticsService.shared.capture("backend_transcription_request_failed", failureProps)
       print(
         "❌ [DayflowBackendProvider] transcribe error request_id=\(requestId) "
           + "domain=\(nsError.domain) code=\(nsError.code) message=\(nsError.localizedDescription)"
@@ -561,7 +481,6 @@ final class DayflowBackendProvider {
     screenshots: [Screenshot], context: ActivityGenerationContext, batchId: Int64?
   ) async throws -> (cards: [ActivityCardData], observations: [Observation], log: LLMCall) {
     let requestId = UUID().uuidString
-    let startedAt = Date()
     let normalizedEndpoint = resolvedEndpointString()
     guard let url = URL(string: "\(normalizedEndpoint)/v1/dayflow/generate-timeline") else {
       throw NSError(
@@ -606,33 +525,12 @@ final class DayflowBackendProvider {
       userName: fullUserName.isEmpty ? nil : fullUserName
     )
 
-    let endpointHost: String = {
-      guard let parsed = URL(string: normalizedEndpoint), let host = parsed.host, !host.isEmpty
-      else {
-        return "invalid_host"
-      }
-      return host
-    }()
-
-    let baseProps: [String: Any] = [
-      "timeline_request_id": requestId,
-      "endpoint_host": endpointHost,
-      "screenshots_count": screenshots.count,
-      "loaded_screenshots_count": screenshotPayloads.count,
-      "existing_cards_count": context.existingCards.count,
-      "categories_count": context.categories.count,
-      "batch_id": batchId as Any,
-    ]
-    AnalyticsService.shared.capture("backend_timeline_request_started", baseProps)
     print(
       "🌐 [DayflowBackendProvider] timeline start request_id=\(requestId) "
         + "endpoint=\(url.absoluteString) screenshots=\(screenshots.count) "
         + "loaded=\(screenshotPayloads.count) existing_cards=\(context.existingCards.count) "
         + "batch_id=\(batchId.map(String.init) ?? "nil")"
     )
-
-    var httpStatusCode: Int? = nil
-    var responseByteCount = 0
 
     do {
       var urlRequest = URLRequest(url: url)
@@ -644,9 +542,7 @@ final class DayflowBackendProvider {
       urlRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
       urlRequest.httpBody = try JSONEncoder().encode(payload)
 
-      let requestByteCount = urlRequest.httpBody?.count ?? 0
       let (data, response) = try await URLSession.shared.data(for: urlRequest)
-      responseByteCount = data.count
 
       guard let httpResponse = response as? HTTPURLResponse else {
         throw NSError(
@@ -658,7 +554,6 @@ final class DayflowBackendProvider {
         )
       }
 
-      httpStatusCode = httpResponse.statusCode
       guard (200...299).contains(httpResponse.statusCode) else {
         let responseBody = String(data: data, encoding: .utf8) ?? ""
         throw NSError(
@@ -707,16 +602,6 @@ final class DayflowBackendProvider {
         )
       }
 
-      var successProps = baseProps
-      successProps["latency_ms"] = Int(Date().timeIntervalSince(startedAt) * 1000)
-      successProps["http_status"] = httpResponse.statusCode
-      successProps["request_bytes"] = requestByteCount
-      successProps["response_bytes"] = responseByteCount
-      successProps["cards_count"] = decoded.cards.count
-      successProps["observations_count"] = observations.count
-      successProps["provider"] = decoded.provider
-      successProps["model"] = decoded.model
-      AnalyticsService.shared.capture("backend_timeline_request_succeeded", successProps)
       print(
         "✅ [DayflowBackendProvider] timeline succeeded request_id=\(requestId) "
           + "cards=\(decoded.cards.count) observations=\(observations.count) "
@@ -732,17 +617,6 @@ final class DayflowBackendProvider {
       return (decoded.cards, observations, log)
     } catch {
       let nsError = error as NSError
-      var failureProps = baseProps
-      failureProps["latency_ms"] = Int(Date().timeIntervalSince(startedAt) * 1000)
-      failureProps["response_bytes"] = responseByteCount
-      failureProps["error_domain"] = nsError.domain
-      failureProps["error_code"] = nsError.code
-      if let httpStatusCode {
-        failureProps["http_status"] = httpStatusCode
-      } else if nsError.code >= 100, nsError.code <= 599 {
-        failureProps["http_status"] = nsError.code
-      }
-      AnalyticsService.shared.capture("backend_timeline_request_failed", failureProps)
       print(
         "❌ [DayflowBackendProvider] timeline error request_id=\(requestId) "
           + "domain=\(nsError.domain) code=\(nsError.code) message=\(nsError.localizedDescription)"
@@ -755,7 +629,6 @@ final class DayflowBackendProvider {
     observations: [Observation], context: ActivityGenerationContext, batchId: Int64?
   ) async throws -> (cards: [ActivityCardData], log: LLMCall) {
     let requestId = UUID().uuidString
-    let startedAt = Date()
     let normalizedEndpoint = resolvedEndpointString()
     guard let url = URL(string: "\(normalizedEndpoint)/v1/dayflow/generate-cards") else {
       throw NSError(
@@ -774,22 +647,6 @@ final class DayflowBackendProvider {
       timezone: TimeZone.current.identifier
     )
 
-    let endpointHost: String = {
-      guard let parsed = URL(string: normalizedEndpoint), let host = parsed.host, !host.isEmpty
-      else {
-        return "invalid_host"
-      }
-      return host
-    }()
-
-    let baseProps: [String: Any] = [
-      "cardgen_request_id": requestId,
-      "endpoint_host": endpointHost,
-      "observations_count": observations.count,
-      "existing_cards_count": context.existingCards.count,
-      "categories_count": context.categories.count,
-    ]
-    AnalyticsService.shared.capture("activity_card_generation_request_started", baseProps)
     print(
       "🌐 [DayflowBackendProvider] cards start request_id=\(requestId) "
         + "endpoint=\(url.absoluteString) observations=\(observations.count) "
@@ -797,7 +654,6 @@ final class DayflowBackendProvider {
         + "batch_id=\(batchId.map(String.init) ?? "nil") token_length=\(token.count)"
     )
 
-    var httpStatusCode: Int? = nil
     var responseByteCount = 0
 
     do {
@@ -808,7 +664,6 @@ final class DayflowBackendProvider {
       urlRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
       urlRequest.httpBody = try JSONEncoder().encode(payload)
 
-      let requestByteCount = urlRequest.httpBody?.count ?? 0
       let (data, response) = try await URLSession.shared.data(for: urlRequest)
       responseByteCount = data.count
 
@@ -822,7 +677,6 @@ final class DayflowBackendProvider {
         )
       }
 
-      httpStatusCode = httpResponse.statusCode
       print(
         "🌐 [DayflowBackendProvider] cards response request_id=\(requestId) "
           + "status=\(httpResponse.statusCode) bytes=\(responseByteCount)"
@@ -857,15 +711,6 @@ final class DayflowBackendProvider {
         )
       }
 
-      var successProps = baseProps
-      successProps["latency_ms"] = Int(Date().timeIntervalSince(startedAt) * 1000)
-      successProps["http_status"] = httpResponse.statusCode
-      successProps["request_bytes"] = requestByteCount
-      successProps["response_bytes"] = responseByteCount
-      successProps["cards_count"] = decoded.cards.count
-      successProps["provider"] = decoded.provider
-      successProps["model"] = decoded.model
-      AnalyticsService.shared.capture("activity_card_generation_request_succeeded", successProps)
       print(
         "✅ [DayflowBackendProvider] cards succeeded request_id=\(requestId) "
           + "cards=\(decoded.cards.count) provider=\(decoded.provider) model=\(decoded.model)"
@@ -880,17 +725,6 @@ final class DayflowBackendProvider {
       return (decoded.cards, log)
     } catch {
       let nsError = error as NSError
-      var failureProps = baseProps
-      failureProps["latency_ms"] = Int(Date().timeIntervalSince(startedAt) * 1000)
-      failureProps["response_bytes"] = responseByteCount
-      failureProps["error_domain"] = nsError.domain
-      failureProps["error_code"] = nsError.code
-      if let httpStatusCode {
-        failureProps["http_status"] = httpStatusCode
-      } else if nsError.code >= 100, nsError.code <= 599 {
-        failureProps["http_status"] = nsError.code
-      }
-      AnalyticsService.shared.capture("activity_card_generation_request_failed", failureProps)
       print(
         "❌ [DayflowBackendProvider] cards error request_id=\(requestId) "
           + "domain=\(nsError.domain) code=\(nsError.code) message=\(nsError.localizedDescription)"

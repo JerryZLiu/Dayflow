@@ -96,16 +96,6 @@ extension CodexProvider {
               cards, existingCards: previousCards, observations: [window])
           } catch {
             let detail = error.localizedDescription
-            AnalyticsService.shared.captureValidationFailure(
-              provider: "chat_cli",
-              providerID: providerID,
-              operation: "generate_timeline",
-              validationType: "time_coverage",
-              attempt: attempt,
-              model: model,
-              batchId: batchId,
-              errorDetail: detail
-            )
             lastError = NSError(
               domain: "ChatCLI", code: -93, userInfo: [NSLocalizedDescriptionKey: detail])
             // Each run is a fresh session with the images attached again, so the correction
@@ -144,7 +134,6 @@ extension CodexProvider {
             let fallback = Self.availabilityFallback(
               for: model, error: error, stderr: lastRun?.stderr)
           {
-            Self.recordModelFallback(from: model, to: fallback, operation: "generate_timeline")
             model = fallback
           }
           lastError = error

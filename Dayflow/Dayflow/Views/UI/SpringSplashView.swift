@@ -22,10 +22,6 @@ enum SpringSplash {
   /// Jerry's "Onboarding - Dayflow" Cal.com event, opened inside Dayflow.
   static let bookingURL = URL(string: "https://cal.com/jerry-liu/secret")!
 
-  /// Sent with every splash event, so this card's numbers stay apart from the first
-  /// version's ("Get early access"), which shipped in 2.9.9.
-  static let analyticsVariant = "book_call"
-
   private static let slackBundleID = "com.tinyspeck.slackmacgap"
   /// The first card (2.9.9) used "springSplashSeen". This card has its own key so people
   /// who answered that one still get the booking offer once.
@@ -70,45 +66,9 @@ enum SpringSplash {
       .first { $0 == .claude || $0 == .chatGPT }
   }
 
-  /// PostHog flag that decides how many people see the card: set its rollout
-  /// percentage in PostHog. Nobody sees it while the flag is missing, off, hasn't
-  /// loaded yet, or analytics is turned off. The first card (2.9.9) reads its own
-  /// flag, "spring-splash", so the two rollouts are set separately.
-  static let rolloutFlagKey = "spring-booking-card"
-
-  static var isInRollout: Bool {
-    (AnalyticsService.shared.featureFlagValue(rolloutFlagKey) as? Bool) == true
-  }
-
-  /// Everything but the flag: hasn't seen it, isn't waiting out a "Remind me later",
-  /// has Slack, and uses Claude or ChatGPT.
-  static var couldSee: Bool {
-    !hasBeenSeen && !isWaitingToRemind && chatProvider != nil && isSlackInstalled
-  }
-
-  /// The flag is checked last so PostHog only records people who could see the splash.
-  static var isEligible: Bool {
-    couldSee && isInRollout
-  }
-
-  private static let rolloutRefreshInterval: TimeInterval = 30 * 60
-  @MainActor private static var lastRolloutRefresh: Date?
-
-  /// PostHog only fetches flags at launch, and Dayflow often runs for days, so a rollout
-  /// change would otherwise wait for a relaunch. Call this when Dayflow comes to the
-  /// front: it fetches fresh flags at most every 30 minutes, only for people who could
-  /// see the splash. The splash is rechecked when `AnalyticsService.featureFlagsDidLoad`
-  /// fires.
-  @MainActor static func refreshRolloutIfStale() {
-    guard couldSee else { return }
-    if let lastRolloutRefresh,
-      Date().timeIntervalSince(lastRolloutRefresh) < rolloutRefreshInterval
-    {
-      return
-    }
-    lastRolloutRefresh = Date()
-    AnalyticsService.shared.reloadFeatureFlags()
-  }
+  /// The card was gated by a remote rollout flag that is no longer available, so
+  /// nobody is eligible to see it.
+  static var isEligible: Bool { false }
 }
 
 /// Spring's colors and fonts, from SlackBot's onboarding. All its text is English only,
@@ -164,7 +124,6 @@ struct SpringSplashOverlay: View {
 
   private func bookCall() {
     SpringSplash.markSeen()
-    capture("spring_splash_clicked", ["target": "book_call"])
     withAnimation(.easeOut(duration: 0.25)) {
       isBooking = true
     }
@@ -172,31 +131,21 @@ struct SpringSplashOverlay: View {
 
   private func remindLater() {
     SpringSplash.remindLater()
-    capture("spring_splash_remind_later")
     onClose()
   }
 
   private func notNow() {
     SpringSplash.markSeen()
-    capture("spring_splash_dismissed")
     onClose()
   }
 
   private func callBooked() {
     guard !didBook else { return }
     didBook = true
-    capture("spring_call_booked")
   }
 
   private func closeBooking() {
-    capture("spring_booking_closed", ["booked": didBook])
     onClose()
-  }
-
-  private func capture(_ event: String, _ properties: [String: Any] = [:]) {
-    var properties = properties
-    properties["variant"] = SpringSplash.analyticsVariant
-    AnalyticsService.shared.capture(event, properties)
   }
 }
 

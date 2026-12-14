@@ -5,7 +5,6 @@
 
 import Foundation
 import GRDB
-import Sentry
 
 extension DateFormatter {
   /// Day keys like "2026-11-17". The zone is left unset on purpose, so the formatter follows the

@@ -13,8 +13,6 @@ import UserNotifications
 
 struct GettingStartedTourOverlay: View {
   @Environment(\.dayflowTheme) private var theme
-  /// True when reopened from Settings rather than shown after onboarding.
-  var isReplay = false
   let onFinish: () -> Void
 
   var body: some View {
@@ -25,7 +23,7 @@ struct GettingStartedTourOverlay: View {
       theme.sheetOverlay
         .ignoresSafeArea()
 
-      GettingStartedTourView(isReplay: isReplay, onFinish: onFinish)
+      GettingStartedTourView(onFinish: onFinish)
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .contentShape(Rectangle())
@@ -37,15 +35,6 @@ private enum TourPage: Int, CaseIterable {
   case cards
   case unlocks
   case closeWindow
-
-  var analyticsName: String {
-    switch self {
-    case .recording: return "recording"
-    case .cards: return "cards"
-    case .unlocks: return "unlocks"
-    case .closeWindow: return "close_window"
-    }
-  }
 
   var title: String {
     switch self {
@@ -96,7 +85,6 @@ private enum TourNotificationState {
 struct GettingStartedTourView: View {
   @Environment(\.dayflowTheme) private var theme
 
-  var isReplay = false
   let onFinish: () -> Void
 
   @State private var page: TourPage = .recording
@@ -141,8 +129,6 @@ struct GettingStartedTourView: View {
     )
     .shadow(color: Color.black.opacity(0.18), radius: 30, x: 0, y: 14)
     .onAppear {
-      AnalyticsService.shared.capture("getting_started_tour_shown", ["replay": isReplay])
-      trackPageViewed(page)
       loadNotificationState()
     }
   }
@@ -220,7 +206,7 @@ struct GettingStartedTourView: View {
     switch notificationState {
     case .notDetermined, .unknown:
       secondaryButton(title: String(localized: "Not now")) {
-        finish(notificationChoice: "not_now")
+        finish()
       }
       primaryButton(title: String(localized: "Notify me when they're ready")) {
         requestNotificationsAndFinish()
@@ -229,11 +215,11 @@ struct GettingStartedTourView: View {
       .allowsHitTesting(!isRequestingNotifications)
     case .enabled:
       primaryButton(title: String(localized: "Got it")) {
-        finish(notificationChoice: "already_enabled")
+        finish()
       }
     case .denied:
       primaryButton(title: String(localized: "Got it")) {
-        finish(notificationChoice: "previously_denied")
+        finish()
       }
     }
   }
@@ -293,7 +279,6 @@ struct GettingStartedTourView: View {
     withAnimation(.spring(response: 0.38, dampingFraction: 0.88)) {
       page = next
     }
-    trackPageViewed(next)
   }
 
   private func goBack() {
@@ -306,17 +291,12 @@ struct GettingStartedTourView: View {
   private func skip() {
     guard !didFinish else { return }
     didFinish = true
-    AnalyticsService.shared.capture(
-      "getting_started_tour_skipped", ["page": page.analyticsName, "replay": isReplay])
     onFinish()
   }
 
-  private func finish(notificationChoice: String) {
+  private func finish() {
     guard !didFinish else { return }
     didFinish = true
-    AnalyticsService.shared.capture(
-      "getting_started_tour_completed",
-      ["notification_choice": notificationChoice, "replay": isReplay])
     onFinish()
   }
 
@@ -325,7 +305,7 @@ struct GettingStartedTourView: View {
     Task {
       let granted = await NotificationService.shared.requestPermission()
       isRequestingNotifications = false
-      finish(notificationChoice: granted ? "granted" : "denied")
+      finish()
     }
   }
 
@@ -343,13 +323,6 @@ struct GettingStartedTourView: View {
     }
   }
 
-  private func trackPageViewed(_ viewedPage: TourPage) {
-    AnalyticsService.shared.capture(
-      "getting_started_tour_step_viewed",
-      [
-        "page": viewedPage.analyticsName, "page_index": viewedPage.rawValue, "replay": isReplay,
-      ])
-  }
 }
 
 // MARK: - Illustrations

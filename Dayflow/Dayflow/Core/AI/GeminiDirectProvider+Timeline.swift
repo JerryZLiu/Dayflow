@@ -123,16 +123,6 @@ extension GeminiDirectProvider {
       } catch {
         let detail = error.localizedDescription
         print("⚠️ [Gemini] One-step timeline failed coverage on attempt \(attempt)")
-        AnalyticsService.shared.captureValidationFailure(
-          provider: "gemini",
-          providerID: .gemini,
-          operation: "generate_timeline",
-          validationType: "time_coverage",
-          attempt: attempt,
-          model: model.rawValue,
-          batchId: batchId,
-          errorDetail: detail
-        )
         lastError = NSError(
           domain: "GeminiDirectProvider", code: 21,
           userInfo: [NSLocalizedDescriptionKey: detail])

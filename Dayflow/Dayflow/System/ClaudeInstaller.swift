@@ -31,19 +31,9 @@ final class ClaudeInstaller: ObservableObject {
   func install(source: String) {
     guard state != .installing else { return }
     state = .installing
-    let startedAt = Date()
-    AnalyticsService.shared.capture("claude_install_started", ["source": source])
 
     Task {
       let result = await Self.runInstaller()
-
-      var properties: [String: Any] = [
-        "source": source,
-        "succeeded": result.succeeded,
-        "duration_s": Int(Date().timeIntervalSince(startedAt)),
-      ]
-      if let reason = result.reason { properties["reason"] = reason }
-      AnalyticsService.shared.capture("claude_install_finished", properties)
 
       state = result.succeeded ? .installed : .failed
     }

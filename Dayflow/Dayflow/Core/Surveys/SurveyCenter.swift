@@ -9,8 +9,6 @@
 //  one survey every few days at most (unless it's marked "ask now"), and never
 //  twice for someone who already answered or dismissed it.
 //
-//  Surveys work with analytics turned off. For those people only the things
-//  they actively do (answering, dismissing) are sent, with no usage details.
 //
 
 import Foundation
@@ -23,7 +21,6 @@ final class SurveyCenter: ObservableObject {
   @Published private(set) var activeSurvey: Survey?
 
   private static let finishedSurveyIdsKey = "surveyFinishedIds"
-  private static let eligibleReportedIdsKey = "surveyEligibleReportedIds"
   private static let lastShownAtKey = "surveyLastShownAt"
   private static let shownAskNowIdsKey = "surveyShownAskNowIds"
 
@@ -38,8 +35,6 @@ final class SurveyCenter: ObservableObject {
   private var cachedQueue: SurveyQueue?
   private var cachedQueueAt: Date?
   private var isChecking = false
-  /// From the last check, so recording an event doesn't hit the database.
-  private var lastActivity: SurveyActivitySummary?
 
   var isShowingSurvey: Bool { activeSurvey != nil }
 
@@ -65,14 +60,12 @@ final class SurveyCenter: ObservableObject {
       let activity = await Task.detached(priority: .utility) {
         StorageManager.shared.surveyActivitySummary()
       }.value
-      lastActivity = activity
 
       let candidates = queue.surveys.filter { survey in
         survey.isSupported
           && !finishedSurveyIds.contains(survey.id)
           && qualifies(for: survey, activity: activity, protectionDays: queue.newUserProtectionDays)
       }
-      reportEligibility(for: candidates)
 
       guard
         let survey = candidates.first(where: { isDue($0, pacingDays: queue.pacingDays) }),
@@ -93,9 +86,6 @@ final class SurveyCenter: ObservableObject {
     }
     activeSurvey = survey
     record(.shown, survey: survey, context: ["source": .string(source)])
-    AnalyticsService.shared.capture(
-      "survey_shown",
-      ["survey_id": survey.id, "source": source, "ask_now": survey.askNow])
   }
 
   /// One survey every `pacingDays`, and not on the same day as the star card.
@@ -122,17 +112,12 @@ final class SurveyCenter: ObservableObject {
 
   func recordAnswer(_ answer: SurveyAnswer, to question: SurveyQuestion, in survey: Survey) {
     record(.answered, survey: survey, questionId: question.id, answer: answer.jsonValue)
-    var props = answer.analyticsProperties
-    props["survey_id"] = survey.id
-    props["question_id"] = question.id
-    AnalyticsService.shared.capture("survey_question_answered", props)
   }
 
   /// All questions answered (or the optional follow-up skipped).
   func recordCompleted(_ survey: Survey) {
     markFinished(survey)
     record(.completed, survey: survey)
-    AnalyticsService.shared.capture("survey_completed", ["survey_id": survey.id])
   }
 
   /// Called once the card's thank-you has been on screen long enough.
@@ -144,8 +129,6 @@ final class SurveyCenter: ObservableObject {
   func dismiss(_ survey: Survey, on question: SurveyQuestion) {
     markFinished(survey)
     record(.dismissed, survey: survey, questionId: question.id)
-    AnalyticsService.shared.capture(
-      "survey_dismissed", ["survey_id": survey.id, "question_id": question.id])
     activeSurvey = nil
   }
 
@@ -177,19 +160,6 @@ final class SurveyCenter: ObservableObject {
 
   private var currentProviderId: String? {
     (try? LLMProviderRoutingStore.load())?.primary.rawValue
-  }
-
-  /// "Eligible" is passive tracking, so it's only sent with analytics on,
-  /// and only once per survey per device.
-  private func reportEligibility(for surveys: [Survey]) {
-    guard AnalyticsService.shared.isOptedIn else { return }
-    var reported = Set(UserDefaults.standard.stringArray(forKey: Self.eligibleReportedIdsKey) ?? [])
-    for survey in surveys where !reported.contains(survey.id) {
-      reported.insert(survey.id)
-      record(.eligible, survey: survey)
-      AnalyticsService.shared.capture("survey_eligible", ["survey_id": survey.id])
-    }
-    UserDefaults.standard.set(Array(reported), forKey: Self.eligibleReportedIdsKey)
   }
 
   private var finishedSurveyIds: Set<String> {
@@ -224,8 +194,6 @@ final class SurveyCenter: ObservableObject {
       cachedQueueAt = Date()
       return queue
     } catch {
-      AnalyticsService.shared.capture(
-        "survey_fetch_failed", ["error": String(describing: type(of: error))])
       return cachedQueue
     }
   }
@@ -233,7 +201,6 @@ final class SurveyCenter: ObservableObject {
   // MARK: - Events
 
   private enum Step: String {
-    case eligible, shown, answered, completed, dismissed
   }
 
   private func record(
@@ -255,29 +222,6 @@ final class SurveyCenter: ObservableObject {
       ))
   }
 
-  /// Who answered, in broad strokes. Empty apart from the opt-out flag for
-  /// people who turned analytics off.
   private func eventContext() -> [String: SurveyJSONValue] {
-    guard AnalyticsService.shared.isOptedIn else {
-      return ["analytics_enabled": .bool(false)]
-    }
-
-    var context: [String: SurveyJSONValue] = ["analytics_enabled": .bool(true)]
-    if let provider = currentProviderId {
-      context["provider"] = .string(provider)
-    }
-    if let role = UserDefaults.standard.string(
-      forKey: CategoryStore.StoreKeys.onboardingSelectedRole)
-    {
-      context["role"] = .string(role)
-    }
-    if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
-      context["app_version"] = .string(version)
-    }
-    if let firstCard = lastActivity?.firstCardStart {
-      let weeks = Int(Date().timeIntervalSince(firstCard) / (7 * 24 * 60 * 60))
-      context["weeks_using"] = .int(weeks)
-    }
-    return context
   }
 }

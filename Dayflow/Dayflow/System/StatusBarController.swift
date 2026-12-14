@@ -216,7 +216,6 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     menu.addItem(
       actionItem(String(localized: "Open Dayflow"), #selector(openDayflow), symbol: "macwindow"))
     menu.addItem(actionItem(String(localized: "Open Recordings"), #selector(openRecordingsFolder)))
-    menu.addItem(actionItem(String(localized: "Check for Updates"), #selector(checkForUpdates)))
     menu.addItem(.separator())
     menu.addItem(
       actionItem(
@@ -300,7 +299,6 @@ final class StatusBarController: NSObject, NSMenuDelegate {
   /// Opens Dayflow on the fix-it card, starting the browser sign-in when that is the fix.
   @objc private func fixProviderProblem() {
     guard let problem = ProviderProblemCenter.shared.problem else { return }
-    AnalyticsService.shared.capture("provider_problem_menu_item_clicked", problem.analyticsProps)
     openDayflow()
     NotificationCenter.default.post(name: .navigateToTimeline, object: nil)
     if let provider = problem.signInProviderID {
@@ -317,9 +315,6 @@ final class StatusBarController: NSObject, NSMenuDelegate {
       let backup = problem.backupOfferProviderID
     else { return }
     let saved = ProviderProblemCenter.shared.acceptBackupOffer(backup, source: "menu_bar_offer")
-    var props = problem.analyticsProps
-    props["saved"] = saved
-    AnalyticsService.shared.capture("provider_problem_menu_backup_clicked", props)
     // Saving failed, so show the card, which can take the user to Settings.
     if !saved {
       openDayflow()
@@ -343,10 +338,6 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     NSWorkspace.shared.open(StorageManager.shared.recordingsRoot)
   }
 
-  @objc private func checkForUpdates() {
-    UpdaterManager.shared.checkForUpdates(showUI: true)
-    NSApp.activate(ignoringOtherApps: true)
-  }
 
   @objc private func quitDayflow() {
     AppDelegate.permitTermination(reason: "menu_bar_quit")

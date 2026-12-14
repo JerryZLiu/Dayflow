@@ -68,18 +68,8 @@ final class RecordingPrivacySettingsViewModel: ObservableObject {
     reportBrowserPrivacyChange()
   }
 
-  /// Counts only. The categories a person blocked and the domains they typed
-  /// stay on this Mac.
   private func reportBrowserPrivacyChange() {
     BrowserWindowInspector.shared.invalidate()
-    AnalyticsService.shared.capture(
-      "browser_privacy_rules_saved",
-      [
-        "hide_private_windows": hidePrivateWindows,
-        "blocked_category_count": blockedCategories.count,
-        "custom_domain_count": customDomains.count,
-      ]
-    )
   }
 
   var filteredApplications: [RecordingPrivacyApplication] {
@@ -185,11 +175,6 @@ final class RecordingPrivacySettingsViewModel: ObservableObject {
   private func saveBlockedIdentifiers() {
     RecordingPrivacyPreferences.saveBlockedApplicationIdentifiers(blockedIdentifiers)
     blockedIdentifiers = RecordingPrivacyPreferences.blockedApplicationIdentifiers()
-
-    AnalyticsService.shared.capture(
-      "recording_privacy_rules_saved",
-      ["blocked_app_count": blockedIdentifiers.count]
-    )
   }
 
   private static func normalizedIdentifier(_ identifier: String) -> String {

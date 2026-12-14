@@ -15,9 +15,9 @@
 //
 //  Commands: ready, getToken, state, simulateDistraction, getTimeline,
 //            getWeeklyFocus, getPlan, startCheckout, startTrial,
-//            setEarlyBirdAlerts, openExternal, openSupport, microphoneAccess,
+//            setEarlyBirdAlerts, openExternal, microphoneAccess,
 //            openMicrophoneSettings.
-//  Events:   nativeState, overlayAction, supportUnread.
+//  Events:   nativeState, overlayAction.
 //
 //  The bridge hands out the session token and numbers derived from the
 //  user's timeline, so it only talks to the Flow page itself: messages are
@@ -66,8 +66,6 @@ struct FlowWebView: NSViewRepresentable {
   enum Event {
     case loaded
     case failed(Error)
-    /// The page's Support button was pressed.
-    case supportRequested
   }
 
   let url: URL
@@ -153,7 +151,6 @@ struct FlowWebView: NSViewRepresentable {
         // A reload mid-onboarding must not leave the demo creature on screen.
         FlowSessionMirror.shared.hideDemo()
         pageIsReady = true
-        SupportChatSession.startFlowSupportMonitoring()
         onEvent(.loaded)
         reply(id: id, payload: handshakePayload())
         flushPendingEvents()
@@ -329,10 +326,6 @@ struct FlowWebView: NSViewRepresentable {
           reply(id: id, error: "invalid url")
         }
 
-      case "openSupport":
-        onEvent(.supportRequested)
-        reply(id: id, payload: [:])
-
       case "microphoneAccess":
         // Voice planning asks before it opens the microphone. Asking here,
         // not through the web view, puts up the system prompt for Dayflow
@@ -372,17 +365,10 @@ struct FlowWebView: NSViewRepresentable {
         "appVersion": Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "",
       ]
       // Commands newer than the first bridge, so the page knows what it can ask for.
-      payload["capabilities"] = ["dayTimeline", "supportChat", "microphone", "earlyBirdAlerts"]
+      payload["capabilities"] = ["dayTimeline", "microphone", "earlyBirdAlerts"]
       payload["earlyBirdAlerts"] = FlowEarlyBirdController.shared.isEnabled
-      payload["supportUnread"] = SupportChatSession.flowSupportUnreadCount
       payload["token"] = DayflowAuthManager.storedSessionToken()
       payload["backendURL"] = DayflowBackendConfiguration.endpoint()
-      // Lets the web app's own analytics report as the same PostHog person
-      // as the app (distinctId is nil when the app's analytics is off; Flow
-      // then identifies by the signed-in user instead).
-      var analytics: [String: Any] = ["optedIn": AnalyticsService.shared.isOptedIn]
-      analytics["distinctId"] = AnalyticsService.shared.currentDistinctId()
-      payload["analytics"] = analytics
       return payload
     }
 

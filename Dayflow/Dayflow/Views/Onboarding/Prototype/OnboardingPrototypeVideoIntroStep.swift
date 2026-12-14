@@ -8,11 +8,9 @@ import SwiftUI
 
 struct OnboardingPrototypeVideoIntroStep: View {
   let videoName: String
-  let onPlaybackStarted: () -> Void
-  let onPlaybackCompleted: (String) -> Void
+  let onPlaybackCompleted: () -> Void
 
   @State private var player: AVPlayer?
-  @State private var hasStartedPlayback = false
   @State private var hasCompletedPlayback = false
   @State private var isDoubleSpeed = false
   @State private var playbackTimer: Timer?
@@ -76,7 +74,7 @@ struct OnboardingPrototypeVideoIntroStep: View {
 
   private func setupVideo() {
     guard let videoURL = resolveVideoURL() else {
-      finishPlayback(reason: "missing_asset")
+      finishPlayback()
       return
     }
 
@@ -100,7 +98,7 @@ struct OnboardingPrototypeVideoIntroStep: View {
       guard totalSeconds > 0 else { return }
 
       if currentSeconds >= totalSeconds - 0.3 && currentSeconds < totalSeconds {
-        self.finishPlayback(reason: "ended")
+        self.finishPlayback()
       }
     }
 
@@ -109,18 +107,17 @@ struct OnboardingPrototypeVideoIntroStep: View {
       object: playerItem,
       queue: .main
     ) { _ in
-      finishPlayback(reason: "ended")
+      finishPlayback()
     }
 
     statusObservation = playerItem.observe(\.status) { item, _ in
       guard item.status == .failed else { return }
       DispatchQueue.main.async {
-        finishPlayback(reason: "playback_failed")
+        finishPlayback()
       }
     }
 
     player?.play()
-    markPlaybackStartedIfNeeded()
 
     playbackTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
       guard !self.hasCompletedPlayback else { return }
@@ -137,13 +134,7 @@ struct OnboardingPrototypeVideoIntroStep: View {
       ?? Bundle.main.url(forResource: videoName, withExtension: "mov", subdirectory: "Videos")
   }
 
-  private func markPlaybackStartedIfNeeded() {
-    guard !hasStartedPlayback else { return }
-    hasStartedPlayback = true
-    onPlaybackStarted()
-  }
-
-  private func finishPlayback(reason: String) {
+  private func finishPlayback() {
     guard !hasCompletedPlayback else { return }
     hasCompletedPlayback = true
 
@@ -152,7 +143,7 @@ struct OnboardingPrototypeVideoIntroStep: View {
 
     player?.pause()
     DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-      onPlaybackCompleted(reason)
+      onPlaybackCompleted()
     }
   }
 

@@ -143,9 +143,6 @@ struct GettingStartedChecklistCard: View {
         }
 
         iconButton(symbol: "xmark") {
-          AnalyticsService.shared.capture(
-            "getting_started_checklist_dismissed",
-            ["completed_steps": completedStepCount, "all_done": isAllDone])
           withAnimation(.easeOut(duration: 0.2)) {
             isDismissed = true
           }
@@ -230,8 +227,6 @@ struct GettingStartedChecklistCard: View {
     ) {
       if isUnlocked {
         rowButton(title: String(localized: "Open")) {
-          AnalyticsService.shared.capture(
-            "getting_started_checklist_open_tab", ["tab": tab.analyticsTabName])
           onOpenTab(tab)
         }
       }
@@ -245,9 +240,6 @@ struct GettingStartedChecklistCard: View {
       subtitle: String(localized: "You've unlocked everything Dayflow does. Enjoy your timeline.")
     ) {
       rowButton(title: String(localized: "Done")) {
-        AnalyticsService.shared.capture(
-          "getting_started_checklist_dismissed",
-          ["completed_steps": completedStepCount, "all_done": true])
         withAnimation(.easeOut(duration: 0.2)) {
           isDismissed = true
         }
@@ -298,7 +290,6 @@ struct GettingStartedChecklistCard: View {
   }
 
   private func enableNotifications() {
-    AnalyticsService.shared.capture("getting_started_checklist_notifications_tapped")
     Task {
       let status = await NotificationService.shared.authorizationStatus()
       if status == .notDetermined {

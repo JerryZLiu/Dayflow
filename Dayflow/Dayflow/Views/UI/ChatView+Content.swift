@@ -77,7 +77,6 @@ extension ChatView {
           showMemoryPanel.toggle()
           if showMemoryPanel {
             syncMemoryFromStoreIfNeeded()
-            AnalyticsService.shared.capture("chat_memory_panel_opened")
           }
         }
       ) {

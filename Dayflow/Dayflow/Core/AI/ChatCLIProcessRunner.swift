@@ -555,7 +555,6 @@ struct ChatCLIProcessRunner {
       if let resolution = codexExecutableResolver.resolve() {
         return resolution
       }
-      ShellEnvironment.shared.reportCLINotFound("codex")
     }
 
     throw NSError(
@@ -567,17 +566,11 @@ struct ChatCLIProcessRunner {
     )
   }
 
-  /// The shell found no CLI to run. Report it and read the shell again (at most once per
+  /// The shell found no CLI to run. Read the shell again (at most once per
   /// interval), so a CLI installed after Dayflow started works on the next run.
-  func reportNotFoundAndRefreshShellEnvironment(tool: ChatCLITool) {
-    let previousRead = ShellEnvironment.shared.current().readAt
-    let snapshot = ShellEnvironment.shared.refreshIfOlder(
+  func refreshShellEnvironmentAfterNotFound(tool: ChatCLITool) {
+    ShellEnvironment.shared.refreshIfOlder(
       than: Constants.notFoundRefreshInterval, trigger: "\(tool.rawValue)_not_found")
-    if snapshot.readAt != previousRead,
-      ShellEnvironment.shared.executablePath(named: tool.rawValue) == nil
-    {
-      ShellEnvironment.shared.reportCLINotFound(tool.rawValue)
-    }
   }
 
   func shouldRetryCodexExecutableResolution(
@@ -1132,7 +1125,7 @@ struct ChatCLIProcessRunner {
     if process.terminationStatus != 0, !finalState.3 {
       let stderr = finalState.2
       if stderr.contains("command not found") {
-        reportNotFoundAndRefreshShellEnvironment(tool: tool)
+        refreshShellEnvironmentAfterNotFound(tool: tool)
         continuation.yield(
           .error(
             "\(toolName) CLI not found. Please install it and run '\(tool == .codex ? "codex login" : "claude login")' in Terminal."
@@ -1914,7 +1907,7 @@ struct ChatCLIProcessRunner {
     if process.terminationStatus == 127
       || (process.terminationStatus != 0 && stderr.contains("command not found"))
     {
-      reportNotFoundAndRefreshShellEnvironment(tool: tool)
+      refreshShellEnvironmentAfterNotFound(tool: tool)
       throw NSError(
         domain: "ChatCLI", code: -2,
         userInfo: [

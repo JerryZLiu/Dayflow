@@ -44,7 +44,7 @@ struct DailyBriefOverlay: View {
 
   private func handleEscape() {
     if store.showsIntro {
-      store.finishIntro("skipped", step: store.introStep)
+      store.finishIntro()
       return
     }
     // Docket menus and the "Tell us why" pop-up close before anything else.

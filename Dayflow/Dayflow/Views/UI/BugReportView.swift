@@ -1,8 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// The "Support" tab: an in-app support chat (PostHog Support) with email,
-/// Discord, and calendar links underneath for people who prefer those.
+/// The "Support" tab: email, Discord, and calendar links, plus a debug log copy button.
 struct BugReportView: View {
   @Environment(\.dayflowTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
@@ -18,18 +17,11 @@ struct BugReportView: View {
   private let discordInviteURL = URL(string: "https://discord.gg/9YPAtctE6k")
   private let callBookingURL = URL(string: "https://cal.com/jerry-liu/15min")
 
-  @State private var chatState: ChatState = .loading
   @State private var didCopyEmail = false
   @State private var copyResetTask: DispatchWorkItem? = nil
   @State private var didCopyDebugLogs = false
   @State private var isCopyingDebugLogs = false
   @State private var debugCopyResetTask: DispatchWorkItem? = nil
-
-  private enum ChatState {
-    case loading
-    case ready
-    case unavailable
-  }
 
   var body: some View {
     VStack(spacing: 24) {
@@ -39,7 +31,7 @@ struct BugReportView: View {
           .foregroundColor(theme.textPrimary)
 
         Text(
-          "Bugs, feedback, questions, anything. Send a note below and we'll reply right here. Debug logs come along by default so we can actually fix things; uncheck the box if you'd rather not."
+          "Bugs, feedback, questions, anything. Reach out below, and paste in the debug logs if you can; they help us actually fix things."
         )
         .font(.custom("Figtree", size: 16))
         .foregroundColor(theme.textSecondary)
@@ -48,62 +40,12 @@ struct BugReportView: View {
         .frame(maxWidth: 520)
       }
 
-      chatCard
-        .frame(maxWidth: 680, maxHeight: .infinity)
-
       contactLinks
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .padding(.top, 48)
     .padding(.bottom, 28)
     .padding(.horizontal, 48)
-    .onAppear {
-      SupportChatSession.shared.setVisible(true)
-      AnalyticsService.shared.screen("support_chat")
-    }
-    .onDisappear { SupportChatSession.shared.setVisible(false) }
-  }
-
-  // MARK: Chat
-
-  private var chatCard: some View {
-    let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
-    return ZStack {
-      SupportChatWebView(palette: SupportChatPalette.light) { event in
-        switch event {
-        case .ready:
-          chatState = .ready
-        case .unavailable:
-          chatState = .unavailable
-        }
-      }
-      .opacity(chatState == .unavailable ? 0 : 1)
-
-      if chatState == .unavailable {
-        unavailableNotice
-      }
-    }
-    .background(shape.fill(theme.rightPanelFill))
-    .overlay(shape.strokeBorder(theme.rightPanelBorder, lineWidth: 1))
-    .clipShape(shape)
-    .shadow(color: theme.rightPanelShadow, radius: 12, x: 0, y: 4)
-  }
-
-  private var unavailableNotice: some View {
-    VStack(spacing: 14) {
-      Image(systemName: "wifi.exclamationmark")
-        .font(.system(size: 28, weight: .medium))
-        .foregroundColor(theme.textMuted)
-      Text("Chat isn't reachable right now")
-        .font(.custom("Figtree", size: 17).weight(.semibold))
-        .foregroundColor(theme.textPrimary)
-      Text("Email works just as well. Copy the debug logs below and paste them in if you can.")
-        .font(.custom("Figtree", size: 14))
-        .foregroundColor(theme.textSecondary)
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: 360)
-    }
-    .padding(32)
   }
 
   // MARK: Links
@@ -192,8 +134,6 @@ struct BugReportView: View {
   // MARK: Actions
 
   private func composeEmail() {
-    AnalyticsService.shared.capture("bug_report_email_tapped", ["destination": emailAddress])
-
     var components = URLComponents()
     components.scheme = "mailto"
     components.path = emailAddress
@@ -209,8 +149,6 @@ struct BugReportView: View {
     let pasteboard = NSPasteboard.general
     pasteboard.clearContents()
     pasteboard.setString(emailAddress, forType: .string)
-    AnalyticsService.shared.capture("bug_report_email_copied")
-
     withAnimation(.easeOut(duration: 0.2)) {
       didCopyEmail = true
     }
@@ -227,15 +165,11 @@ struct BugReportView: View {
   }
 
   private func openDiscord() {
-    AnalyticsService.shared.capture("bug_report_discord_tapped")
-
     guard let url = discordInviteURL else { return }
     NSWorkspace.shared.open(url)
   }
 
   private func bookCall() {
-    AnalyticsService.shared.capture("bug_report_call_tapped")
-
     guard let url = callBookingURL else { return }
     NSWorkspace.shared.open(url)
   }
@@ -252,9 +186,6 @@ struct BugReportView: View {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         pasteboard.setString(snapshot.text, forType: .string)
-
-        AnalyticsService.shared.capture(
-          "bug_report_debug_logs_copied", snapshot.analyticsProperties)
 
         withAnimation(.easeOut(duration: 0.2)) {
           didCopyDebugLogs = true

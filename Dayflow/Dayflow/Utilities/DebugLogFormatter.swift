@@ -1,9 +1,8 @@
 import Foundation
 
-/// A freshly built debug log plus the counts we report to analytics.
+/// A freshly built debug log.
 struct DebugLogSnapshot {
   let text: String
-  let analyticsProperties: [String: Any]
 
   /// Pulls the latest timeline cards, LLM calls, and batches from storage and formats them.
   /// Runs storage reads, so call it off the main thread.
@@ -13,13 +12,10 @@ struct DebugLogSnapshot {
 
     // Fall back to the global recent calls when no timeline batches exist yet.
     let llmCalls: [LLMCallDebugEntry]
-    let llmCallSource: String
     if batchIds.isEmpty {
       llmCalls = StorageManager.shared.fetchRecentLLMCallsForDebug(limit: 20)
-      llmCallSource = "global"
     } else {
       llmCalls = StorageManager.shared.fetchLLMCallsForBatches(batchIds: batchIds, limit: 100)
-      llmCallSource = "timeline_batches"
     }
 
     let batches = StorageManager.shared.fetchRecentAnalysisBatchesForDebug(limit: 5)
@@ -28,15 +24,7 @@ struct DebugLogSnapshot {
       + ShellEnvironment.shared.diagnosticsText() + "\n\n"
       + DebugLogFormatter.makeLog(timeline: timeline, llmCalls: llmCalls, batches: batches)
 
-    return DebugLogSnapshot(
-      text: text,
-      analyticsProperties: [
-        "timeline_count": timeline.count,
-        "llm_call_count": llmCalls.count,
-        "llm_call_source": llmCallSource,
-        "batch_count": batches.count,
-      ]
-    )
+    return DebugLogSnapshot(text: text)
   }
 }
 

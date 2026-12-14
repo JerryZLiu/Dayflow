@@ -93,20 +93,7 @@ extension GeminiDirectProvider {
           let transition = modelState.advance()
         {
 
-          let reason = fallbackReason(for: nsError.code)
           print("↔️ Switching to \(transition.to.rawValue) after \(nsError.code)")
-
-          Task { @MainActor in
-            AnalyticsService.shared.capture(
-              "llm_model_fallback",
-              [
-                "provider": "gemini",
-                "operation": "generate_text",
-                "from_model": transition.from.rawValue,
-                "to_model": transition.to.rawValue,
-                "reason": reason,
-              ])
-          }
 
           // Moving to the next model doesn't use up a retry, so every model in the chain gets tried.
           continue

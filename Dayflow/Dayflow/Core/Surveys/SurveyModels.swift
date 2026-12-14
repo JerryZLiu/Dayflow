@@ -68,17 +68,6 @@ enum SurveyAnswer: Equatable {
     case .rating(let value): return .int(value)
     }
   }
-
-  /// What goes to PostHog. Written answers are only counted there; the text
-  /// itself goes to the backend, which the Dayflow team reads in Slack.
-  var analyticsProperties: [String: Any] {
-    switch self {
-    case .choice(let value): return ["answer": value]
-    case .choices(let values): return ["answer": values.joined(separator: ", ")]
-    case .rating(let value): return ["answer": value]
-    case .text(let value): return ["answer_length": value.count]
-    }
-  }
 }
 
 /// The few JSON shapes survey events carry.

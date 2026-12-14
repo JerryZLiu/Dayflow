@@ -31,8 +31,6 @@ final class SurveyEventReporter {
 
   private var isFlushing = false
 
-  /// A random id just for surveys, separate from the PostHog id, so survey
-  /// answers can't be joined to analytics for people who turned analytics off.
   var deviceId: String {
     if let existing = UserDefaults.standard.string(forKey: Self.deviceIdKey) {
       return existing
@@ -81,8 +79,6 @@ final class SurveyEventReporter {
         try await send(batch, to: url)
       } catch {
         rememberFailure(for: batch)
-        AnalyticsService.shared.capture(
-          "survey_submit_failed", ["pending_events": loadPendingEvents().count])
         return
       }
 

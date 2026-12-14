@@ -37,7 +37,7 @@ final class DailyRecapScheduler: @unchecked Sendable {
     let timer = DispatchSource.makeTimerSource(queue: queue)
     timer.schedule(deadline: .now() + checkInterval, repeating: checkInterval)
     timer.setEventHandler { [weak self] in
-      self?.triggerCheckOnQueue(reason: "interval")
+      self?.triggerCheckOnQueue()
       // The Daily brief rides the same 5-minute tick, so a Mac left open
       // overnight still builds the brief once the new day starts at 4am.
       Task { @MainActor in
@@ -47,7 +47,7 @@ final class DailyRecapScheduler: @unchecked Sendable {
     timer.resume()
     self.timer = timer
 
-    triggerCheckOnQueue(reason: "startup")
+    triggerCheckOnQueue()
   }
 
   private func stopOnQueue() {
@@ -57,18 +57,18 @@ final class DailyRecapScheduler: @unchecked Sendable {
     // An in-flight check still owns this flag until its defer runs.
   }
 
-  private func triggerCheckOnQueue(reason: String) {
+  private func triggerCheckOnQueue() {
     guard !isRunningCheck else {
       return
     }
 
     isRunningCheck = true
     Task.detached(priority: .utility) { [weak self] in
-      await self?.runCheck(reason: reason)
+      await self?.runCheck()
     }
   }
 
-  private func runCheck(reason: String) async {
+  private func runCheck() async {
     defer {
       queue.async { [weak self] in
         self?.isRunningCheck = false
@@ -114,50 +114,18 @@ final class DailyRecapScheduler: @unchecked Sendable {
         isAvailable: true,
         detail: selectedProvider.pickerSubtitle
       )
-    var providerProps: [String: Any] = [
-      "daily_provider": selectedProvider.analyticsName,
-      "daily_provider_label": selectedProvider.displayName,
-      "daily_runtime": selectedProvider.runtimeLabel,
-      "daily_model_or_tool": selectedProvider.modelOrTool as Any,
-    ]
-
     guard selectedProvider.canGenerate else {
-      AnalyticsService.shared.capture(
-        "daily_auto_generation_check_skipped",
-        providerProps.merging(
-          [
-            "trigger": reason,
-            "target_day": targetDay,
-            "source_day": sourceDayString,
-            "reason": "no_provider_selected",
-          ],
-          uniquingKeysWith: { _, new in new }
-        ))
       return
     }
 
     guard providerAvailability.isAvailable else {
-      AnalyticsService.shared.capture(
-        "daily_auto_generation_check_skipped",
-        providerProps.merging(
-          [
-            "trigger": reason,
-            "target_day": targetDay,
-            "source_day": sourceDayString,
-            "reason": "provider_unavailable",
-            "provider_detail": providerAvailability.detail,
-          ],
-          uniquingKeysWith: { _, new in new }
-        ))
       return
     }
 
     // Reserve before generation so failures and app restarts cannot restart the retry loop.
-    guard let attempt = attemptBudget.reserveAttempt(forDay: targetDay) else {
+    guard attemptBudget.reserveAttempt(forDay: targetDay) != nil else {
       return
     }
-    providerProps["attempt_number"] = attempt
-    providerProps["max_attempts"] = DailyRecapAttemptBudget.maxAttempts
 
     let usesDayflowInputs = selectedProvider.usesDayflowInputs
 
@@ -175,51 +143,6 @@ final class DailyRecapScheduler: @unchecked Sendable {
         excludingDay: sourceDayString
       ) : []
 
-    let cardsText = DailyRecapGenerator.makeCardsText(day: sourceDayString, cards: cards)
-    let observationsText =
-      usesDayflowInputs
-      ? DailyRecapGenerator.makeObservationsText(day: sourceDayString, observations: observations)
-      : ""
-    let priorDailyText =
-      usesDayflowInputs ? DailyRecapGenerator.makePriorDailyText(entries: priorEntries) : ""
-    let preferencesText =
-      usesDayflowInputs
-      ? DailyRecapGenerator.makePreferencesText(
-        highlightsTitle: "Yesterday's highlights",
-        tasksTitle: "Today's tasks",
-        blockersTitle: "Blockers"
-      ) : ""
-    AnalyticsService.shared.capture(
-      "daily_auto_generation_check_started",
-      providerProps.merging(
-        [
-          "trigger": reason,
-          "target_day": targetDay,
-          "source_day": sourceDayString,
-        ],
-        uniquingKeysWith: { _, new in new }
-      ))
-
-    AnalyticsService.shared.capture(
-      "daily_auto_generation_payload_built",
-      providerProps.merging(
-        [
-          "trigger": reason,
-          "target_day": targetDay,
-          "source_day": sourceDayString,
-          "input_mode": usesDayflowInputs ? "cards_observations_prior" : "cards_only",
-          "cards_count": cards.count,
-          "observations_count": observations.count,
-          "prior_daily_count": priorEntries.count,
-          "cards_text_chars": cardsText.count,
-          "observations_text_chars": observationsText.count,
-          "prior_daily_text_chars": priorDailyText.count,
-          "preferences_text_chars": preferencesText.count,
-        ],
-        uniquingKeysWith: { _, new in new }
-      ))
-
-    let startedAt = Date()
     do {
       let context = DailyRecapGenerationContext(
         targetDayString: targetDay,
@@ -233,71 +156,18 @@ final class DailyRecapScheduler: @unchecked Sendable {
       )
       let draft = try await DailyRecapGenerator.shared.generate(context: context)
       guard let payloadJSON = draft.encodedJSONString() else {
-        AnalyticsService.shared.capture(
-          "daily_auto_generation_failed",
-          providerProps.merging(
-            [
-              "trigger": reason,
-              "target_day": targetDay,
-              "source_day": sourceDayString,
-              "failure_reason": "payload_encoding_failed",
-            ],
-            uniquingKeysWith: { _, new in new }
-          ))
         return
       }
 
       StorageManager.shared.saveDailyStandup(forDay: targetDay, payloadJSON: payloadJSON)
       guard StorageManager.shared.fetchDailyStandup(forDay: targetDay) != nil else {
-        AnalyticsService.shared.capture(
-          "daily_auto_generation_failed",
-          providerProps.merging(
-            [
-              "trigger": reason,
-              "target_day": targetDay,
-              "source_day": sourceDayString,
-              "failure_reason": "db_save_verification_failed",
-            ],
-            uniquingKeysWith: { _, new in new }
-          ))
         return
       }
-      AnalyticsService.shared.capture(
-        "daily_auto_generation_succeeded",
-        providerProps.merging(
-          [
-            "trigger": reason,
-            "target_day": targetDay,
-            "source_day": sourceDayString,
-            "latency_ms": Int(Date().timeIntervalSince(startedAt) * 1000),
-            "highlights_count": draft.highlights.count,
-            "tasks_count": draft.tasks.count,
-            "unfinished_count": draft.tasks.count,
-            "blockers_count": draft.blockersBody
-              .split(whereSeparator: \.isNewline)
-              .count,
-          ],
-          uniquingKeysWith: { _, new in new }
-        ))
 
       await MainActor.run {
         NotificationService.shared.scheduleDailyRecapReadyNotification(forDay: targetDay)
       }
     } catch {
-      let nsError = error as NSError
-      AnalyticsService.shared.capture(
-        "daily_auto_generation_failed",
-        providerProps.merging(
-          [
-            "trigger": reason,
-            "target_day": targetDay,
-            "source_day": sourceDayString,
-            "failure_reason": "api_error",
-            "error_domain": nsError.domain,
-            "error_code": nsError.code,
-          ],
-          uniquingKeysWith: { _, new in new }
-        ))
     }
   }
 

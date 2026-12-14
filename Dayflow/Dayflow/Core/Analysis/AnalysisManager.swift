@@ -10,7 +10,6 @@
 import AppKit
 import Foundation
 import GRDB
-import Sentry
 
 protocol AnalysisManaging {
   func startAnalysisJob()
@@ -508,16 +507,6 @@ final class AnalysisManager: AnalysisManaging {
         isStillWaiting = error is BatchHeldError
       }
 
-      if !isStillWaiting {
-        AnalyticsService.shared.capture(
-          "analysis_batch_auto_retried",
-          [
-            "batch_id": batchId,
-            "attempt": attempt,
-            "succeeded": succeeded,
-          ])
-      }
-
       self.queue.async {
         if succeeded {
           self.automaticRetryCounts[batchId] = nil
@@ -634,25 +623,6 @@ final class AnalysisManager: AnalysisManaging {
       print("Idle shortcut fallback for batch \(batchId); continuing with normal LLM processing.")
     }
 
-    // Start performance tracking for batch processing
-    let transaction = SentryHelper.startTransaction(
-      name: "batch_processing",
-      operation: "llm.batch"
-    )
-    transaction?.setData(value: batchId, key: "batch_id")
-    transaction?.setData(value: itemCount, key: "screenshot_count")
-    transaction?.setData(value: totalDurationSeconds, key: "duration_s")
-
-    // Add breadcrumb for batch processing start
-    let breadcrumb = Breadcrumb(level: .info, category: "analysis")
-    breadcrumb.message = "Starting batch \(batchId) processing"
-    breadcrumb.data = [
-      "mode": "screenshots",
-      "count": itemCount,
-      "duration_s": totalDurationSeconds,
-    ]
-    SentryHelper.addBreadcrumb(breadcrumb)
-
     setBatchInFlight(batchId, true)
     updateBatchStatus(batchId: batchId, status: "processing")
 
@@ -673,9 +643,6 @@ final class AnalysisManager: AnalysisManaging {
         print(
           "LLM succeeded for Batch \(batchId). Processing \(activityCards.count) activity cards for day \(currentLogicalDayString)."
         )
-
-        // Finish performance transaction - LLM processing completed successfully
-        transaction?.finish(status: .ok)
 
         // Debug: Check for duplicate cards from LLM
         print("\n🔍 DEBUG: Checking for duplicate cards from LLM:")
@@ -707,9 +674,6 @@ final class AnalysisManager: AnalysisManaging {
         print(
           "LLM failed for Batch \(batchId). Day \(currentLogicalDayString) may have been cleared. Error: \(err.localizedDescription)"
         )
-
-        // Finish performance transaction - LLM processing failed
-        transaction?.finish(status: .internalError)
 
         self.markBatchFailed(batchId: batchId, reason: err.localizedDescription)
         completion?(.failure(err))
@@ -927,16 +891,7 @@ final class AnalysisManager: AnalysisManaging {
       extendingCardId: mergeCandidate?.id
     )
 
-    guard let savedCardId else {
-      AnalyticsService.shared.capture(
-        "analysis_batch_idle_shortcut_persist_failed",
-        [
-          "batch_id": Int(truncatingIfNeeded: batchId),
-          "batch_duration_seconds": assessment.batchDurationSeconds,
-          "screenshot_count": assessment.screenshotCount,
-          "idle_classifier_version": assessment.classifierVersion,
-        ]
-      )
+    guard savedCardId != nil else {
       return false
     }
 
@@ -947,43 +902,6 @@ final class AnalysisManager: AnalysisManaging {
 
     StorageManager.shared.updateBatch(batchId, status: "analyzed", reason: "idle_shortcut_applied")
     StorageManager.shared.checkpoint(mode: .passive)
-
-    var analyticsProps: [String: Any] = [
-      "batch_id": Int(truncatingIfNeeded: batchId),
-      "card_id": Int(truncatingIfNeeded: savedCardId),
-      "card_title": idleCard.title,
-      "card_category": idleCard.category,
-      "card_start_ts": cardStartTs,
-      "card_end_ts": cardEndTs,
-      "card_duration_seconds": max(0, cardEndTs - cardStartTs),
-      "card_day": cardStart.getDayInfoFor4AMBoundary().dayString,
-      "batch_duration_seconds": assessment.batchDurationSeconds,
-      "batch_start_ts": first.capturedAt,
-      "batch_end_ts": last.capturedAt,
-      "screenshot_count": assessment.screenshotCount,
-      "sampled_idle_screenshot_count": assessment.sampledIdleScreenshotCount,
-      "qualified_idle_screenshot_count": assessment.qualifiedIdleScreenshotCount,
-      "qualified_idle_ratio": assessment.qualifiedIdleRatio,
-      "idle_sample_availability_ratio": assessment.idleSampleAvailabilityRatio,
-      "idle_classifier_version": assessment.classifierVersion,
-      "idle_input_coverage_ratio": assessment.coverageRatio,
-      "idle_input_coverage_bucket": AnalyticsService.shared.pctBucket(assessment.coverageRatio),
-      "idle_covered_seconds": assessment.coveredSeconds,
-      "idle_largest_uncovered_gap_seconds": assessment.largestUncoveredGapSeconds,
-      "idle_min_seconds_at_capture": assessment.minIdleSecondsAtCapture,
-      "idle_median_seconds_at_capture": assessment.medianIdleSecondsAtCapture,
-      "idle_average_seconds_at_capture": assessment.averageIdleSecondsAtCapture,
-      "idle_max_seconds_at_capture": assessment.maxIdleSecondsAtCapture,
-      "card_action": mergeCandidate == nil ? "created_new" : "merged_with_previous",
-      "skipped_llm": true,
-    ]
-    if let mergeCandidate {
-      analyticsProps["previous_card_id"] = Int(truncatingIfNeeded: mergeCandidate.id)
-    }
-    if let mergeGapSeconds {
-      analyticsProps["merge_gap_seconds"] = mergeGapSeconds
-    }
-    AnalyticsService.shared.capture("analysis_batch_idle_shortcut_applied", analyticsProps)
     return true
   }
 

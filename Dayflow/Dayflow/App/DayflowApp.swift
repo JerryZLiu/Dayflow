@@ -3,7 +3,6 @@
 //  Dayflow
 //
 
-import Sparkle
 import SwiftUI
 
 struct AppRootView: View {
@@ -17,7 +16,6 @@ struct AppRootView: View {
   @State private var shouldMarkWhatsNewSeen = false
   @State private var goalFlowPresentation: DayGoalFlowPresentation? = nil
   @State private var isShowingGettingStartedTour = false
-  @State private var isGettingStartedTourReplay = false
   /// True while the Spring card (or the booking page it opens) is up.
   @State private var isShowingSpringSplash = false
 
@@ -44,15 +42,12 @@ struct AppRootView: View {
           shouldMarkWhatsNewSeen = true
         }
       }
-      // Before the star card and surveys, which stay away while it's up.
+      // Before the star card, which stays away while it's up.
       DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
         showSpringSplashIfEligible(source: "launch")
       }
       DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
         showGitHubStarPromptIfEligible(source: "launch")
-      }
-      DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-        showSurveyIfEligible(source: "launch")
       }
     }
     .onReceive(NotificationCenter.default.publisher(for: .showWhatsNew)) { _ in
@@ -60,16 +55,8 @@ struct AppRootView: View {
       whatsNewNote = release
       activeWhatsNewVersion = release.version
       shouldMarkWhatsNewSeen = release.version == currentAppVersion
-
-      // Analytics: track manual view
-      AnalyticsService.shared.capture(
-        "whats_new_viewed_manual",
-        [
-          "version": release.version
-        ])
     }
     .onReceive(NotificationCenter.default.publisher(for: .showGettingStartedTour)) { _ in
-      isGettingStartedTourReplay = true
       withAnimation(.easeOut(duration: 0.25)) {
         isShowingGettingStartedTour = true
       }
@@ -80,27 +67,17 @@ struct AppRootView: View {
     }
     .onReceive(NotificationCenter.default.publisher(for: .timelineDataUpdated)) { _ in
       showGitHubStarPromptIfEligible(source: "first_card")
-      showSurveyIfEligible(source: "new_card")
     }
     .onReceive(
       NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
     ) { _ in
       // A brief that popped up at launch skips the splash; this catches the next visit.
       showSpringSplashIfEligible(source: "app_active")
-      showSurveyIfEligible(source: "app_active")
-      // Picks up a change to the splash's rollout without a relaunch.
-      SpringSplash.refreshRolloutIfStale()
-    }
-    .onReceive(NotificationCenter.default.publisher(for: AnalyticsService.featureFlagsDidLoad)) {
-      _ in
-      // The check at launch usually runs before PostHog's flags arrive.
-      showSpringSplashIfEligible(source: "flags_loaded")
     }
     .onChange(of: whatsNewNote == nil) { _, isDismissed in
       if isDismissed {
         showSpringSplashIfEligible(source: "after_whats_new")
         showGitHubStarPromptIfEligible(source: "launch")
-        showSurveyIfEligible(source: "launch")
       }
     }
     .sheet(item: $whatsNewNote, onDismiss: handleWhatsNewDismissed) { note in
@@ -138,9 +115,7 @@ struct AppRootView: View {
   @ViewBuilder
   private var gettingStartedTourOverlay: some View {
     if isShowingGettingStartedTour {
-      GettingStartedTourOverlay(
-        isReplay: isGettingStartedTourReplay, onFinish: finishGettingStartedTour
-      )
+      GettingStartedTourOverlay(onFinish: finishGettingStartedTour)
       .transition(.opacity)
       .zIndex(4)
     }
@@ -163,7 +138,6 @@ struct AppRootView: View {
       goalFlowPresentation == nil,
       !isShowingGettingStartedTour,
       !isShowingGitHubStarPrompt,
-      !SurveyCenter.shared.isShowingSurvey,
       !DailyBriefStore.shared.isPresented,
       SpringSplash.isEligible
     else { return }
@@ -171,13 +145,6 @@ struct AppRootView: View {
   }
 
   private func presentSpringSplash(source: String) {
-    AnalyticsService.shared.capture(
-      "spring_splash_shown",
-      [
-        "source": source,
-        "provider": SpringSplash.chatProvider?.providerLabel ?? "none",
-        "variant": SpringSplash.analyticsVariant,
-      ])
     withAnimation(.easeOut(duration: 0.25)) {
       isShowingSpringSplash = true
     }
@@ -205,27 +172,11 @@ struct AppRootView: View {
     withAnimation(.easeOut(duration: 0.2)) {
       isShowingGettingStartedTour = false
     }
-    isGettingStartedTourReplay = false
   }
 
   private var canShowGitHubStarPrompt: Bool {
     !isShowingGitHubStarPrompt && whatsNewNote == nil && goalFlowPresentation == nil
-      && !isShowingGettingStartedTour && !SurveyCenter.shared.isShowingSurvey
-      && !isShowingSpringSplash
-  }
-
-  /// Keeps the star card off the day a survey was shown.
-  private var surveyShownRecently: Bool {
-    guard let shownAt = SurveyCenter.lastShownAt else { return false }
-    return Date().timeIntervalSince(shownAt) < SurveyCenter.otherPromptGap
-  }
-
-  /// Surveys share the bottom-right corner with the star card, so only one shows at a time.
-  private func showSurveyIfEligible(source: String) {
-    SurveyCenter.shared.checkForSurvey(source: source) {
-      whatsNewNote == nil && goalFlowPresentation == nil && !isShowingGitHubStarPrompt
-        && !isCheckingGitHubStar && !isShowingGettingStartedTour && !isShowingSpringSplash
-    }
+      && !isShowingGettingStartedTour && !isShowingSpringSplash
   }
 
   /// Asks every 3 days, but only people whose gh CLI confirms Dayflow isn't starred.
@@ -233,7 +184,6 @@ struct AppRootView: View {
     guard canShowGitHubStarPrompt,
       !isCheckingGitHubStar,
       GitHubStarPromptState.isDue,
-      !surveyShownRecently,
       StorageManager.shared.hasAnyTimelineCards()
     else { return }
 
@@ -277,13 +227,6 @@ struct AppRootView: View {
   private func presentGitHubStarPrompt(
     check: GitHubStarCheck, starCount: Int?, usesBrowser: Bool, source: String
   ) {
-    var props = check.analyticsProperties
-    props["source"] = source
-    props["variant"] = usesBrowser ? "browser" : "gh"
-    props["prompt_number"] = GitHubStarPromptState.shownCount
-    if let starCount { props["star_count"] = starCount }
-    AnalyticsService.shared.capture("github_star_prompt_shown", props)
-
     gitHubStarCount = starCount
     gitHubStarPromptUsesBrowser = usesBrowser
     withAnimation(.spring(response: 0.34, dampingFraction: 0.88)) {
@@ -299,19 +242,7 @@ struct AppRootView: View {
     guard let version = activeWhatsNewVersion else { return }
     if shouldMarkWhatsNewSeen {
       WhatsNewConfiguration.markReleaseAsSeen(version: version)
-      AnalyticsService.shared.capture(
-        "whats_new_viewed",
-        [
-          "version": version,
-          "source": "auto",
-        ])
     }
-    AnalyticsService.shared.capture(
-      "whats_new_viewed",
-      [
-        "version": version,
-        "source": "manual",
-      ])
     activeWhatsNewVersion = nil
     shouldMarkWhatsNewSeen = false
     showGitHubStarPromptIfEligible(source: "launch")
@@ -337,7 +268,6 @@ struct DayflowApp: App {
   @State private var isShowingGitHubStarPrompt = false
   @State private var gitHubStarCount: Int? = nil
   @State private var gitHubStarPromptUsesBrowser = false
-  @ObservedObject private var surveyCenter = SurveyCenter.shared
   // Must be the shared instance: the agent bridge (AgentWriteHandlers) writes to
   // CategoryStore.shared, and a second in-memory copy here would overwrite those
   // edits on the next UI-triggered save (GitHub issue #375).
@@ -353,8 +283,6 @@ struct DayflowApp: App {
     // UserDefaults.standard.set(false, forKey: "didOnboard")
   }
 
-  // Sparkle updater manager
-  private let updaterManager = UpdaterManager.shared
 
   var body: some Scene {
     Window("Dayflow", id: "main") {
@@ -369,13 +297,11 @@ struct DayflowApp: App {
               gitHubStarPromptUsesBrowser: $gitHubStarPromptUsesBrowser
             )
             .environmentObject(categoryStore)
-            .environmentObject(updaterManager)
           } else if !showVideoLaunch {
             // Onboarding is designed light-only.
             OnboardingFlow()
               .environmentObject(AppState.shared)
               .environmentObject(categoryStore)
-              .environmentObject(updaterManager)
               .dayflowTheme(.light)
           }
         }
@@ -431,21 +357,7 @@ struct DayflowApp: App {
           .transition(.move(edge: .trailing).combined(with: .opacity))
           .zIndex(10)
         }
-
-        if didOnboard && !showVideoLaunch, let survey = surveyCenter.activeSurvey {
-          SurveyPromptCard(survey: survey, center: surveyCenter)
-            .id(survey.id)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-            .padding(.trailing, 24)
-            .padding(.bottom, 24)
-            .transition(.move(edge: .trailing).combined(with: .opacity))
-            .zIndex(10)
-        }
-
       }
-      .animation(
-        .spring(response: 0.34, dampingFraction: 0.88), value: surveyCenter.activeSurvey?.id
-      )
       // Inline background behind the main app UI only
       .background {
         MainWindowRegistrationView()
@@ -509,12 +421,7 @@ struct DayflowApp: App {
         .keyboardShortcut("R", modifiers: [.command, .shift])
       }
 
-      // Add Sparkle's update menu item
       CommandGroup(after: .appInfo) {
-        Button("Check for Updates…") {
-          updaterManager.checkForUpdates(showUI: true)
-        }
-
         Button("View Release Notes") {
           // Activate the app and bring to foreground
           NSApp.activate(ignoringOtherApps: true)
@@ -549,20 +456,14 @@ struct DayflowApp: App {
   private func starDayflow() async -> Bool {
     // Any click ends the reminders, even if the browser star can't be verified.
     GitHubStarPromptState.markDone()
-    let promptNumber = GitHubStarPromptState.shownCount
-    AnalyticsService.shared.capture("github_star_prompt_clicked", ["prompt_number": promptNumber])
     let starred = await GitHubStarService.starDayflow()
     if starred {
-      AnalyticsService.shared.capture(
-        "github_star_completed", ["method": "gh", "prompt_number": promptNumber])
       // Leave the card up briefly so the thank-you is visible.
       Task {
         try? await Task.sleep(for: .seconds(1.5))
         hideGitHubStarPrompt()
       }
     } else {
-      AnalyticsService.shared.capture(
-        "github_star_browser_fallback", ["prompt_number": promptNumber])
       NSWorkspace.shared.open(GitHubStarPromptState.repositoryURL)
       hideGitHubStarPrompt()
     }
@@ -570,8 +471,6 @@ struct DayflowApp: App {
   }
 
   private func dismissGitHubStarPrompt() {
-    AnalyticsService.shared.capture(
-      "github_star_prompt_dismissed", ["prompt_number": GitHubStarPromptState.shownCount])
     hideGitHubStarPrompt()
   }
 
@@ -601,10 +500,6 @@ struct DayflowApp: App {
         )
       case .daily:
         NotificationCenter.default.post(name: .navigateToDaily, object: nil)
-      case .support:
-        NotificationCenter.default.post(name: .navigateToSupport, object: nil)
-      case .flow:
-        NotificationCenter.default.post(name: .navigateToFlow, object: nil)
       case .timeline:
         NotificationCenter.default.post(name: .navigateToTimeline, object: nil)
       case .weekly:
@@ -617,13 +512,11 @@ struct DayflowApp: App {
 // MARK: - Notification Names
 
 extension Notification.Name {
-  static let analyticsPreferenceChanged = Notification.Name("analyticsPreferenceChanged")
   static let showWhatsNew = Notification.Name("showWhatsNew")
   static let showGettingStartedTour = Notification.Name("showGettingStartedTour")
   /// Debug menu: shows the Spring splash regardless of who qualifies.
   static let showSpringSplash = Notification.Name("showSpringSplash")
   static let navigateToDaily = Notification.Name("navigateToDaily")
-  static let navigateToSupport = Notification.Name("navigateToSupport")
   static let navigateToWeekly = Notification.Name("navigateToWeekly")
   static let timelineDataUpdated = Notification.Name("timelineDataUpdated")
   static let showTimelineFailureToast = Notification.Name("showTimelineFailureToast")

@@ -125,8 +125,6 @@ final class PermissionHelperPanelController: ObservableObject {
       waitingForSettingsSince = Date()
       startTimer(interval: Self.waitingPollInterval)
     }
-    AnalyticsService.shared.capture(
-      "permission_helper_opened", ["permission": permission.rawValue])
   }
 
   func hide() {
@@ -169,8 +167,6 @@ final class PermissionHelperPanelController: ObservableObject {
 
     if !isGranted && permission.isGranted {
       isGranted = true
-      AnalyticsService.shared.capture(
-        "permission_helper_granted", ["permission": permission.rawValue])
       // Leave the "Granted" state up for a moment so the user sees it worked.
       stopTimer()
       cancelHint()

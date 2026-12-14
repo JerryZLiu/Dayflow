@@ -23,15 +23,6 @@ enum PauseDuration: Equatable {
     }
   }
 
-  var analyticsValue: String {
-    switch self {
-    // Same value an hour sent before pause lengths became customizable.
-    case .timed(minutes: 60): return "1_hour"
-    case .timed(let minutes): return "\(minutes)_mins"
-    case .indefinite: return "indefinite"
-    }
-  }
-
   /// Short label for chips and menu segments, e.g. "15m", "1h", "1h 30m".
   var shortLabel: String {
     switch self {
@@ -88,9 +79,6 @@ final class PauseManager: ObservableObject {
   /// True if user selected indefinite pause (∞). Separate from timed pause.
   @Published private(set) var isPausedIndefinitely: Bool = false
 
-  /// The duration that was selected (for analytics)
-  private var currentPauseDuration: PauseDuration?
-
   /// Convenience: true if any kind of user-initiated pause is active
   var isPaused: Bool {
     isPausedIndefinitely || pauseEndTime != nil
@@ -123,7 +111,6 @@ final class PauseManager: ObservableObject {
     stopTimer()
     pauseEndTime = nil
     isPausedIndefinitely = false
-    currentPauseDuration = nil
   }
 
   /// Pause recording for a specific duration from a specific source.
@@ -132,9 +119,6 @@ final class PauseManager: ObservableObject {
   ///   - source: Where the pause was initiated from (menu bar, main app, etc.)
   func pause(for duration: PauseDuration, source: PauseSource) {
     clearPauseState()
-
-    // Store for analytics
-    currentPauseDuration = duration
 
     if let interval = duration.timeInterval {
       // Timed pause
@@ -153,35 +137,15 @@ final class PauseManager: ObservableObject {
       analyticsReason: source.rawValue,
       persistPreference: duration == .indefinite
     )
-
-    // Send analytics
-    AnalyticsService.shared.capture(
-      "recording_paused",
-      [
-        "source": source.rawValue,
-        "pause_type": duration.analyticsValue,
-      ])
   }
 
   /// Resume recording immediately from a specific source.
   /// - Parameter source: What triggered the resume
   func resume(source: ResumeSource) {
-    let wasTimed = pauseEndTime != nil
-    let pauseType = currentPauseDuration?.analyticsValue ?? "unknown"
-
     clearPauseState()
 
     // Start recording
     AppState.shared.setRecording(true, analyticsReason: source.rawValue)
-
-    // Send analytics
-    AnalyticsService.shared.capture(
-      "recording_resumed",
-      [
-        "source": source.rawValue,
-        "was_timed": wasTimed,
-        "original_pause_type": pauseType,
-      ])
   }
 
   // MARK: - Timer Management

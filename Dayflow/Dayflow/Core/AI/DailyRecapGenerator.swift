@@ -357,45 +357,7 @@ final class DailyRecapGenerator {
     context: DailyRecapGenerationContext,
     metadata: DailyStandupGenerationMetadata
   ) async throws -> DailyStandupDraft {
-    guard let provider = makeDayflowProvider() else {
-      throw DailyRecapGeneratorError.missingDayflowAuthToken
-    }
-
-    let request = DayflowDailyGenerationRequest(
-      day: context.sourceDayString,
-      cardsText: Self.makeCardsText(day: context.sourceDayString, cards: context.cards),
-      observationsText: Self.makeObservationsText(
-        day: context.sourceDayString,
-        observations: context.observations
-      ),
-      priorDailyText: Self.makePriorDailyText(entries: context.priorEntries),
-      preferencesText: Self.makePreferencesText(
-        highlightsTitle: context.highlightsTitle,
-        tasksTitle: context.tasksTitle,
-        blockersTitle: context.blockersTitle
-      ),
-      preferredOutputLanguage: Self.preferredOutputLanguage()
-    )
-
-    let response = try await provider.generateDaily(request)
-    guard !response.highlights.isEmpty || !response.unfinished.isEmpty || !response.blockers.isEmpty
-    else {
-      throw DailyRecapGeneratorError.emptyGeneratedContent(day: context.sourceDayString)
-    }
-
-    let draft = DailyStandupDraft(
-      highlightsTitle: context.highlightsTitle,
-      highlights: Self.normalizedBulletItems(from: response.highlights),
-      tasksTitle: context.tasksTitle,
-      tasks: Self.normalizedBulletItems(from: response.unfinished),
-      blockersTitle: context.blockersTitle,
-      blockersBody: Self.normalizedBlockersText(from: response.blockers),
-      generation: metadata
-    )
-    guard draft.hasGeneratedContent else {
-      throw DailyRecapGeneratorError.emptyGeneratedContent(day: context.sourceDayString)
-    }
-    return draft
+    throw DailyRecapGeneratorError.missingDayflowAuthToken
   }
 
   private func generateWithGemini(
@@ -471,16 +433,6 @@ final class DailyRecapGenerator {
     } catch {
       if error is CancellationError { throw error }
       try Task.checkCancellation()
-      AnalyticsService.shared.capture(
-        "llm_model_fallback",
-        [
-          "provider": "chat_cli",
-          "provider_id": LLMProviderID.chatGPT.rawValue,
-          "operation": "daily_recap",
-          "from_model": "gpt-6.1-sol",
-          "to_model": "gpt-5.6-sol",
-          "reason": "generation_failed",
-        ])
       return try await generate(model: "gpt-5.6-sol")
     }
   }
@@ -504,18 +456,6 @@ final class DailyRecapGenerator {
     )
     let parsed = try Self.parseLocalResponse(rawText)
     return try makeDraft(from: parsed, context: context, metadata: metadata)
-  }
-
-  private func makeDayflowProvider() -> DayflowBackendProvider? {
-    // Daily intentionally uses the legacy PostHog distinct-id token contract.
-    // CardGen uses DayflowAuthManager session tokens, but Daily should not
-    // move to account-session auth without an explicit app migration.
-    let token = AnalyticsService.shared.backendAuthToken()
-      .trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !token.isEmpty else { return nil }
-
-    guard let endpoint = resolvedDayflowEndpoint() else { return nil }
-    return DayflowBackendProvider(token: token, endpoint: endpoint)
   }
 
   private func makeLocalProvider() -> OllamaProvider? {
@@ -547,13 +487,6 @@ final class DailyRecapGenerator {
       defaults.string(forKey: "llmLocalModelId")?
       .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     return !baseURL.isEmpty && !modelId.isEmpty
-  }
-
-  private func resolvedDayflowEndpoint() -> String? {
-    _ = try? LLMProviderRoutingStore.load()
-    return DayflowBackendConfiguration.endpoint(
-      legacySavedEndpoint: DayflowEndpointPreferences.load()
-    )
   }
 
   private func makeDraft(

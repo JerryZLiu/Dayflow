@@ -24,63 +24,11 @@ final class DailyBriefStore: ObservableObject {
   // MARK: - Access
 
   /// Signed-in Dayflow account emails that always get the brief, whatever their
-  /// provider and the kill switch say.
+  /// provider says.
   static let allowlistedEmails: Set<String> = [
     "zhengyu.j.liu@gmail.com",
     "maggiechangjx@gmail.com",
   ]
-
-  /// PostHog kill switch. The brief runs unless this flag comes back explicitly
-  /// false, so a missing flag, flags that haven't loaded yet, or analytics being
-  /// off all leave it on. To turn it off, keep the flag active and set its rollout
-  /// to 0%; disabling or deleting the flag makes it nil, which leaves the brief on.
-  static let killSwitchFlagKey = "daily-brief-enabled"
-
-  /// PostHog A/B test on the page's layout. When this flag is on, "Related to your
-  /// interests" and "Latest in your industry" are shown above the task stack instead
-  /// of below it. A missing flag, flags that haven't loaded yet, or analytics being
-  /// off all leave the usual order, so those users count as the control half.
-  static let readingFirstFlagKey = "daily-brief-reading-first"
-
-  /// Which half of the layout test this user is in. Read from PostHog when the brief
-  /// opens (see `resolveLayoutVariant`) and then kept for the rest of the launch, so the
-  /// page can't reorder itself under someone mid-read if the flags reload. nil until
-  /// PostHog has answered.
-  private var resolvedReadingFirst: Bool?
-
-  /// The two sections the layout test moves above the task stack.
-  static let readingFirstKinds: [DailyBriefSectionKind] = [.relatedReading, .industryNews]
-
-  /// The reading and news sections go above the task stack.
-  var showsReadingFirst: Bool { resolvedReadingFirst ?? false }
-
-  /// The variant name reported on every event the brief page sends. "unassigned" means
-  /// PostHog hadn't answered yet, so the usual layout was shown; leave those out of the
-  /// test's numbers rather than counting them as the control half.
-  var layoutVariant: String {
-    guard let resolvedReadingFirst else { return "unassigned" }
-    return resolvedReadingFirst ? "reading_first" : "docket_first"
-  }
-
-  /// Asks PostHog once the answer is known; until then each opening asks again.
-  private func resolveLayoutVariant() {
-    guard resolvedReadingFirst == nil else { return }
-    resolvedReadingFirst =
-      AnalyticsService.shared.featureFlagValue(Self.readingFirstFlagKey) as? Bool
-  }
-
-  /// The page's sections split around the task stack, in the order they're drawn.
-  /// The page and the analytics both use this, so "position" means what people saw.
-  func pageSections(_ brief: DailyBrief)
-    -> (aboveDocket: [DailyBriefSectionKind], belowDocket: [DailyBriefSectionKind])
-  {
-    let others = DailyBriefSectionItems.visibleKinds(brief, store: self).filter { $0 != .docket }
-    guard showsReadingFirst else { return ([], others) }
-    return (
-      others.filter { Self.readingFirstKinds.contains($0) },
-      others.filter { !Self.readingFirstKinds.contains($0) }
-    )
-  }
 
   private static let userEnabledKey = "dailyBriefEnabled"
 
@@ -114,16 +62,14 @@ final class DailyBriefStore: ObservableObject {
   }
 
   /// Whether this user can get the brief at all: allowlisted, or Claude Code / ChatGPT (Codex) /
-  /// Gemini is their main timeline provider and the kill switch isn't off.
+  /// Gemini is their main timeline provider.
   var isEligible: Bool {
     if let email = DayflowAuthManager.shared.signedInEmail?.lowercased(),
       Self.allowlistedEmails.contains(email)
     {
       return true
     }
-    guard activeProvider != nil else { return false }
-    let killSwitch = AnalyticsService.shared.featureFlagValue(Self.killSwitchFlagKey) as? Bool
-    return killSwitch != false
+    return activeProvider != nil
   }
 
   /// The "Daily brief" toggle in Settings. On by default.
@@ -136,7 +82,6 @@ final class DailyBriefStore: ObservableObject {
         dismiss()
         showsReadyNotice = false
       }
-      AnalyticsService.shared.capture("daily_brief_setting_changed", ["enabled": newValue])
     }
   }
 
@@ -158,17 +103,6 @@ final class DailyBriefStore: ObservableObject {
     case saved
     case completedHistory
     case rangeSummary(DailyBriefSummaryRange)
-
-    /// The name analytics uses for the screen. Enlarging an image is already
-    /// recorded as an item action, so it has none.
-    var analyticsName: String? {
-      switch self {
-      case .enlargedImage: return nil
-      case .saved: return "saved"
-      case .completedHistory: return "completed_history"
-      case .rangeSummary: return "range_summary"
-      }
-    }
   }
 
   enum SummaryState: Equatable {
@@ -185,12 +119,7 @@ final class DailyBriefStore: ObservableObject {
 
   /// The brief overlay is on screen.
   @Published var isPresented = false
-  @Published var route: Route? {
-    didSet {
-      guard route != oldValue, let page = route?.analyticsName else { return }
-      AnalyticsService.shared.capture("daily_brief_subpage_opened", ["page": page])
-    }
-  }
+  @Published var route: Route?
   /// The top-right "your brief is ready" notice is on screen.
   @Published var showsReadyNotice = false
 
@@ -206,7 +135,6 @@ final class DailyBriefStore: ObservableObject {
     savedItems = Self.loadSavedItems()
     feedbackEvents = Self.loadFeedback()
     loadSummaries()
-    observeAppActivity()
   }
 
   // MARK: - Override instructions
@@ -454,14 +382,6 @@ final class DailyBriefStore: ObservableObject {
       recentBriefs: Self.loadAllBriefs().filter { $0.day != day }.prefix(60).map { $0 },
       provider: provider
     )
-    AnalyticsService.shared.capture(
-      "daily_brief_run_started",
-      [
-        "trigger": trigger, "day": day, "source_day": sourceDay,
-        "provider": provider.rawValue,
-        "parts": provider.parts.map(\.rawValue).joined(separator: ","),
-      ])
-
     Task.detached(priority: .utility) {
       let result: Result<DailyBriefGeneration, Error>
       if let problem = DailyBriefGenerator.readinessProblem(for: provider) {
@@ -483,7 +403,6 @@ final class DailyBriefStore: ObservableObject {
     result: Result<DailyBriefGeneration, Error>
   ) {
     let elapsed = Date().timeIntervalSince(startedAt)
-    let durationSeconds = Int(elapsed)
     switch result {
     case .success(let generation):
       var content = generation.content
@@ -514,53 +433,6 @@ final class DailyBriefStore: ObservableObject {
       if trigger != "retry" && !isPresented && isFeatureEnabled {
         showsReadyNotice = true
       }
-      var properties: [String: Any] = [
-        "trigger": trigger,
-        "day": day,
-        "provider": stats.provider ?? provider.rawValue,
-        "duration_seconds": durationSeconds,
-        "sections": content.orderedKinds.map(\.rawValue).joined(separator: ","),
-        "section_count": content.orderedKinds.count,
-        "cost_usd": stats.costUSD ?? 0,
-        "num_turns": stats.numTurns ?? 0,
-        "model": stats.model ?? "",
-        "used_prompt_override": stats.usedPromptOverride,
-        "failed_parts": (stats.failedParts ?? [:]).keys.sorted().joined(separator: ","),
-        "api_seconds": Int(stats.apiSeconds ?? 0),
-        "input_tokens": stats.inputTokens ?? 0,
-        "output_tokens": stats.outputTokens ?? 0,
-        "cache_read_tokens": stats.cacheReadTokens ?? 0,
-        "cache_write_tokens": stats.cacheWriteTokens ?? 0,
-      ]
-      // What the run actually did: every tool it called and how often, which
-      // connectors it had, and whether each one came up.
-      let toolCalls = stats.toolCalls ?? [:]
-      properties["tool_call_count"] = toolCalls.values.reduce(0, +)
-      properties["tools_used"] = toolCalls.keys.sorted().joined(separator: ",")
-      for (tool, count) in toolCalls {
-        properties["tool_\(tool)"] = count
-      }
-      let connectors = stats.connectors ?? [:]
-      properties["connectors"] = connectors.keys.sorted().joined(separator: ",")
-      properties["connector_count"] = connectors.count
-      properties["connectors_failed"] =
-        connectors.filter { $0.value != "connected" }.keys.sorted().joined(separator: ",")
-      // How many items each section came out with, so clicks can be read against what was shown.
-      for kind in DailyBriefSectionKind.allCases {
-        properties["items_\(kind.rawValue)"] = content.itemCount(kind)
-      }
-      let readingPictures = (content.relatedReading ?? []).map {
-        Self.pictureKind($0.imageFile, $0.imageIsTitleCard)
-      }
-      let newsPictures = (content.industryNews ?? []).map {
-        Self.pictureKind($0.imageFile, $0.imageIsTitleCard)
-      }
-      for (name, pictures) in [("reading", readingPictures), ("news", newsPictures)] {
-        properties["\(name)_photos"] = pictures.filter { $0 == "photo" }.count
-        properties["\(name)_title_cards"] = pictures.filter { $0 == "title_card" }.count
-        properties["\(name)_without_picture"] = pictures.filter { $0 == "none" }.count
-      }
-      AnalyticsService.shared.capture("daily_brief_run_succeeded", properties)
     case .failure(let error):
       let message =
         (error as? DailyBriefGenerator.GenerationError)?.message ?? error.localizedDescription
@@ -570,13 +442,6 @@ final class DailyBriefStore: ObservableObject {
         usedOverrideInstructions: !overrideInstructions.isEmpty, trigger: trigger)
       failedStats.provider = provider.rawValue
       lastFailedRunStats = failedStats
-      AnalyticsService.shared.capture(
-        "daily_brief_run_failed",
-        [
-          "trigger": trigger, "day": day, "provider": provider.rawValue,
-          "duration_seconds": durationSeconds,
-          "error_message": String(message.prefix(200)),
-        ])
     }
   }
 
@@ -620,46 +485,23 @@ final class DailyBriefStore: ObservableObject {
     isFeatureEnabled
   }
 
-  func present(source: String) {
+  func present() {
     guard isFeatureEnabled else { return }
     loadToday()
-    // Before the page draws, so it draws in its test layout from the first frame.
-    resolveLayoutVariant()
     route = nil
     isPresented = true
     showsReadyNotice = false
     if !UserDefaults.standard.bool(forKey: Self.introSeenKey) {
-      introStep = 0
       showsIntro = true
-      AnalyticsService.shared.capture("daily_brief_intro_shown", ["source": source])
     }
-    let isFirstOpen = brief?.userState.hasBeenShown == false
-    if isFirstOpen {
+    if brief?.userState.hasBeenShown == false {
       brief?.userState.hasBeenShown = true
       persistBrief()
-    }
-    var properties: [String: Any] = [
-      "source": source, "has_brief": brief != nil, "first_open_of_brief": isFirstOpen,
-      "layout": layoutVariant,
-    ]
-    if let brief {
-      properties["minutes_since_generated"] = Int(Date().timeIntervalSince(brief.generatedAt) / 60)
-      properties["section_count"] = brief.content.orderedKinds.count
-    }
-    AnalyticsService.shared.capture("daily_brief_opened", properties)
-    // The intro walkthrough covers the page, so time and sections seen start counting
-    // once it's out of the way.
-    if showsIntro {
-      pendingVisitSource = source
-    } else {
-      beginVisit(source: source)
     }
   }
 
   func dismiss() {
     let wasPresented = isPresented
-    pendingVisitSource = nil
-    endVisit()
     route = nil
     isPresented = false
     showsIntro = false
@@ -709,152 +551,20 @@ final class DailyBriefStore: ObservableObject {
   /// The "Introducing Dayflow Daily Briefs" walkthrough is covering the brief. It shows the
   /// first time the brief opens, and again next time if it was closed some other way.
   @Published private(set) var showsIntro = false
-  /// The intro step on screen (0 to 3), reported by the intro page, for analytics.
-  var introStep = 0
 
-  /// The intro ended: `finished` when the envelope's seal was clicked, `skipped` on Escape.
+  /// The intro ended, by clicking the envelope's seal or on Escape.
   /// Either way the brief underneath shows next.
-  func finishIntro(_ outcome: String, step: Int) {
+  func finishIntro() {
     guard showsIntro else { return }
     UserDefaults.standard.set(true, forKey: Self.introSeenKey)
     showsIntro = false
-    AnalyticsService.shared.capture(
-      "daily_brief_intro_finished", ["outcome": outcome, "last_step": step + 1])
-    if let source = pendingVisitSource {
-      pendingVisitSource = nil
-      beginVisit(source: source)
-    }
-  }
-
-  /// Debug: flips this launch to the other half of the layout test, so both orders
-  /// can be seen without waiting for PostHog.
-  func debugToggleReadingFirst() {
-    objectWillChange.send()
-    resolvedReadingFirst = !showsReadingFirst
   }
 
   /// Debug: forgets that the intro was seen and opens the brief with it on top.
   func debugReplayIntro() {
     UserDefaults.standard.set(false, forKey: Self.introSeenKey)
     dismiss()
-    present(source: "debug")
-  }
-
-  // MARK: - Visit tracking
-
-  /// One stretch of the brief being open, from present() to dismiss(). It holds only
-  /// what the analytics events need; item titles never leave the Mac.
-  private struct Visit {
-    let source: String
-    /// Seconds the brief was open with Dayflow in front, not counting the stretch
-    /// since `activeSince`.
-    var activeSeconds: TimeInterval = 0
-    /// When Dayflow last came to the front; nil while it's in the background.
-    var activeSince: Date?
-    /// Sections that scrolled into view, in the order they did.
-    var seenSections: [String] = []
-    var actionCount = 0
-  }
-
-  private var visit: Visit?
-  /// Where the brief was opened from, held while the intro covers the page.
-  private var pendingVisitSource: String?
-  /// Goes up when a visit starts. The page's seen markers watch it, so parts already on
-  /// screen when the visit starts (under the intro, say) are reported then.
-  @Published private(set) var visitNumber = 0
-
-  /// Section names for the two parts of the page that aren't brief sections.
-  static let savedRowName = "saved"
-  static let pageBottomName = "bottom"
-
-  private func beginVisit(source: String) {
-    guard visit == nil else { return }
-    visit = Visit(source: source, activeSince: NSApp.isActive ? Date() : nil)
-    visitNumber += 1
-  }
-
-  /// Seconds the brief has been open with Dayflow in front.
-  private var visitSeconds: Int {
-    guard let visit else { return 0 }
-    let current = visit.activeSince.map { Date().timeIntervalSince($0) } ?? 0
-    return Int(visit.activeSeconds + current)
-  }
-
-  /// A section scrolled into view. Counted once per visit.
-  func markSectionSeen(_ section: String) {
-    guard visit != nil, !visit!.seenSections.contains(section) else { return }
-    visit!.seenSections.append(section)
-    var properties: [String: Any] = [
-      "section": section,
-      "seconds_since_open": visitSeconds,
-      "seen_order": visit!.seenSections.count,
-      "layout": layoutVariant,
-    ]
-    if let kind = DailyBriefSectionKind(rawValue: section), let brief {
-      properties["item_count"] = brief.content.itemCount(kind)
-      // Where it sits on the page as drawn, counting the task stack as one slot when shown.
-      let sections = pageSections(brief)
-      let docketSlot: [DailyBriefSectionKind] =
-        (brief.content.hasItems(.docket) || includesDocket) ? [.docket] : []
-      let pageOrder = sections.aboveDocket + docketSlot + sections.belowDocket
-      if let index = pageOrder.firstIndex(of: kind) {
-        properties["position"] = index + 1
-      }
-    }
-    AnalyticsService.shared.capture("daily_brief_section_seen", properties)
-  }
-
-  private func endVisit() {
-    guard let visit else { return }
-    let seenKinds = visit.seenSections.filter { DailyBriefSectionKind(rawValue: $0) != nil }
-    AnalyticsService.shared.capture(
-      "daily_brief_closed",
-      [
-        "source": visit.source,
-        "has_brief": brief != nil,
-        "active_seconds": visitSeconds,
-        "sections_seen": visit.seenSections.joined(separator: ","),
-        "sections_seen_count": seenKinds.count,
-        "sections_shown_count": brief.map {
-          DailyBriefSectionItems.visibleKinds($0, store: self).count
-        } ?? 0,
-        "reached_bottom": visit.seenSections.contains(Self.pageBottomName),
-        "action_count": visit.actionCount,
-        "layout": layoutVariant,
-      ])
-    self.visit = nil
-  }
-
-  /// Time only counts while Dayflow is in front, so a brief left open behind other
-  /// windows doesn't look like an hour of reading.
-  private func appActivityChanged(isActive: Bool) {
-    guard visit != nil else { return }
-    if isActive {
-      if visit!.activeSince == nil { visit!.activeSince = Date() }
-    } else if let since = visit!.activeSince {
-      visit!.activeSeconds += Date().timeIntervalSince(since)
-      visit!.activeSince = nil
-    }
-  }
-
-  private func observeAppActivity() {
-    let center = NotificationCenter.default
-    center.addObserver(
-      forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main
-    ) { _ in
-      MainActor.assumeIsolated { DailyBriefStore.shared.appActivityChanged(isActive: true) }
-    }
-    center.addObserver(
-      forName: NSApplication.didResignActiveNotification, object: nil, queue: .main
-    ) { _ in
-      MainActor.assumeIsolated { DailyBriefStore.shared.appActivityChanged(isActive: false) }
-    }
-    // Quitting with the brief open still reports the visit.
-    center.addObserver(
-      forName: NSApplication.willTerminateNotification, object: nil, queue: .main
-    ) { _ in
-      MainActor.assumeIsolated { DailyBriefStore.shared.endVisit() }
-    }
+    present()
   }
 
   func dismissReadyNotice() {
@@ -927,50 +637,6 @@ final class DailyBriefStore: ObservableObject {
       feedbackEvents.removeFirst(feedbackEvents.count - 2000)
     }
     Self.write(feedbackEvents, to: Self.feedbackURL)
-
-    var properties = itemProperties(kind, title)
-    properties["section"] = kind.rawValue
-    properties["action"] = action.rawValue
-    properties["layout"] = layoutVariant
-    if visit != nil {
-      visit!.actionCount += 1
-      properties["seconds_since_open"] = visitSeconds
-    }
-    AnalyticsService.shared.capture("daily_brief_item_action", properties)
-  }
-
-  /// What analytics may know about one item: where it sat in its section and, for
-  /// reading and news links, the site and the kind of picture it had. Never its title.
-  private func itemProperties(_ kind: DailyBriefSectionKind, _ title: String) -> [String: Any] {
-    guard let content = brief?.content else { return [:] }
-    let titles = DailyBriefSectionItems.titles(kind, in: content)
-    var properties: [String: Any] = ["item_count": titles.count]
-    if let index = titles.firstIndex(of: title) {
-      properties["position"] = index + 1
-    }
-
-    switch kind {
-    case .relatedReading:
-      guard let item = content.relatedReading?.first(where: { $0.title == title }) else { break }
-      properties["picture"] = Self.pictureKind(item.imageFile, item.imageIsTitleCard)
-      properties["has_hook"] = item.hook != nil
-      if let minutes = item.minutes { properties["minutes"] = minutes }
-      if let host = URL(string: item.url)?.host { properties["source_domain"] = host }
-    case .industryNews:
-      guard let item = content.industryNews?.first(where: { $0.headline == title }) else { break }
-      properties["picture"] = Self.pictureKind(item.imageFile, item.imageIsTitleCard)
-      if let host = URL(string: item.url)?.host { properties["source_domain"] = host }
-    default:
-      break
-    }
-    return properties
-  }
-
-  /// "photo" for a picture without words, "title_card" for a headline set on a
-  /// background, "none" when the page had no usable picture.
-  private static func pictureKind(_ file: String?, _ isTitleCard: Bool?) -> String {
-    guard file != nil else { return "none" }
-    return isTitleCard == true ? "title_card" : "photo"
   }
 
   // MARK: - Docket hand-off
@@ -1156,12 +822,6 @@ final class DailyBriefStore: ObservableObject {
     brief!.userState.handoffs.append(entry)
     persistBrief()
     recordFeedback(.docket, item.title, .opened)
-    AnalyticsService.shared.capture(
-      "daily_brief_docket_handoff",
-      [
-        "agent": agent.rawValue, "method": method.rawValue, "has_folder": folder != nil,
-        "continues_thread": thread != nil, "brief_picked_app": thread == nil && pickedApp != nil,
-      ])
   }
 
   private func finishDocketRun(day: String, title: String, exitCode: Int32) {
@@ -1171,8 +831,6 @@ final class DailyBriefStore: ObservableObject {
     brief!.userState.handoffs[index].finishedAt = Date()
     brief!.userState.handoffs[index].failed = exitCode != 0
     persistBrief()
-    AnalyticsService.shared.capture(
-      "daily_brief_docket_run_finished", ["succeeded": exitCode == 0])
   }
 
   /// Runs that ended while Dayflow wasn't watching (it quit, or the run outlived it) leave
@@ -1239,7 +897,6 @@ final class DailyBriefStore: ObservableObject {
     else { return }
     brief!.userState.handoffs.remove(at: index)
     persistBrief()
-    AnalyticsService.shared.capture("daily_brief_docket_dismiss_undone")
   }
 
   /// The 1 to 5 star rating on the card after the last task.
@@ -1247,33 +904,13 @@ final class DailyBriefStore: ObservableObject {
     guard brief != nil else { return }
     brief!.userState.docketRating = stars
     persistBrief()
-    let handoffs = brief!.userState.handoffs
-    AnalyticsService.shared.capture(
-      "daily_brief_docket_rated",
-      [
-        "stars": stars,
-        "task_count": docketItems.count,
-        "handed_off_count": docketItems.filter { item in
-          handoffs.last { $0.title == item.title }.map { !$0.dismissed } ?? false
-        }.count,
-        "model": brief!.stats?.model ?? "",
-      ])
   }
 
-  /// Written feedback from the box under the star rating. It's sent with the rating so
-  /// the two can be read together.
+  /// Written feedback from the box under the star rating.
   func sendDocketFeedback(_ text: String) {
     guard brief != nil else { return }
     brief!.userState.docketFeedback = text
     persistBrief()
-    AnalyticsService.shared.capture(
-      "daily_brief_docket_feedback",
-      [
-        "feedback": String(text.prefix(1000)),
-        "stars": brief!.userState.docketRating ?? 0,
-        "task_count": docketItems.count,
-        "model": brief!.stats?.model ?? "",
-      ])
   }
 
   func setDocketDismissReason(_ reason: String, for title: String) {
@@ -1282,7 +919,6 @@ final class DailyBriefStore: ObservableObject {
     else { return }
     brief!.userState.handoffs[index].reason = reason
     persistBrief()
-    AnalyticsService.shared.capture("daily_brief_docket_dismiss_reason", ["reason": reason])
   }
 
   /// "Prototype card-swipe…" → "prototype-card-swipe", for file names.
@@ -1344,8 +980,6 @@ final class DailyBriefStore: ObservableObject {
     let entries = completedEntries(since: startDay)
     let provider = activeProvider ?? .claude
     summaryState = .running(range)
-    AnalyticsService.shared.capture(
-      "daily_brief_summary_started", ["range": range.rawValue, "provider": provider.rawValue])
 
     Task.detached(priority: .userInitiated) {
       let result = Result {
@@ -1368,12 +1002,10 @@ final class DailyBriefStore: ObservableObject {
         summary, to: Self.summariesDirectory().appendingPathComponent("\(range.rawValue).json"))
       summaryState = .idle
       route = .rangeSummary(range)
-      AnalyticsService.shared.capture("daily_brief_summary_succeeded", ["range": range.rawValue])
     case .failure(let error):
       let message =
         (error as? DailyBriefGenerator.GenerationError)?.message ?? error.localizedDescription
       summaryState = .failed(message)
-      AnalyticsService.shared.capture("daily_brief_summary_failed", ["range": range.rawValue])
     }
   }
 }

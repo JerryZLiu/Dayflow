@@ -40,20 +40,15 @@ struct DailyBriefIntroLayer: View {
     .onAppear {
       // Without the page there's nothing to show, so go straight to the brief.
       if DailyBriefIntroWebView.pageURL == nil {
-        store.finishIntro("missing", step: 0)
+        store.finishIntro()
       }
     }
   }
 
   private func handle(_ command: DailyBriefIntroWebView.Command) {
     switch command {
-    case .step(let index):
-      store.introStep = index
-      AnalyticsService.shared.capture("daily_brief_intro_step", ["step": index + 1])
-    case .finish:
-      store.finishIntro("finished", step: store.introStep)
-    case .skip:
-      store.finishIntro("skipped", step: store.introStep)
+    case .finish, .skip:
+      store.finishIntro()
     }
   }
 }
@@ -61,7 +56,6 @@ struct DailyBriefIntroLayer: View {
 /// Hosts DailyBriefIntro.html. The page is local and never navigates anywhere else.
 struct DailyBriefIntroWebView: NSViewRepresentable {
   enum Command {
-    case step(Int)
     case finish
     case skip
   }
@@ -134,7 +128,6 @@ struct DailyBriefIntroWebView: NSViewRepresentable {
       else { return }
 
       switch name {
-      case "step": onCommand(.step(body["index"] as? Int ?? 0))
       case "finish": onCommand(.finish)
       case "skip": onCommand(.skip)
       default: break  // "ready" needs nothing

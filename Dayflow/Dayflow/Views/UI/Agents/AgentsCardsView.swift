@@ -191,7 +191,6 @@ struct AgentsCardsView: View {
 
     return Button {
       cardStyleRaw = style.rawValue
-      AnalyticsService.shared.capture("agents_card_style_changed", ["style": style.rawValue])
     } label: {
       Text(style.displayName)
         .font(.custom("Figtree", size: 12))

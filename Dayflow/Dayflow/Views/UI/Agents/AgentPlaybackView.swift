@@ -24,7 +24,6 @@ struct AgentPlaybackView: View {
               .textSelection(.enabled)
               .frame(maxWidth: 480)
             Button("Try again") {
-              AnalyticsService.shared.capture("agentplayback_retry_clicked")
               host.start()
             }
             Link("Install Node.js", destination: URL(string: "https://nodejs.org/en/download")!)
@@ -41,12 +40,10 @@ struct AgentPlaybackView: View {
     }
     .onAppear {
       host.setTabSelected(true)
-      host.usage.appear(foreground: NSApp.isActive)
       setupStarted = host.hasStarted
       if onboardingCompleted { host.startIfNeeded() }
     }
     .onDisappear {
-      host.usage.disappear()
       host.setTabSelected(false)
     }
   }
@@ -179,7 +176,6 @@ final class AgentPlaybackHost: NSObject, ObservableObject, WKNavigationDelegate,
   private var timeout: Task<Void, Never>?
   private var origin: URL?
   private let versionKey = "agentPlaybackLastWorkingVersion"
-  let usage = AgentPlaybackUsage()
   private var launchStartedAt: TimeInterval?
   private var attemptStartedAt = ProcessInfo.processInfo.systemUptime
   private var requestedVersion = "latest"
@@ -208,14 +204,6 @@ final class AgentPlaybackHost: NSObject, ObservableObject, WKNavigationDelegate,
     NotificationCenter.default.addObserver(
       self, selector: #selector(terminate), name: NSApplication.willTerminateNotification,
       object: nil)
-    NotificationCenter.default.addObserver(
-      self, selector: #selector(becameActive), name: NSApplication.didBecomeActiveNotification,
-      object: nil)
-    NotificationCenter.default.addObserver(
-      self, selector: #selector(resignedActive), name: NSApplication.didResignActiveNotification,
-      object: nil)
-    NotificationCenter.default.addObserver(
-      self, selector: #selector(consentChanged), name: .analyticsPreferenceChanged, object: nil)
     NotificationCenter.default.addObserver(
       self, selector: #selector(windowOcclusionChanged),
       name: NSWindow.didChangeOcclusionStateNotification, object: nil)
@@ -253,16 +241,11 @@ final class AgentPlaybackHost: NSObject, ObservableObject, WKNavigationDelegate,
   private func shutDownIdle() {
     idleShutdown = nil
     guard process != nil else { return }
-    AnalyticsService.shared.capture("agentplayback_idle_shutdown")
     stop()
     stoppedWhileIdle = true
   }
 
-  @objc private func becameActive() { usage.setForeground(true) }
-  @objc private func resignedActive() { usage.setForeground(false) }
-  @objc private func consentChanged() { usage.consentChanged() }
   @objc private func terminate() {
-    usage.terminate()
     stop()
   }
 
@@ -289,9 +272,6 @@ final class AgentPlaybackHost: NSObject, ObservableObject, WKNavigationDelegate,
     self.requestedVersion = requestedVersion
     attemptStartedAt = ProcessInfo.processInfo.systemUptime
     launchStartedAt = attemptStartedAt
-    AnalyticsService.shared.capture(
-      "agentplayback_launch_started",
-      launchProperties)
     let id = attempt
     let process = Process()
     let pipe = Pipe()
@@ -473,15 +453,7 @@ final class AgentPlaybackHost: NSObject, ObservableObject, WKNavigationDelegate,
     properties["will_try_fallback"] =
       !isFallback && UserDefaults.standard.string(forKey: versionKey) != nil
     AgentPlaybackDiagnostics.record(message: message, output: output, properties: properties)
-    properties["error_message"] = message
-    properties["process_output"] = output
-    if launchStartedAt != nil {
-      properties["outcome"] = "failure"
-      AnalyticsService.shared.capture("agentplayback_launch_completed", properties)
-      launchStartedAt = nil
-    } else {
-      AnalyticsService.shared.capture("agentplayback_runtime_failed", properties)
-    }
+    launchStartedAt = nil
     if !isFallback, let saved = UserDefaults.standard.string(forKey: versionKey) {
       fallbackFromAttempt = attempt.uuidString
       launch(version: saved, offline: true)
@@ -493,7 +465,6 @@ final class AgentPlaybackHost: NSObject, ObservableObject, WKNavigationDelegate,
 
   @objc private func stop() {
     isReady = false
-    usage.setReady(false)
     attempt = UUID()
     timeout?.cancel()
     timeout = nil
@@ -512,15 +483,9 @@ final class AgentPlaybackHost: NSObject, ObservableObject, WKNavigationDelegate,
 
   func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
     guard webView === self.webView else { return }
-    if launchStartedAt != nil {
-      var properties = launchProperties
-      properties["outcome"] = "success"
-      AnalyticsService.shared.capture("agentplayback_launch_completed", properties)
-      launchStartedAt = nil
-    }
+    launchStartedAt = nil
     pageLoaded = true
     isReady = true
-    usage.setReady(true)
     timeout?.cancel()
     if let version { UserDefaults.standard.set(version, forKey: versionKey) }
     // The WebView has a window by now, so a window closed during startup is noticed here.

@@ -193,20 +193,6 @@ extension AgentCLISupporting {
       }
     }
 
-    var decodeProperties: [String: Any] = [
-      "provider": "chat_cli",
-      "provider_id": providerID.rawValue,
-      "operation": "parse_cards",
-      "tool": cliTool.rawValue,
-    ]
-    decodeProperties.merge(
-      TelemetryErrorSanitizer.failureOutputProperties(output, prefix: "output")
-    ) { _, new in new }
-    decodeProperties.merge(
-      TelemetryErrorSanitizer.failureOutputProperties(stderr, prefix: "stderr")
-    ) { _, new in new }
-    AnalyticsService.shared.capture("llm_decode_failed", decodeProperties)
-
     // Surface CLI error messages to the user if available
     if let cliError = extractCLIError(stdout: output, stderr: stderr) {
       throw NSError(domain: "ChatCLI", code: -33, userInfo: [NSLocalizedDescriptionKey: cliError])
@@ -310,8 +296,7 @@ extension AgentCLISupporting {
 
     LLMLogger.logFailure(
       ctx: ctx, http: http, finishedAt: finishedAt, errorDomain: "ChatCLI",
-      errorCode: (error as NSError).code, errorMessage: error.localizedDescription,
-      failureStdout: stdout, failureStderr: stderr)
+      errorCode: (error as NSError).code, errorMessage: error.localizedDescription)
   }
 
   func cliCommandDebugText(for run: ChatCLIRunResult?) -> String {

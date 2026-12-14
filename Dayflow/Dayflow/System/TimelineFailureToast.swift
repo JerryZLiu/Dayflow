@@ -86,10 +86,6 @@ struct TimelineFailureToastPayload {
     return userInfo
   }
 
-  var analyticsProps: [String: Any] {
-    notificationUserInfo
-  }
-
   init(
     message: String,
     title: String?,
@@ -299,14 +295,6 @@ final class ProviderProblemCenter: ObservableObject {
       try LLMProviderRoutingStore.save(
         LLMProviderRouting(primary: routing.primary, secondary: provider))
       try LLMProviderSetupPreferences.markComplete(provider, in: .standard)
-      AnalyticsService.shared.capture(
-        "provider_backup_updated",
-        [
-          "backup_provider": provider.rawValue,
-          "provider_id": provider.rawValue,
-          "primary_provider": routing.primary.rawValue,
-          "source": source,
-        ])
     } catch {
       print("[ProviderProblemCenter] Could not save backup provider: \(error)")
       return false

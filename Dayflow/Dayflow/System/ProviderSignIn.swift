@@ -39,15 +39,9 @@ final class ProviderSignIn: ObservableObject {
   /// Opens the browser sign-in for `provider`. Calling it again restarts the sign-in, which is
   /// what "Browser didn't open? Try again" does.
   func start(_ provider: LLMProviderID, source: String) {
-    AnalyticsService.shared.capture(
-      "provider_sign_in_started", ["provider_id": provider.rawValue, "source": source])
-
     guard let command = Self.loginCommand(for: provider) else {
       stopProcess()
       toolIsMissing = true
-      AnalyticsService.shared.capture(
-        "provider_sign_in_finished",
-        ["provider_id": provider.rawValue, "succeeded": false, "reason": "tool_not_found"])
       state = .failed(provider)
       return
     }
@@ -124,10 +118,6 @@ final class ProviderSignIn: ObservableObject {
   private func finish(_ provider: LLMProviderID, succeeded: Bool, reason: String) {
     watchTask = nil
     endProcess()
-
-    AnalyticsService.shared.capture(
-      "provider_sign_in_finished",
-      ["provider_id": provider.rawValue, "succeeded": succeeded, "reason": reason])
 
     guard succeeded else {
       state = .failed(provider)

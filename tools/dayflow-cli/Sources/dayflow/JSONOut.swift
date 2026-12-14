@@ -32,10 +32,6 @@ func printJSON(_ object: [String: Any]) {
 }
 
 func failJSON(_ code: String, _ message: String, exitCode: Int32) -> Never {
-  AgentUsageTelemetry.finishCLI(
-    outcome: "failure",
-    failureCategory: AgentUsageTelemetry.failureCategory(forExitCode: exitCode)
-  )
   let error: [String: Any] = [
     "schema_version": schemaVersion,
     "error": ["code": code, "message": message],

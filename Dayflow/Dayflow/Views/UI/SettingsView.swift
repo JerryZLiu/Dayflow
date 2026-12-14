@@ -108,9 +108,7 @@ struct SettingsView: View {
     .onAppear {
       DayflowAuthManager.shared.loadStoredSessionIfNeeded()
       providersViewModel.handleOnAppear()
-      otherViewModel.refreshAnalyticsState()
       storageViewModel.refreshStorageIfNeeded(isStorageTab: selectedTab == .storage)
-      AnalyticsService.shared.capture("settings_opened")
       launchAtLoginManager.refreshStatus()
     }
     .onChange(of: selectedTab) { _, newValue in
@@ -292,7 +290,6 @@ private struct ProviderSetupWrapper: Identifiable {
 struct SettingsView_Previews: PreviewProvider {
   static var previews: some View {
     SettingsView()
-      .environmentObject(UpdaterManager.shared)
       .frame(width: 1400, height: 860)
   }
 }

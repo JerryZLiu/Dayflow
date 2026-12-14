@@ -281,8 +281,6 @@ final class AgentAccessViewModel: ObservableObject {
       } else {
         AgentBridgeServer.shared.stop()
       }
-      AnalyticsService.shared.capture(
-        "agent_edits_toggled", ["enabled": editsEnabled])
     }
   }
 
@@ -315,10 +313,9 @@ final class AgentAccessViewModel: ObservableObject {
 
     switch AgentClientRegistration.connect(client) {
     case .connected:
-      AnalyticsService.shared.capture("agent_client_connected", ["client": client.rawValue])
+      break
     case .openedInstaller:
       deeplinkOpened.insert(client)
-      AnalyticsService.shared.capture("agent_client_deeplink", ["client": client.rawValue])
     case .failed(let message):
       terminalError = message
     }
@@ -383,7 +380,6 @@ final class AgentAccessViewModel: ObservableObject {
       switch result {
       case .connected:
         clientStates[.codex] = .connected
-        AnalyticsService.shared.capture("agent_client_connected", ["client": "codex"])
       case .notInstalled:
         clientStates[.codex] = .notInstalled
       case .disconnected:
@@ -454,7 +450,6 @@ final class AgentAccessViewModel: ObservableObject {
       forType: .string
     )
     copiedTerminalCommand = true
-    AnalyticsService.shared.capture("terminal_command_copied", ["source": "settings"])
     DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
       self?.copiedTerminalCommand = false
     }

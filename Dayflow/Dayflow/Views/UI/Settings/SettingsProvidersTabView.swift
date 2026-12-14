@@ -371,7 +371,7 @@ struct SettingsProvidersTabView: View {
         .pickerStyle(.segmented)
         .labelsHidden()
         .onChange(of: viewModel.selectedGeminiModel) { _, newValue in
-          viewModel.persistGeminiModelSelection(newValue, source: "settings")
+          viewModel.persistGeminiModelSelection(newValue)
         }
 
         Text(GeminiModelPreference(primary: viewModel.selectedGeminiModel).fallbackSummary)

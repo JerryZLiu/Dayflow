@@ -241,7 +241,7 @@ extension MainView {
   /// who get the brief.
   private var dailyBriefButton: some View {
     Button(action: {
-      dailyBrief.present(source: "manual")
+      dailyBrief.present()
     }) {
       ZStack {
         glassControlBackground()

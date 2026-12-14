@@ -20,7 +20,6 @@ struct ColorOrganizerRoot: View {
   var onDismiss: (() -> Void)?
   var completionButtonTitle: String?
   var showsTitles: Bool = true
-  var analyticsSurface: String? = nil
   @EnvironmentObject private var categoryStore: CategoryStore
   @Environment(\.dayflowTheme) private var theme
 
@@ -41,13 +40,6 @@ struct ColorOrganizerRoot: View {
     forKey: CategoryStore.StoreKeys.hasUsedApp)
   @State private var pendingScrollTarget: UUID? = nil
   @State private var isAddButtonHovered: Bool = false
-  @State private var trackedStages: Set<CategorySetupStage> = []
-  @State private var addCount = 0
-  @State private var deleteCount = 0
-  @State private var renameCount = 0
-  @State private var detailsUpdateCount = 0
-  @State private var colorChangeCount = 0
-  @State private var didAdjustPalette = false
 
   init(
     presentationStyle: PresentationStyle = .embedded,
@@ -55,8 +47,7 @@ struct ColorOrganizerRoot: View {
     onBack: (() -> Void)? = nil,
     onDismiss: (() -> Void)? = nil,
     completionButtonTitle: String? = nil,
-    showsTitles: Bool = true,
-    analyticsSurface: String? = nil
+    showsTitles: Bool = true
   ) {
     self.presentationStyle = presentationStyle
     self.flowMode = flowMode
@@ -64,26 +55,11 @@ struct ColorOrganizerRoot: View {
     self.onDismiss = onDismiss
     self.completionButtonTitle = completionButtonTitle
     self.showsTitles = showsTitles
-    self.analyticsSurface = analyticsSurface
     _stage = State(initialValue: flowMode == .colorsOnly ? .colors : .details)
   }
 
   private var categories: [TimelineCategory] {
     categoryStore.editableCategories
-  }
-
-  private var isOnboardingAnalyticsEnabled: Bool {
-    analyticsSurface == "onboarding"
-  }
-
-  private var onboardingRole: String {
-    UserDefaults.standard.string(forKey: CategoryStore.StoreKeys.onboardingSelectedRole)
-      ?? "unknown"
-  }
-
-  private var onboardingPreset: String {
-    UserDefaults.standard.string(forKey: CategoryStore.StoreKeys.onboardingAppliedCategoryPreset)
-      ?? "unknown"
   }
 
   private var supportsDetailsStage: Bool {
@@ -111,12 +87,6 @@ struct ColorOrganizerRoot: View {
           .padding(.trailing, 40)
           .padding(.bottom, 32)
       }
-    }
-    .onAppear {
-      trackStageViewIfNeeded(stage)
-    }
-    .onChange(of: stage) { _, newStage in
-      trackStageViewIfNeeded(newStage)
     }
     .onDisappear {
       commitPendingEditsIfNeeded()
@@ -501,7 +471,6 @@ struct ColorOrganizerRoot: View {
 
         SetupContinueButton(title: String(localized: "Next"), isEnabled: !categories.isEmpty) {
           commitPendingEditsIfNeeded()
-          trackDetailsCompletion()
           categoryStore.persist()
           withAnimation(.easeInOut(duration: 0.25)) {
             stage = .colors
@@ -522,7 +491,6 @@ struct ColorOrganizerRoot: View {
         SetupContinueButton(
           title: completionButtonTitle ?? String(localized: "Next"), isEnabled: !categories.isEmpty
         ) {
-          trackColorsCompletion()
           categoryStore.persist()
           onDismiss?()
         }
@@ -706,14 +674,6 @@ struct ColorOrganizerRoot: View {
 
       categoryStore.markOnboardingCategoriesCustomized()
       categoryStore.addCategory(name: candidate)
-      addCount += 1
-      captureOnboardingEvent(
-        "onboarding_category_added",
-        [
-          "category_name": candidate,
-          "total_count": categoryStore.editableCategories.count,
-          "stage": CategorySetupStage.details.rawValue,
-        ])
       let editable = categoryStore.editableCategories
       if let newlyCreated = editable.last {
         editingCategoryID = newlyCreated.id
@@ -742,8 +702,6 @@ struct ColorOrganizerRoot: View {
     let trimmedName = draftName.trimmingCharacters(in: .whitespacesAndNewlines)
     let didRename = !trimmedName.isEmpty && trimmedName != category.name
     let didUpdateDetails = draftDetails != category.details
-    let previousName = category.name
-    let previousDetails = category.details
 
     if didRename || didUpdateDetails {
       categoryStore.markOnboardingCategoriesCustomized()
@@ -751,27 +709,8 @@ struct ColorOrganizerRoot: View {
 
     if didRename {
       categoryStore.renameCategory(id: category.id, to: trimmedName)
-      renameCount += 1
-      captureOnboardingEvent(
-        "onboarding_category_renamed",
-        [
-          "category_name": trimmedName,
-          "previous_name": previousName,
-          "stage": CategorySetupStage.details.rawValue,
-        ])
     }
     categoryStore.updateDetails(draftDetails, for: category.id)
-    if didUpdateDetails {
-      detailsUpdateCount += 1
-      captureOnboardingEvent(
-        "onboarding_category_details_updated",
-        [
-          "category_name": didRename ? trimmedName : previousName,
-          "details_length": draftDetails.count,
-          "had_previous_details": previousDetails.isEmpty == false,
-          "stage": CategorySetupStage.details.rawValue,
-        ])
-    }
     endEditing()
   }
 
@@ -782,100 +721,20 @@ struct ColorOrganizerRoot: View {
       }
       categoryStore.markOnboardingCategoriesCustomized()
       categoryStore.removeCategory(id: category.id)
-      deleteCount += 1
-      captureOnboardingEvent(
-        "onboarding_category_deleted",
-        [
-          "category_name": category.name,
-          "remaining_count": categoryStore.editableCategories.count,
-          "stage": stage.rawValue,
-        ])
     }
   }
 
   private func assignColor(_ hex: String, to category: TimelineCategory) {
-    let previousHex = category.colorHex
     categoryStore.markOnboardingCategoriesCustomized()
     categoryStore.assignColor(hex, to: category.id)
-
-    guard hex != previousHex else { return }
-
-    colorChangeCount += 1
-    captureOnboardingEvent(
-      "onboarding_category_color_changed",
-      [
-        "category_name": category.name,
-        "color_hex": hex,
-        "previous_color_hex": previousHex,
-        "stage": CategorySetupStage.colors.rawValue,
-      ])
   }
 
   private func updatePaletteRadius(_ newRadius: Double) {
-    if abs(newRadius - normalizedRadius) > 0.0001 {
-      didAdjustPalette = true
-    }
     normalizedRadius = newRadius
   }
 
   private func updatePaletteAngle(_ newAngle: Double) {
-    if abs(newAngle - currentAngle) > 0.0001 {
-      didAdjustPalette = true
-    }
     currentAngle = newAngle
-  }
-
-  private func trackStageViewIfNeeded(_ stage: CategorySetupStage) {
-    guard isOnboardingAnalyticsEnabled else { return }
-    guard trackedStages.contains(stage) == false else { return }
-
-    trackedStages.insert(stage)
-    AnalyticsService.shared.screen("onboarding_categories_\(stage.rawValue)")
-  }
-
-  private func trackDetailsCompletion() {
-    captureOnboardingEvent(
-      "onboarding_categories_details_completed",
-      [
-        "stage": CategorySetupStage.details.rawValue,
-        "added_count": addCount,
-        "renamed_count": renameCount,
-        "details_updated_count": detailsUpdateCount,
-        "deleted_count": deleteCount,
-      ])
-  }
-
-  private func trackColorsCompletion() {
-    captureOnboardingEvent(
-      "onboarding_categories_colors_completed",
-      [
-        "stage": CategorySetupStage.colors.rawValue,
-        "added_count": addCount,
-        "renamed_count": renameCount,
-        "details_updated_count": detailsUpdateCount,
-        "deleted_count": deleteCount,
-        "color_changed_count": colorChangeCount,
-        "did_adjust_palette": didAdjustPalette,
-        "palette_radius": normalizedRadius,
-        "palette_angle": currentAngle,
-      ])
-  }
-
-  private func captureOnboardingEvent(_ name: String, _ extra: [String: Any]) {
-    guard isOnboardingAnalyticsEnabled else { return }
-
-    var payload: [String: Any] = [
-      "surface": analyticsSurface ?? "unknown",
-      "role": onboardingRole,
-      "preset": onboardingPreset,
-      "category_count": categories.count,
-    ]
-
-    extra.forEach { key, value in
-      payload[key] = value
-    }
-
-    AnalyticsService.shared.capture(name, payload)
   }
 
   private func commitPendingEditsIfNeeded() {

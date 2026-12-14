@@ -284,12 +284,6 @@ final class ProvidersSettingsViewModel: ObservableObject {
     refreshUpgradeBannerState()
     upgradeStatusMessage = String(
       localized: "Upgraded to \(LocalModelPreset.recommended.displayName)")
-    AnalyticsService.shared.capture(
-      "local_model_upgraded",
-      [
-        "engine": engine.rawValue,
-        "model": modelId,
-      ])
 
     DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in
       self?.upgradeStatusMessage = nil
@@ -400,7 +394,6 @@ final class ProvidersSettingsViewModel: ObservableObject {
     }
     guard routingSucceeded else { return false }
 
-    recordProviderSetupCompleted(providerId)
     pendingSetupRole = nil
     return true
   }
@@ -467,29 +460,6 @@ final class ProvidersSettingsViewModel: ObservableObject {
       savedGeminiModel = preference.primary
     }
 
-    AnalyticsService.shared.setPersonProperties([
-      "current_llm_provider": providerId.analyticsName,
-      "current_llm_provider_id": providerId.rawValue,
-    ])
-    CLIVersionTelemetry.refresh()
-    if shouldSwapWithSecondary {
-      AnalyticsService.shared.capture(
-        "provider_backup_updated",
-        [
-          "backup_provider": previousPrimary.rawValue,
-          "provider_id": previousPrimary.rawValue,
-          "primary_provider": providerId.rawValue,
-        ])
-    }
-    AnalyticsService.shared.capture(
-      "provider_primary_updated",
-      [
-        "from_provider": previousPrimary.rawValue,
-        "to_provider": providerId.rawValue,
-        "underlying_provider": providerId.rawValue,
-        "provider_id": providerId.rawValue,
-        "swapped_with_secondary": shouldSwapWithSecondary,
-      ])
     return true
   }
 
@@ -518,46 +488,11 @@ final class ProvidersSettingsViewModel: ObservableObject {
       )
       guard saveRouting(updatedRouting) else { return false }
 
-      AnalyticsService.shared.setPersonProperties([
-        "current_llm_provider": existingSecondary.analyticsName,
-        "current_llm_provider_id": existingSecondary.rawValue,
-      ])
-      CLIVersionTelemetry.refresh()
-      AnalyticsService.shared.capture(
-        "provider_backup_updated",
-        [
-          "backup_provider": previousPrimary.rawValue,
-          "provider_id": previousPrimary.rawValue,
-          "primary_provider": existingSecondary.rawValue,
-        ])
-      AnalyticsService.shared.capture(
-        "provider_secondary_updated",
-        [
-          "secondary_provider": previousPrimary.rawValue,
-          "provider_id": previousPrimary.rawValue,
-          "mode": "swap_with_primary",
-        ])
       return true
     }
 
     let updatedRouting = LLMProviderRouting(primary: routing.primary, secondary: providerId)
     guard saveRouting(updatedRouting) else { return false }
-    AnalyticsService.shared.capture(
-      "provider_backup_updated",
-      [
-        "backup_provider": providerId.rawValue,
-        "underlying_provider": providerId.rawValue,
-        "provider_id": providerId.rawValue,
-        "primary_provider": routing.primary.rawValue,
-      ])
-    AnalyticsService.shared.capture(
-      "provider_secondary_updated",
-      [
-        "secondary_provider": providerId.rawValue,
-        "underlying_provider": providerId.rawValue,
-        "provider_id": providerId.rawValue,
-        "mode": "set",
-      ])
     return true
   }
 
@@ -614,14 +549,6 @@ final class ProvidersSettingsViewModel: ObservableObject {
     guard routing.secondary != nil else { return }
     let updatedRouting = LLMProviderRouting(primary: routing.primary)
     guard saveRouting(updatedRouting) else { return }
-    AnalyticsService.shared.capture(
-      "provider_backup_updated",
-      [
-        "backup_provider": "none",
-        "provider_id": "none",
-        "primary_provider": routing.primary.rawValue,
-        "primary_provider_id": routing.primary.rawValue,
-      ])
   }
 
   func isBackupProvider(_ providerId: LLMProviderID) -> Bool {
@@ -663,15 +590,6 @@ final class ProvidersSettingsViewModel: ObservableObject {
       upgradeStatusMessage = String(localized: "Manage Dayflow Pro from Account.")
     }
     NotificationCenter.default.post(name: .openAccountSettings, object: nil)
-    AnalyticsService.shared.capture(
-      "dayflow_backend_provider_paywall_opened",
-      [
-        "provider": providerId.rawValue,
-        "provider_id": providerId.rawValue,
-        "is_signed_in": DayflowAuthManager.shared.isSignedIn,
-        "entitlement_plan": DayflowAuthManager.shared.entitlements.plan,
-        "entitlement_status": DayflowAuthManager.shared.entitlements.status,
-      ])
   }
 
   @discardableResult
@@ -694,44 +612,10 @@ final class ProvidersSettingsViewModel: ObservableObject {
     }
   }
 
-  private func recordProviderSetupCompleted(_ providerId: LLMProviderID) {
-    var properties: [String: Any] = [
-      "provider": providerId.analyticsName,
-      "provider_id": providerId.rawValue,
-    ]
-    if providerId == .local {
-      properties["local_engine"] =
-        UserDefaults.standard.string(forKey: "llmLocalEngine") ?? "ollama"
-      properties["model_id"] =
-        UserDefaults.standard.string(forKey: "llmLocalModelId") ?? "unknown"
-      let localAPIKey = (UserDefaults.standard.string(forKey: "llmLocalAPIKey") ?? "")
-        .trimmingCharacters(in: .whitespacesAndNewlines)
-      properties["has_api_key"] = !localAPIKey.isEmpty
-    } else if providerId == .chatGPT {
-      properties["chat_cli_tool"] = "codex"
-    } else if providerId == .claude {
-      properties["chat_cli_tool"] = "claude"
-    } else if providerId == .openAICompatible {
-      properties["endpoint_kind"] = openAICompatiblePreset.rawValue
-      properties["has_api_key"] =
-        !openAICompatibleAPIKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-    AnalyticsService.shared.capture("provider_setup_completed", properties)
-  }
-
-  func persistGeminiModelSelection(_ model: GeminiModel, source: String) {
+  func persistGeminiModelSelection(_ model: GeminiModel) {
     guard model != savedGeminiModel else { return }
     savedGeminiModel = model
     GeminiModelPreference(primary: model).save()
-
-    Task { @MainActor in
-      AnalyticsService.shared.capture(
-        "gemini_model_selected",
-        [
-          "source": source,
-          "model": model.rawValue,
-        ])
-    }
   }
 
   private var providerCatalog: [CompactProviderInfo] {

@@ -276,16 +276,6 @@ extension ClaudeProvider {
     )
     guard isValid else {
       let detail = validationError ?? "Timeline cards failed validation."
-      AnalyticsService.shared.captureValidationFailure(
-        provider: "chat_cli",
-        providerID: providerID,
-        operation: "generate_timeline",
-        validationType: "time_coverage",
-        attempt: attempt,
-        model: model,
-        batchId: batchId,
-        errorDetail: detail
-      )
       throw NSError(
         domain: "ClaudeProvider", code: -93,
         userInfo: [NSLocalizedDescriptionKey: detail])

@@ -604,13 +604,6 @@ struct LLMProviderSetupView: View {
   }
 
   func finishLocalSetupBeforeTest() {
-    AnalyticsService.shared.capture(
-      "local_setup_finished_before_test",
-      [
-        "engine": setupState.localEngine.rawValue,
-        "model": setupState.localModelId,
-        "had_tested": setupState.hasTestedConnection,
-      ])
     completeSetup(allowUntested: true)
   }
 
@@ -737,7 +730,7 @@ struct LLMProviderSetupView: View {
           .foregroundColor(Color(hex: "727272"))
       }
       .onChange(of: setupState.geminiModel) {
-        setupState.persistGeminiModelSelection(source: "onboarding_picker")
+        setupState.persistGeminiModelSelection()
       }
 
     }

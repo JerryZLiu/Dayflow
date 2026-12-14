@@ -51,8 +51,6 @@ private struct ComparisonProvider: Identifiable {
 
 struct OnboardingPrototypeChooseProviderStep: View {
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
-  let flowID: String
-  let flowVariant: String
   let onSelect: (LLMProviderID) -> Void
 
   @ObservedObject private var authManager = DayflowAuthManager.shared
@@ -146,8 +144,6 @@ struct OnboardingPrototypeChooseProviderStep: View {
 
       if isShowingDayflowProSignIn {
         DayflowProOnboardingSignInPanel(
-          flowID: flowID,
-          flowVariant: flowVariant,
           layoutScale: 0.8,
           textScale: 1.1,
           initialReferralCode: dayflowProInitialReferralCode,
@@ -196,11 +192,6 @@ struct OnboardingPrototypeChooseProviderStep: View {
   }
 
   private func startDayflowProSignIn() {
-    OnboardingPrototypeAnalytics.trackDayflowProSelected(
-      flowID: flowID,
-      flowVariant: flowVariant,
-      selectionStage: "started_sign_in"
-    )
     dayflowProInitialReferralCode = authManager.pendingReferralCode ?? ""
 
     withAnimation(.easeInOut(duration: 0.25)) {

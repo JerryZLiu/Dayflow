@@ -58,35 +58,9 @@ struct SettingsAccountSection: View {
       }
       do {
         offer = try await authManager.billingOffer()
-        AnalyticsService.shared.capture(
-          "settings_account_offer_loaded",
-          [
-            "variant": offer?.variant ?? "", "plus_currency": offer?.plus.monthly.currency ?? "",
-          ])
       } catch {
         // The page falls back to list prices in US dollars.
-        let nsError = error as NSError
-        AnalyticsService.shared.capture(
-          "settings_account_offer_failed",
-          ["error_domain": nsError.domain, "error_code": nsError.code])
       }
-    }
-    .onAppear {
-      AnalyticsService.shared.capture(
-        "settings_account_viewed",
-        [
-          "signed_in": authManager.isSignedIn, "plan": entitlement.plan,
-          "plan_status": entitlement.status,
-          "plan_source": entitlement.source ?? "", "source": analyticsSource,
-        ])
-    }
-    .onChange(of: selectedBillingInterval) { _, interval in
-      AnalyticsService.shared.capture(
-        "settings_account_interval_changed",
-        [
-          "interval": interval.rawValue, "signed_in": authManager.isSignedIn,
-          "source": analyticsSource,
-        ])
     }
     .onChange(of: authManager.pendingReferralCode) { _, pendingCode in
       guard let pendingCode, applyReferralCode.isEmpty else { return }
@@ -122,7 +96,7 @@ struct SettingsAccountSection: View {
           features: AccountPlanFeature.plus,
           background: "AccountCardGlowTall",
           isBusy: authManager.isBusy,
-          action: { signIn(from: "plus_card") }
+          action: { signIn() }
         )
         AccountTallPlanCard(
           title: String(localized: "Pro"),
@@ -134,7 +108,7 @@ struct SettingsAccountSection: View {
           features: AccountPlanFeature.proExtras,
           background: "AccountCardGlowTallWarm",
           isBusy: authManager.isBusy,
-          action: { signIn(from: "pro_card") }
+          action: { signIn() }
         )
       }
       .fixedSize(horizontal: false, vertical: true)
@@ -147,7 +121,7 @@ struct SettingsAccountSection: View {
           .foregroundColor(SettingsStyle.secondary)
         AccountDarkButton(
           title: String(localized: "Sign in"), icon: "AccountUserCircle", style: .compact,
-          action: { signIn(from: "header") })
+          action: { signIn() })
       }
     }
   }
@@ -192,7 +166,7 @@ struct SettingsAccountSection: View {
           if hasPaidPlan {
             AccountDarkButton(
               title: String(localized: "Manage billing"), icon: "AccountCreditCard", style: .large,
-              action: { openBillingPortal(reason: "manage_billing") })
+              action: { openBillingPortal() })
           }
           AccountSignOutButton(isBusy: authManager.isBusy, style: .large) {
             signOut()
@@ -285,11 +259,11 @@ struct SettingsAccountSection: View {
         }
         if kind == .upgradeToPro {
           proOfferCard(buttonTitle: String(localized: "Switch to Pro")) {
-            openBillingPortal(reason: "switch_to_pro")
+            openBillingPortal()
           }
         } else {
           plusOfferCard(buttonTitle: String(localized: "Switch to Plus")) {
-            openBillingPortal(reason: "switch_to_plus")
+            openBillingPortal()
           }
         }
       }
@@ -440,49 +414,22 @@ struct SettingsAccountSection: View {
 
   // MARK: - Actions
 
-  /// Where the person came from, for analytics: "privacy_shield" after the Privacy Shield upgrade
-  /// button sent them here (until the plan arrives), otherwise "settings".
-  private var analyticsSource: String {
-    PrivacyShield.shared.isUpgradeInProgress ? "privacy_shield" : "settings"
-  }
-
-  /// `button` says which one: "plus_card", "pro_card" or "header".
-  private func signIn(from button: String) {
-    AnalyticsService.shared.capture(
-      "settings_account_sign_in_clicked",
-      ["button": button, "interval": selectedBillingInterval.rawValue, "source": analyticsSource])
+  private func signIn() {
     isAuthSheetPresented = true
   }
 
   /// `plan` is "plus" for Dayflow Plus; nil buys Dayflow Pro.
   private func checkout(plan: String?) {
-    let prices = plan == "plus" ? plusPrices : proPrices
-    let price = selectedBillingInterval == .yearly ? prices.yearly : prices.monthly
-    AnalyticsService.shared.capture(
-      "settings_account_checkout_clicked",
-      [
-        "plan": plan ?? "pro", "interval": selectedBillingInterval.rawValue,
-        "source": analyticsSource,
-        "variant": offer?.variant ?? "", "offer_loaded": offer != nil,
-        "currency": price.currency, "amount_shown": price.amountCents,
-        "current_plan": entitlement.plan, "current_plan_status": entitlement.status,
-      ])
     Task {
       await authManager.openBillingCheckout(interval: selectedBillingInterval, plan: plan)
     }
   }
 
-  /// `reason` is "manage_billing", "switch_to_pro" or "switch_to_plus".
-  private func openBillingPortal(reason: String) {
-    AnalyticsService.shared.capture(
-      "settings_account_billing_portal_clicked",
-      ["reason": reason, "current_plan": entitlement.plan, "source": analyticsSource])
+  private func openBillingPortal() {
     Task { await authManager.openBillingPortal() }
   }
 
   private func signOut() {
-    AnalyticsService.shared.capture(
-      "settings_account_sign_out_clicked", ["current_plan": entitlement.plan])
     Task { await authManager.signOut() }
   }
 

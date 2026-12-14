@@ -33,12 +33,6 @@ struct ReleaseNoteSocialPreview {
   let url: String
 }
 
-struct ReleaseNoteBetaSignup {
-  let title: String
-  let description: String
-  let followUp: String
-}
-
 struct ReleaseNote: Identifiable {
   let id = UUID()
   let version: String  // e.g. "2.0.1"
@@ -47,47 +41,12 @@ struct ReleaseNote: Identifiable {
   let socialPreview: ReleaseNoteSocialPreview?
   let previewIntro: String?
   let previewImageNames: [String]
-  let betaSignup: ReleaseNoteBetaSignup?
   let cta: ReleaseNoteCTA?
   let githubStar: ReleaseNoteGitHubStar?
-  let showsWeeklyFeedbackSurvey: Bool
 
   // Helper to compare semantic versions
   var semanticVersion: [Int] {
     version.split(separator: ".").compactMap { Int($0) }
-  }
-}
-
-enum AgentsPerDayOption: String, CaseIterable, Identifiable {
-  case oneToTwo = "1-2"
-  case threeToFive = "3-5"
-  case sixToTen = "6-10"
-  case elevenToTwenty = "11-20"
-  case moreThanTwenty = "20+"
-
-  var id: String { rawValue }
-
-  var title: String {
-    rawValue.replacingOccurrences(of: "-", with: "–")
-  }
-}
-
-enum WhatsNewWeeklyFeedback: String, CaseIterable, Identifiable {
-  case valuable = "valuable"
-  case usefulNeedsWork = "useful_needs_work"
-  case notUsefulYet = "not_useful_yet"
-
-  var id: String { rawValue }
-
-  var title: String {
-    switch self {
-    case .valuable:
-      return String(localized: "It feels valuable")
-    case .usefulNeedsWork:
-      return String(localized: "Useful, but needs work")
-    case .notUsefulYet:
-      return String(localized: "Not useful yet")
-    }
   }
 }
 
@@ -121,10 +80,8 @@ enum WhatsNewConfiguration {
       socialPreview: nil,
       previewIntro: nil,
       previewImageNames: [],
-      betaSignup: nil,
       cta: nil,
-      githubStar: nil,
-      showsWeeklyFeedbackSurvey: false
+      githubStar: nil
     )
   }
 
@@ -183,26 +140,9 @@ struct WhatsNewView: View {
   let onDismiss: () -> Void
 
   @Environment(\.openURL) private var openURL
-  @AppStorage("whatsNewWeeklyFeedbackSubmittedVersion") private var submittedWeeklyFeedbackVersion =
-    ""
-  @State private var selectedWeeklyFeedback: WhatsNewWeeklyFeedback?
-  @State private var weeklyImprovementText = ""
-  @State private var releaseSurveyResponseID = ""
-  @State private var isSubmittingWeeklyFeedback = false
-  @State private var surveyErrorText: String?
-  @State private var didHydrateSurveyState = false
-  @AppStorage("whatsNewAgentsBetaSubmittedVersion") private var submittedAgentsBetaVersion = ""
-  @State private var selectedAgentsPerDay: AgentsPerDayOption?
-  @State private var agentsBetaEmail = ""
-  @State private var agentsBetaCompany = ""
-  @State private var agentsBetaResponseID = ""
-  @State private var isSubmittingAgentsBeta = false
-  @State private var agentsBetaErrorText: String?
   @State private var tweetEmbedState: TweetEmbedState = .loading
   @State private var tweetEmbedHeight: CGFloat = 0
   @State private var githubStarState: GitHubStarState = .checking
-  /// What happened with the star prompt by the time the modal closes; sent on dismiss.
-  @State private var githubStarOutcome = "check_pending"
 
   private enum GitHubStarState {
     case checking
@@ -220,8 +160,6 @@ struct WhatsNewView: View {
   }
 
   private let bottomAnchorID = "whats_new_bottom_anchor"
-  private let releaseSurveyKey = "weekly_feedback"
-  private let agentsBetaSurveyKey = "agents_beta"
 
   var body: some View {
     ScrollView {
@@ -276,16 +214,6 @@ struct WhatsNewView: View {
           }
         }
 
-        if let betaSignup = releaseNote.betaSignup {
-          Label(betaSignup.followUp, systemImage: "chart.bar.xaxis")
-            .font(.custom("Figtree", size: 13))
-            .foregroundColor(.black.opacity(0.58))
-        }
-
-        if releaseNote.showsWeeklyFeedbackSurvey {
-          surveySection
-        }
-
         if let socialPreview = releaseNote.socialPreview {
           socialPreviewSection(socialPreview)
         }
@@ -324,10 +252,6 @@ struct WhatsNewView: View {
           .padding(.horizontal, -36)
         }
 
-        if let betaSignup = releaseNote.betaSignup {
-          agentsBetaSignupSection(betaSignup)
-        }
-
         if let cta = releaseNote.cta {
           ctaSection(cta)
         }
@@ -346,16 +270,6 @@ struct WhatsNewView: View {
         .fill(Color.white)
         .shadow(color: Color.black.opacity(0.25), radius: 40, x: 0, y: 20)
     )
-    .onAppear {
-      AnalyticsService.shared.screen("whats_new")
-      if releaseNote.showsWeeklyFeedbackSurvey && didHydrateSurveyState == false {
-        hydrateSurveyStateIfNeeded()
-        didHydrateSurveyState = true
-      }
-      if releaseNote.betaSignup != nil && agentsBetaResponseID.isEmpty {
-        agentsBetaResponseID = loadResponseID(for: agentsBetaSurveyKey)
-      }
-    }
     .task {
       guard releaseNote.githubStar != nil else { return }
       await checkGitHubStarStatus()
@@ -365,313 +279,7 @@ struct WhatsNewView: View {
   }
 
   private func dismiss() {
-    AnalyticsService.shared.capture(
-      "whats_new_dismissed",
-      [
-        "version": releaseNote.version,
-        "provider_label": currentProviderLabel,
-        "github_star_outcome": releaseNote.githubStar == nil ? "no_prompt" : githubStarOutcome,
-      ])
-
     onDismiss()
-  }
-
-  private var surveySection: some View {
-    VStack(alignment: .leading, spacing: 12) {
-      Text("How do you feel about Weekly so far?")
-        .font(.custom("Figtree", size: 15))
-        .fontWeight(.semibold)
-        .foregroundColor(.black.opacity(0.85))
-        .fixedSize(horizontal: false, vertical: true)
-
-      Text(
-        "A quick answer helps shape where Weekly goes next."
-      )
-      .font(.custom("Figtree", size: 13))
-      .foregroundColor(.black.opacity(0.62))
-      .fixedSize(horizontal: false, vertical: true)
-
-      HStack(spacing: 10) {
-        ForEach(WhatsNewWeeklyFeedback.allCases) { option in
-          weeklyFeedbackButton(option)
-        }
-      }
-
-      VStack(alignment: .leading, spacing: 8) {
-        Text("How can we improve Weekly?")
-          .font(.custom("Figtree", size: 15))
-          .fontWeight(.semibold)
-          .foregroundColor(.black.opacity(0.85))
-
-        WhatsNewSurveyTextEditor(
-          text: $weeklyImprovementText,
-          placeholder: String(
-            localized: "New visualizations, data, comparisons, breakdowns, anything missing...")
-        )
-        .frame(minHeight: 78)
-        .background(
-          RoundedRectangle(cornerRadius: 10, style: .continuous)
-            .fill(Color.white)
-        )
-        .overlay(
-          RoundedRectangle(cornerRadius: 10, style: .continuous)
-            .stroke(Color.black.opacity(0.1), lineWidth: 1)
-        )
-      }
-      .padding(.top, 4)
-
-      if let surveyErrorText {
-        Text(surveyErrorText)
-          .font(.custom("Figtree", size: 13))
-          .foregroundColor(Color.red.opacity(0.75))
-          .fixedSize(horizontal: false, vertical: true)
-      }
-
-      HStack(spacing: 12) {
-        DayflowSurfaceButton(
-          action: submitWeeklyFeedbackFromButton,
-          content: {
-            HStack(spacing: 8) {
-              Image(systemName: "paperplane.fill")
-                .font(.system(size: 12, weight: .semibold))
-              Text(
-                isSubmittingWeeklyFeedback
-                  ? String(localized: "Saving...") : String(localized: "Send feedback")
-              )
-              .font(.custom("Figtree", size: 14))
-              .fontWeight(.semibold)
-            }
-          },
-          background: Color(red: 0.25, green: 0.17, blue: 0),
-          foreground: .white,
-          borderColor: .clear,
-          cornerRadius: 8,
-          horizontalPadding: 14,
-          verticalPadding: 9,
-          showOverlayStroke: true
-        )
-        .disabled(isSubmittingWeeklyFeedback)
-        .opacity(isSubmittingWeeklyFeedback ? 0.72 : 1)
-        .pointingHandCursor()
-
-        if hasSubmittedWeeklyFeedback {
-          Label("Saved.", systemImage: "checkmark.circle.fill")
-            .font(.custom("Figtree", size: 14))
-            .foregroundColor(Color(red: 0.25, green: 0.17, blue: 0))
-        }
-      }
-    }
-    .padding(.top, 10)
-    .environment(\.colorScheme, .light)
-    .preferredColorScheme(.light)
-  }
-
-  private func weeklyFeedbackButton(_ option: WhatsNewWeeklyFeedback) -> some View {
-    let isSelected = selectedWeeklyFeedback == option
-
-    return Button(action: {
-      selectWeeklyFeedback(option)
-    }) {
-      HStack(spacing: 8) {
-        Text(option.title)
-          .font(.custom("Figtree", size: 14))
-          .fontWeight(isSelected ? .semibold : .regular)
-          .foregroundColor(.black.opacity(0.82))
-          .fixedSize(horizontal: false, vertical: true)
-      }
-      .frame(maxWidth: .infinity)
-      .padding(.horizontal, 12)
-      .padding(.vertical, 10)
-      .background(
-        RoundedRectangle(cornerRadius: 10, style: .continuous)
-          .fill(
-            isSelected
-              ? Color(red: 0.25, green: 0.17, blue: 0).opacity(0.06)
-              : Color.white
-          )
-      )
-      .overlay(
-        RoundedRectangle(cornerRadius: 10, style: .continuous)
-          .stroke(
-            isSelected
-              ? Color(red: 0.25, green: 0.17, blue: 0).opacity(0.28)
-              : Color.black.opacity(0.1),
-            lineWidth: 1
-          )
-      )
-    }
-    .buttonStyle(.plain)
-    .disabled(isSubmittingWeeklyFeedback)
-    .pointingHandCursor()
-  }
-
-  private func agentsBetaSignupSection(_ signup: ReleaseNoteBetaSignup) -> some View {
-    VStack(alignment: .leading, spacing: 14) {
-      VStack(alignment: .leading, spacing: 6) {
-        Text(signup.title)
-          .font(.custom("Figtree", size: 17))
-          .fontWeight(.bold)
-          .foregroundColor(.black.opacity(0.86))
-
-        Text(signup.description)
-          .font(.custom("Figtree", size: 14))
-          .foregroundColor(.black.opacity(0.68))
-      }
-
-      if hasSubmittedAgentsBeta {
-        Label("You're on the beta list.", systemImage: "checkmark.circle.fill")
-          .font(.custom("Figtree", size: 14))
-          .fontWeight(.semibold)
-          .foregroundColor(Color(red: 0.25, green: 0.17, blue: 0))
-          .padding(.vertical, 6)
-      } else {
-        VStack(alignment: .leading, spacing: 8) {
-          Text("How many agents do you launch per day?")
-            .font(.custom("Figtree", size: 14))
-            .fontWeight(.semibold)
-            .foregroundColor(.black.opacity(0.82))
-
-          HStack(spacing: 8) {
-            ForEach(AgentsPerDayOption.allCases) { option in
-              agentsPerDayButton(option)
-            }
-          }
-        }
-
-        HStack(alignment: .top, spacing: 10) {
-          agentsBetaTextField(
-            title: String(localized: "Email"),
-            placeholder: String(localized: "you@company.com"),
-            text: $agentsBetaEmail,
-            isRequired: true
-          )
-
-          agentsBetaTextField(
-            title: String(localized: "Company"),
-            placeholder: String(localized: "Optional"),
-            text: $agentsBetaCompany,
-            isRequired: false
-          )
-        }
-
-        if let agentsBetaErrorText {
-          Text(agentsBetaErrorText)
-            .font(.custom("Figtree", size: 13))
-            .foregroundColor(Color.red.opacity(0.75))
-        }
-
-        DayflowSurfaceButton(
-          action: submitAgentsBeta,
-          content: {
-            HStack(spacing: 8) {
-              if isSubmittingAgentsBeta {
-                ProgressView()
-                  .controlSize(.small)
-                  .tint(.white)
-              }
-
-              Text(
-                isSubmittingAgentsBeta
-                  ? String(localized: "Joining...") : String(localized: "Join the beta")
-              )
-              .font(.custom("Figtree", size: 14))
-              .fontWeight(.semibold)
-            }
-          },
-          background: Color(red: 0.25, green: 0.17, blue: 0),
-          foreground: .white,
-          borderColor: .clear,
-          cornerRadius: 8,
-          horizontalPadding: 16,
-          verticalPadding: 10,
-          showOverlayStroke: true
-        )
-        .disabled(isSubmittingAgentsBeta)
-        .opacity(isSubmittingAgentsBeta ? 0.72 : 1)
-        .pointingHandCursor()
-      }
-    }
-    .padding(18)
-    .background(
-      RoundedRectangle(cornerRadius: 14, style: .continuous)
-        .fill(Color(red: 0.985, green: 0.975, blue: 0.955))
-    )
-    .overlay(
-      RoundedRectangle(cornerRadius: 14, style: .continuous)
-        .stroke(Color(red: 0.25, green: 0.17, blue: 0).opacity(0.1), lineWidth: 1)
-    )
-    .padding(.top, 4)
-  }
-
-  private func agentsPerDayButton(_ option: AgentsPerDayOption) -> some View {
-    let isSelected = selectedAgentsPerDay == option
-
-    return Button {
-      selectedAgentsPerDay = option
-      agentsBetaErrorText = nil
-    } label: {
-      Text(option.title)
-        .font(.custom("Figtree", size: 13))
-        .fontWeight(isSelected ? .semibold : .regular)
-        .foregroundColor(.black.opacity(0.8))
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 9)
-        .background(
-          RoundedRectangle(cornerRadius: 8, style: .continuous)
-            .fill(isSelected ? Color.white : Color.white.opacity(0.55))
-        )
-        .overlay(
-          RoundedRectangle(cornerRadius: 8, style: .continuous)
-            .stroke(
-              isSelected
-                ? Color(red: 0.25, green: 0.17, blue: 0).opacity(0.35)
-                : Color.black.opacity(0.09),
-              lineWidth: 1
-            )
-        )
-    }
-    .buttonStyle(.plain)
-    .disabled(isSubmittingAgentsBeta)
-    .pointingHandCursor()
-  }
-
-  private func agentsBetaTextField(
-    title: String,
-    placeholder: String,
-    text: Binding<String>,
-    isRequired: Bool
-  ) -> some View {
-    VStack(alignment: .leading, spacing: 6) {
-      HStack(spacing: 3) {
-        Text(title)
-          .font(.custom("Figtree", size: 13))
-          .fontWeight(.semibold)
-          .foregroundColor(.black.opacity(0.78))
-
-        if isRequired {
-          Text("*")
-            .font(.custom("Figtree", size: 13))
-            .foregroundColor(.black.opacity(0.42))
-        }
-      }
-
-      TextField(placeholder, text: text)
-        .textFieldStyle(.plain)
-        .font(.custom("Figtree", size: 14))
-        .foregroundColor(.black.opacity(0.84))
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .background(
-          RoundedRectangle(cornerRadius: 8, style: .continuous)
-            .fill(Color.white)
-        )
-        .overlay(
-          RoundedRectangle(cornerRadius: 8, style: .continuous)
-            .stroke(Color.black.opacity(0.1), lineWidth: 1)
-        )
-        .disabled(isSubmittingAgentsBeta)
-    }
-    .frame(maxWidth: .infinity)
   }
 
   private func ctaSection(_ cta: ReleaseNoteCTA) -> some View {
@@ -792,46 +400,26 @@ struct WhatsNewView: View {
     switch status {
     case .starred:
       githubStarState = .starred
-      githubStarOutcome = "already_starred"
       GitHubStarPromptState.markDone()
     case .notStarred:
       githubStarState = .readyToStar
-      githubStarOutcome = "shown_not_clicked"
     case .unavailable:
       githubStarState = .browser
-      githubStarOutcome = "shown_not_clicked"
     }
-
-    var props = check.analyticsProperties
-    props["version"] = releaseNote.version
-    props["prompt_shown"] = status != .starred
-    props["provider_label"] = currentProviderLabel
-    AnalyticsService.shared.capture("whats_new_github_star_checked", props)
   }
 
   private func handleGitHubStarTap() {
     switch githubStarState {
     case .readyToStar:
-      captureGitHubStarClick(method: "gh")
+      // Any click ends the recurring star reminder.
+      GitHubStarPromptState.markDone()
       starViaGitHubCLI()
     case .browser:
-      captureGitHubStarClick(method: "browser")
-      openGitHubRepoInBrowser(outcome: "browser_opened")
+      GitHubStarPromptState.markDone()
+      openGitHubRepoInBrowser()
     case .checking, .starring, .starred:
       break
     }
-  }
-
-  private func captureGitHubStarClick(method: String) {
-    // Any click ends the recurring star reminder.
-    GitHubStarPromptState.markDone()
-    AnalyticsService.shared.capture(
-      "whats_new_github_star_clicked",
-      [
-        "version": releaseNote.version,
-        "method": method,
-        "provider_label": currentProviderLabel,
-      ])
   }
 
   private func starViaGitHubCLI() {
@@ -842,24 +430,17 @@ struct WhatsNewView: View {
         GitHubStarPrompt.starAll()
       }.value
 
-      var props = result.analyticsProperties
-      props["version"] = releaseNote.version
-      props["provider_label"] = currentProviderLabel
-      AnalyticsService.shared.capture("whats_new_github_star_result", props)
-
       if result.primaryStarred {
         githubStarState = .starred
-        githubStarOutcome = "starred_via_gh"
       } else {
         // The click shouldn't be wasted: fall back to the browser.
         githubStarState = .browser
-        openGitHubRepoInBrowser(outcome: "gh_failed_browser_opened")
+        openGitHubRepoInBrowser()
       }
     }
   }
 
-  private func openGitHubRepoInBrowser(outcome: String) {
-    githubStarOutcome = outcome
+  private func openGitHubRepoInBrowser() {
     openURL(GitHubStarPrompt.primaryRepoURL)
   }
 
@@ -923,13 +504,6 @@ struct WhatsNewView: View {
         tweetEmbedState = .failed
       }
     case .openLink(let url):
-      AnalyticsService.shared.capture(
-        "whats_new_social_preview_opened",
-        [
-          "version": releaseNote.version,
-          "preview_url": url.absoluteString,
-          "provider_label": currentProviderLabel,
-        ])
       openURL(url)
     }
   }
@@ -993,387 +567,12 @@ struct WhatsNewView: View {
 
   private func openSocialPreview(_ preview: ReleaseNoteSocialPreview) {
     guard let url = URL(string: preview.url) else { return }
-    AnalyticsService.shared.capture(
-      "whats_new_social_preview_opened",
-      [
-        "version": releaseNote.version,
-        "preview_url": preview.url,
-        "provider_label": currentProviderLabel,
-      ])
     openURL(url)
   }
 
   private func openCTA(_ cta: ReleaseNoteCTA) {
     guard let url = URL(string: cta.url) else { return }
-    AnalyticsService.shared.capture(
-      "whats_new_cta_opened",
-      [
-        "version": releaseNote.version,
-        "cta_title": cta.title,
-        "cta_url": cta.url,
-        "provider_label": currentProviderLabel,
-      ])
     openURL(url)
-  }
-
-  private var hasSubmittedWeeklyFeedback: Bool {
-    submittedWeeklyFeedbackVersion == releaseNote.version
-  }
-
-  private var hasSubmittedAgentsBeta: Bool {
-    submittedAgentsBetaVersion == releaseNote.version
-  }
-
-  private func selectWeeklyFeedback(_ option: WhatsNewWeeklyFeedback) {
-    let previousSelection = selectedWeeklyFeedback
-    selectedWeeklyFeedback = option
-    persistWeeklyFeedbackState()
-    surveyErrorText = nil
-
-    Task {
-      if await submitReleaseSurvey() {
-        submittedWeeklyFeedbackVersion = releaseNote.version
-      } else {
-        selectedWeeklyFeedback = previousSelection
-        persistWeeklyFeedbackState()
-      }
-    }
-  }
-
-  private func submitWeeklyFeedbackFromButton() {
-    persistWeeklyFeedbackState()
-    surveyErrorText = nil
-
-    Task {
-      if await submitReleaseSurvey() {
-        submittedWeeklyFeedbackVersion = releaseNote.version
-      }
-    }
-  }
-
-  private func persistWeeklyFeedbackState() {
-    if let selectedWeeklyFeedback {
-      UserDefaults.standard.set(
-        selectedWeeklyFeedback.rawValue, forKey: selectedFeedbackStorageKey)
-    } else {
-      UserDefaults.standard.removeObject(forKey: selectedFeedbackStorageKey)
-    }
-
-    UserDefaults.standard.set(weeklyImprovementText, forKey: improvementStorageKey)
-  }
-
-  private func hydrateSurveyStateIfNeeded() {
-    if let storedFeedback = UserDefaults.standard.string(forKey: selectedFeedbackStorageKey) {
-      selectedWeeklyFeedback = WhatsNewWeeklyFeedback(rawValue: storedFeedback)
-    }
-    weeklyImprovementText = UserDefaults.standard.string(forKey: improvementStorageKey) ?? ""
-    releaseSurveyResponseID = loadResponseID(for: releaseSurveyKey)
-  }
-
-  private var selectedFeedbackStorageKey: String {
-    "whatsNewWeeklyFeedback_\(releaseSurveyKey)_\(releaseNote.version)"
-  }
-
-  private var improvementStorageKey: String {
-    "whatsNewWeeklyImprovement_\(releaseSurveyKey)_\(releaseNote.version)"
-  }
-
-  private func responseIDStorageKey(for surveyKey: String) -> String {
-    "whatsNewReleaseSurveyResponseID_\(surveyKey)_\(releaseNote.version)"
-  }
-
-  private func loadResponseID(for surveyKey: String) -> String {
-    let defaults = UserDefaults.standard
-    let storageKey = responseIDStorageKey(for: surveyKey)
-    if let existing = defaults.string(forKey: storageKey),
-      !existing.isEmpty
-    {
-      return existing
-    }
-
-    let generated = UUID().uuidString.lowercased()
-    defaults.set(generated, forKey: storageKey)
-    return generated
-  }
-
-  private func submitReleaseSurvey() async -> Bool {
-    isSubmittingWeeklyFeedback = true
-
-    defer {
-      isSubmittingWeeklyFeedback = false
-    }
-
-    do {
-      let responseID =
-        releaseSurveyResponseID.isEmpty
-        ? loadResponseID(for: releaseSurveyKey) : releaseSurveyResponseID
-      releaseSurveyResponseID = responseID
-      let trimmedImprovement = weeklyImprovementText.trimmingCharacters(
-        in: .whitespacesAndNewlines)
-      try await ReleaseSurveyClient.submit(
-        ReleaseSurveyPayload(
-          responseID: responseID,
-          surveyKey: releaseSurveyKey,
-          version: releaseNote.version,
-          selectedOption: selectedWeeklyFeedback?.rawValue,
-          improvementText: trimmedImprovement.isEmpty ? nil : trimmedImprovement,
-          appVersion: appVersion,
-          analyticsOptIn: AnalyticsService.shared.isOptedIn,
-          providerLabel: currentProviderLabel
-        )
-      )
-      surveyErrorText = nil
-      return true
-    } catch {
-      surveyErrorText = String(localized: "Could not submit. Please try again.")
-      return false
-    }
-  }
-
-  private func submitAgentsBeta() {
-    agentsBetaErrorText = nil
-
-    guard let selectedAgentsPerDay else {
-      agentsBetaErrorText = String(localized: "Choose how many agents you launch per day.")
-      return
-    }
-
-    let email = agentsBetaEmail.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-    guard isLikelyValidEmail(email) else {
-      agentsBetaErrorText = String(localized: "Enter a valid email address.")
-      return
-    }
-
-    let company = agentsBetaCompany.trimmingCharacters(in: .whitespacesAndNewlines)
-    let contact = company.isEmpty ? email : "\(email) | \(company)"
-    guard contact.count <= 200 else {
-      agentsBetaErrorText = String(
-        localized: "Email and company must be under 200 characters combined.")
-      return
-    }
-
-    isSubmittingAgentsBeta = true
-
-    Task {
-      defer { isSubmittingAgentsBeta = false }
-
-      do {
-        let responseID =
-          agentsBetaResponseID.isEmpty
-          ? loadResponseID(for: agentsBetaSurveyKey) : agentsBetaResponseID
-        agentsBetaResponseID = responseID
-
-        try await ReleaseSurveyClient.submit(
-          ReleaseSurveyPayload(
-            responseID: responseID,
-            surveyKey: agentsBetaSurveyKey,
-            version: releaseNote.version,
-            selectedOption: selectedAgentsPerDay.rawValue,
-            improvementText: contact,
-            appVersion: appVersion,
-            analyticsOptIn: AnalyticsService.shared.isOptedIn,
-            providerLabel: currentProviderLabel
-          )
-        )
-
-        submittedAgentsBetaVersion = releaseNote.version
-        agentsBetaEmail = ""
-        agentsBetaCompany = ""
-        agentsBetaErrorText = nil
-      } catch {
-        agentsBetaErrorText = String(localized: "Could not join the beta. Please try again.")
-      }
-    }
-  }
-
-  private func isLikelyValidEmail(_ email: String) -> Bool {
-    guard email.count <= 254, !email.contains(where: \.isWhitespace) else {
-      return false
-    }
-
-    let parts = email.split(separator: "@", omittingEmptySubsequences: false)
-    guard parts.count == 2, !parts[0].isEmpty else { return false }
-    return parts[1].contains(".") && !parts[1].hasPrefix(".") && !parts[1].hasSuffix(".")
-  }
-
-  private var appVersion: String {
-    Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? releaseNote.version
-  }
-
-  private var currentProviderLabel: String {
-    (try? LLMProviderRoutingStore.load())?.primary.providerLabel ?? String(localized: "unknown")
-  }
-}
-
-private struct ReleaseSurveyPayload: Encodable {
-  let responseID: String
-  let surveyKey: String
-  let version: String
-  let selectedOption: String?
-  let improvementText: String?
-  let appVersion: String
-  let analyticsOptIn: Bool
-  let providerLabel: String
-
-  enum CodingKeys: String, CodingKey {
-    case responseID = "response_id"
-    case surveyKey = "survey_key"
-    case version
-    case selectedOption = "pro_interest"
-    case improvementText = "pro_price"
-    case appVersion = "app_version"
-    case analyticsOptIn = "analytics_opt_in"
-    case providerLabel = "provider_label"
-  }
-}
-
-private enum ReleaseSurveyClient {
-  static func submit(_ payload: ReleaseSurveyPayload) async throws {
-    guard let url = releaseSurveyURL() else {
-      throw URLError(.badURL)
-    }
-
-    var request = URLRequest(url: url)
-    request.httpMethod = "POST"
-    request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-    request.httpBody = try JSONEncoder().encode(payload)
-
-    let (_, response) = try await URLSession.shared.data(for: request)
-    guard let httpResponse = response as? HTTPURLResponse,
-      (200..<300).contains(httpResponse.statusCode)
-    else {
-      throw URLError(.badServerResponse)
-    }
-  }
-
-  private static func releaseSurveyURL() -> URL? {
-    guard let endpoint = resolvedEndpoint() else { return nil }
-    return URL(string: "\(endpoint)/v1/release-survey")
-  }
-
-  private static func resolvedEndpoint() -> String? {
-    DayflowBackendConfiguration.endpoint()
-  }
-}
-
-private struct WhatsNewSurveyTextEditor: NSViewRepresentable {
-  @Binding var text: String
-  let placeholder: String
-  var isEditable: Bool = true
-
-  private let fontSize: CGFloat = 14
-  private let textInsets = NSSize(width: 14, height: 12)
-
-  func makeCoordinator() -> Coordinator {
-    Coordinator(text: $text)
-  }
-
-  func makeNSView(context: Context) -> NSScrollView {
-    let scrollView = NSScrollView()
-    scrollView.borderType = .noBorder
-    scrollView.drawsBackground = false
-    scrollView.hasVerticalScroller = false
-    scrollView.hasHorizontalScroller = false
-    scrollView.autohidesScrollers = true
-    scrollView.focusRingType = .none
-    scrollView.appearance = NSAppearance(named: .aqua)
-
-    let textView = PlaceholderTextView()
-    textView.delegate = context.coordinator
-    textView.placeholder = placeholder
-    textView.font = NSFont(name: "Figtree", size: fontSize) ?? .systemFont(ofSize: fontSize)
-    textView.textColor = NSColor.black.withAlphaComponent(0.82)
-    textView.insertionPointColor = .systemBlue
-    textView.drawsBackground = false
-    textView.backgroundColor = .clear
-    textView.focusRingType = .none
-    textView.appearance = NSAppearance(named: .aqua)
-    textView.isRichText = false
-    textView.importsGraphics = false
-    textView.isAutomaticQuoteSubstitutionEnabled = false
-    textView.isAutomaticDashSubstitutionEnabled = false
-    textView.isAutomaticTextReplacementEnabled = false
-    textView.isHorizontallyResizable = false
-    textView.isVerticallyResizable = true
-    textView.isEditable = isEditable
-    textView.isSelectable = true
-    textView.autoresizingMask = [.width]
-    textView.textContainerInset = textInsets
-    textView.textContainer?.lineFragmentPadding = 0
-    textView.textContainer?.widthTracksTextView = true
-    textView.textContainer?.containerSize = NSSize(
-      width: 0,
-      height: CGFloat.greatestFiniteMagnitude
-    )
-    textView.string = text
-
-    scrollView.documentView = textView
-    return scrollView
-  }
-
-  func updateNSView(_ nsView: NSScrollView, context: Context) {
-    nsView.appearance = NSAppearance(named: .aqua)
-
-    guard let textView = nsView.documentView as? PlaceholderTextView else { return }
-
-    if textView.string != text {
-      textView.string = text
-    }
-
-    textView.placeholder = placeholder
-    textView.isEditable = isEditable
-    textView.isSelectable = true
-    textView.appearance = NSAppearance(named: .aqua)
-    textView.needsDisplay = true
-  }
-
-  final class Coordinator: NSObject, NSTextViewDelegate {
-    @Binding private var text: String
-
-    init(text: Binding<String>) {
-      _text = text
-    }
-
-    func textDidChange(_ notification: Notification) {
-      guard let textView = notification.object as? NSTextView else { return }
-      text = textView.string
-      textView.needsDisplay = true
-    }
-  }
-}
-
-private final class PlaceholderTextView: NSTextView {
-  var placeholder = "" {
-    didSet { needsDisplay = true }
-  }
-
-  override func draw(_ dirtyRect: NSRect) {
-    super.draw(dirtyRect)
-
-    guard string.isEmpty, let font else { return }
-
-    let placeholderRect = NSRect(
-      x: textContainerInset.width,
-      y: textContainerInset.height,
-      width: bounds.width - (textContainerInset.width * 2),
-      height: (font.ascender - font.descender + font.leading) * 2
-    )
-
-    let attributes: [NSAttributedString.Key: Any] = [
-      .font: font,
-      .foregroundColor: NSColor.black.withAlphaComponent(0.35),
-    ]
-
-    (placeholder as NSString).draw(
-      with: placeholderRect,
-      options: [.usesLineFragmentOrigin, .usesFontLeading],
-      attributes: attributes
-    )
-  }
-
-  override func didChangeText() {
-    super.didChangeText()
-    needsDisplay = true
   }
 }
 

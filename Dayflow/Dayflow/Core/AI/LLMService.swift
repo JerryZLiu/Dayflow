@@ -287,7 +287,7 @@ final class LLMService: LLMServicing {
       let fallbackState = GemmaFallbackState()
 
       var actions = BatchProviderActions(
-        transcribeScreenshots: { [weak self] screenshots, batchStartTime, batchId in
+        transcribeScreenshots: { screenshots, batchStartTime, batchId in
           if fallbackState.preferGemma, let gemmaProvider {
             do {
               return try await gemmaProvider.transcribeScreenshots(
@@ -305,7 +305,6 @@ final class LLMService: LLMServicing {
             guard let gemmaProvider, Self.gemmaCanTakeOver(after: error) else { throw error }
             fallbackState.preferGemma = true
             fallbackState.geminiFailure = error
-            self?.logGemmaFallback(operation: "transcribe", error: error, batchId: batchId)
             do {
               return try await gemmaProvider.transcribeScreenshots(
                 screenshots, batchStartTime: batchStartTime, batchId: batchId)
@@ -315,7 +314,7 @@ final class LLMService: LLMServicing {
           }
         },
         generateActivityCards: Self.rewritingWholeWindow {
-          [weak self] observations, context, batchId in
+          observations, context, batchId in
           if fallbackState.preferGemma, let gemmaProvider {
             fallbackState.usedGemmaForCardGeneration = true
             do {
@@ -334,7 +333,6 @@ final class LLMService: LLMServicing {
             fallbackState.preferGemma = true
             fallbackState.usedGemmaForCardGeneration = true
             fallbackState.geminiFailure = error
-            self?.logGemmaFallback(operation: "generate_cards", error: error, batchId: batchId)
             do {
               return try await gemmaProvider.generateActivityCards(
                 observations: observations, context: context, batchId: batchId)
@@ -544,68 +542,16 @@ final class LLMService: LLMServicing {
     let kind = classification.kind
     guard kind.failsEveryRequestToProvider else { return }
     let health = await ProviderHealthCheck.check(provider, failureKind: kind)
-    let isNewHold = ProviderHoldStore.shared.recordFailure(
+    ProviderHoldStore.shared.recordFailure(
       provider: provider,
       kind: kind,
       health: health,
       setupSignature: setupSignature(for: provider),
       providerName: classification.providerName
     )
-    guard isNewHold else { return }
-    AnalyticsService.shared.capture(
-      "provider_hold_started",
-      [
-        "provider": provider.analyticsName,
-        "provider_id": provider.rawValue,
-        "failure_kind": kind.rawValue,
-        "health_check": health.rawValue,
-      ])
-  }
-
-  private func logGemmaFallback(operation: String, error: Error, batchId: Int64?) {
-    let nsError = error as NSError
-    AnalyticsService.shared.capture(
-      "llm_fallback_used",
-      [
-        "provider": "gemini",
-        "provider_id": LLMProviderID.gemini.rawValue,
-        "provider_label": "gemini",
-        "fallback_provider": "gemma",
-        "fallback_provider_label": "gemma",
-        "operation": operation,
-        "error_domain": nsError.domain,
-        "error_code": nsError.code,
-        "batch_id": batchId as Any,
-      ])
-  }
-
-  private func fallbackProps(
-    operation: String,
-    batchId: Int64?,
-    primaryProviderID: LLMProviderID,
-    primaryProviderLabel: String,
-    backupProviderID: LLMProviderID,
-    backupProviderLabel: String,
-    error: Error
-  ) -> [String: Any] {
-    let nsError = error as NSError
-    return [
-      "operation": operation,
-      "batch_id": batchId as Any,
-      "primary_provider": primaryProviderID.analyticsName,
-      "primary_provider_id": primaryProviderID.rawValue,
-      "primary_provider_label": primaryProviderLabel,
-      "backup_provider": backupProviderID.analyticsName,
-      "backup_provider_id": backupProviderID.rawValue,
-      "backup_provider_label": backupProviderLabel,
-      "error_domain": nsError.domain,
-      "error_code": nsError.code,
-    ]
   }
 
   private func executeWithProviderBackup<T>(
-    operation: String,
-    batchId: Int64?,
     primaryContext: TimelineProviderContext,
     activeContext: TimelineProviderContext,
     backupContext: TimelineProviderContext?,
@@ -624,29 +570,8 @@ final class LLMService: LLMServicing {
       }
       onPrimaryFailure(error)
 
-      let attemptProps = fallbackProps(
-        operation: operation,
-        batchId: batchId,
-        primaryProviderID: primaryContext.id,
-        primaryProviderLabel: primaryContext.providerLabel,
-        backupProviderID: backupContext.id,
-        backupProviderLabel: backupContext.providerLabel,
-        error: error
-      )
-      AnalyticsService.shared.capture("llm_timeline_fallback_attempted", attemptProps)
-
-      do {
-        let value = try await work(backupContext)
-        AnalyticsService.shared.capture("llm_timeline_fallback_succeeded", attemptProps)
-        return (value, backupContext, true)
-      } catch {
-        var failureProps = attemptProps
-        let backupError = error as NSError
-        failureProps["backup_error_domain"] = backupError.domain
-        failureProps["backup_error_code"] = backupError.code
-        AnalyticsService.shared.capture("llm_timeline_fallback_failed", failureProps)
-        throw error
-      }
+      let value = try await work(backupContext)
+      return (value, backupContext, true)
     }
   }
 
@@ -913,8 +838,6 @@ final class LLMService: LLMServicing {
       // The primary provider's error once the batch has moved to the backup provider. If the
       // backup fails too, this is the error the user is told about.
       var primaryFailure: Error?
-      // A switch to the backup whose outcome hasn't been reported to analytics yet.
-      var pendingFallbackProps: [String: Any]?
       print(
         "🧭 [LLMService] processBatch selected primary=\(primaryProviderID.analyticsName) "
           + "label=\(primaryProviderLabel) backup=\(configuredBackup?.analyticsName ?? "none")"
@@ -931,19 +854,6 @@ final class LLMService: LLMServicing {
           return try? makeTimelineProviderContext(for: configuredBackup)
         }()
         backupConfigured = configuredBackupContext != nil
-        if let configuredBackup, configuredBackupContext == nil {
-          AnalyticsService.shared.capture(
-            "llm_timeline_backup_unavailable",
-            [
-              "primary_provider": primaryProviderID.analyticsName,
-              "primary_provider_label": primaryProviderLabel,
-              "primary_provider_id": primaryProviderID.rawValue,
-              "backup_provider": configuredBackup.analyticsName,
-              "backup_provider_label": configuredBackupProviderLabel as Any,
-              "backup_provider_id": configuredBackup.rawValue,
-              "batch_id": batchId,
-            ])
-        }
 
         // A backup that is itself down or unreachable can't take the batch.
         var usableBackupContext = configuredBackupContext
@@ -964,38 +874,14 @@ final class LLMService: LLMServicing {
           primaryResult = Result { try makeTimelineProviderContext(for: primaryProviderID) }
         }
 
-        // Track analysis batch started
-        AnalyticsService.shared.capture(
-          "analysis_batch_started",
-          [
-            "batch_id": batchId,
-            "total_duration_seconds": batchEndTs - batchStartTs,
-            "llm_provider": primaryProviderID.analyticsName,
-            "llm_provider_label": primaryProviderLabel,
-            "provider_id": primaryProviderID.rawValue,
-          ])
-
         let startup = try selectTimelineProviderStartup(
           primary: primaryResult,
           backup: usableBackupContext
         )
         if startup.usedProviderBackup,
-          let configuredBackup,
-          let usableBackupContext,
           let primaryError = startup.primaryInitializationError
         {
           primaryFailure = primaryError
-          let props = fallbackProps(
-            operation: primaryError is BatchHeldError ? "primary_on_hold" : "initialize_provider",
-            batchId: batchId,
-            primaryProviderID: primaryProviderID,
-            primaryProviderLabel: primaryProviderLabel,
-            backupProviderID: configuredBackup,
-            backupProviderLabel: usableBackupContext.providerLabel,
-            error: primaryError
-          )
-          AnalyticsService.shared.capture("llm_timeline_fallback_attempted", props)
-          pendingFallbackProps = props
         }
 
         // If the routed primary could not initialize, the backup becomes the batch baseline.
@@ -1088,7 +974,6 @@ final class LLMService: LLMServicing {
           await Self.timelineCardGenerationGate.acquire()
           holdsTimelineCardGenerationGate = true
 
-          let oneStepStartedAt = Date()
           var oneStepResult: OneStepTimelineResult?
           do {
             oneStepResult = try await generateTimeline(
@@ -1115,36 +1000,9 @@ final class LLMService: LLMServicing {
               !handsToBackup && !isAccountProblem
               && Self.hasSlowTwoStepPath(failedContext.id)
               && Self.batchRuns.markOneStepFailed(batchId)
-            let nextStep =
-              handsToBackup
-              ? "backup" : isAccountProblem ? "fail" : setsBatchAside ? "set_aside" : "two_step"
-            AnalyticsService.shared.capture(
-              "timeline_one_step_fallback",
-              [
-                "batch_id": batchId,
-                "provider": failedContext.id.analyticsName,
-                "provider_id": failedContext.id.rawValue,
-                "error_domain": nsError.domain,
-                "error_code": nsError.code,
-                "failure_kind": failureKind.rawValue,
-                "skipped_primary_two_step": nextStep != "two_step",
-                "next_step": nextStep,
-                "latency_ms": Int(Date().timeIntervalSince(oneStepStartedAt) * 1000),
-              ])
 
             if handsToBackup, let backupContext {
               primaryFailure = Self.realProviderError(error)
-              let props = fallbackProps(
-                operation: "generate_timeline",
-                batchId: batchId,
-                primaryProviderID: primaryContext.id,
-                primaryProviderLabel: primaryContext.providerLabel,
-                backupProviderID: backupContext.id,
-                backupProviderLabel: backupContext.providerLabel,
-                error: error
-              )
-              AnalyticsService.shared.capture("llm_timeline_fallback_attempted", props)
-              pendingFallbackProps = props
               activeContext = backupContext
               usedProviderBackup = true
               print(
@@ -1204,8 +1062,6 @@ final class LLMService: LLMServicing {
 
           // Transcribe screenshots using provider
           let transcribeResult = try await executeWithProviderBackup(
-            operation: "transcribe",
-            batchId: batchId,
             primaryContext: primaryContext,
             activeContext: activeContext,
             backupContext: backupContext,
@@ -1230,15 +1086,6 @@ final class LLMService: LLMServicing {
             if let logInput = transcribeLog.input, !logInput.isEmpty {
               print("   ↳ transcribeLog.input: \(logInput)")
             }
-            AnalyticsService.shared.capture(
-              "transcription_returned_empty",
-              [
-                "batch_id": batchId,
-                "provider": activeContext.id.analyticsName,
-                "provider_id": activeContext.id.rawValue,
-                "provider_label": activeContext.providerLabel,
-                "transcribe_latency_ms": Int((transcribeLog.latency ?? 0) * 1000),
-              ])
             StorageManager.shared.updateBatch(batchId, status: "analyzed")
             completion(.success(ProcessedBatchResult(cards: [], cardIds: [])))
             return
@@ -1270,8 +1117,6 @@ final class LLMService: LLMServicing {
 
           // Generate activity cards using sliding window observations
           let cardsResult = try await executeWithProviderBackup(
-            operation: "generate_cards",
-            batchId: batchId,
             primaryContext: primaryContext,
             activeContext: activeContext,
             backupContext: backupContext,
@@ -1339,26 +1184,7 @@ final class LLMService: LLMServicing {
         // Checkpoint WAL after batch processing to ensure data is persisted
         StorageManager.shared.checkpoint(mode: .passive)
 
-        // Track analysis batch completed
-        AnalyticsService.shared.capture(
-          "analysis_batch_completed",
-          [
-            "batch_id": batchId,
-            "cards_generated": cards.count,
-            "processing_duration_seconds": Int(Date().timeIntervalSince(processingStartTime)),
-            "llm_provider": primaryProviderID.analyticsName,
-            "llm_provider_label": primaryProviderLabel,
-            "provider_id": primaryProviderID.rawValue,
-            "effective_llm_provider": activeContext.id.analyticsName,
-            "effective_provider_id": activeContext.id.rawValue,
-            "used_provider_backup": usedProviderBackup,
-            "one_step": oneStepCards != nil,
-          ])
-
         Self.batchRuns.clearOneStepFailure(batchId)
-        if let pendingFallbackProps {
-          AnalyticsService.shared.capture("llm_timeline_fallback_succeeded", pendingFallbackProps)
-        }
 
         // Remember which providers work and which don't, so the next batches go straight to
         // the one that does.
@@ -1367,14 +1193,8 @@ final class LLMService: LLMServicing {
           if let primaryFailure, !(primaryFailure is BatchHeldError) {
             await holdProviderIfDown(primaryProviderID, after: primaryFailure)
           }
-        } else if ProviderHoldStore.shared.clear(primaryProviderID) {
-          AnalyticsService.shared.capture(
-            "provider_hold_cleared",
-            [
-              "provider": primaryProviderID.analyticsName,
-              "provider_id": primaryProviderID.rawValue,
-              "reason": "batch_succeeded",
-            ])
+        } else {
+          ProviderHoldStore.shared.clear(primaryProviderID)
         }
 
         // Whatever the failure card asked the user to fix is working again, unless the backup
@@ -1403,17 +1223,9 @@ final class LLMService: LLMServicing {
 
         let batchStartDate = Date(timeIntervalSince1970: TimeInterval(batchStartTs))
         let batchEndDate = Date(timeIntervalSince1970: TimeInterval(batchEndTs))
-        let backupProps: [String: Any] = [
-          "backup_provider": configuredBackupProviderName as Any,
-          "backup_provider_label": configuredBackupProviderLabel as Any,
-          "backup_provider_id": configuredBackup?.rawValue as Any,
-          "backup_configured": backupConfigured,
-        ]
-
         // A batch that was never sent, or was cut short by sleep or a lost connection, is
         // waiting rather than failed: nothing is wrong that Dayflow can't retry on its own.
         var heldError = error as? BatchHeldError
-        let wasNeverSent = heldError != nil
         if heldError == nil {
           // Only a provider that needs the internet is stopped by being offline. A batch that
           // started on such a primary also waits, even if a backup on this Mac failed too, so it
@@ -1435,19 +1247,6 @@ final class LLMService: LLMServicing {
         }
 
         if let heldError {
-          var props: [String: Any] = [
-            "batch_id": batchId,
-            "reason": heldError.reason.rawValue,
-            "failure_kind": heldError.providerFailureKind?.rawValue as Any,
-            "processing_duration_seconds": Int(Date().timeIntervalSince(processingStartTime)),
-            "llm_provider": primaryProviderID.analyticsName,
-            "llm_provider_label": primaryProviderLabel,
-            "provider_id": primaryProviderID.rawValue,
-          ]
-          props.merge(backupProps) { current, _ in current }
-          AnalyticsService.shared.capture(
-            wasNeverSent ? "analysis_batch_held" : "analysis_batch_interrupted", props)
-
           if heldError.reason == .interrupted {
             // The retry that runs when the Mac wakes can come while this batch is still
             // stopping and skip it, so ask for another one once it has stopped.
@@ -1529,33 +1328,6 @@ final class LLMService: LLMServicing {
             reportedError = backupError
             reportedProviderLabel = backupLabel
           }
-        }
-
-        // Track analysis batch failed
-        var failedProps: [String: Any] = [
-          "batch_id": batchId,
-          "failure_kind": failureClassification.kind.rawValue,
-          "processing_duration_seconds": Int(Date().timeIntervalSince(processingStartTime)),
-          "llm_provider": primaryProviderID.analyticsName,
-          "llm_provider_label": primaryProviderLabel,
-          "provider_id": primaryProviderID.rawValue,
-          "used_provider_backup": backupError != nil,
-        ]
-        failedProps.merge(backupProps) { current, _ in current }
-        if let backupError {
-          let backupNSError = backupError as NSError
-          failedProps["backup_failure_kind"] =
-            TimelineFailureClassifier.classify(backupError).kind.rawValue
-          failedProps["backup_error_domain"] = backupNSError.domain
-          failedProps["backup_error_code"] = backupNSError.code
-        }
-        AnalyticsService.shared.capture("analysis_batch_failed", failedProps)
-
-        if var props = pendingFallbackProps {
-          let backupNSError = error as NSError
-          props["backup_error_domain"] = backupNSError.domain
-          props["backup_error_code"] = backupNSError.code
-          AnalyticsService.shared.capture("llm_timeline_fallback_failed", props)
         }
 
         // Stop sending batches to a provider whose account or setup is the problem.

@@ -94,9 +94,6 @@ private struct PrivacyShieldSwitch: View {
 
 /// The "NEW" callout above the toggle (Figma node 2:2100). Shown until it's closed or the toggle is used.
 struct PrivacyShieldCallout: View {
-  /// The callout's shown event fires once per launch, not each time the timeline reappears.
-  @MainActor private static var reportedShown = false
-
   @Environment(\.dayflowTheme) private var theme
   @ObservedObject private var shield = PrivacyShield.shared
 
@@ -134,13 +131,7 @@ struct PrivacyShieldCallout: View {
     .background(RoundedRectangle(cornerRadius: 8).fill(theme.cardFill))
     .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(theme.cardBorder, lineWidth: 1))
     .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 2)
-    .transition(.opacity.combined(with: .move(edge: .bottom)))
-    .onAppear {
-      guard !Self.reportedShown else { return }
-      Self.reportedShown = true
-      AnalyticsService.shared.capture("privacy_shield_callout_shown")
-    }
-  }
+    .transition(.opacity.combined(with: .move(edge: .bottom)))  }
 }
 
 /// The footer item: the toggle, with the "NEW" callout floating above it until it's dismissed.

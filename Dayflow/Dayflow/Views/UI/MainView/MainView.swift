@@ -9,7 +9,6 @@ import AVFoundation
 import AVKit
 import AppKit
 import Foundation
-import Sentry
 import SwiftUI
 
 struct MainView: View {
@@ -107,11 +106,6 @@ struct MainView: View {
   var rateSummaryFooterInset: CGFloat {
     selectedActivity == nil ? 0 : rateSummaryFooterHeight
   }
-  let iso8601Formatter: ISO8601DateFormatter = {
-    let formatter = ISO8601DateFormatter()
-    formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-    return formatter
-  }()
 
   init(goalFlowPresentation: Binding<DayGoalFlowPresentation?> = .constant(nil)) {
     _goalFlowPresentation = goalFlowPresentation
@@ -119,9 +113,6 @@ struct MainView: View {
 
   var body: some View {
     mainLayout
-      .onReceive(NotificationCenter.default.publisher(for: .navigateToSupport)) { _ in
-        selectedIcon = .bug
-      }
       .onReceive(NotificationCenter.default.publisher(for: .navigateToDaily)) { notification in
         let wasAlreadyOnDaily = selectedIcon == .daily
         if let dayString = notification.userInfo?["day"] as? String,
@@ -130,7 +121,7 @@ struct MainView: View {
           setSelectedDate(dayDate)
         }
         if wasAlreadyOnDaily {
-          consumePendingDailyRecapOpenIfNeeded(source: "daily_notification_navigation")
+          consumePendingDailyRecapOpenIfNeeded()
         }
         withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) {
           selectedIcon = .daily
@@ -160,18 +151,7 @@ struct MainView: View {
   }
 
   @discardableResult
-  func consumePendingDailyRecapOpenIfNeeded(source: String) -> Bool {
-    guard let pendingContext = NotificationBadgeManager.shared.consumePendingDailyRecapContext()
-    else {
-      return false
-    }
-
-    AnalyticsService.shared.capture(
-      "daily_opened_after_recap_ready",
-      [
-        "target_day": pendingContext.targetDay ?? "unknown",
-        "source": source,
-      ])
-    return true
+  func consumePendingDailyRecapOpenIfNeeded() -> Bool {
+    NotificationBadgeManager.shared.consumePendingDailyRecapContext() != nil
   }
 }

@@ -161,15 +161,9 @@ final class SystemPermissionsMonitor: ObservableObject {
 
   func refresh() {
     let screenNow = SystemPermission.screenRecording.isGranted
-    if screenNow && !screenRecordingGranted {
-      AnalyticsService.shared.capture("screen_permission_granted")
-    }
     screenRecordingGranted = screenNow
 
     let accessibilityNow = SystemPermission.accessibility.isGranted
-    if accessibilityNow && !accessibilityGranted {
-      AnalyticsService.shared.capture("accessibility_permission_granted")
-    }
     accessibilityGranted = accessibilityNow
   }
 

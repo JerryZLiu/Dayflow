@@ -2,11 +2,6 @@
 //  SupportChatWebView.swift
 //  Dayflow
 //
-//  In-app support chat backed by PostHog Support ("conversations"). The Swift
-//  PostHog SDK has no conversations API, so we host a small local HTML page in
-//  a WKWebView that loads posthog-js and drives `posthog.conversations`
-//  directly. The page is identified with the native SDK's distinct ID so every
-//  ticket lands on the same PostHog person as the app's analytics.
 //
 //  Bridge:
 //    JS → native:  window.webkit.messageHandlers.support.postMessage({event, ...})
@@ -211,8 +206,6 @@ final class SupportChatSession {
   private init(context: SupportChatContext) {
     self.context = context
     if let email = context.email {
-      // PostHog keys conversations by project token, so a separate data store
-      // keeps Support and other accounts out of this conversation.
       let key = "flowWaitlistChatDataStores"
       var identifiers = UserDefaults.standard.dictionary(forKey: key) as? [String: String] ?? [:]
       let storedID =
@@ -290,7 +283,6 @@ final class SupportChatSession {
   }
 
   // Each poll asks the Dayflow backend whether the ticket has anything new;
-  // the page only fetches from PostHog when it does.
   private static let readingPollInterval: TimeInterval = 5
   private static let backgroundPollInterval: TimeInterval = 60
   private static let reloadInterval: TimeInterval = 60
@@ -435,14 +427,10 @@ struct SupportChatWebView: NSViewRepresentable {
     coordinator.onEvent = { _ in }
   }
 
-  /// Everything the page needs before posthog-js loads: keys, distinct ID, and theme.
   private static func configScript(palette: SupportChatPalette, context: SupportChatContext)
     -> String
   {
     let info = Bundle.main.infoDictionary
-    var config: [String: Any] = [
-      "token": info?["PHPostHogApiKey"] as? String ?? "",
-      "apiHost": info?["PHPostHogHost"] as? String ?? "https://us.i.posthog.com",
       "appVersion": info?["CFBundleShortVersionString"] as? String ?? "",
       "backendURL": DayflowBackendConfiguration.endpoint() ?? "",
       "palette": palette.values,
@@ -482,9 +470,6 @@ struct SupportChatWebView: NSViewRepresentable {
         "imageFailed": String(localized: "Couldn't upload that image. Try again."),
       ],
     ]
-    if let distinctId = AnalyticsService.shared.currentDistinctId() {
-      config["distinctId"] = distinctId
-    }
     guard let data = try? JSONSerialization.data(withJSONObject: config),
       let json = String(data: data, encoding: .utf8)
     else { return "" }
@@ -530,11 +515,6 @@ struct SupportChatWebView: NSViewRepresentable {
       case "unavailable":
         session?.didBecomeUnavailable()
         let reason = body["reason"] as? String ?? "unknown"
-        AnalyticsService.shared.capture(
-          session?.context.isFlowWaitlist == true
-            ? "flow_waitlist_chat_unavailable" : "support_chat_unavailable",
-          ["reason": reason]
-        )
         onEvent(.unavailable(reason: reason))
 
       case "replies":
@@ -542,22 +522,12 @@ struct SupportChatWebView: NSViewRepresentable {
 
       case "sent":
         Task { await NotificationService.shared.requestPermission() }
-        AnalyticsService.shared.capture(
-          session?.context.isFlowWaitlist == true
-            ? "flow_waitlist_message_sent" : "support_message_sent",
-          [
-            "has_debug_log": body["hasDebugLog"] as? Bool ?? false,
-            "new_ticket": body["newTicket"] as? Bool ?? false,
-          ]
-        )
 
       case "requestDebugLog":
         guard session?.context.isFlowWaitlist != true else { return }
         Task.detached(priority: .userInitiated) {
           let snapshot = DebugLogSnapshot.makeCurrent()
           await MainActor.run {
-            AnalyticsService.shared.capture(
-              "support_debug_log_attached", snapshot.analyticsProperties)
             self.send("receiveDebugLog", snapshot.text)
           }
         }
@@ -1253,24 +1223,6 @@ private enum SupportChatPage {
         native({ event: "unavailable", reason: reason });
       }
 
-      function onPostHogLoaded() {
-        var attempts = 0;
-        var timer = setInterval(function () {
-          attempts += 1;
-          var ready = posthog.conversations && posthog.conversations.isAvailable();
-          if (ready) {
-            clearInterval(timer);
-            state.available = true;
-            updateSendEnabled();
-            native({ event: "ready" });
-            loadMessages().then(startPolling);
-          } else if (attempts > 100) {
-            clearInterval(timer);
-            fail("conversations_not_available");
-          }
-        }, 100);
-      }
-
       window.__dayflowSupport = {
         poll: loadMessages,
         setReading: function (value) {
@@ -1282,31 +1234,6 @@ private enum SupportChatPage {
         applyPalette: applyPalette
       };
 
-      if (!config.token) {
-        fail("missing_token");
-        return;
-      }
-
-      var assetsHost = (config.apiHost || "https://us.i.posthog.com").replace(".i.posthog.com", "-assets.i.posthog.com");
-      var script = document.createElement("script");
-      script.src = assetsHost + "/static/array.js";
-      script.onerror = function () { fail("script_load_failed"); };
-      script.onload = function () {
-        var options = {
-          api_host: config.apiHost,
-          autocapture: false,
-          capture_pageview: false,
-          capture_pageleave: false,
-          disable_session_recording: true,
-          persistence: "localStorage",
-          loaded: onPostHogLoaded
-        };
-        if (config.distinctId) {
-          options.bootstrap = { distinctID: config.distinctId, isIdentifiedID: true };
-        }
-        posthog.init(config.token, options);
-      };
-      document.head.appendChild(script);
     })();
     </script>
     </body>

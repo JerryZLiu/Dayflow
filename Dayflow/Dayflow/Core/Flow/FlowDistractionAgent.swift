@@ -159,39 +159,6 @@ final class FlowDistractionAgent: ObservableObject {
   private var pendingNotes: [String] = []
   private var lastReportedOffTask = false
 
-  /// What happened to every check this session, sent as one
-  /// `flow_agent_session_summary` event when the agent stops, so a session
-  /// with no nudges can be told apart from one whose checks never ran.
-  private struct SessionStats {
-    var checks = 0
-    var checkSeconds = 0.0
-    var skippedInFlight = 0
-    var skippedCaptureBlocked = 0
-    var skippedCaptureBackoff = 0
-    var skippedNoPermission = 0
-    var skippedTurnBackoff = 0
-    var turnBackoffs = 0
-    var captureFailures = 0
-    var turnFailures = 0
-    var unparseableReplies = 0
-    var unparseableSample: String?
-    var onTask = 0
-    var offTask = 0
-    var nudgesRequested = 0
-    var nudgesHeldScreenShare = 0
-    var nudgesHeldNotDue = 0
-    var nudgesSent = 0
-    /// Off-task checks where a nudge was due but the model answered "none".
-    var nudgesDueNotWritten = 0
-    var rebriefs = 0
-
-    var isEmpty: Bool {
-      checks == 0 && skippedInFlight == 0 && skippedCaptureBlocked == 0
-        && skippedCaptureBackoff == 0 && skippedNoPermission == 0 && skippedTurnBackoff == 0
-    }
-  }
-  private var stats = SessionStats()
-
   private var goals: [String] = []
   /// Open tasks with ids; the briefing labels them g1, g2… and the model
   /// reports those short ids back in `completed_goals`.
@@ -263,9 +230,8 @@ final class FlowDistractionAgent: ObservableObject {
   /// when the Codex thread is lost mid-session or the debug panel restarts
   /// the agent with new settings.
   private func start(with snapshot: FlowNativeSnapshot, rebrief: Bool) {
-    // A re-brief is the same session: its checks keep counting.
-    stop(sendSummary: !rebrief)
-    if rebrief { stats.rebriefs += 1 } else { outages = [] }
+    stop()
+    if !rebrief { outages = [] }
     lastSnapshot = snapshot
     sessionStartedAt =
       snapshot.sessionStartedAt.map { Date(timeIntervalSince1970: TimeInterval($0)) } ?? Date()
@@ -306,7 +272,6 @@ final class FlowDistractionAgent: ObservableObject {
       appendTranscript(
         "Flow's screen watching needs ChatGPT (Codex), Claude or Dayflow Pro as your provider.")
       statusLine = "Needs Codex, Claude or Dayflow Pro"
-      AnalyticsService.shared.capture("flow_agent_unsupported_provider")
       return
     }
     self.engine = engine
@@ -332,7 +297,6 @@ final class FlowDistractionAgent: ObservableObject {
       guard Self.dayflowCredentials() != nil else {
         appendTranscript("Couldn't start the agent: not signed in to Dayflow Pro.")
         statusLine = "Sign in to Dayflow Pro"
-        AnalyticsService.shared.capture("flow_agent_start_failed", ["engine": "dayflow"])
         cleanupWorkDirectory()
         return
       }
@@ -416,7 +380,6 @@ final class FlowDistractionAgent: ObservableObject {
         "[FlowAgent] Could not start \(engine.label) session: \(error ?? "no thread id in output")")
       appendTranscript("Couldn't start the agent: \(error ?? "no thread id in output")")
       statusLine = "Failed to start"
-      AnalyticsService.shared.capture("flow_agent_start_failed", ["engine": engineKey])
       cleanupWorkDirectory()
       return
     }
@@ -426,7 +389,6 @@ final class FlowDistractionAgent: ObservableObject {
       "[FlowAgent] \(engine.label) session started: \(sessionId), first reply: \(reply.prefix(200))"
     )
     appendTranscript(reply)
-    AnalyticsService.shared.capture("flow_agent_started", ["engine": engineKey])
     conversationId = sessionId
     scheduleTimer()
   }
@@ -446,11 +408,6 @@ final class FlowDistractionAgent: ObservableObject {
   }
 
   func stop() {
-    stop(sendSummary: true)
-  }
-
-  private func stop(sendSummary: Bool) {
-    if sendSummary { sendSessionSummary() }
     generation += 1
     tickTimer?.invalidate()
     tickTimer = nil
@@ -475,41 +432,6 @@ final class FlowDistractionAgent: ObservableObject {
     consecutiveFailures = 0
     cleanupWorkDirectory()
     statusLine = "Not running"
-  }
-
-  private func sendSessionSummary() {
-    defer { stats = SessionStats() }
-    guard !stats.isEmpty else { return }
-    var props: [String: Any] = [
-      "engine": engineKey,
-      "alert_style": alertStyle.rawValue,
-      "session_minutes": max(0, Int(Date().timeIntervalSince(sessionStartedAt) / 60)),
-      "tick_seconds": Int(settings.tickSeconds),
-      "checks": stats.checks,
-      "skipped_in_flight": stats.skippedInFlight,
-      "skipped_capture_blocked": stats.skippedCaptureBlocked,
-      "skipped_capture_backoff": stats.skippedCaptureBackoff,
-      "skipped_no_permission": stats.skippedNoPermission,
-      "skipped_turn_backoff": stats.skippedTurnBackoff,
-      "turn_backoffs": stats.turnBackoffs,
-      "capture_failures": stats.captureFailures,
-      "turn_failures": stats.turnFailures,
-      "unparseable_replies": stats.unparseableReplies,
-      "on_task": stats.onTask,
-      "off_task": stats.offTask,
-      "nudges_requested": stats.nudgesRequested,
-      "nudges_held_screen_share": stats.nudgesHeldScreenShare,
-      "nudges_held_not_due": stats.nudgesHeldNotDue,
-      "nudges_sent": stats.nudgesSent,
-      "nudges_due_not_written": stats.nudgesDueNotWritten,
-      "rebriefs": stats.rebriefs,
-    ]
-    let answered = stats.onTask + stats.offTask + stats.unparseableReplies
-    if answered > 0 {
-      props["avg_check_seconds"] = (stats.checkSeconds / Double(answered) * 10).rounded() / 10
-    }
-    if let sample = stats.unparseableSample { props["unparseable_sample"] = sample }
-    AnalyticsService.shared.capture("flow_agent_session_summary", props)
   }
 
   // MARK: - Debug panel controls
@@ -604,33 +526,19 @@ final class FlowDistractionAgent: ObservableObject {
   private func tick() {
     guard let sessionId = conversationId, let directory = workDirectory else { return }
     guard !paused else { return }
-    guard !tickInFlight else {
-      stats.skippedInFlight += 1
-      return
-    }
+    guard !tickInFlight else { return }
     // Nothing to see on a locked or sleeping screen, and ScreenCaptureKit
     // requests right then are the ones that trigger the spurious prompt.
-    guard !ScreenCaptureMonitor.shared.isCaptureBlocked else {
-      stats.skippedCaptureBlocked += 1
-      return
-    }
-    if let until = captureBackoffUntil, Date() < until {
-      stats.skippedCaptureBackoff += 1
-      return
-    }
-    if let until = turnBackoffUntil, Date() < until {
-      stats.skippedTurnBackoff += 1
-      return
-    }
+    guard !ScreenCaptureMonitor.shared.isCaptureBlocked else { return }
+    if let until = captureBackoffUntil, Date() < until { return }
+    if let until = turnBackoffUntil, Date() < until { return }
     // Without the grant every capture attempt would show the real system prompt.
     guard CGPreflightScreenCaptureAccess() else {
-      stats.skippedNoPermission += 1
       statusLine = "No Screen Recording permission"
       return
     }
 
     tickInFlight = true
-    stats.checks += 1
     let gen = generation
     let askTimeline =
       forceTimelineUpdate || timeline.wantsUpdate(every: settings.timelineEverySeconds)
@@ -714,11 +622,6 @@ final class FlowDistractionAgent: ObservableObject {
         }
       } catch {
         errorText = error.localizedDescription
-        // No display yet means the screenshot itself failed, not the model.
-        let domain = (error as NSError).domain
-        if capturedDisplay == nil, domain != "FlowAgent", domain != NSCocoaErrorDomain {
-          ScreenCaptureMonitor.shared.recordFailure(error, source: .flow)
-        }
       }
       try? FileManager.default.removeItem(at: shotURL)
 
@@ -748,7 +651,6 @@ final class FlowDistractionAgent: ObservableObject {
     // The screenshot itself failed: back off rather than spending the
     // failure budget, and fetch the display list again next time.
     guard let captureDisplay else {
-      stats.captureFailures += 1
       cachedCaptureDisplay = nil
       captureFailureCount += 1
       let delays = Self.captureBackoffDelays
@@ -763,7 +665,6 @@ final class FlowDistractionAgent: ObservableObject {
     captureBackoffUntil = nil
 
     guard let reply else {
-      stats.turnFailures += 1
       if consecutiveFailures == 0 { firstFailureAt = Date().addingTimeInterval(-seconds) }
       consecutiveFailures += 1
       print("[FlowAgent] Tick failed (\(consecutiveFailures)): \(error ?? "unknown")")
@@ -798,7 +699,6 @@ final class FlowDistractionAgent: ObservableObject {
       statusLine = "Watching (\(modelLabel))"
       appendTranscript("Checks are working again.")
     }
-    stats.checkSeconds += seconds
     appendTranscript(reply)
     if engine == .dayflow {
       backendHistory.append(BackendTurn(role: "user", content: prompt))
@@ -812,11 +712,8 @@ final class FlowDistractionAgent: ObservableObject {
       let verdict = try? JSONDecoder().decode(Verdict.self, from: Data(first.utf8))
     else {
       print("[FlowAgent] Unparseable reply, treating as on-task: \(reply.prefix(200))")
-      stats.unparseableReplies += 1
-      if stats.unparseableSample == nil { stats.unparseableSample = String(reply.prefix(200)) }
       return
     }
-    if verdict.isOffTask { stats.offTask += 1 } else { stats.onTask += 1 }
     // The verdict comes first and is acted on first; the timeline (when the
     // tick asked for one) rides behind it in a second object.
     handle(verdict: verdict)
@@ -919,20 +816,16 @@ final class FlowDistractionAgent: ObservableObject {
 
     switch verdict.action {
     case "nudge":
-      stats.nudgesRequested += 1
       // Someone else can see this screen right now, most likely in a meeting.
       guard !FlowScreenShareDetector.isSharing() else {
-        stats.nudgesHeldScreenShare += 1
         print("[FlowAgent] Nudge held back: the screen is being shared")
         break
       }
       // Dayflow times the nudges; the model only writes them.
       guard offTask, nudgeDue(at: now) else {
-        stats.nudgesHeldNotDue += 1
         print("[FlowAgent] Nudge held back: none is due")
         break
       }
-      stats.nudgesSent += 1
       unansweredNudges += 1
       focusedSince = nil
       lastNudgeAt = now
@@ -940,7 +833,7 @@ final class FlowDistractionAgent: ObservableObject {
         verdict.message ?? String(localized: "Psst... I think you're getting distracted!")
       FlowSessionMirror.shared.agentNudge(message: message)
     default:
-      if offTask, alertStyle != .quiet, nudgeDue(at: now) { stats.nudgesDueNotWritten += 1 }
+      break
     }
   }
 
@@ -965,7 +858,6 @@ final class FlowDistractionAgent: ObservableObject {
       outages[open].resetsAt = resetsAt ?? outages[open].resetsAt
     }
     turnBackoffRounds += 1
-    stats.turnBackoffs += 1
     let retryAt = FlowWatchRetry.nextAttempt(
       kind: kind, resetsAt: resetsAt, round: turnBackoffRounds, now: now)
     turnBackoffUntil = retryAt
@@ -977,16 +869,6 @@ final class FlowDistractionAgent: ObservableObject {
     appendTranscript(
       "\(settings.maxFailures) checks failed in a row. Trying again at \(retryText).")
     statusLine = "Paused until \(retryText) (\(kind.rawValue))"
-    AnalyticsService.shared.capture(
-      "flow_agent_paused_after_failures",
-      [
-        "engine": engineKey,
-        "failure_kind": kind.rawValue,
-        "round": turnBackoffRounds,
-        "retry_in_seconds": Int(retryAt.timeIntervalSince(now)),
-        "reset_time_found": resetsAt != nil,
-        "error_message": TelemetryErrorSanitizer.sanitize(error) ?? "",
-      ])
   }
 
   /// Why Flow couldn't watch part of the session that just ran, for its summary.
@@ -1319,14 +1201,6 @@ final class FlowDistractionAgent: ObservableObject {
     }
   }
 
-  private var engineKey: String {
-    switch engine {
-    case .codex: return "codex"
-    case .claude: return "claude"
-    case .dayflow: return "dayflow"
-    }
-  }
-
   /// The CLI can no longer resume this conversation (Codex's rollout file or
   /// Claude's session file is gone), so retrying the same id will never work.
   private static func conversationWasLost(_ error: String) -> Bool {
@@ -1452,7 +1326,6 @@ final class FlowDistractionAgent: ObservableObject {
     if let cachedDisplay, wantedID == nil || cachedDisplay.displayID == wantedID {
       display = cachedDisplay
     } else {
-      ScreenCaptureMonitor.shared.recordRequest(.shareableContent, source: .flow)
       let content = try await SCShareableContent.excludingDesktopWindows(
         false, onScreenWindowsOnly: true)
       let mainID = CGMainDisplayID()
@@ -1475,7 +1348,6 @@ final class FlowDistractionAgent: ObservableObject {
     configuration.scalesToFit = true
     configuration.showsCursor = true
 
-    ScreenCaptureMonitor.shared.recordRequest(.screenshot, source: .flow)
     let image = try await SCScreenshotManager.captureImage(
       contentFilter: SCContentFilter(display: display, excludingWindows: []),
       configuration: configuration

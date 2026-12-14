@@ -130,13 +130,6 @@ enum TimelineReviewRating: String, CaseIterable, Identifiable {
   }
 }
 
-enum TimelineReviewInput: String {
-  case drag
-  case trackpad
-  case keyboard
-  case button
-}
-
 struct IndexedActivity: Identifiable {
   let id: String
   let index: Int

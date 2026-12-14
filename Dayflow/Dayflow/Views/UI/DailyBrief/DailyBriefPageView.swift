@@ -21,19 +21,12 @@ struct DailyBriefPageView: View {
         ScrollViewReader { proxy in
           ScrollView(.vertical) {
             VStack(spacing: 0) {
-              // In the reading-first half of the test (or extras-only providers without Docket),
-              // the header holds only the date so the reading sections start right underneath.
+              // Extras-only providers without Docket get a header holding only the date.
               DocketDaybreakHeader(
-                date: pageDate, showsIntro: hasDocket && !store.showsReadingFirst,
-                isCompact: store.showsReadingFirst || (!hasDocket && !store.includesDocket)
+                date: pageDate, showsIntro: hasDocket,
+                isCompact: !hasDocket && !store.includesDocket
               )
               .id("top")
-
-              topSections(viewportHeight: geometry.size.height, isCompact: isCompact)
-
-              if store.showsReadingFirst, hasDocket {
-                DocketDeckHeading()
-              }
 
               // Marks the top of the deck for scrolling to it when a prompt opens.
               Color.clear.frame(height: 0).id("deck")
@@ -41,7 +34,7 @@ struct DailyBriefPageView: View {
               docketArea(viewportHeight: geometry.size.height)
 
               VStack(alignment: .leading, spacing: 0) {
-                lowerSections(viewportHeight: geometry.size.height)
+                lowerSections()
                   .padding(.horizontal, DailyBriefLayout.horizontalPadding(isCompact: isCompact))
                   .padding(.top, 40)
 
@@ -50,7 +43,6 @@ struct DailyBriefPageView: View {
                   .padding(.top, 72)
                   .padding(.bottom, 48)
                   .modifier(DailyBriefRiseIn())
-                  .modifier(seenMarker(DailyBriefStore.pageBottomName, geometry.size.height))
               }
               .frame(maxWidth: DailyBriefLayout.pageMaxWidth)
               .frame(maxWidth: .infinity)
@@ -59,18 +51,11 @@ struct DailyBriefPageView: View {
             .background(alignment: .top) { DocketTwilightWash() }
           }
           .scrollIndicators(.hidden)
-          .coordinateSpace(.named(DailyBriefSeenMarker.scrollSpace))
           .onChange(of: ui.scrollToTopRequest) {
-            // Opening a card's prompt scrolls the deck to where it sits under the header
-            // in the usual layout, so the deck's centring math works the same in both
-            // halves of the test. In the usual layout that's simply the page's top.
+            // Opening a card's prompt scrolls the deck to where it sits under the header,
+            // which is simply the page's top.
             withAnimation(DocketMotion.ease(0.46)) {
-              if store.showsReadingFirst {
-                let fraction = min(DocketDaybreakHeader.height / max(geometry.size.height, 1), 1)
-                proxy.scrollTo("deck", anchor: UnitPoint(x: 0.5, y: fraction))
-              } else {
-                proxy.scrollTo("top", anchor: .top)
-              }
+              proxy.scrollTo("top", anchor: .top)
             }
           }
         }
@@ -151,12 +136,11 @@ struct DailyBriefPageView: View {
       stateContent
         .padding(.horizontal, 32)
     } else if hasDocket {
-      // In both layouts the deck sits header-height below the window's top when a
-      // prompt opens (see the scrollToTopRequest handler).
+      // The deck sits header-height below the window's top when a prompt opens
+      // (see the scrollToTopRequest handler).
       DocketDeckView(viewportHeight: viewportHeight, deckTop: DocketDaybreakHeader.height)
         .frame(maxWidth: .infinity)
         .zIndex(1)
-        .modifier(seenMarker(DailyBriefSectionKind.docket.rawValue, viewportHeight))
     } else if store.includesDocket {
       DailyBriefStateMessage(
         title: "Nothing to hand off today",
@@ -170,56 +154,25 @@ struct DailyBriefPageView: View {
 
   // MARK: Other sections
 
-  /// Reading and news, shown here only for the reading-first half of the layout test.
-  /// Everyone else sees them below the stack with the rest.
+  /// The sections below the task stack, then the saved row.
   @ViewBuilder
-  private func topSections(viewportHeight: CGFloat, isCompact: Bool) -> some View {
+  private func lowerSections() -> some View {
     if let brief = store.brief {
-      let kinds = store.pageSections(brief).aboveDocket
-      if !kinds.isEmpty {
-        sectionStack(kinds: kinds, brief: brief, viewportHeight: viewportHeight)
-          .padding(.horizontal, DailyBriefLayout.horizontalPadding(isCompact: isCompact))
-          .padding(.top, 28)
-          .padding(.bottom, 56)
-          .frame(maxWidth: DailyBriefLayout.pageMaxWidth)
-          .frame(maxWidth: .infinity)
-      }
-    }
-  }
-
-  @ViewBuilder
-  private func lowerSections(viewportHeight: CGFloat) -> some View {
-    let savedMarker = seenMarker(DailyBriefStore.savedRowName, viewportHeight)
-    if let brief = store.brief {
-      let kinds = store.pageSections(brief).belowDocket
+      let kinds = DailyBriefSectionItems.visibleKinds(brief, store: store).filter { $0 != .docket }
       VStack(alignment: .leading, spacing: 64) {
-        sectionStack(kinds: kinds, brief: brief, viewportHeight: viewportHeight)
+        VStack(alignment: .leading, spacing: 64) {
+          ForEach(kinds, id: \.self) { kind in
+            DailyBriefSectionView(kind: kind, brief: brief)
+              .modifier(DailyBriefRiseIn())
+          }
+        }
         DailyBriefSavedRow(brief: brief)
           .modifier(DailyBriefRiseIn())
-          .modifier(savedMarker)
       }
     } else {
       DailyBriefSavedRow(brief: nil)
         .modifier(DailyBriefRiseIn())
-        .modifier(savedMarker)
     }
-  }
-
-  private func sectionStack(
-    kinds: [DailyBriefSectionKind], brief: DailyBrief, viewportHeight: CGFloat
-  ) -> some View {
-    VStack(alignment: .leading, spacing: 64) {
-      ForEach(kinds, id: \.self) { kind in
-        DailyBriefSectionView(kind: kind, brief: brief)
-          .modifier(DailyBriefRiseIn())
-          .modifier(seenMarker(kind.rawValue, viewportHeight))
-      }
-    }
-  }
-
-  private func seenMarker(_ section: String, _ viewportHeight: CGFloat) -> DailyBriefSeenMarker {
-    DailyBriefSeenMarker(
-      section: section, viewportHeight: viewportHeight, visitNumber: store.visitNumber)
   }
 
   @ViewBuilder
@@ -250,38 +203,6 @@ private struct DailyBriefRiseIn: ViewModifier {
       view
         .opacity(phase == .bottomTrailing ? 0 : 1)
         .offset(y: phase == .bottomTrailing ? 16 : 0)
-    }
-  }
-}
-
-/// Tells the store the first time a part of the page scrolls into view, for analytics.
-/// A part counts as seen once its top is 120pt above the bottom of the window, enough
-/// to show its heading and first row. Parts with nothing to show have no height and
-/// are never counted. A new visit (`visitNumber`) re-reports parts already on screen,
-/// such as the ones that were under the intro walkthrough.
-private struct DailyBriefSeenMarker: ViewModifier {
-  static let scrollSpace = "dailyBriefScroll"
-
-  let section: String
-  let viewportHeight: CGFloat
-  let visitNumber: Int
-
-  private struct SeenState: Equatable {
-    let isSeen: Bool
-    let visitNumber: Int
-  }
-
-  func body(content: Content) -> some View {
-    content.background {
-      GeometryReader { proxy in
-        let frame = proxy.frame(in: .named(Self.scrollSpace))
-        let isSeen = frame.height > 0 && frame.minY < viewportHeight - min(120, frame.height)
-        Color.clear
-          .onChange(of: SeenState(isSeen: isSeen, visitNumber: visitNumber), initial: true) {
-            _, state in
-            if state.isSeen { DailyBriefStore.shared.markSectionSeen(section) }
-          }
-      }
     }
   }
 }
@@ -641,10 +562,6 @@ private struct DailyBriefFooter: View {
             store.debugShowReadyNotice()
           }
           .help("Close the brief and show the menu bar card that says it's ready")
-          Button("Layout: \(store.layoutVariant)") {
-            store.debugToggleReadingFirst()
-          }
-          .help("Switch between the two halves of the reading-first layout test")
         }
         .buttonStyle(.plain)
         .font(.system(size: 10, weight: .medium, design: .monospaced))

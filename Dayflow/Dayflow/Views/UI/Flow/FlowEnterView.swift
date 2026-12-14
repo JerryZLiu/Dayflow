@@ -45,9 +45,6 @@ struct FlowEnterView: View {
       .environment(\.colorScheme, .light)
       .preferredColorScheme(.light)
     }
-    .onAppear {
-      AnalyticsService.shared.screen(providerLimited ? "flow_provider_limited" : "flow_enter")
-    }
   }
 
   // MARK: - Background
@@ -124,10 +121,8 @@ struct FlowEnterView: View {
   private var enterButton: some View {
     Button {
       if authManager.isSignedIn {
-        AnalyticsService.shared.capture("flow_entered")
         onEnter()
       } else {
-        AnalyticsService.shared.capture("flow_enter_sign_in_opened")
         isSignInSheetPresented = true
       }
     } label: {

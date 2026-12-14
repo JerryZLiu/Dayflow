@@ -11,7 +11,6 @@ extension CodexProvider {
           let fallback = await self.forwardChatEvents(
             model: model, prompt: prompt, sessionId: sessionId, continuation: continuation)
           guard let fallback else { return }
-          Self.recordModelFallback(from: model, to: fallback, operation: "chat")
           model = fallback
         }
       }

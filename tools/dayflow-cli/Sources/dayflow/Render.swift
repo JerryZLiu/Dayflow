@@ -30,10 +30,6 @@ let headerDayFormatter: DateFormatter = {
 }()
 
 func fail(_ message: String, code: Int32) -> Never {
-  AgentUsageTelemetry.finishCLI(
-    outcome: "failure",
-    failureCategory: AgentUsageTelemetry.failureCategory(forExitCode: code)
-  )
   FileHandle.standardError.write(Data((message + "\n").utf8))
   exit(code)
 }

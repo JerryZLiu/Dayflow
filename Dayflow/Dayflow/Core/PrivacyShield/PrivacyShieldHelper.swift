@@ -123,7 +123,6 @@ final class PrivacyShieldHelper: @unchecked Sendable {
 
     DispatchQueue.global(qos: .utility).async { [weak self] in
       guard let self else { return }
-      let started = Date()
       let fresh = try? HelperConnection.launch(version: self.version, timeout: Self.startTimeout)
       self.lock.lock()
       self.isRestarting = false
@@ -133,14 +132,7 @@ final class PrivacyShieldHelper: @unchecked Sendable {
         return
       }
       self.connection = fresh
-      let restarts = self.restartCount
       self.lock.unlock()
-      AnalyticsService.shared.capture(
-        "privacy_shield_helper_restarted",
-        [
-          "succeeded": fresh != nil, "restart_count": restarts,
-          "seconds": Int(Date().timeIntervalSince(started)),
-        ])
     }
   }
 

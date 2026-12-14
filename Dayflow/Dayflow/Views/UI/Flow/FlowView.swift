@@ -16,7 +16,6 @@ struct FlowView: View {
   @State private var loadState: LoadState = .loading
   /// Bumped to tear down and recreate the webview on retry.
   @State private var reloadToken = 0
-  @State private var showingSupport = false
   /// Set the first time someone taps "Enter Flow"; after that the tab opens
   /// straight into the web app.
   @AppStorage("flowHasEntered") private var hasEnteredFlow = false
@@ -65,8 +64,6 @@ struct FlowView: View {
           loadState = .loaded
         case .failed(let error):
           loadState = .failed(error.localizedDescription)
-        case .supportRequested:
-          showingSupport = true
         }
       }
       .id(reloadToken)
@@ -83,13 +80,7 @@ struct FlowView: View {
       case .loaded:
         EmptyView()
       }
-
-      if showingSupport {
-        FlowSupportChatView { showingSupport = false }
-          .transition(.opacity)
-      }
     }
-    .animation(.easeOut(duration: 0.15), value: showingSupport)
   }
 
   private var isLoaded: Bool {

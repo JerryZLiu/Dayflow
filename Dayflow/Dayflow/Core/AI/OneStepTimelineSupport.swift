@@ -76,7 +76,6 @@ enum OneStepTimelineAccessibilityLog {
   /// batch: a log that can't be read is the same as no log.
   static func load(windowStart: Int, windowEnd: Int, batchId: Int64?) async -> String? {
     await Task.detached(priority: .utility) {
-      let startedAt = Date()
       let start = Date(timeIntervalSince1970: TimeInterval(windowStart))
       let end = Date(timeIntervalSince1970: TimeInterval(windowEnd))
       guard let log = AccessibilityLogCondenser.condensedLog(from: start, to: end) else {
@@ -85,12 +84,6 @@ enum OneStepTimelineAccessibilityLog {
       if let batchId {
         AccessibilityLogStore.shared.saveCondensedLog(log, batchId: batchId, batchStart: start)
       }
-      var properties: [String: Any] = [
-        "characters": log.count,
-        "condense_ms": Int(Date().timeIntervalSince(startedAt) * 1000),
-      ]
-      if let batchId { properties["batch_id"] = batchId }
-      AnalyticsService.shared.capture("accessibility_log_condensed", properties)
       return log
     }.value
   }

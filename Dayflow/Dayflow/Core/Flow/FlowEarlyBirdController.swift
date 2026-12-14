@@ -125,12 +125,10 @@ final class FlowEarlyBirdController {
     FlowEarlyBirdCard(
       deadline: deadline,
       onStart: { [weak self] in
-        AnalyticsService.shared.capture("flow_early_bird_card", ["action": "start"])
         self?.dismissForToday()
         FlowSessionMirror.shared.requestStartSession()
       },
       onClose: { [weak self] in
-        AnalyticsService.shared.capture("flow_early_bird_card", ["action": "close"])
         self?.dismissForToday()
       }
     )

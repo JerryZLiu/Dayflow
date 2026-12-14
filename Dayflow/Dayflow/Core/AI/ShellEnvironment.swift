@@ -431,51 +431,11 @@ final class ShellEnvironment: @unchecked Sendable {
     return entries.isEmpty ? nil : entries.joined(separator: ":")
   }
 
-  // MARK: - Telemetry
-
-  /// Sends `cli_not_found` when Claude or Codex is missing even after a fresh shell read.
-  func reportCLINotFound(_ cli: String) {
-    var properties = Self.analyticsProperties(current())
-    properties["cli"] = cli
-    AnalyticsService.shared.capture("cli_not_found", properties)
-  }
-
-  /// Logs every read, but only sends analytics when the read failed.
+  /// Logs every read.
   private static func report(_ snapshot: Snapshot, trigger: String) {
     print(
       "[ShellEnvironment] Read \(snapshot.shellPath) (\(trigger)): \(snapshot.outcome.rawValue) "
         + "in \(snapshot.durationMs)ms, PATH from \(snapshot.pathSource)")
-
-    guard !snapshot.usesCapturedEnvironment else { return }
-    var properties = analyticsProperties(snapshot)
-    properties["trigger"] = trigger
-    AnalyticsService.shared.capture("shell_environment_read_failed", properties)
-  }
-
-  private static func analyticsProperties(_ snapshot: Snapshot) -> [String: Any] {
-    let pathEntryCount = (snapshot.launchEnvironment["PATH"] ?? "")
-      .split(separator: ":").count
-    return [
-      "outcome": snapshot.outcome.rawValue,
-      "duration_ms": snapshot.durationMs,
-      "login_shell": URL(fileURLWithPath: snapshot.shellPath).lastPathComponent,
-      "exit_code": Int(snapshot.exitCode ?? -1),
-      "path_source": snapshot.pathSource,
-      "path_entry_count": pathEntryCount,
-      "found_names": diagnosticNames.filter { snapshot.shellValues[$0] != nil }
-        .joined(separator: ","),
-      "shell_variable_count": snapshot.shellValues.count,
-      "extra_output": extraOutputKind(snapshot.extraOutput),
-      "launch_mode": snapshot.usesCapturedEnvironment
-        ? "captured_environment" : "login_shell_fallback",
-    ]
-  }
-
-  /// Names the kind of shell noise without sending the text, which can hold host names.
-  private static func extraOutputKind(_ text: String) -> String {
-    if text.isEmpty { return "none" }
-    if text.contains("]1337;") { return "iterm2" }
-    return "other"
   }
 
   /// Makes escape codes readable in the debug log, e.g. ESC becomes \x1B.

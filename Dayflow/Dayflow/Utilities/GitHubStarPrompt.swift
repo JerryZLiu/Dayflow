@@ -16,8 +16,7 @@ enum GitHubStarStatus: String {
   case starred
 }
 
-/// Everything the star check learned, so analytics can separate "no gh" from
-/// "gh but logged out" from "already starred".
+/// Everything the star check learned.
 struct GitHubStarCheck {
   let status: GitHubStarStatus
   let ghInstalled: Bool?
@@ -25,19 +24,6 @@ struct GitHubStarCheck {
   /// Repo short name ("Dayflow") to whether it's starred. Empty when gh is unusable.
   let starredByRepo: [String: Bool]
   let durationMs: Int
-
-  var analyticsProperties: [String: Any] {
-    var props: [String: Any] = [
-      "gh_status": status.rawValue,
-      "check_duration_ms": durationMs,
-    ]
-    if let ghInstalled { props["gh_installed"] = ghInstalled }
-    if let ghAuthenticated { props["gh_authenticated"] = ghAuthenticated }
-    for (repo, starred) in starredByRepo {
-      props["\(repo.lowercased())_starred"] = starred
-    }
-    return props
-  }
 }
 
 struct GitHubStarResult {
@@ -47,17 +33,6 @@ struct GitHubStarResult {
 
   var primaryStarred: Bool {
     starredByRepo[GitHubStarPrompt.primaryRepoName] == true
-  }
-
-  var analyticsProperties: [String: Any] {
-    var props: [String: Any] = [
-      "repos_starred": starredByRepo.values.filter { $0 }.count,
-      "star_duration_ms": durationMs,
-    ]
-    for (repo, succeeded) in starredByRepo {
-      props["\(repo.lowercased())_star_succeeded"] = succeeded
-    }
-    return props
   }
 }
 
