@@ -44828,52 +44828,6 @@
         }
       }
     },
-    "No observations were recorded for %@." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Für %@ wurden keine Beobachtungen aufgezeichnet."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aucune observation n’a été enregistrée pour %@."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@の観察結果は記録されていません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@에 대해 기록된 관찰 내용이 없습니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Для %@ не было записано наблюдений."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "未记录 %@ 的观察结果。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "未記錄 %@ 的觀察結果。"
-          }
-        }
-      }
-    },
     "No provider" : {
       "localizations" : {
         "de" : {
