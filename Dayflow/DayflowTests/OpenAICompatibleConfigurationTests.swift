@@ -111,6 +111,26 @@ final class OpenAICompatibleConfigurationTests: XCTestCase {
     XCTAssertNil(request.value(forHTTPHeaderField: "Authorization"))
   }
 
+  func testOpenAICompatibleRequestOmitsTemperatureButLocalKeepsIt() throws {
+    let configuration = OpenAICompatibleConfiguration(
+      preset: .custom, baseURL: "https://example.com", modelID: "model")
+    let remote = OllamaProvider(
+      openAICompatible: OpenAICompatibleRuntimeConfiguration(
+        configuration: configuration, bearerToken: nil))
+    let chatRequest = OllamaProvider.ChatRequest(model: "model", messages: [], temperature: 0.7)
+
+    let remoteBody = try XCTUnwrap(try remote.makeChatURLRequest(chatRequest).httpBody)
+    let remoteJSON = try XCTUnwrap(
+      try JSONSerialization.jsonObject(with: remoteBody) as? [String: Any])
+    XCTAssertNil(remoteJSON["temperature"])
+
+    let localBody = try XCTUnwrap(
+      try OllamaProvider().makeChatURLRequest(chatRequest).httpBody)
+    let localJSON = try XCTUnwrap(
+      try JSONSerialization.jsonObject(with: localBody) as? [String: Any])
+    XCTAssertEqual(localJSON["temperature"] as? Double, 0.7)
+  }
+
   func testFailedConfigurationWritePreservesPreviousValue() throws {
     let suiteName = "OpenAICompatibleConfigurationTests.\(UUID().uuidString)"
     let defaults = try XCTUnwrap(IgnoringUserDefaults(suiteName: suiteName))
