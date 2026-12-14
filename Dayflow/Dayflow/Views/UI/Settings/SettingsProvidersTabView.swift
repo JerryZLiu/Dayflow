@@ -152,6 +152,18 @@ struct SettingsProvidersTabView: View {
           text: hasKey
             ? String(localized: "Stored safely in Keychain") : String(localized: "Not set"))
       }
+    case .openCode:
+      SettingsRow(label: String(localized: "CLI")) {
+        SettingsMetadata(
+          text: OpenCodeCLI.isInstalled()
+            ? String(localized: "OpenCode CLI detected")
+            : String(localized: "OpenCode CLI not detected"))
+      }
+      SettingsRow(label: String(localized: "Model"), showsDivider: false) {
+        SettingsMetadata(
+          text: OpenCodePreferences.modelID().isEmpty
+            ? String(localized: "Not configured") : OpenCodePreferences.modelID())
+      }
     case .dayflow:
       SettingsRow(label: String(localized: "Status"), showsDivider: false) {
         SettingsMetadata(
@@ -211,6 +223,10 @@ struct SettingsProvidersTabView: View {
             SettingsSecondaryButton(title: String(localized: "Test connection")) {
               viewModel.editProviderConfiguration(.openAICompatible)
             }
+          }
+        case .openCode:
+          SettingsSecondaryButton(title: String(localized: "Test connection")) {
+            viewModel.editProviderConfiguration(.openCode)
           }
         case .dayflow:
           Text("Hosted cards and transcription run through your Dayflow account.")
@@ -454,7 +470,7 @@ struct SettingsProvidersTabView: View {
         ],
         onReset: viewModel.resetOllamaPromptOverrides
       )
-    case .dayflow, .chatGPT, .claude, .openAICompatible:
+    case .dayflow, .chatGPT, .claude, .openAICompatible, .openCode:
       EmptyView()
     }
   }

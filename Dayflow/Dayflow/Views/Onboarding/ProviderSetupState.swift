@@ -24,6 +24,7 @@ class ProviderSetupState: ObservableObject {
   @Published var openAICompatibleBaseURL: String = OpenAICompatibleConfiguration.openRouterBaseURL
   @Published var openAICompatibleModelID: String = ""
   @Published var openAICompatibleAPIKey: String = ""
+  @Published var openCodeModelID: String = OpenCodePreferences.modelID()
   // CLI detection
   @Published var codexCLIStatus: CLIDetectionState = .unknown
   @Published var claudeCLIStatus: CLIDetectionState = .unknown
@@ -164,6 +165,30 @@ class ProviderSetupState: ObservableObject {
             String(
               localized:
                 "Enter the endpoint, model, and API key, then verify a multimodal response.")
+          )
+        ),
+      ]
+    case .openCode:
+      steps = [
+        SetupStep(
+          id: "intro",
+          title: String(localized: "Before you begin"),
+          contentType: .information(
+            String(localized: "Use OpenCode"),
+            String(
+              localized:
+                "Dayflow runs the OpenCode CLI on this Mac, so install it from opencode.ai and sign in first. Pick a model that accepts images. Dayflow sends screenshots of your screen to that model, so check the provider's data policy: OpenCode's free models may keep or train on what you send."
+            )
+          )
+        ),
+        SetupStep(
+          id: "test",
+          title: String(localized: "Test connection"),
+          contentType: .information(
+            String(localized: "Test Connection"),
+            String(
+              localized:
+                "Enter a model and run the test. It sends one small image to confirm the model can read it.")
           )
         ),
       ]

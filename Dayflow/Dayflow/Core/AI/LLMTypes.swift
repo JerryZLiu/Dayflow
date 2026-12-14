@@ -87,6 +87,7 @@ enum LLMProviderID: String, Codable, CaseIterable {
   case chatGPT = "chatgpt"
   case claude
   case openAICompatible = "openai_compatible"
+  case openCode = "opencode"
   case local
 
   var analyticsName: String {
@@ -99,6 +100,8 @@ enum LLMProviderID: String, Codable, CaseIterable {
       return "chat_cli"
     case .openAICompatible:
       return "openai_compatible"
+    case .openCode:
+      return "chat_cli"
     case .local:
       return "ollama"
     }
@@ -111,6 +114,7 @@ enum LLMProviderID: String, Codable, CaseIterable {
     case .chatGPT: return "chatgpt"
     case .claude: return "claude"
     case .openAICompatible: return "openai_compatible"
+    case .openCode: return "opencode"
     case .local:
       return "local"
     }
