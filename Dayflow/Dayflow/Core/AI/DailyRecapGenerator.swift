@@ -4,8 +4,6 @@ struct DailyRecapGenerationContext: Sendable {
   let targetDayString: String
   let sourceDayString: String
   let cards: [TimelineCard]
-  let observations: [Observation]
-  let priorEntries: [DailyStandupEntry]
   let highlightsTitle: String
   let tasksTitle: String
   let blockersTitle: String
@@ -19,7 +17,6 @@ struct DailyRecapProviderAvailability: Equatable, Sendable {
 enum DailyRecapGeneratorError: LocalizedError {
   case emptyCards(day: String)
   case noProviderSelected
-  case missingDayflowAuthToken
   case missingLocalConfiguration
   case missingGeminiAPIKey
   case missingCodexCLI
@@ -38,8 +35,6 @@ enum DailyRecapGeneratorError: LocalizedError {
           localized:
             "No Daily provider is selected. Choose one from the gear button above to turn Daily generation back on."
         )
-    case .missingDayflowAuthToken:
-      return String(localized: "Dayflow backend auth token is unavailable.")
     case .missingLocalConfiguration:
       return
         String(
@@ -203,10 +198,6 @@ final class DailyRecapGenerator {
     let localModel = DailyRecapProvider.local.modelOrTool
 
     return [
-      .dayflow: DailyRecapProviderAvailability(
-        isAvailable: true,
-        detail: DailyRecapProvider.dayflow.pickerSubtitle
-      ),
       .local: DailyRecapProviderAvailability(
         isAvailable: isLocalConfigured,
         detail: isLocalConfigured
@@ -250,8 +241,6 @@ final class DailyRecapGenerator {
     )
 
     switch provider {
-    case .dayflow:
-      return try await generateWithDayflow(context: context, metadata: metadata)
     case .local:
       return try await generateWithLocal(context: context, metadata: metadata)
     case .gemini:
@@ -293,42 +282,6 @@ final class DailyRecapGenerator {
     return lines.joined(separator: "\n")
   }
 
-  static func makeObservationsText(day: String, observations: [Observation]) -> String {
-    guard !observations.isEmpty else {
-      return String(localized: "No observations were recorded for \(day).")
-    }
-
-    let ordered = observations.sorted { $0.startTs < $1.startTs }
-    var lines: [String] = ["Observations for \(day):", ""]
-
-    for observation in ordered {
-      let text = observation.observation.trimmingCharacters(in: .whitespacesAndNewlines)
-      guard !text.isEmpty else { continue }
-      let start = humanReadableClockTime(unixTimestamp: observation.startTs)
-      let end = humanReadableClockTime(unixTimestamp: observation.endTs)
-      lines.append("\(start) - \(end): \(text)")
-    }
-
-    if lines.count <= 2 {
-      return String(localized: "No observations were recorded for \(day).")
-    }
-    return lines.joined(separator: "\n")
-  }
-
-  static func makePriorDailyText(entries: [DailyStandupEntry]) -> String {
-    guard !entries.isEmpty else { return "" }
-
-    return entries.map { entry in
-      let payload = entry.payloadJSON.trimmingCharacters(in: .whitespacesAndNewlines)
-      return String(
-        localized: """
-          Day \(entry.standupDay):
-          \(payload)
-          """)
-    }
-    .joined(separator: "\n\n")
-  }
-
   static func makePreferencesText(
     highlightsTitle: String,
     tasksTitle: String,
@@ -351,13 +304,6 @@ final class DailyRecapGenerator {
     }
 
     return jsonString
-  }
-
-  private func generateWithDayflow(
-    context: DailyRecapGenerationContext,
-    metadata: DailyStandupGenerationMetadata
-  ) async throws -> DailyStandupDraft {
-    throw DailyRecapGeneratorError.missingDayflowAuthToken
   }
 
   private func generateWithGemini(
@@ -730,16 +676,6 @@ final class DailyRecapGenerator {
 
     let hour24 = (minuteOfDay / 60) % 24
     let minute = minuteOfDay % 60
-    let meridiem = hour24 >= 12 ? "pm" : "am"
-    let hour12 = hour24 % 12 == 0 ? 12 : hour24 % 12
-    return String(format: "%d:%02d%@", hour12, minute, meridiem)
-  }
-
-  private static func humanReadableClockTime(unixTimestamp: Int) -> String {
-    let date = Date(timeIntervalSince1970: TimeInterval(unixTimestamp))
-    let calendar = Calendar.current
-    let hour24 = calendar.component(.hour, from: date)
-    let minute = calendar.component(.minute, from: date)
     let meridiem = hour24 >= 12 ? "pm" : "am"
     let hour12 = hour24 % 12 == 0 ? 12 : hour24 % 12
     return String(format: "%d:%02d%@", hour12, minute, meridiem)

@@ -15,7 +15,6 @@ final class DailyRecapScheduler: @unchecked Sendable {
 
   private let checkInterval: TimeInterval = 5 * 60
   private let sourceLookbackWindowDays = 3
-  private let priorStandupHistoryLimit = 3
 
   private init() {}
 
@@ -105,8 +104,6 @@ final class DailyRecapScheduler: @unchecked Sendable {
     }
 
     let sourceDayString = sourceDay.dayString
-    let sourceStart = sourceDay.startOfDay
-    let sourceEnd = sourceDay.endOfDay
     let selectedProvider = DailyRecapGenerator.shared.selectedProvider()
     let providerAvailability =
       DailyRecapGenerator.shared.availabilitySnapshot()[selectedProvider]
@@ -127,29 +124,13 @@ final class DailyRecapScheduler: @unchecked Sendable {
       return
     }
 
-    let usesDayflowInputs = selectedProvider.usesDayflowInputs
-
     let cards = StorageManager.shared.fetchTimelineCards(forDay: sourceDayString)
-    let observations =
-      usesDayflowInputs
-      ? StorageManager.shared.fetchObservations(
-        startTs: Int(sourceStart.timeIntervalSince1970),
-        endTs: Int(sourceEnd.timeIntervalSince1970)
-      ) : []
-    let priorEntries =
-      usesDayflowInputs
-      ? StorageManager.shared.fetchRecentDailyStandups(
-        limit: priorStandupHistoryLimit,
-        excludingDay: sourceDayString
-      ) : []
 
     do {
       let context = DailyRecapGenerationContext(
         targetDayString: targetDay,
         sourceDayString: sourceDayString,
         cards: cards,
-        observations: observations,
-        priorEntries: priorEntries,
         highlightsTitle: "Yesterday's highlights",
         tasksTitle: "Today's tasks",
         blockersTitle: "Blockers"
@@ -314,66 +295,4 @@ final class DailyRecapScheduler: @unchecked Sendable {
     let trimmedSummary = card.summary.trimmingCharacters(in: .whitespacesAndNewlines)
     return trimmedSummary.isEmpty ? nil : trimmedSummary
   }
-
-  private static func makePersistedDailyDraftJSON(from response: DayflowDailyGenerationResponse)
-    -> String?
-  {
-    let highlights = normalizedUniqueLines(from: response.highlights).map {
-      PersistedDailyBulletItem(text: $0)
-    }
-    let tasks = normalizedUniqueLines(from: response.unfinished).map {
-      PersistedDailyBulletItem(text: $0)
-    }
-    let blockers = normalizedBlockersText(from: response.blockers)
-
-    let draft = PersistedDailyStandupDraft(
-      highlightsTitle: "Yesterday's highlights",
-      highlights: highlights,
-      tasksTitle: "Today's tasks",
-      tasks: tasks,
-      blockersTitle: "Blockers",
-      blockersBody: blockers
-    )
-
-    guard let data = try? JSONEncoder().encode(draft) else { return nil }
-    return String(data: data, encoding: .utf8)
-  }
-
-  private static func normalizedUniqueLines(from values: [String]) -> [String] {
-    var seen: Set<String> = []
-    return values.compactMap { raw in
-      let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-      guard !trimmed.isEmpty else { return nil }
-      guard seen.insert(trimmed).inserted else { return nil }
-      return trimmed
-    }
-  }
-
-  private static func normalizedBlockersText(from values: [String]) -> String {
-    values
-      .compactMap { value -> String? in
-        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? nil : trimmed
-      }
-      .joined(separator: "\n")
-  }
-}
-
-private struct PersistedDailyBulletItem: Codable {
-  let id: UUID
-  let text: String
-
-  init(text: String) {
-    self.id = UUID()
-    self.text = text
-  }
-}
-
-private struct PersistedDailyStandupDraft: Codable {
-  let highlightsTitle: String
-  let highlights: [PersistedDailyBulletItem]
-  let tasksTitle: String
-  let tasks: [PersistedDailyBulletItem]
-  let blockersTitle: String
-  let blockersBody: String
 }

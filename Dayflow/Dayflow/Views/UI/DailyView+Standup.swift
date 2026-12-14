@@ -260,7 +260,6 @@ extension DailyView {
     let targetDay = workflowDayInfo(for: selectedDate)
     let storageDayString = targetDay.dayString
     let selectedProvider = dailyRecapProvider
-    let usesDayflowInputs = selectedProvider.usesDayflowInputs
 
     guard selectedProvider.canGenerate else {
       standupDraft = .noProviderSelected
@@ -274,8 +273,6 @@ extension DailyView {
     }
 
     let dayString = sourceDayInfo.dayString
-    let dayStartTs = Int(sourceDayInfo.startOfDay.timeIntervalSince1970)
-    let dayEndTs = Int(sourceDayInfo.endOfDay.timeIntervalSince1970)
     let standupTitles = standupSectionTitles(for: selectedDate, sourceDay: sourceDayInfo)
     let currentHighlightsTitle = standupTitles.highlights
     let currentTasksTitle = standupTitles.tasks
@@ -307,18 +304,9 @@ extension DailyView {
         return
       }
 
-      let observations =
-        usesDayflowInputs
-        ? StorageManager.shared.fetchObservations(startTs: dayStartTs, endTs: dayEndTs) : []
-      let priorEntries =
-        usesDayflowInputs
-        ? StorageManager.shared.fetchRecentDailyStandups(
-          limit: priorStandupHistoryLimit,
-          excludingDay: dayString
-        ) : []
       print(
         "[Daily] Regenerate payload run_id=\(regenerateRunId) day=\(dayString) "
-          + "cards=\(cards.count) observations=\(observations.count) prior_daily=\(priorEntries.count) input_mode=\(usesDayflowInputs ? "cards_observations_prior" : "cards_only")"
+          + "cards=\(cards.count)"
       )
 
       do {
@@ -326,8 +314,6 @@ extension DailyView {
           targetDayString: storageDayString,
           sourceDayString: dayString,
           cards: cards,
-          observations: observations,
-          priorEntries: priorEntries,
           highlightsTitle: currentHighlightsTitle,
           tasksTitle: currentTasksTitle,
           blockersTitle: currentBlockersTitle
@@ -357,7 +343,7 @@ extension DailyView {
           .split(whereSeparator: \.isNewline)
           .count
         print(
-          "[Daily] Regenerate succeeded run_id=\(regenerateRunId) day=\(dayString) cards=\(cards.count) observations=\(observations.count) highlights=\(regeneratedDraft.highlights.count) tasks=\(regeneratedDraft.tasks.count) blockers=\(blockersCount) latency_ms=\(latencyMs)"
+          "[Daily] Regenerate succeeded run_id=\(regenerateRunId) day=\(dayString) cards=\(cards.count) highlights=\(regeneratedDraft.highlights.count) tasks=\(regeneratedDraft.tasks.count) blockers=\(blockersCount) latency_ms=\(latencyMs)"
         )
 
         let shouldApplyVisibleResult = await MainActor.run {
@@ -503,15 +489,12 @@ extension DailyView {
 
     guard let entry,
       let data = entry.payloadJSON.data(using: .utf8),
-      var decoded = try? JSONDecoder().decode(DailyStandupDraft.self, from: data)
+      let decoded = try? JSONDecoder().decode(DailyStandupDraft.self, from: data)
     else {
       standupDraft = placeholderStandupDraft(sourceDay: sourceDay)
       return
     }
 
-    if decoded.generation == nil {
-      decoded.generation = .legacyDayflow
-    }
     standupDraft = decoded
   }
   func scheduleStandupDraftSave() {

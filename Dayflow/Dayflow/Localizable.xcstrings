@@ -22635,52 +22635,6 @@
         }
       }
     },
-    "Dayflow backend auth token is unavailable." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Das Authentifizierungstoken für das Dayflow-Backend ist nicht verfügbar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Le jeton d’authentification du backend Dayflow est indisponible."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dayflow バックエンドの認証トークンを利用できません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dayflow 백엔드 인증 토큰을 사용할 수 없습니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Токен аутентификации бэкенда Dayflow недоступен."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dayflow 后端身份验证令牌不可用。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dayflow 後端驗證權杖無法使用。"
-          }
-        }
-      }
-    },
     "Dayflow can help understand your day." : {
       "localizations" : {
         "de" : {
@@ -25080,53 +25034,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dayflow 目前忙碌，未能開始試用。請再試一次。"
-          }
-        }
-      }
-    },
-    "dayflow_backend" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "dayflow_backend"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "dayflow_backend"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "dayflow_backend"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "dayflow_backend"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "dayflow_backend"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "dayflow_backend"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "dayflow_backend"
           }
         }
       }
@@ -71700,52 +71607,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "透過你現有的 ChatGPT 方案使用 Codex CLI"
-          }
-        }
-      }
-    },
-    "Uses Dayflow's hosted service for best performance." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verwendet den gehosteten Dienst von Dayflow für optimale Leistung."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Utilise le service hébergé de Dayflow pour des performances optimales."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "最高のパフォーマンスを得るため、Dayflowのホスト型サービスを使用します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "최상의 성능을 위해 Dayflow의 호스팅 서비스를 사용합니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Использует облачный сервис Dayflow для максимальной производительности."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用 Dayflow 的托管服务以获得最佳性能。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用 Dayflow 的託管服務以獲得最佳效能。"
           }
         }
       }
