@@ -24,6 +24,7 @@ class ProviderSetupState: ObservableObject {
   @Published var openAICompatibleBaseURL: String = OpenAICompatibleConfiguration.openRouterBaseURL
   @Published var openAICompatibleModelID: String = ""
   @Published var openAICompatibleAPIKey: String = ""
+  @Published var commandCodeModelID: String = CommandCodePreferences.modelID()
   // CLI detection
   @Published var codexCLIStatus: CLIDetectionState = .unknown
   @Published var claudeCLIStatus: CLIDetectionState = .unknown
@@ -164,6 +165,30 @@ class ProviderSetupState: ObservableObject {
             String(
               localized:
                 "Enter the endpoint, model, and API key, then verify a multimodal response.")
+          )
+        ),
+      ]
+    case .commandCode:
+      steps = [
+        SetupStep(
+          id: "intro",
+          title: String(localized: "Before you begin"),
+          contentType: .information(
+            String(localized: "Use Command Code"),
+            String(
+              localized:
+                "Dayflow runs the Command Code CLI on this Mac, so install it and run `commandcode login` first. Leave the model empty to use Command Code's default, or pick one that accepts images. Dayflow sends screenshots of your screen to that model and uses your Command Code credits."
+            )
+          )
+        ),
+        SetupStep(
+          id: "test",
+          title: String(localized: "Test connection"),
+          contentType: .information(
+            String(localized: "Test Connection"),
+            String(
+              localized:
+                "Run the test. It sends one small image to confirm the model can read it.")
           )
         ),
       ]
