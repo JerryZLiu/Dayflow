@@ -9,7 +9,7 @@ extension OllamaProvider {
   struct ChatRequest: Codable {
     let model: String
     let messages: [ChatMessage]
-    var temperature: Double = 0.7
+    var temperature: Double? = 0.7
     var max_tokens: Int = 4000
     var stream: Bool = false
     var reasoning: Reasoning? = nil
@@ -63,7 +63,11 @@ extension OllamaProvider {
     urlRequest.httpMethod = "POST"
     urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
     applyAuthorizationHeader(to: &urlRequest)
-    urlRequest.httpBody = try JSONEncoder().encode(request)
+    var body = request
+    // Newer hosted models (Claude 5.5, GPT-6) reject sampling parameters, so remote
+    // OpenAI-compatible endpoints get the model's default instead.
+    if providerID == .openAICompatible { body.temperature = nil }
+    urlRequest.httpBody = try JSONEncoder().encode(body)
     urlRequest.timeoutInterval = timeoutInterval
     return urlRequest
   }
