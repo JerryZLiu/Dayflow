@@ -491,6 +491,20 @@ final class ChatService: ObservableObject {
         systemInstruction: nil,
         history: []
       )
+    case .antigravity:
+      let prompt: String
+      if isResume {
+        prompt = conversationHistory.last?.content ?? ""
+      } else {
+        prompt = buildClaudePrompt()
+      }
+      return DashboardChatRequest(
+        provider: provider,
+        prompt: prompt,
+        sessionId: isResume ? currentSessionId : nil,
+        systemInstruction: nil,
+        history: []
+      )
     }
   }
 
@@ -558,7 +572,7 @@ final class ChatService: ObservableObject {
         lines.append("\(turn.role.promptLabel): \(turn.content)")
       }
       return lines.joined(separator: "\n\n")
-    case .codex, .claude:
+    case .codex, .claude, .antigravity:
       if isResume, let sessionId = request.sessionId {
         return String(localized: "[Resuming session \(sessionId)] \(request.prompt)")
       }

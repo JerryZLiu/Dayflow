@@ -124,7 +124,9 @@ final class ShellEnvironment: @unchecked Sendable {
       }
     } else {
       process.executableURL = LoginShellRunner.userLoginShell
-      process.arguments = ["-l", "-i", "-c", command]
+      // Avoid `-i` when the interactive login shell already timed out so every CLI check
+      // doesn't stall on interactive shell startup / TTY job-control signals.
+      process.arguments = snapshot.outcome == .timedOut ? ["-l", "-c", command] : ["-l", "-i", "-c", command]
       if !overrides.isEmpty {
         process.environment = ProcessInfo.processInfo.environment.merging(overrides) {
           _, override in override
@@ -204,8 +206,17 @@ final class ShellEnvironment: @unchecked Sendable {
     let started = Date()
     var read: ShellRead?
     for shell in Self.loginShellCandidates() {
-      read = Self.readValues(shell: shell)
+      read = Self.readValues(shell: shell, interactive: true)
       if read?.values["PATH"] != nil { break }
+      // Interactive shells (`-ilc`) can hang on non-TTY GUI launches or slow prompts;
+      // fall back to a fast non-interactive login shell (`-lc`) before giving up.
+      if read?.outcome == .timedOut || read?.values["PATH"] == nil {
+        let nonInteractive = Self.readValues(shell: shell, interactive: false)
+        if nonInteractive.values["PATH"] != nil {
+          read = nonInteractive
+          break
+        }
+      }
     }
 
     let shellValues = read?.values ?? [:]
@@ -257,11 +268,12 @@ final class ShellEnvironment: @unchecked Sendable {
     "printf '%s\\n' '\(startMarker)'; /usr/bin/env -0; printf '%s\\n' '\(endMarker)'"
   }
 
-  private static func readValues(shell: String) -> ShellRead {
+  private static func readValues(shell: String, interactive: Bool = true) -> ShellRead {
     let process = Process()
     process.executableURL = URL(fileURLWithPath: shell)
-    // Interactive startup is where most people's PATH lines live (.zshrc).
-    process.arguments = ["-ilc", captureCommand()]
+    // Interactive startup is where most people's PATH lines live (.zshrc); non-interactive
+    // login (`-lc`) is used as a fast fallback when `-ilc` stalls.
+    process.arguments = [interactive ? "-ilc" : "-lc", captureCommand()]
     process.standardInput = FileHandle.nullDevice
     process.standardError = FileHandle.nullDevice
     let stdoutPipe = Pipe()
@@ -386,12 +398,13 @@ final class ShellEnvironment: @unchecked Sendable {
       .appendingPathComponent(".claude/local").path
     let claudeLocalEntry =
       FileManager.default.isExecutableFile(atPath: claudeLocal + "/claude") ? claudeLocal : nil
-    // Claude's current installer puts `claude` in ~/.local/bin but doesn't add that folder to
-    // the shell's PATH, so a fresh install (including Dayflow's own) would look missing.
+    // Claude and Antigravity installers put binaries in ~/.local/bin, which may not be on
+    // a minimal GUI-app PATH.
     let userBin = FileManager.default.homeDirectoryForCurrentUser
       .appendingPathComponent(".local/bin").path
     let userBinEntry =
-      FileManager.default.isExecutableFile(atPath: userBin + "/claude") ? userBin : nil
+      (FileManager.default.isExecutableFile(atPath: userBin + "/claude")
+        || FileManager.default.isExecutableFile(atPath: userBin + "/agy")) ? userBin : nil
     if let path = mergedPath([
       shellValues["PATH"] ?? launchctlPath, appEnvironment["PATH"], claudeLocalEntry, userBinEntry,
     ]) {

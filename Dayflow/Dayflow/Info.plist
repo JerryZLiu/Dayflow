@@ -23,6 +23,8 @@
 	<string>$(DAYFLOW_BACKEND_URL)</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>Dayflow uses Automation to focus or reopen your agent sessions in the terminal.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Dayflow uses local network access to connect to local AI servers and local system proxies used by CLI providers.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Dayflow listens while you talk to Flow about your plan. Audio is only used for that conversation.</string>
 	<key>NSScreenCaptureUsageDescription</key>

@@ -144,6 +144,8 @@ enum LegacyLLMProviderMigration {
       return .chatGPT
     case LLMProviderID.claude.rawValue:
       return .claude
+    case LLMProviderID.antigravity.rawValue:
+      return .antigravity
     case LLMProviderID.openAICompatible.rawValue:
       return .openAICompatible
     case LLMProviderID.local.rawValue, "ollama":

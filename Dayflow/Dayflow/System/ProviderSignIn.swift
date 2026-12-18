@@ -33,7 +33,11 @@ final class ProviderSignIn: ObservableObject {
   private static let checkInterval: Duration = .seconds(3)
 
   nonisolated static func displayName(for provider: LLMProviderID) -> String {
-    provider == .claude ? "Claude" : "ChatGPT"
+    switch provider {
+    case .claude: return "Claude"
+    case .antigravity: return "Antigravity"
+    default: return "ChatGPT"
+    }
   }
 
   /// Opens the browser sign-in for `provider`. Calling it again restarts the sign-in, which is
@@ -179,6 +183,8 @@ final class ProviderSignIn: ObservableObject {
         return nil
       }
       return "exec \(LoginShellRunner.shellEscape(executable.path)) login"
+    case .antigravity:
+      return "exec agy login"
     default:
       return nil
     }

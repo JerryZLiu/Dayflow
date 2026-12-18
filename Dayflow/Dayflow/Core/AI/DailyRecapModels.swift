@@ -6,6 +6,7 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
   case gemini
   case chatgpt
   case claude
+  case antigravity
   case none
 
   private static let storageKey = "dailyRecapProvider_v1"
@@ -13,6 +14,7 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
     .dayflow,
     .claude,
     .chatgpt,
+    .antigravity,
     .gemini,
     .local,
     .none,
@@ -52,6 +54,8 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
       return .chatgpt
     case .claude:
       return .claude
+    case .antigravity:
+      return .antigravity
     case .local:
       return .local
     case .openAICompatible:
@@ -75,6 +79,8 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
       return String(localized: "ChatGPT")
     case .claude:
       return String(localized: "Claude")
+    case .antigravity:
+      return String(localized: "Antigravity")
     case .none:
       return String(localized: "No provider")
     }
@@ -92,6 +98,8 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
       return String(localized: "GPT-6 Astra")
     case .claude:
       return String(localized: "Claude Opus")
+    case .antigravity:
+      return AntigravityModelPreference.load().displayName
     case .none:
       return String(localized: "No provider selected (Daily off)")
     }
@@ -110,6 +118,8 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
       return String(localized: "GPT-6 Astra")
     case .claude:
       return String(localized: "Claude Opus")
+    case .antigravity:
+      return AntigravityModelPreference.load().displayName
     case .none:
       return String(localized: "Turns off Daily recap generation until you pick another provider.")
     }
@@ -125,6 +135,8 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
       return "gemini_direct"
     case .chatgpt, .claude:
       return "chat_cli"
+    case .antigravity:
+      return "antigravity_acp"
     case .none:
       return "disabled"
     }
@@ -142,6 +154,8 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
       return "gpt-6-astra"
     case .claude:
       return "opus"
+    case .antigravity:
+      return AntigravityModelPreference.load().modelId
     case .none:
       return nil
     }
@@ -218,6 +232,8 @@ struct DailyStandupGenerationMetadata: Codable, Equatable, Sendable {
         ? String(localized: "GPT-5.6 Sol") : String(localized: "GPT-6 Astra")
     case .claude:
       return String(localized: "Claude Opus")
+    case .antigravity:
+      return AntigravityModelPreference.load().displayName
     case .none:
       return String(localized: "No provider")
     }

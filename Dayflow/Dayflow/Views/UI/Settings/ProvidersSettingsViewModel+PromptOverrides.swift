@@ -134,6 +134,13 @@ extension ProvidersSettingsViewModel {
         ClaudePromptDefaults.summaryBlock,
         ClaudePromptDefaults.detailedSummaryBlock
       )
+    case .antigravity:
+      overrides = AntigravityPromptPreferences.load()
+      defaults = (
+        ClaudePromptDefaults.titleBlock,
+        ClaudePromptDefaults.summaryBlock,
+        ClaudePromptDefaults.detailedSummaryBlock
+      )
     case .dayflow, .gemini, .openAICompatible, .local:
       assertionFailure("Agent prompt editor only supports Codex and Claude")
       overrides = ActivityCardPromptOverrides()
@@ -181,6 +188,8 @@ extension ProvidersSettingsViewModel {
         CodexPromptPreferences.reset()
       case .claude:
         ClaudePromptPreferences.reset()
+      case .antigravity:
+        AntigravityPromptPreferences.reset()
       case .dayflow, .gemini, .openAICompatible, .local:
         assertionFailure("Agent prompt editor only supports Codex and Claude")
       }
@@ -190,6 +199,8 @@ extension ProvidersSettingsViewModel {
         CodexPromptPreferences.save(overrides)
       case .claude:
         ClaudePromptPreferences.save(overrides)
+      case .antigravity:
+        AntigravityPromptPreferences.save(overrides)
       case .dayflow, .gemini, .openAICompatible, .local:
         assertionFailure("Agent prompt editor only supports Codex and Claude")
       }
@@ -207,6 +218,12 @@ extension ProvidersSettingsViewModel {
         CodexPromptDefaults.detailedSummaryBlock
       )
     case .claude:
+      defaults = (
+        ClaudePromptDefaults.titleBlock,
+        ClaudePromptDefaults.summaryBlock,
+        ClaudePromptDefaults.detailedSummaryBlock
+      )
+    case .antigravity:
       defaults = (
         ClaudePromptDefaults.titleBlock,
         ClaudePromptDefaults.summaryBlock,
@@ -231,8 +248,10 @@ extension ProvidersSettingsViewModel {
       CodexPromptPreferences.reset()
     case .claude:
       ClaudePromptPreferences.reset()
+    case .antigravity:
+      AntigravityPromptPreferences.reset()
     case .dayflow, .gemini, .openAICompatible, .local:
-      assertionFailure("Agent prompt editor only supports Codex and Claude")
+      assertionFailure("Agent prompt editor only supports Codex, Claude, and Antigravity")
     }
     isUpdatingAgentPromptState = false
     agentPromptOverridesLoaded = true
