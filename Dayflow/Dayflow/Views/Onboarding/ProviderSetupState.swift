@@ -27,9 +27,11 @@ class ProviderSetupState: ObservableObject {
   // CLI detection
   @Published var codexCLIStatus: CLIDetectionState = .unknown
   @Published var claudeCLIStatus: CLIDetectionState = .unknown
+  @Published var antigravityCLIStatus: CLIDetectionState = .unknown
   @Published var isCheckingCLIStatus: Bool = false
   @Published var codexCLIReport: CLIDetectionReport?
   @Published var claudeCLIReport: CLIDetectionReport?
+  @Published var antigravityCLIReport: CLIDetectionReport?
   @Published var debugCommandInput: String = "which codex"
   @Published var debugCommandOutput: String = ""
   @Published var isRunningDebugCommand: Bool = false
@@ -134,13 +136,19 @@ class ProviderSetupState: ObservableObject {
             )
           )),
       ]
-    case .chatGPT, .claude:
-      preferredCLITool = provider == .claude ? .claude : .codex
+    case .chatGPT, .claude, .antigravity:
+      switch provider {
+      case .claude: preferredCLITool = .claude
+      case .antigravity: preferredCLITool = .antigravity
+      default: preferredCLITool = .codex
+      }
       steps = chatCLISteps(for: provider)
       codexCLIStatus = .unknown
       claudeCLIStatus = .unknown
+      antigravityCLIStatus = .unknown
       codexCLIReport = nil
       claudeCLIReport = nil
+      antigravityCLIReport = nil
       isCheckingCLIStatus = false
       hasStartedCLICheck = false
     case .openAICompatible:
@@ -184,9 +192,19 @@ class ProviderSetupState: ObservableObject {
   }
 
   private func chatCLISteps(for provider: LLMProviderID) -> [SetupStep] {
-    let isClaude = provider == .claude
-    let providerName = isClaude ? "Claude" : "ChatGPT"
-    let cliName = isClaude ? "Claude Code" : "Codex CLI"
+    let providerName: String
+    let cliName: String
+    switch provider {
+    case .claude:
+      providerName = "Claude"
+      cliName = "Claude Code"
+    case .antigravity:
+      providerName = "Google Antigravity"
+      cliName = "Antigravity CLI (agy)"
+    default:
+      providerName = "ChatGPT"
+      cliName = "Codex CLI"
+    }
     return [
       SetupStep(
         id: "intro",
@@ -219,9 +237,11 @@ class ProviderSetupState: ObservableObject {
   /// Claude on the detection step). Rewrites the step copy in place without resetting
   /// detection results or the user's position in the flow.
   private func switchChatCLIProvider(to provider: LLMProviderID) {
-    guard configuredProviderID == .chatGPT || configuredProviderID == .claude,
-      provider == .chatGPT || provider == .claude,
-      provider != configuredProviderID
+    let cliProviders: Set<LLMProviderID> = [.chatGPT, .claude, .antigravity]
+    guard let current = configuredProviderID,
+      cliProviders.contains(current),
+      cliProviders.contains(provider),
+      provider != current
     else { return }
     configuredProviderID = provider
     let refreshedSteps = chatCLISteps(for: provider)
@@ -312,20 +332,25 @@ class ProviderSetupState: ObservableObject {
     isCheckingCLIStatus = true
     codexCLIStatus = .checking
     claudeCLIStatus = .checking
+    antigravityCLIStatus = .checking
     codexCLIReport = nil
     claudeCLIReport = nil
+    antigravityCLIReport = nil
 
     Task.detached { [weak self] in
       guard let self else { return }
       async let codex = CLIDetector.detect(tool: .codex)
       async let claude = CLIDetector.detect(tool: .claude)
-      let (codexResult, claudeResult) = await (codex, claude)
+      async let antigravity = CLIDetector.detect(tool: .antigravity)
+      let (codexResult, claudeResult, antigravityResult) = await (codex, claude, antigravity)
 
       await MainActor.run {
         self.codexCLIReport = codexResult
         self.claudeCLIReport = claudeResult
+        self.antigravityCLIReport = antigravityResult
         self.codexCLIStatus = codexResult.state
         self.claudeCLIStatus = claudeResult.state
+        self.antigravityCLIStatus = antigravityResult.state
         self.isCheckingCLIStatus = false
         self.ensurePreferredCLIToolIsValid()
         self.captureChatCLIDetectionChecked(source: source)
@@ -378,7 +403,13 @@ class ProviderSetupState: ObservableObject {
   func selectPreferredCLITool(_ tool: CLITool) {
     guard preferredCLITool != tool else { return }
     preferredCLITool = tool
-    switchChatCLIProvider(to: tool == .claude ? .claude : .chatGPT)
+    let targetProvider: LLMProviderID
+    switch tool {
+    case .claude: targetProvider = .claude
+    case .antigravity: targetProvider = .antigravity
+    case .codex: targetProvider = .chatGPT
+    }
+    switchChatCLIProvider(to: targetProvider)
     captureChatCLIToolSelected(tool)
   }
 
@@ -392,6 +423,8 @@ class ProviderSetupState: ObservableObject {
       preferredCLITool = .codex
     } else if isToolAvailable(.claude) {
       preferredCLITool = .claude
+    } else if isToolAvailable(.antigravity) {
+      preferredCLITool = .antigravity
     }
   }
 
@@ -463,6 +496,9 @@ class ProviderSetupState: ObservableObject {
     case .claude:
       if claudeCLIStatus.isInstalled { return true }
       return claudeCLIReport?.resolvedPath != nil
+    case .antigravity:
+      if antigravityCLIStatus.isInstalled { return true }
+      return antigravityCLIReport?.resolvedPath != nil
     }
   }
 

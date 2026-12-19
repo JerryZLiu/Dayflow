@@ -164,6 +164,7 @@ private struct ChatHistoryRow: View {
     case .gemini: providerLabel = "Gemini"
     case .codex: providerLabel = "Codex"
     case .claude: providerLabel = "Claude"
+    case .antigravity: providerLabel = "Antigravity"
     }
     return String(localized: "\(time) · \(providerLabel)")
   }

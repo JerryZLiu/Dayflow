@@ -427,6 +427,15 @@ final class LLMService: LLMServicing {
           generateTimeline: provider.generateTimeline
         ), fallbackState: nil
       )
+    case .antigravity:
+      let provider = AntigravityProvider()
+      return (
+        actions: BatchProviderActions(
+          transcribeScreenshots: provider.transcribeScreenshots,
+          generateActivityCards: Self.rewritingWholeWindow(provider.generateActivityCards),
+          generateTimeline: provider.generateTimeline
+        ), fallbackState: nil
+      )
     }
   }
 
@@ -521,6 +530,8 @@ final class LLMService: LLMServicing {
       return "\(String(describing: OpenAICompatiblePreferences.load()))|\(key.hashValue)"
     case .claude, .chatGPT:
       return ""
+    case .antigravity:
+      return AntigravityModelPreference.load().modelId
     }
   }
 
@@ -815,6 +826,14 @@ final class LLMService: LLMServicing {
       )
     case .claude:
       let provider = ClaudeProvider()
+      return TextProviderActions(
+        generateText: { prompt in
+          try await provider.generateText(prompt: prompt)
+        },
+        generateTextStreaming: provider.generateTextStreaming
+      )
+    case .antigravity:
+      let provider = AntigravityProvider()
       return TextProviderActions(
         generateText: { prompt in
           try await provider.generateText(prompt: prompt)
@@ -1754,6 +1773,11 @@ final class LLMService: LLMServicing {
       )
     case .claude:
       return ClaudeProvider().generateChatStreaming(
+        prompt: request.prompt,
+        sessionId: request.sessionId
+      )
+    case .antigravity:
+      return AntigravityProvider().generateChatStreaming(
         prompt: request.prompt,
         sessionId: request.sessionId
       )

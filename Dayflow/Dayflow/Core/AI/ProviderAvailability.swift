@@ -262,6 +262,12 @@ enum ProviderHealthCheck {
       if result.exitCode == 0, output.contains("logged in") { return .ok }
       return .unknown
 
+    case .antigravity:
+      let result = LoginShellRunner.run("agy login --status", timeout: 15)
+      if result.exitCode == 0 { return .ok }
+      if result.exitCode == 1 { return .broken }
+      return .unknown
+
     default:
       return .unknown
     }
@@ -274,6 +280,9 @@ enum ProviderHealthCheck {
       return ShellEnvironment.shared.executablePath(named: "claude") == nil ? .broken : .ok
     case .chatGPT:
       return CodexExecutableResolver.shared.resolve() == nil ? .broken : .ok
+    case .antigravity:
+      ShellEnvironment.shared.refreshIfOlder(than: 60, trigger: "provider_health_check")
+      return ShellEnvironment.shared.executablePath(named: "agy") == nil ? .broken : .ok
     default:
       return .unknown
     }

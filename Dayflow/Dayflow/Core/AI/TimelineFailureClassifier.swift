@@ -357,6 +357,12 @@ struct TimelineFailureClassification {
         command: "codex login",
         cardSentence: "Run `codex login` in Terminal to sign back in."
       )
+    case "Antigravity":
+      return SignInFix(
+        steps: ["Open Terminal and run", "Sign in with your Google account when your browser opens"],
+        command: "agy login",
+        cardSentence: "Run `agy login` in Terminal to sign back in."
+      )
     case "AWS":
       return SignInFix(
         steps: ["Open Terminal and run", "Sign in when your browser opens"],
@@ -375,6 +381,7 @@ struct TimelineFailureClassification {
     switch resolvedProvider(fallbackProviderLabel) {
     case "Claude": return .claude
     case "ChatGPT": return .chatGPT
+    case "Antigravity": return .antigravity
     default: return nil
     }
   }
@@ -403,7 +410,7 @@ struct TimelineFailureClassification {
 
   /// Claude and ChatGPT run through their own command-line tools and accounts, not an API key.
   private func signsInThroughItsOwnApp(_ provider: String) -> Bool {
-    provider == "Claude" || provider == "ChatGPT"
+    provider == "Claude" || provider == "ChatGPT" || provider == "Antigravity"
   }
 
   /// Provider labels arrive as lowercase analytics names ("gemini",
@@ -413,6 +420,7 @@ struct TimelineFailureClassification {
     case "gemini": return "Gemini"
     case "chatgpt", "codex": return "ChatGPT"
     case "claude": return "Claude"
+    case "antigravity", "antigravity_acp": return "Antigravity"
     case "local", "ollama": return "Ollama/LM Studio"
     case "dayflow": return "Dayflow"
     case "openai_compatible": return "your custom provider"
