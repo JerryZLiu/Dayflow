@@ -97,7 +97,7 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
     let data: Data
     let response: URLResponse
     do {
-      (data, response) = try await URLSession.shared.data(for: urlRequest)
+      (data, response) = try await LocalEndpointUtilities.sendChatRequest(urlRequest)
     } catch {
       let nsError = error as NSError
       LLMLogger.logFailure(
