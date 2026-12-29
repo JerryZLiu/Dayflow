@@ -174,6 +174,40 @@ final class AgentClientRegistrationTests: XCTestCase {
     )
   }
 
+  func testCommandRunnerFindsNodeOnThePassedPath() throws {
+    let directory = FileManager.default.temporaryDirectory
+      .appendingPathComponent("CodexMCPCommandRunnerTests-\(UUID().uuidString)")
+    let nodeDirectory = directory.appendingPathComponent("node-bin")
+    try FileManager.default.createDirectory(at: nodeDirectory, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: directory) }
+
+    // The interpreter name is unique so a Node installed on the test machine can't hide a failure.
+    let interpreter = "dayflow-test-node"
+    let codexURL = directory.appendingPathComponent("codex")
+    try writeExecutable("#!/usr/bin/env \(interpreter)\n", to: codexURL)
+    try writeExecutable(
+      "#!/bin/sh\nshift\necho \"$@\"\n", to: nodeDirectory.appendingPathComponent(interpreter))
+    let arguments = ["mcp", "get", "dayflow", "--json"]
+
+    let appPath = "/usr/bin:/bin:/usr/sbin:/sbin"
+    let withoutNode = CodexMCPCommandRunner.run(
+      executableURL: codexURL, arguments: arguments, environment: ["PATH": appPath])
+    XCTAssertEqual(withoutNode.exitCode, 127)
+
+    let withNode = CodexMCPCommandRunner.run(
+      executableURL: codexURL,
+      arguments: arguments,
+      environment: ["PATH": "\(nodeDirectory.path):\(appPath)"]
+    )
+    XCTAssertEqual(withNode.exitCode, 0, withNode.stderr)
+    XCTAssertEqual(withNode.stdout, "mcp get dayflow --json\n")
+  }
+
+  private func writeExecutable(_ contents: String, to url: URL) throws {
+    try contents.write(to: url, atomically: true, encoding: .utf8)
+    try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: url.path)
+  }
+
   private var missingResult: CodexMCPRegistration.CommandResult {
     .init(
       stdout: "",

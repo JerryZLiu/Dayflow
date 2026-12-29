@@ -47,7 +47,13 @@ struct CodexMCPRegistration: @unchecked Sendable {
     resolveExecutable: @escaping ExecutableResolver = {
       CodexExecutableResolver.shared.resolve()?.executableURL
     },
-    runCommand: @escaping CommandRunner = CodexMCPCommandRunner.run
+    runCommand: @escaping CommandRunner = { executableURL, arguments in
+      CodexMCPCommandRunner.run(
+        executableURL: executableURL,
+        arguments: arguments,
+        environment: ShellEnvironment.shared.current().launchEnvironment
+      )
+    }
   ) {
     self.cliPath = cliPath
     self.resolveExecutable = resolveExecutable
@@ -218,7 +224,7 @@ struct CodexMCPRegistration: @unchecked Sendable {
   }
 }
 
-private enum CodexMCPCommandRunner {
+enum CodexMCPCommandRunner {
   private static let readChunkSize = 64 * 1024
   private static let timeout: TimeInterval = 10
 
@@ -267,10 +273,17 @@ private enum CodexMCPCommandRunner {
     }
   }
 
-  static func run(executableURL: URL, arguments: [String]) -> CodexMCPRegistration.CommandResult {
+  /// npm installs Codex as a `#!/usr/bin/env node` script, and an app opened from Finder has no
+  /// Node on its PATH, so callers pass the environment read from the user's shell.
+  static func run(
+    executableURL: URL,
+    arguments: [String],
+    environment: [String: String]
+  ) -> CodexMCPRegistration.CommandResult {
     let process = Process()
     process.executableURL = executableURL
     process.arguments = arguments
+    process.environment = environment
     process.standardInput = FileHandle.nullDevice
 
     let stdoutPipe = Pipe()
