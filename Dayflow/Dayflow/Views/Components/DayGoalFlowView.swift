@@ -136,6 +136,8 @@ struct DayGoalFlowView: View {
 
   @State private var screen: DayGoalFlowInitialScreen
   @State private var draft: DayGoalPlan
+  /// The panel each untracked category was last removed from.
+  @State private var lastRemovedKinds: [String: DayGoalCategoryKind] = [:]
 
   init(
     review: DayGoalReviewSnapshot,
@@ -366,22 +368,12 @@ struct DayGoalFlowView: View {
     name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
   }
 
+  /// The pool only lists untracked categories, so a click always assigns one.
   private func cycleCategoryAssignment(_ category: TimelineCategory) {
-    let id = category.id.uuidString
-    let focusIDs = Set(draft.focusCategories.map(\.categoryID))
-    let distractionIDs = Set(draft.distractionCategories.map(\.categoryID))
-
-    if focusIDs.contains(id) {
-      removeCategory(id, from: .focus)
-      addCategory(category, to: .distraction)
-      onCategoryToggled(.distraction, "moved_to_distraction", draft)
-    } else if distractionIDs.contains(id) {
-      removeCategory(id, from: .distraction)
-      onCategoryToggled(.distraction, "removed", draft)
-    } else {
-      addCategory(category, to: .focus)
-      onCategoryToggled(.focus, "added", draft)
-    }
+    let kind = DayGoalCategoryKind.clickTarget(
+      lastRemovedFrom: lastRemovedKinds[category.id.uuidString])
+    addCategory(category, to: kind)
+    onCategoryToggled(kind, kind == .focus ? "added" : "moved_to_distraction", draft)
   }
 
   private func addCategory(_ category: TimelineCategory, to kind: DayGoalCategoryKind) {
@@ -418,6 +410,7 @@ struct DayGoalFlowView: View {
     let before = draft
     removeCategory(categoryID, from: kind)
     guard before != draft else { return }
+    lastRemovedKinds[categoryID] = kind
     onCategoryToggled(kind, "removed", draft)
   }
 

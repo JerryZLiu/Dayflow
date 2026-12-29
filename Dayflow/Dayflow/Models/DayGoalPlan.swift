@@ -5,6 +5,12 @@ import SwiftUI
 enum DayGoalCategoryKind: String, CaseIterable, Sendable {
   case focus
   case distraction
+
+  /// The panel a click sends an untracked category to: Focus first, then Distraction once it has
+  /// been taken out of Focus, so repeated clicks reach both panels.
+  static func clickTarget(lastRemovedFrom kind: DayGoalCategoryKind?) -> DayGoalCategoryKind {
+    kind == .focus ? .distraction : .focus
+  }
 }
 
 enum DayGoalPreferences {
