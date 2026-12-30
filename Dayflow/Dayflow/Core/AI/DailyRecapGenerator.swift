@@ -24,6 +24,8 @@ enum DailyRecapGeneratorError: LocalizedError {
   case missingGeminiAPIKey
   case missingCodexCLI
   case missingClaudeCLI
+  case missingCopilotCLI
+  case missingCustomConfiguration
   case emptyGeneratedContent(day: String)
   case invalidJSONResponse(rawResponse: String)
   case invalidResponseShape(rawResponse: String)
@@ -52,6 +54,11 @@ enum DailyRecapGeneratorError: LocalizedError {
       return String(localized: "Codex CLI is not installed.")
     case .missingClaudeCLI:
       return String(localized: "Claude Code is not installed.")
+    case .missingCopilotCLI:
+      return String(
+        localized: "Install and sign in to GitHub Copilot CLI before using this provider.")
+    case .missingCustomConfiguration:
+      return String(localized: "Configure an OpenAI-compatible endpoint and model in Settings.")
     case .emptyGeneratedContent(let day):
       return String(localized: "Daily generation returned no usable items for \(day).")
     case .invalidJSONResponse(let rawResponse):
@@ -144,7 +151,65 @@ final class DailyRecapGenerator {
 
     """
 
-  private init() {}
+  private let configuredProvider: (DailyRecapProvider) throws -> OpenAICompatibleProvider
+
+  init(
+    configuredProvider: @escaping (DailyRecapProvider) throws -> OpenAICompatibleProvider =
+      { try DailyRecapGenerator.makeConfiguredProvider($0) }
+  ) {
+    self.configuredProvider = configuredProvider
+  }
+
+  static func makeConfiguredProvider(
+    _ provider: DailyRecapProvider, from defaults: UserDefaults = .standard,
+    retrieveCredential: (String) -> String? = { KeychainManager.shared.retrieve(for: $0) }
+  ) throws
+    -> OpenAICompatibleProvider
+  {
+    switch provider {
+    case .copilot:
+      guard CopilotCLI.isInstalled() else { throw DailyRecapGeneratorError.missingCopilotCLI }
+      return CopilotProvider.make(modelID: CopilotPreferences.modelID(from: defaults))
+    case .custom:
+      guard
+        let configuration = OpenAICompatiblePreferences.runtimeConfiguration(
+          from: defaults, retrieveCredential: retrieveCredential)
+      else {
+        throw DailyRecapGeneratorError.missingCustomConfiguration
+      }
+      return OpenAICompatibleProvider(configuration: configuration)
+    default:
+      throw DailyRecapGeneratorError.noProviderSelected
+    }
+  }
+
+  static func configuredProviderAvailability(
+    from defaults: UserDefaults = .standard, copilotInstalled: Bool
+  ) -> [DailyRecapProvider: DailyRecapProviderAvailability] {
+    let copilotModel = CopilotPreferences.modelID(from: defaults)
+    let custom = OpenAICompatiblePreferences.load(from: defaults)
+    let copilotDetail: String
+    if !copilotInstalled {
+      copilotDetail = "Install and sign in to GitHub Copilot CLI before using this provider"
+    } else if !CopilotPreferences.isValidModelID(copilotModel) {
+      copilotDetail = "Choose a valid GitHub Copilot model in Settings"
+    } else {
+      copilotDetail =
+        copilotModel.isEmpty
+        ? String(localized: "Uses the GitHub Copilot CLI default model.") : copilotModel
+    }
+    return [
+      .copilot: DailyRecapProviderAvailability(
+        isAvailable: copilotInstalled && CopilotPreferences.isValidModelID(copilotModel),
+        detail: copilotDetail
+      ),
+      .custom: DailyRecapProviderAvailability(
+        isAvailable: custom?.isComplete == true,
+        detail: custom.flatMap { $0.isComplete ? $0.modelID : nil }
+          ?? "Configure an OpenAI-compatible endpoint and model in Settings"
+      ),
+    ]
+  }
 
   // Evidence and selection rules validated in the Daily prompt benchmark.
   // Keep the cards-only input and done/next contract used by local providers.
@@ -202,7 +267,7 @@ final class DailyRecapGenerator {
     let isLocalConfigured = localProviderIsConfigured()
     let localModel = DailyRecapProvider.local.modelOrTool
 
-    return [
+    var availability: [DailyRecapProvider: DailyRecapProviderAvailability] = [
       .dayflow: DailyRecapProviderAvailability(
         isAvailable: true,
         detail: DailyRecapProvider.dayflow.pickerSubtitle
@@ -236,14 +301,20 @@ final class DailyRecapGenerator {
         detail: DailyRecapProvider.none.pickerSubtitle
       ),
     ]
+    availability.merge(
+      Self.configuredProviderAvailability(copilotInstalled: CopilotCLI.isInstalled())
+    ) { _, new in new }
+    return availability
   }
 
-  func generate(context: DailyRecapGenerationContext) async throws -> DailyStandupDraft {
+  func generate(
+    context: DailyRecapGenerationContext, provider: DailyRecapProvider? = nil
+  ) async throws -> DailyStandupDraft {
     guard !context.cards.isEmpty else {
       throw DailyRecapGeneratorError.emptyCards(day: context.sourceDayString)
     }
 
-    let provider = selectedProvider()
+    let provider = provider ?? selectedProvider()
     let metadata = DailyStandupGenerationMetadata(
       provider: provider,
       sourceDay: context.sourceDayString
@@ -260,6 +331,17 @@ final class DailyRecapGenerator {
       return try await generateWithChatGPT(context: context, metadata: metadata)
     case .claude:
       return try await generateWithClaude(context: context, metadata: metadata)
+    case .copilot, .custom:
+      let textProvider = try configuredProvider(provider)
+      let prompt = Self.makeLocalPrompt(
+        day: context.sourceDayString, cards: context.cards, provider: provider)
+      let (rawText, _) = try await textProvider.generateText(prompt: prompt)
+      let parsed = try Self.parseLocalResponse(rawText)
+      var actualMetadata = metadata
+      let model = textProvider.modelID
+      actualMetadata.modelOrTool =
+        provider == .copilot && model == CopilotProvider.defaultModelLabel ? nil : model
+      return try makeDraft(from: parsed, context: context, metadata: actualMetadata)
     case .none:
       throw DailyRecapGeneratorError.noProviderSelected
     }

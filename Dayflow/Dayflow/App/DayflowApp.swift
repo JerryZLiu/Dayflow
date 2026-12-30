@@ -634,6 +634,9 @@ extension Notification.Name {
   static let openAccountSettings = Notification.Name("openAccountSettings")
   /// Switches the main window to Settings and opens its Account tab.
   static let navigateToAccountSettings = Notification.Name("navigateToAccountSettings")
+  static let openPrivacySettings = Notification.Name("openPrivacySettings")
+  /// Switches the main window to Settings and opens its Privacy tab.
+  static let navigateToPrivacySettings = Notification.Name("navigateToPrivacySettings")
   static let navigateToFlow = Notification.Name("navigateToFlow")
   static let navigateToTimeline = Notification.Name("navigateToTimeline")
 }
