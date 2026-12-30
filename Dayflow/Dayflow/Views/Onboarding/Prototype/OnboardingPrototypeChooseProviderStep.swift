@@ -120,6 +120,14 @@ struct OnboardingPrototypeChooseProviderStep: View {
       notes: String(localized: "Uses OpenRouter or any OpenAI-compatible endpoint.")
     ),
     ComparisonProvider(
+      providerID: .openCode,
+      title: String(localized: "OpenCode"),
+      accuracy: RatedValue(text: String(localized: "Varies"), rating: .medium),
+      subscription: String(localized: "Free models available"),
+      ease: RatedValue(text: String(localized: "Install OpenCode CLI"), rating: .medium),
+      notes: String(localized: "Uses the OpenCode CLI. Screenshots go to the model you pick.")
+    ),
+    ComparisonProvider(
       providerID: .local,
       title: String(localized: "Local AI"),
       accuracy: RatedValue(text: String(localized: "Passable"), rating: .basic),
@@ -361,6 +369,8 @@ struct OnboardingPrototypeChooseProviderStep: View {
       iconCircle(imageName: "GeminiLogo")
     case .openAICompatible:
       iconCircle(systemName: "network")
+    case .openCode:
+      iconCircle(systemName: "terminal")
     case .local:
       iconCircle(systemName: "laptopcomputer")
     }

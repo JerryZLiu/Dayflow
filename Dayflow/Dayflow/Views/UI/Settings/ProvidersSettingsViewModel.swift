@@ -375,6 +375,8 @@ final class ProvidersSettingsViewModel: ObservableObject {
       reloadLocalProviderSettings()
     case .openAICompatible:
       reloadOpenAICompatibleSettings()
+    case .openCode:
+      break
     case .chatGPT:
       codexCLIInstalled = true
       refreshCLIReadiness()
@@ -596,6 +598,8 @@ final class ProvidersSettingsViewModel: ObservableObject {
         KeychainManager.shared.retrieve(
           for: OpenAICompatiblePreferences.keychainProvider) ?? ""
       return !key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    case .openCode:
+      return OpenCodePreferences.isConfigured && LLMProviderSetupPreferences.isComplete(.openCode)
     case .local:
       let baseURL = (UserDefaults.standard.string(forKey: "llmLocalBaseURL") ?? "")
         .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -757,6 +761,10 @@ final class ProvidersSettingsViewModel: ObservableObject {
         summary: String(localized: "OpenRouter or another OpenAI Chat Completions endpoint")
       ),
       CompactProviderInfo(
+        id: .openCode,
+        summary: String(localized: "Uses the OpenCode CLI • includes OpenCode's free models")
+      ),
+      CompactProviderInfo(
         id: .local,
         summary: String(localized: "Private & offline • 16GB+ RAM • less intelligent")
       ),
@@ -787,6 +795,9 @@ final class ProvidersSettingsViewModel: ObservableObject {
     case .openAICompatible:
       return openAICompatibleModelID.isEmpty
         ? String(localized: "OpenAI-compatible endpoint") : openAICompatibleModelID
+    case .openCode:
+      let model = OpenCodePreferences.modelID()
+      return model.isEmpty ? String(localized: "OpenCode CLI") : model
     case .dayflow:
       return isDayflowProActive
         ? String(localized: "Dayflow Pro active") : String(localized: "Requires Dayflow Pro")
@@ -821,6 +832,8 @@ final class ProvidersSettingsViewModel: ObservableObject {
       return String(localized: "Claude Code")
     case .openAICompatible:
       return String(localized: "OpenAI-compatible API")
+    case .openCode:
+      return String(localized: "OpenCode CLI")
     case .dayflow:
       return String(localized: "Dayflow Backend")
     }
@@ -833,6 +846,7 @@ final class ProvidersSettingsViewModel: ObservableObject {
     case .chatGPT: return "ChatGPT"
     case .claude: return "Claude"
     case .openAICompatible: return "OpenAI-compatible"
+    case .openCode: return "OpenCode"
     case .dayflow: return String(localized: "Dayflow Pro")
     }
   }
@@ -852,6 +866,7 @@ struct CompactProviderInfo: Identifiable {
     case .chatGPT: return "ChatGPT"
     case .claude: return "Claude"
     case .openAICompatible: return "OpenAI-compatible"
+    case .openCode: return "OpenCode"
     case .dayflow: return String(localized: "Dayflow Pro")
     }
   }
