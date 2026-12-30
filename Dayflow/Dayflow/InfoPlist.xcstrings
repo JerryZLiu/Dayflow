@@ -87,7 +87,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Dayflow listens while you talk to Flow about your plan. Audio is only used for that conversation."
+            "value" : "Dayflow listens while you talk to Flow about your plan, and, only if you turn on meeting transcription, during your calls. Audio stays on your Mac and is deleted once it has been transcribed."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "comment" : "Privacy - Speech Recognition Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "If you turn on meeting transcription, Dayflow transcribes your calls on this Mac so your timeline can say what each meeting was about. Nothing is sent to Apple or anyone else."
           }
         }
       }
