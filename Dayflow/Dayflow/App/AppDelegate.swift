@@ -199,6 +199,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     FlowOverlayController.shared.start()
     FlowEarlyBirdController.shared.start()
     DailyBriefMenuBarNotice.shared.start()
+    MeetingAudioController.shared.start()
 
     // Observe recording state
     analyticsSub = AppState.shared.$isRecording
@@ -347,6 +348,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       analyticsPreferenceObserver = nil
     }
     DailyRecapScheduler.shared.stop()
+    MeetingAudioController.shared.shutdown()
     flushReferralUsage(reason: "terminate")
     // If onboarding not completed, mark abandoned with last step
     let didOnboard = UserDefaults.standard.bool(forKey: "didOnboard")

@@ -256,6 +256,105 @@ extension StorageManager {
     }
   }
 
+  /// Writes one text column of a card. `column` must be `summary` or `detailed_summary`.
+  /// With `expected`, the write only applies while the column still holds that text, so a card
+  /// regenerated in the meantime isn't overwritten with stale content. Returns whether a row changed.
+  @discardableResult
+  func updateTimelineCardText(
+    cardId: Int64, column: String, value: String, expected: String? = nil
+  ) throws -> Bool {
+    try timedWrite("updateTimelineCardText") { db in
+      try Self.updateTimelineCardText(
+        cardId: cardId, column: column, value: value, expected: expected, in: db)
+    }
+  }
+
+  @discardableResult
+  static func updateTimelineCardText(
+    cardId: Int64, column: String, value: String, expected: String? = nil, in db: Database
+  ) throws -> Bool {
+    guard column == "summary" || column == "detailed_summary" else { return false }
+
+    if let expected {
+      try db.execute(
+        sql:
+          "UPDATE timeline_cards SET \(column) = ? WHERE id = ? AND is_deleted = 0 AND COALESCE(\(column), '') = ?",
+        arguments: [value, cardId, expected])
+    } else {
+      try db.execute(
+        sql: "UPDATE timeline_cards SET \(column) = ? WHERE id = ? AND is_deleted = 0",
+        arguments: [value, cardId])
+    }
+    return db.changesCount > 0
+  }
+
+  /// A failed write rolls back every card, so the meeting can retain its previous link metadata.
+  func updateMeetingCardLinks(_ meeting: Meeting, block: String?) throws -> [Int64] {
+    try timedWrite("updateMeetingCardLinks") { db in
+      try Self.updateMeetingCardLinks(meeting, block: block, in: db)
+    }
+  }
+
+  /// Must run inside a write transaction. A nil block removes only this meeting's previous text.
+  static func updateMeetingCardLinks(
+    _ meeting: Meeting, block: String?, in db: Database
+  ) throws -> [Int64] {
+    var cardIds: [Int64] = []
+    if block != nil {
+      let rows = try Row.fetchAll(
+        db,
+        sql: """
+              SELECT id, start_ts, end_ts, category FROM timeline_cards
+              WHERE start_ts < ? AND end_ts > ? AND is_deleted = 0
+              ORDER BY start_ts
+          """, arguments: [meeting.endTs, meeting.startTs])
+      cardIds = MeetingCardLink.overlappingCardIds(
+        meetingStart: meeting.startTs, meetingEnd: meeting.endTs,
+        cards: rows.map {
+          (id: $0["id"], startTs: $0["start_ts"], endTs: $0["end_ts"], category: $0["category"] ?? "")
+        })
+    }
+    for cardId in Set(cardIds + meeting.record.linkedCardIds).sorted() {
+      guard let existing = try String.fetchOne(
+        db,
+        sql: """
+              SELECT COALESCE(detailed_summary, '') FROM timeline_cards
+              WHERE id = ? AND is_deleted = 0
+          """, arguments: [cardId])
+      else { continue }
+      let value: String
+      if let block, cardIds.contains(cardId) {
+        value = MeetingCardLink.merged(
+          existing: existing, previousBlock: meeting.record.linkedText, block: block)
+      } else if let previous = meeting.record.linkedText, existing.contains(previous) {
+        value = MeetingCardLink.removed(existing: existing, block: previous)
+      } else {
+        continue
+      }
+      if value != existing {
+        guard try updateTimelineCardText(
+          cardId: cardId, column: "detailed_summary", value: value, expected: existing, in: db)
+        else { throw MeetingInsightsError.cardLinkConflict(cardId) }
+      }
+    }
+    return cardIds
+  }
+
+  /// IDs of active cards whose span contains the moment, earliest first.
+  func timelineCardIds(containing date: Date) -> [Int64] {
+    let ts = Int(date.timeIntervalSince1970)
+    return
+      (try? timedRead("timelineCardIds(containing:)") { db in
+        try Int64.fetchAll(
+          db,
+          sql: """
+                SELECT id FROM timeline_cards
+                WHERE start_ts <= ? AND end_ts > ? AND is_deleted = 0
+                ORDER BY start_ts
+            """, arguments: [ts, ts])
+      }) ?? []
+  }
+
   // MARK: - Onboarding Card
 
   /// Creates a dummy "Installed Dayflow!" card when onboarding completes.
@@ -358,6 +457,10 @@ extension StorageManager {
     case .openAICompatible:
       return
         "You successfully installed Dayflow with your OpenAI-compatible provider. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
+
+    case .copilot:
+      return
+        "You successfully installed Dayflow with GitHub Copilot. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
 
     case nil:
       return

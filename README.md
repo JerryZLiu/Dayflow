@@ -53,6 +53,29 @@ Ask questions about your day/week/year and get answers grounded in your timeline
   <img src="docs/images/chat.gif" alt="Dayflow chat feature answering questions about your workday" width="900">
 </p>
 
+## Meeting Insights
+
+Meeting capture is optional and off by default. Enable it in **Settings >
+Recording & Privacy** to record separate compressed microphone and system
+audio tracks, transcribe calls, add notes, and generate meeting summaries
+with Dayflow's configured AI provider.
+
+**Keep meeting recordings** is on by default. Recordings are stored on this
+Mac under `~/Library/Application Support/Dayflow/meetings/audio/<meetingId>/`
+until you delete the meeting. Transcripts, notes and summaries also stay
+until meeting deletion; screenshot cleanup and storage age limits do not
+prune them. In **Meetings**, play each recording chunk (both tracks),
+check its total audio size, reveal it in Finder, retranscribe kept audio,
+or export Markdown. Meeting deletion removes its recordings and text only
+after safely unlinking its summary from timeline cards.
+
+Turning **Keep meeting recordings** off restores delete-after-transcription
+for new chunks, even if transcription fails. It does not erase existing
+recordings. The API transcription engine uploads audio to your configured
+endpoint, including on retranscription; the on-device engine keeps audio
+local. Summarization sends transcript and notes to your configured AI
+provider. Obtain participants' permission before recording.
+
 ## What Dayflow Does
 
 Dayflow runs quietly on your Mac and builds a useful record of your day from your screen activity.
@@ -68,7 +91,7 @@ Dayflow runs quietly on your Mac and builds a useful record of your day from you
 | Timeline export | Export your timeline as Markdown for any date range. | Useful for status updates, client notes, personal reviews, or saving a searchable record. |
 | Local-first storage | Recordings, timeline data, and the app database stay on your Mac by default. | You stay in control of sensitive screen history and can delete it whenever you want. |
 | AI provider choice | Use local models, Gemini, ChatGPT, or Claude depending on your privacy and quality needs. | You can trade off privacy, cost, speed, and summary quality instead of being locked into one backend. |
-| Automatic cleanup | Configure storage limits and let Dayflow purge old recordings automatically. | You get the value of a work journal without filling your disk forever. |
+| Automatic cleanup | Configure storage limits and let Dayflow purge old screen recordings automatically. Meeting recordings are deleted explicitly. | You control storage use without losing meeting history. |
 
 ## Why People Use It
 
@@ -93,6 +116,10 @@ You choose how AI analysis runs:
 - ChatGPT or Claude through their local CLI tools
 
 If you choose a cloud provider, activity data needed for analysis is sent to that provider. If you choose local models, analysis stays on your machine.
+
+For OpenAI-compatible endpoints, enable **Omit temperature** during provider setup if your
+model requires its default temperature or rejects sampling parameters. Otherwise, Dayflow
+continues to send `temperature: 0.7`.
 
 ## Install
 
