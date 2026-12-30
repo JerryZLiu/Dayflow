@@ -28,6 +28,7 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
           ]),
         .init(role: "user", content: content),
       ],
+      temperature: transport.temperature,
       max_tokens: 8000
     )
     // Other compatible endpoints may not accept OpenRouter's reasoning object.
@@ -76,8 +77,21 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
       return output
     }
 
-    let urlRequest = try transport.makeChatURLRequest(
-      request, timeoutInterval: Self.requestTimeout)
+    let usesResponsesAPI = configuration.apiStyle == .responses
+    var urlRequest: URLRequest
+    if usesResponsesAPI {
+      guard let url = OpenAIResponsesAPI.url(baseURL: configuration.endpoint) else {
+        throw NSError(
+          domain: "OllamaProvider", code: 15,
+          userInfo: [NSLocalizedDescriptionKey: "Invalid local endpoint URL"])
+      }
+      urlRequest = try transport.makeChatURLRequest(
+        request, url: url, timeoutInterval: Self.requestTimeout)
+      urlRequest.httpBody = try JSONEncoder().encode(OpenAIResponsesAPI.makeRequest(from: request))
+    } else {
+      urlRequest = try transport.makeChatURLRequest(
+        request, timeoutInterval: Self.requestTimeout)
+    }
     let ctx = LLMCallContext(
       batchId: batchId,
       callGroupId: callGroupId,
@@ -129,8 +143,11 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
         ])
     }
 
-    let reply = try? JSONDecoder().decode(ChatReply.self, from: data)
-    guard let output = reply?.choices?.first?.message?.content,
+    let reply =
+      usesResponsesAPI
+      ? OpenAIResponsesAPI.outputText(from: data)
+      : (try? JSONDecoder().decode(ChatReply.self, from: data))?.choices?.first?.message?.content
+    guard let output = reply,
       !output.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     else {
       let error = emptyReply()
@@ -302,6 +319,21 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
   }
 
   func generateText(prompt: String) async throws -> (text: String, log: LLMCall) {
-    try await transport.generateText(prompt: prompt)
+    // A provider built with its own completion has no HTTP endpoint to send this to.
+    guard let completion else { return try await transport.generateText(prompt: prompt) }
+    let startedAt = Date()
+    let request = ChatRequest(
+      model: configuration.modelID,
+      messages: [.init(role: "user", content: [.init(type: "text", text: prompt, image_url: nil)])],
+      max_tokens: 4000)
+    let output = try await completion(request, "generate_text", nil)
+    let text = output.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !text.isEmpty else { throw emptyReply() }
+    return (
+      text,
+      LLMCall(
+        timestamp: startedAt, latency: Date().timeIntervalSince(startedAt), input: prompt,
+        output: output)
+    )
   }
 }

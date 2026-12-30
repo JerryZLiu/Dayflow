@@ -152,6 +152,14 @@ struct MainView: View {
           NotificationCenter.default.post(name: .openAccountSettings, object: nil)
         }
       }
+      .onReceive(NotificationCenter.default.publisher(for: .navigateToPrivacySettings)) { _ in
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) {
+          selectedIcon = .settings
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+          NotificationCenter.default.post(name: .openPrivacySettings, object: nil)
+        }
+      }
       .onReceive(NotificationCenter.default.publisher(for: .navigateToFlow)) { _ in
         withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) {
           selectedIcon = .flow
