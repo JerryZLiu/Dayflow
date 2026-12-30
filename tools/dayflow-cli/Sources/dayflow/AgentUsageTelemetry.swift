@@ -43,6 +43,7 @@ enum AgentUsageTelemetry {
     "update_category",
     "delete_category",
     "update_activity",
+    "update_activity_summary",
     "delete_activity",
     "set_day_goal",
   ]
@@ -72,6 +73,7 @@ enum AgentUsageTelemetry {
     case "timeline":
       switch positional.dropFirst().first {
       case "update": return "update_activity"
+      case "summary": return "update_activity_summary"
       case "delete": return "delete_activity"
       default: return "get_timeline"
       }

@@ -16,7 +16,7 @@ let flags = Set(arguments.filter { $0.hasPrefix("--") })
 let valueTakingFlags: Set<String> = [
   "--category", "--from", "--to", "--color", "--title",
   "--focus-minutes", "--distraction-limit-minutes",
-  "--focus-category", "--distraction-category",
+  "--focus-category", "--distraction-category", "--at", "--field",
 ]
 let positional: [String] = {
   var result: [String] = []
@@ -455,6 +455,9 @@ let helpText = """
 
   Editing (needs Dayflow running, with edits enabled in Settings → AI Tools)
     timeline update <id> --title <text> | --category <name>
+    timeline summary <id> <text|-> [--replace] [--field summary|detailed_summary]
+                               Appends to the detailed summary by default;
+                               `-` reads stdin. --at <ISO time> replaces <id>.
     timeline delete <id>       Asks first; also removes its observations
     categories add <name> [--color <hex>]
     categories rename <old> <new>
@@ -483,7 +486,7 @@ case "status":
   runStatus()
 case "timeline":
   let sub = positional.count > 1 ? positional[1] : nil
-  if sub == "update" || sub == "delete" {
+  if sub == "update" || sub == "delete" || sub == "summary" {
     runTimelineWrite(subcommand: sub!, rest: Array(positional.dropFirst(2)))
   } else {
     runTimeline(dayKey: sub)
