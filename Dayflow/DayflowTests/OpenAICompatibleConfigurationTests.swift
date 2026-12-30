@@ -12,6 +12,59 @@ final class OpenAICompatibleConfigurationTests: XCTestCase {
     }
   }
 
+  func testSetupAndAnalysisTokenLimits() throws {
+    let encoder = JSONEncoder()
+    encoder.keyEncodingStrategy = .convertToSnakeCase
+    let model = "unknown-model"
+    for (host, useCompletionTokens) in [("API.OPENAI.COM", true), ("openrouter.ai", false)] {
+      let url = try XCTUnwrap(URL(string: "https://\(host)/v1/chat/completions"))
+      let probe = LocalLLMChatRequest(model: model, messages: [], url: url)
+      let setup = try JSONSerialization.jsonObject(with: encoder.encode(probe)) as? [String: Any]
+      let limit = useCompletionTokens ? "max_completion_tokens" : "max_tokens"
+      let unused = useCompletionTokens ? "max_tokens" : "max_completion_tokens"
+      XCTAssertEqual(setup?[limit] as? Int, useCompletionTokens ? 1024 : 10, host)
+      XCTAssertNil(setup?[unused], host)
+
+      let runtime = OpenAICompatibleRuntimeConfiguration(
+        configuration: .init(preset: .custom, baseURL: url.absoluteString, modelID: model),
+        bearerToken: nil)
+      let chat = OpenAICompatibleProvider(configuration: runtime).makeRequest(content: [])
+      let request = try OllamaProvider(openAICompatible: runtime).makeChatURLRequest(chat)
+      let body = try JSONSerialization.jsonObject(with: XCTUnwrap(request.httpBody)) as? [String: Any]
+      XCTAssertEqual(body?[limit] as? Int, 8000, host)
+      XCTAssertNil(body?[unused], host)
+      XCTAssertEqual(body?["temperature"] as? Double, 0.7, host)
+    }
+  }
+
+  func testRetryOnlyForExplicitParameterRejections() async throws {
+    let url = try XCTUnwrap(URL(string: "https://example.com/v1/chat/completions"))
+    var request = URLRequest(url: url)
+    request.httpBody = Data(#"{"max_tokens":8000,"temperature":0.7,"model":"test"}"#.utf8)
+    for (status, code, param, expectedCalls) in [
+      (400, "unsupported_parameter", "max_tokens", 2),
+      (400, "unsupported_value", "temperature", 2),
+      (400, "unsupported_parameter", "model", 1),
+      (400, "invalid_request_error", "max_tokens", 1),
+      (401, "unsupported_parameter", "max_tokens", 1),
+    ] {
+      var calls = 0
+      _ = try await LocalEndpointUtilities.sendChatRequest(request) { sent in
+        calls += 1
+        if calls == 2 {
+          let body = try JSONSerialization.jsonObject(with: XCTUnwrap(sent.httpBody)) as? [String: Any]
+          XCTAssertNil(body?[param])
+          XCTAssertEqual(body?["model"] as? String, "test")
+          let limit = param == "max_tokens" ? "max_completion_tokens" : "max_tokens"
+          XCTAssertEqual(body?[limit] as? Int, 8000)
+        }
+        let error = try JSONSerialization.data(withJSONObject: ["error": ["code": code, "param": param]])
+        return (error, HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!)
+      }
+      XCTAssertEqual(calls, expectedCalls, param)
+    }
+  }
+
   func testOpenRouterPresetBuildsChatCompletionsURL() {
     let configuration = OpenAICompatibleConfiguration.openRouter(
       modelID: "  openai/example-model  ")

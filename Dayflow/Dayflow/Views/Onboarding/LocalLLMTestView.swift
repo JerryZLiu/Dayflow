@@ -195,7 +195,7 @@ struct LocalLLMTestView: View {
           ]
         )
       ],
-      maxTokens: 10
+      url: url
     )
 
     var request = URLRequest(url: url)
@@ -214,8 +214,9 @@ struct LocalLLMTestView: View {
 
     let startedAt = Date()
 
-    URLSession.shared.dataTask(with: request) { data, response, error in
-      DispatchQueue.main.async {
+    Task { @MainActor in
+      do {
+        let (data, response) = try await LocalEndpointUtilities.sendChatRequest(request)
         let duration = Date().timeIntervalSince(startedAt)
         if enforcesLocalLatencyLimit && duration > LocalLLMTestConstants.maxLatency {
           self.resultMessage = LocalLLMTestConstants.slowMachineMessage
@@ -224,13 +225,7 @@ struct LocalLLMTestView: View {
           self.onTestComplete(false)
           return
         }
-        if let error = error {
-          self.resultMessage = error.localizedDescription
-          self.isTesting = false
-          self.onTestComplete(false)
-          return
-        }
-        guard let http = response as? HTTPURLResponse, let data = data else {
+        guard let http = response as? HTTPURLResponse else {
           self.resultMessage = String(localized: "No response")
           self.isTesting = false
           self.onTestComplete(false)
@@ -260,15 +255,29 @@ struct LocalLLMTestView: View {
           self.isTesting = false
           self.onTestComplete(false)
         }
+      } catch {
+        self.resultMessage = error.localizedDescription
+        self.isTesting = false
+        self.onTestComplete(false)
       }
-    }.resume()
+    }
   }
 }
 
 struct LocalLLMChatRequest: Codable {
   let model: String
   let messages: [LocalLLMChatMessage]
-  let maxTokens: Int
+  let maxTokens: Int?
+  let maxCompletionTokens: Int?
+
+  init(model: String, messages: [LocalLLMChatMessage], url: URL) {
+    self.model = model
+    self.messages = messages
+    let useCompletionTokens = LocalEndpointUtilities.isOpenAI(url)
+    maxTokens = useCompletionTokens ? nil : 10
+    // The completion limit includes reasoning even for a one-word reply.
+    maxCompletionTokens = useCompletionTokens ? 1024 : nil
+  }
 }
 
 struct LocalLLMChatMessage: Codable {

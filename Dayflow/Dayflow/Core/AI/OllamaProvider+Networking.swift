@@ -10,7 +10,8 @@ extension OllamaProvider {
     let model: String
     let messages: [ChatMessage]
     var temperature: Double = 0.7
-    var max_tokens: Int = 4000
+    var max_tokens: Int? = 4000
+    var max_completion_tokens: Int? = nil
     var stream: Bool = false
     var reasoning: Reasoning? = nil
 
@@ -63,7 +64,12 @@ extension OllamaProvider {
     urlRequest.httpMethod = "POST"
     urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
     applyAuthorizationHeader(to: &urlRequest)
-    urlRequest.httpBody = try JSONEncoder().encode(request)
+    var payload = request
+    if LocalEndpointUtilities.isOpenAI(resolvedURL) {
+      payload.max_completion_tokens = request.max_tokens
+      payload.max_tokens = nil
+    }
+    urlRequest.httpBody = try JSONEncoder().encode(payload)
     urlRequest.timeoutInterval = timeoutInterval
     return urlRequest
   }
@@ -86,6 +92,7 @@ extension OllamaProvider {
       var ctxForAttempt: LLMCallContext?
       var didLogFailureThisAttempt = false
       var didLogTiming = false
+      var statusCode: Int?
       var apiStart: Date?
       do {
         let urlRequest = try makeChatURLRequest(request, url: url)
@@ -114,9 +121,9 @@ extension OllamaProvider {
           startedAt: start
         )
         ctxForAttempt = ctx
-        let (data, response) = try await URLSession.shared.data(for: urlRequest)
+        let (data, response) = try await LocalEndpointUtilities.sendChatRequest(urlRequest)
         let requestDuration = Date().timeIntervalSince(start)
-        let statusCode = (response as? HTTPURLResponse)?.statusCode
+        statusCode = (response as? HTTPURLResponse)?.statusCode
         logCallDuration(operation: operation, duration: requestDuration, status: statusCode)
         didLogTiming = true
 
@@ -194,6 +201,7 @@ extension OllamaProvider {
         }
 
       } catch {
+        if statusCode == 400 { throw error }
         lastError = error
         if !didLogTiming, let startedAt = apiStart {
           let requestDuration = Date().timeIntervalSince(startedAt)
