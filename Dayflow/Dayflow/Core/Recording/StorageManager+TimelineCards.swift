@@ -256,6 +256,32 @@ extension StorageManager {
     }
   }
 
+  /// Writes one text column of a card. `column` must be `summary` or `detailed_summary`.
+  func updateTimelineCardText(cardId: Int64, column: String, value: String) throws {
+    guard column == "summary" || column == "detailed_summary" else { return }
+
+    try timedWrite("updateTimelineCardText") { db in
+      try db.execute(
+        sql: "UPDATE timeline_cards SET \(column) = ? WHERE id = ? AND is_deleted = 0",
+        arguments: [value, cardId])
+    }
+  }
+
+  /// IDs of active cards whose span contains the moment, earliest first.
+  func timelineCardIds(containing date: Date) -> [Int64] {
+    let ts = Int(date.timeIntervalSince1970)
+    return
+      (try? timedRead("timelineCardIds(containing:)") { db in
+        try Int64.fetchAll(
+          db,
+          sql: """
+                SELECT id FROM timeline_cards
+                WHERE start_ts <= ? AND end_ts > ? AND is_deleted = 0
+                ORDER BY start_ts
+            """, arguments: [ts, ts])
+      }) ?? []
+  }
+
   // MARK: - Onboarding Card
 
   /// Creates a dummy "Installed Dayflow!" card when onboarding completes.

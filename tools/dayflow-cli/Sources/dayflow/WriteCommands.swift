@@ -116,6 +116,10 @@ func runCategoriesWrite(subcommand: String, rest: [String]) {
 // MARK: - Timeline edits
 
 func runTimelineWrite(subcommand: String, rest: [String]) {
+  if subcommand == "summary" {
+    runTimelineSummaryWrite(rest: rest)
+    return
+  }
   guard let idText = rest.first, let recordId = Int(idText) else {
     fail("Usage: dayflow timeline \(subcommand) <record-id>", code: 2)
   }
@@ -140,9 +144,45 @@ func runTimelineWrite(subcommand: String, rest: [String]) {
     reportWrite(data, fallback: "Deleted \(recordId)")
 
   default:
-    fail("Unknown subcommand \"\(subcommand)\". Use update or delete.", code: 2)
+    fail("Unknown subcommand \"\(subcommand)\". Use update, summary, or delete.", code: 2)
   }
 }
+
+/// `timeline summary <id> <text|->` or `timeline summary --at <time> <text|->`.
+/// Appends by default; `-` reads the text from stdin (e.g. piped meeting notes).
+private func runTimelineSummaryWrite(rest: [String]) {
+  let usage =
+    "Usage: dayflow timeline summary <record-id> <text|-> [--replace] [--field summary|detailed_summary]\n"
+    + "       dayflow timeline summary --at <ISO 8601 time> <text|-> ..."
+  var arguments: [String: Any] = [:]
+  var textParts = rest
+  if let at = flagValue("--at") {
+    arguments["at"] = at
+  } else {
+    guard let idText = rest.first, let recordId = Int(idText) else { fail(usage, code: 2) }
+    arguments["record_id"] = recordId
+    textParts = Array(rest.dropFirst())
+  }
+
+  var text = textParts.joined(separator: " ")
+  if text == "-" {
+    text = String(decoding: FileHandle.standardInput.readDataToEndOfFile(), as: UTF8.self)
+  }
+  guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { fail(usage, code: 2) }
+  guard text.count <= summaryTextLimit else {
+    fail("Text is \(text.count) characters; the limit is \(summaryTextLimit).", code: 2)
+  }
+
+  arguments["text"] = text
+  arguments["mode"] = flags.contains("--replace") ? "replace" : "append"
+  if let field = flagValue("--field") { arguments["field"] = field }
+
+  let data = sendOrFail(operation: "activity_summary_update", arguments: arguments)
+  reportWrite(data, fallback: "Summary updated")
+}
+
+/// Matches AgentWriteHandlers.maxSummaryInputLength in the app.
+let summaryTextLimit = 10_000
 
 // MARK: - Goals
 
