@@ -4,6 +4,18 @@
     <title>Dayflow Updates</title>
     <language>en</language>
     <item>
+      <title>Version 2.9.12</title>
+      <pubDate>Wed, 30 Dec 2026 17:04:22 +0000</pubDate>
+      <enclosure url="https://github.com/JerryZLiu/Dayflow/releases/download/v2.9.12/Dayflow.dmg"
+                 sparkle:version="153"
+                 sparkle:shortVersionString="2.9.12"
+                 length="113432332"
+                 type="application/octet-stream"
+                 sparkle:edSignature="FbjsLPWKbCnlq8ZbLxvXOZzBBXUlbz9RPXyeL1IrfRB6vTPZuyNeD84LNmcMy/t0XRW8O8506HbGjlKXtCoqCw=="/>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <releaseNotesLink>https://github.com/JerryZLiu/Dayflow/releases/tag/v2.9.12</releaseNotesLink>
+    </item>
+    <item>
       <title>Version 2.9.11</title>
       <pubDate>Sun, 13 Dec 2026 15:40:44 +0000</pubDate>
       <enclosure url="https://github.com/JerryZLiu/Dayflow/releases/download/v2.9.11/Dayflow.dmg"
