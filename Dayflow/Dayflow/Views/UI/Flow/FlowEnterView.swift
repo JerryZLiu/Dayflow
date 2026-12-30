@@ -11,10 +11,31 @@
 import SwiftUI
 
 struct FlowEnterView: View {
-  /// Shown to accounts whose provider can't run the agent: the same page,
-  /// explaining which providers Flow works with for now.
-  var providerLimited = false
-  /// Called when a signed-in user taps "Enter Flow".
+  enum Mode {
+    case standard, hosted, unavailable
+
+    var title: LocalizedStringKey {
+      switch self {
+      case .standard: return "Plan your day, then stay on it"
+      case .hosted: return "Use Dayflow for Flow?"
+      case .unavailable: return "Set up Flow"
+      }
+    }
+
+    var details: LocalizedStringKey {
+      switch self {
+      case .standard:
+        return "Pick what you want to get done and start a session. Flow watches your screen while it runs and nudges you back when you wander off."
+      case .hosted:
+        return "Flow is included in your plan. During a session, your Mac sends a screenshot, your goals and recent checks to Dayflow about once a minute. Anthropic processes them for focus nudges. Your timeline provider stays the same."
+      case .unavailable:
+        return "You can use Flow with Dayflow Plus or Pro and keep your current AI provider. Check your plan in Settings → Account."
+      }
+    }
+  }
+
+  var mode: Mode = .standard
+  /// Called after sign-in or explicit approval of hosted checks.
   var onEnter: () -> Void = {}
 
   @ObservedObject private var authManager = DayflowAuthManager.shared
@@ -46,7 +67,11 @@ struct FlowEnterView: View {
       .preferredColorScheme(.light)
     }
     .onAppear {
-      AnalyticsService.shared.screen(providerLimited ? "flow_provider_limited" : "flow_enter")
+      switch mode {
+      case .standard: AnalyticsService.shared.screen("flow_enter")
+      case .hosted: AnalyticsService.shared.screen("flow_hosted_offer")
+      case .unavailable: AnalyticsService.shared.screen("flow_provider_limited")
+      }
     }
   }
 
@@ -82,27 +107,24 @@ struct FlowEnterView: View {
 
   private var enterCard: some View {
     VStack(spacing: 0) {
-      VStack(spacing: 4) {
-        Text(providerLimited ? "Flow is limited for now" : "Plan your day, then stay on it")
-          .font(.custom("InstrumentSerif-Regular", size: 28))
-        if providerLimited {
-          Text("For Claude, ChatGPT and Dayflow Pro users")
-            .font(.custom("Figtree", size: 16).weight(.semibold))
+      Text(mode.title)
+        .font(.custom("InstrumentSerif-Regular", size: 28))
+        .multilineTextAlignment(.center)
+
+      Text(mode.details)
+        .font(.custom("Figtree", size: 14))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.top, 20)
+
+      if mode == .hosted {
+        Button(action: onEnter) {
+          pillLabel(String(localized: "Allow until I quit Dayflow"), width: 250)
         }
-      }
-      .multilineTextAlignment(.center)
-
-      Text(
-        providerLimited
-          ? "Flow watches your screen during a session to keep you on track, and that takes a level of intelligence Gemini and local models can't reach yet. Switch your provider to Claude, ChatGPT or Dayflow Pro in Settings to use Flow."
-          : "Pick what you want to get done and start a session. Flow watches your screen while it runs and nudges you back when you wander off."
-      )
-      .font(.custom("Figtree", size: 14))
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .fixedSize(horizontal: false, vertical: true)
-      .padding(.top, 20)
-
-      if !providerLimited {
+        .buttonStyle(.plain)
+        .pointingHandCursor()
+        .padding(.top, 24)
+      } else if mode == .standard {
         enterButton
           .padding(.top, 27)
 

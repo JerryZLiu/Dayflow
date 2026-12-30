@@ -116,6 +116,7 @@ struct FlowWebView: NSViewRepresentable {
     FlowBridgeForwarding
   {
     private let onEvent: (Event) -> Void
+    private let accountID = DayflowAuthManager.shared.user?.id
     weak var webView: WKWebView?
     /// Events raised before the page said "ready" are held and flushed after.
     private var pageIsReady = false
@@ -162,9 +163,13 @@ struct FlowWebView: NSViewRepresentable {
         reply(id: id, payload: ["token": DayflowAuthManager.storedSessionToken() as Any])
 
       case "state":
-        // The web app is authoritative; it pushes a snapshot after every change.
+        // A retired webview may still have a final message queued.
+        guard let accountID, accountID == DayflowAuthManager.shared.user?.id,
+          FlowSessionMirror.shared.webBridge === self
+        else { return }
         if let snapshot = FlowNativeSnapshot(bridgePayload: payload) {
           FlowSessionMirror.shared.apply(snapshot)
+          FlowDistractionAgent.shared.reconcileHostedSession(snapshot)
           reply(id: id, payload: [:])
         } else {
           reply(id: id, error: "invalid state payload")
@@ -396,8 +401,7 @@ struct FlowWebView: NSViewRepresentable {
       let entitlements = DayflowAuthManager.shared.entitlements
       var payload: [String: Any] = [
         // Flow comes with Dayflow Plus and with Dayflow Pro.
-        "active": entitlements.status == "active"
-          && (entitlements.plan == "plus" || entitlements.plan == "pro"),
+        "active": entitlements.includesFlow,
         "plan": entitlements.plan,
         "source": entitlements.source ?? "",
       ]

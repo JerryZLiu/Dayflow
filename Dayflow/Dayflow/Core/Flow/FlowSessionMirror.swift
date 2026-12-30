@@ -68,9 +68,9 @@ final class FlowSessionMirror: ObservableObject {
     }
     snapshot = restored
     armDeadlineTimer()
-    if restored.phase == .active {
-      // Relaunched mid-session: the old Codex conversation is gone, start a
-      // fresh one with the same session facts.
+    // A persisted snapshot has no account ID. Hosted checks must wait for the
+    // signed-in web app to send current goals before uploading any context.
+    if restored.phase == .active, FlowDistractionAgent.canRestoreOffline {
       FlowDistractionAgent.shared.start(with: restored)
     }
   }

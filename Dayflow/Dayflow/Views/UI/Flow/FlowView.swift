@@ -35,7 +35,14 @@ struct FlowView: View {
         ProgressView()
       } else if authManager.flowEnabled && hasEnteredFlow && !FlowDistractionAgent.providerCanWatch
       {
-        FlowEnterView(providerLimited: true)
+        if let request = HostedFlowConsent.request() {
+          FlowEnterView(mode: .hosted) {
+            guard HostedFlowConsent.request() == request else { return }
+            authManager.hostedFlowConsent = request
+          }
+        } else {
+          FlowEnterView(mode: .unavailable)
+        }
       } else if authManager.flowEnabled && hasEnteredFlow {
         webContent
       } else if authManager.hasUnrestoredSession {
@@ -70,6 +77,8 @@ struct FlowView: View {
         }
       }
       .id(reloadToken)
+      .id(authManager.user?.id)
+      .id(providerRouting)
       .opacity(isLoaded ? 1 : 0)
 
       switch loadState {

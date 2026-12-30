@@ -25,6 +25,10 @@ struct DayflowEntitlement: Codable, Equatable {
     stripeSubscriptionId: nil
   )
 
+  var includesFlow: Bool {
+    status == "active" && (plan == "plus" || plan == "pro")
+  }
+
   var displayName: String {
     guard status == "active" else { return String(localized: "Free") }
     switch plan {
@@ -296,6 +300,7 @@ final class DayflowAuthManager: ObservableObject {
   @Published private(set) var entitlements = DayflowEntitlement.free
   /// Whether this account is whitelisted for the Flow beta (backend-driven).
   @Published private(set) var flowEnabled = false
+  @Published var hostedFlowConsent: HostedFlowConsent?
   @Published private(set) var pendingEmail: String?
   @Published private(set) var codeExpiresAt: Date?
   @Published private(set) var statusText = String(localized: "Signed out")
@@ -938,6 +943,7 @@ final class DayflowAuthManager: ObservableObject {
     checkoutRefreshTask?.cancel()
     checkoutRefreshTask = nil
     awaitingCheckout = false
+    hostedFlowConsent = nil
     user = nil
     entitlements = .free
     flowEnabled = false
