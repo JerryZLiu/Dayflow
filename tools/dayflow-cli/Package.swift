@@ -14,6 +14,11 @@ let package = Package(
     .executableTarget(
       name: "dayflow",
       path: "Sources/dayflow"
-    )
+    ),
+    .testTarget(
+      name: "dayflowTests",
+      dependencies: ["dayflow"],
+      path: "Tests/dayflowTests"
+    ),
   ]
 )
