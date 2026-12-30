@@ -63,6 +63,10 @@ final class OllamaProvider {
     return nil
   }
 
+  var temperature: Double? {
+    injectedRuntimeConfiguration?.omitTemperature == true ? nil : 0.7
+  }
+
   var promptOverrides: OllamaPromptOverrides {
     guard injectedRuntimeConfiguration == nil else {
       return OllamaPromptOverrides()

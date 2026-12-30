@@ -25,6 +25,8 @@ struct LLMProviderSetupView: View {
       return String(localized: "Connect Claude")
     case .openAICompatible:
       return String(localized: "Connect an AI endpoint")
+    case .copilot:
+      return String(localized: "Connect GitHub Copilot")
     case .gemini:
       return String(localized: "Gemini")
     case .dayflow:
@@ -443,6 +445,18 @@ struct LLMProviderSetupView: View {
                   },
                   usesOnboardingStyle: true
                 )
+              } else if providerType == .copilot {
+                CopilotSetupTestView(
+                  modelID: $setupState.copilotModelID,
+                  onTestComplete: { success in
+                    setupState.hasTestedConnection = true
+                    setupState.testSuccessful = success
+                  }
+                )
+                .onChange(of: setupState.copilotModelID) {
+                  setupState.hasTestedConnection = false
+                  setupState.testSuccessful = false
+                }
               } else if providerType == .openAICompatible {
                 VStack(alignment: .leading, spacing: 12) {
                   Picker("Endpoint", selection: $setupState.openAICompatiblePreset) {
@@ -456,6 +470,36 @@ struct LLMProviderSetupView: View {
                       setupState.openAICompatibleBaseURL =
                         OpenAICompatibleConfiguration.openRouterBaseURL
                     }
+                    setupState.hasTestedConnection = false
+                    setupState.testSuccessful = false
+                  }
+
+                  Toggle(
+                    "Omit temperature",
+                    isOn: $setupState.openAICompatibleOmitTemperature
+                  )
+                  .toggleStyle(.switch)
+                  .help(
+                    "Let the endpoint use its default temperature. Enable this for reasoning models or providers that reject sampling parameters."
+                  )
+                  .onChange(of: setupState.openAICompatibleOmitTemperature) {
+                    setupState.hasTestedConnection = false
+                    setupState.testSuccessful = false
+                  }
+
+                  Picker("API", selection: $setupState.openAICompatibleAPIStyle) {
+                    Text("Chat Completions").tag(OpenAICompatibleAPIStyle.chatCompletions)
+                    Text("Responses").tag(OpenAICompatibleAPIStyle.responses)
+                  }
+                  .pickerStyle(.segmented)
+                  .frame(maxWidth: 380)
+                  .help(
+                    String(
+                      localized:
+                        "Use Responses for gateways or reasoning models that only support /v1/responses."
+                    )
+                  )
+                  .onChange(of: setupState.openAICompatibleAPIStyle) {
                     setupState.hasTestedConnection = false
                     setupState.testSuccessful = false
                   }
@@ -475,6 +519,7 @@ struct LLMProviderSetupView: View {
                       ),
                     requiresMeaningfulResponse: true,
                     enforcesLocalLatencyLimit: false,
+                    apiStyle: setupState.openAICompatibleAPIStyle,
                     onTestComplete: { success in
                       setupState.hasTestedConnection = true
                       setupState.testSuccessful = success
@@ -792,6 +837,14 @@ struct LLMProviderSetupView: View {
       persistLocalSettings()
     }
 
+    if providerType == .copilot {
+      guard CopilotPreferences.save(modelID: setupState.copilotModelID) else {
+        setupState.saveErrorMessage = String(
+          localized: "Dayflow couldn't save the GitHub Copilot model. Please try again.")
+        return false
+      }
+    }
+
     if providerType == .openAICompatible {
       guard persistOpenAICompatibleSettings() else {
         setupState.saveErrorMessage =
@@ -844,7 +897,9 @@ struct LLMProviderSetupView: View {
     let configuration = OpenAICompatibleConfiguration(
       preset: setupState.openAICompatiblePreset,
       baseURL: setupState.openAICompatibleBaseURL,
-      modelID: setupState.openAICompatibleModelID
+      modelID: setupState.openAICompatibleModelID,
+      omitTemperature: setupState.openAICompatibleOmitTemperature,
+      apiStyle: setupState.openAICompatibleAPIStyle
     )
     guard configuration.isComplete else { return false }
 
