@@ -34,7 +34,8 @@ final class OpenAICompatibleConfigurationTests: XCTestCase {
     let configuration = OpenAICompatibleConfiguration(
       preset: .custom,
       baseURL: "https://example.com/v1/chat/completions",
-      modelID: "vision-model"
+      modelID: "vision-model",
+      omitTemperature: true
     )
 
     XCTAssertTrue(OpenAICompatiblePreferences.save(configuration, to: defaults))
@@ -43,6 +44,46 @@ final class OpenAICompatibleConfigurationTests: XCTestCase {
     OpenAICompatiblePreferences.reset(in: defaults)
     XCTAssertNil(OpenAICompatiblePreferences.load(from: defaults))
     XCTAssertEqual(OpenAICompatiblePreferences.keychainProvider, "openai_compatible")
+  }
+
+  func testLegacyConfigurationKeepsDefaultTemperature() throws {
+    let data = Data(
+      #"{"preset":"custom","baseURL":"https://example.com/v1","modelID":"vision-model"}"#.utf8)
+    let configuration = try JSONDecoder().decode(OpenAICompatibleConfiguration.self, from: data)
+    let runtime = OpenAICompatibleRuntimeConfiguration(
+      configuration: configuration, bearerToken: nil)
+
+    XCTAssertFalse(configuration.omitTemperature)
+    let request = OpenAICompatibleProvider(configuration: runtime).makeRequest(content: [])
+    let body = try XCTUnwrap(
+      JSONSerialization.jsonObject(with: JSONEncoder().encode(request)) as? [String: Any])
+    XCTAssertEqual(body["temperature"] as? Double, 0.7)
+  }
+
+  func testTemperatureOptOutOmitsJSONKeyForCompatibleRequests() throws {
+    for preset in OpenAICompatiblePreset.allCases {
+      let configuration = OpenAICompatibleConfiguration(
+        preset: preset, baseURL: "https://example.com/v1", modelID: "reasoning-model",
+        omitTemperature: true)
+      let runtime = OpenAICompatibleRuntimeConfiguration(
+        configuration: configuration, bearerToken: nil)
+      let request = OpenAICompatibleProvider(configuration: runtime).makeRequest(content: [])
+      let urlRequest = try OllamaProvider(openAICompatible: runtime).makeChatURLRequest(request)
+      let body = try XCTUnwrap(
+        JSONSerialization.jsonObject(with: XCTUnwrap(urlRequest.httpBody)) as? [String: Any])
+
+      XCTAssertFalse(body.keys.contains("temperature"))
+      XCTAssertEqual(body["model"] as? String, "reasoning-model")
+      XCTAssertEqual(body["max_tokens"] as? Int, 8000)
+    }
+  }
+
+  func testLocalRequestsKeepDefaultTemperature() throws {
+    let request = OllamaProvider.ChatRequest(model: "local-model", messages: [])
+    let body = try XCTUnwrap(
+      JSONSerialization.jsonObject(with: JSONEncoder().encode(request)) as? [String: Any])
+
+    XCTAssertEqual(body["temperature"] as? Double, 0.7)
   }
 
   func testInjectedRuntimeBuildsIndependentBearerRequest() throws {
