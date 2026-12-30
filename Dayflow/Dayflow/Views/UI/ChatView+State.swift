@@ -12,7 +12,7 @@ extension ChatView {
   }
 
   var anyRuntimeAvailable: Bool {
-    geminiConfigured || codexDetected || claudeDetected
+    geminiConfigured || codexDetected || claudeDetected || antigravityDetected
   }
 
   var hasChatMinimumAccess: Bool {

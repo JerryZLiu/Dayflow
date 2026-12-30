@@ -24,6 +24,7 @@ enum DailyRecapGeneratorError: LocalizedError {
   case missingGeminiAPIKey
   case missingCodexCLI
   case missingClaudeCLI
+  case missingAntigravityCLI
   case emptyGeneratedContent(day: String)
   case invalidJSONResponse(rawResponse: String)
   case invalidResponseShape(rawResponse: String)
@@ -52,6 +53,8 @@ enum DailyRecapGeneratorError: LocalizedError {
       return String(localized: "Codex CLI is not installed.")
     case .missingClaudeCLI:
       return String(localized: "Claude Code is not installed.")
+    case .missingAntigravityCLI:
+      return String(localized: "Antigravity CLI (agy) is not installed.")
     case .emptyGeneratedContent(let day):
       return String(localized: "Daily generation returned no usable items for \(day).")
     case .invalidJSONResponse(let rawResponse):
@@ -199,6 +202,7 @@ final class DailyRecapGenerator {
       .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     let codexInstalled = LoginShellRunner.isInstalled("codex")
     let claudeInstalled = LoginShellRunner.isInstalled("claude")
+    let agyInstalled = LoginShellRunner.isInstalled("agy")
     let isLocalConfigured = localProviderIsConfigured()
     let localModel = DailyRecapProvider.local.modelOrTool
 
@@ -231,6 +235,12 @@ final class DailyRecapGenerator {
           ? DailyRecapProvider.claude.pickerSubtitle
           : "Install Claude Code before using this provider"
       ),
+      .antigravity: DailyRecapProviderAvailability(
+        isAvailable: agyInstalled,
+        detail: agyInstalled
+          ? DailyRecapProvider.antigravity.pickerSubtitle
+          : "Install Antigravity CLI (agy) before using this provider"
+      ),
       .none: DailyRecapProviderAvailability(
         isAvailable: true,
         detail: DailyRecapProvider.none.pickerSubtitle
@@ -260,6 +270,8 @@ final class DailyRecapGenerator {
       return try await generateWithChatGPT(context: context, metadata: metadata)
     case .claude:
       return try await generateWithClaude(context: context, metadata: metadata)
+    case .antigravity:
+      return try await generateWithAntigravity(context: context, metadata: metadata)
     case .none:
       throw DailyRecapGeneratorError.noProviderSelected
     }
@@ -502,6 +514,22 @@ final class DailyRecapGenerator {
       reasoningEffort: nil,
       disableTools: true
     )
+    let parsed = try Self.parseLocalResponse(rawText)
+    return try makeDraft(from: parsed, context: context, metadata: metadata)
+  }
+
+  private func generateWithAntigravity(
+    context: DailyRecapGenerationContext,
+    metadata: DailyStandupGenerationMetadata
+  ) async throws -> DailyStandupDraft {
+    guard LoginShellRunner.isInstalled("agy") else {
+      throw DailyRecapGeneratorError.missingAntigravityCLI
+    }
+
+    let provider = AntigravityProvider()
+    let prompt = Self.makeLocalPrompt(
+      day: context.sourceDayString, cards: context.cards, provider: .antigravity)
+    let (rawText, _) = try await provider.generateText(prompt: prompt)
     let parsed = try Self.parseLocalResponse(rawText)
     return try makeDraft(from: parsed, context: context, metadata: metadata)
   }

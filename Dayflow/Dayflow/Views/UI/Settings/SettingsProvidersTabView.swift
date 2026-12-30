@@ -38,6 +38,9 @@ struct SettingsProvidersTabView: View {
       if viewModel.currentProvider == .gemini {
         geminiModelSection
       }
+      if viewModel.hasAntigravityInRouting || viewModel.antigravityCLIInstalled {
+        antigravityModelSection
+      }
 
       primaryPromptCustomizationSection
       if viewModel.hasCodexOrClaudeProviderInRouting {
@@ -130,6 +133,13 @@ struct SettingsProvidersTabView: View {
       SettingsRow(label: String(localized: "CLI")) {
         SettingsMetadata(text: viewModel.cliStatusLabel(for: viewModel.currentProvider))
       }
+    case .antigravity:
+      SettingsRow(label: String(localized: "CLI")) {
+        SettingsMetadata(text: viewModel.cliStatusLabel(for: .antigravity))
+      }
+      SettingsRow(label: String(localized: "Model"), showsDivider: false) {
+        SettingsMetadata(text: viewModel.selectedAntigravityModelDisplayName)
+      }
     case .openAICompatible:
       SettingsRow(label: String(localized: "Preset")) {
         SettingsMetadata(
@@ -198,6 +208,11 @@ struct SettingsProvidersTabView: View {
         case .claude:
           ChatCLITestView(
             selectedTool: .claude,
+            onTestComplete: { _ in }
+          )
+        case .antigravity:
+          ChatCLITestView(
+            selectedTool: .antigravity,
             onTestComplete: { _ in }
           )
         case .openAICompatible:
@@ -387,6 +402,48 @@ struct SettingsProvidersTabView: View {
     }
   }
 
+  // MARK: - Antigravity model preference
+
+  private var antigravityModelSection: some View {
+    SettingsSection(
+      title: String(localized: "Antigravity model"),
+      subtitle: String(
+        localized: "Choose any model available to your Google Antigravity CLI account.")
+    ) {
+      VStack(alignment: .leading, spacing: 14) {
+        HStack(spacing: 12) {
+          Picker("Antigravity model", selection: $viewModel.selectedAntigravityModelId) {
+            ForEach(viewModel.antigravityPickerModels) { model in
+              Text("\(model.displayName) (\(model.id))").tag(model.id)
+            }
+          }
+          .pickerStyle(.menu)
+          .labelsHidden()
+          .frame(maxWidth: 420)
+          .onChange(of: viewModel.selectedAntigravityModelId) { _, newValue in
+            viewModel.persistAntigravityModelSelection(newValue, source: "settings")
+          }
+
+          SettingsSecondaryButton(
+            title: viewModel.isLoadingAntigravityModels
+              ? String(localized: "Refreshing…")
+              : String(localized: "Refresh models"),
+            systemImage: "arrow.clockwise",
+            action: { viewModel.refreshAntigravityModels() }
+          )
+          .disabled(viewModel.isLoadingAntigravityModels)
+        }
+
+        Text(
+          "Recommended default: Gemini 4 Hydrogen (Low) to avoid burning Neon/Carbon quota. Runs unmodified `agy acp --stdio --sandbox` with zero host tools, inline screenshots, and automatic session cleanup."
+        )
+        .font(.custom("Figtree", size: 12))
+        .foregroundColor(SettingsStyle.secondary)
+        .fixedSize(horizontal: false, vertical: true)
+      }
+    }
+  }
+
   // MARK: - Prompt customization
 
   @ViewBuilder
@@ -454,14 +511,16 @@ struct SettingsProvidersTabView: View {
         ],
         onReset: viewModel.resetOllamaPromptOverrides
       )
-    case .dayflow, .chatGPT, .claude, .openAICompatible:
+    case .dayflow, .chatGPT, .claude, .antigravity, .openAICompatible:
       EmptyView()
     }
   }
 
   private var agentPromptCustomizationSection: some View {
     let defaults: (titleBlock: String, summaryBlock: String, detailedSummaryBlock: String)
-    if viewModel.selectedAgentPromptProvider == .claude {
+    if viewModel.selectedAgentPromptProvider == .claude
+      || viewModel.selectedAgentPromptProvider == .antigravity
+    {
       defaults = (
         ClaudePromptDefaults.titleBlock,
         ClaudePromptDefaults.summaryBlock,
@@ -546,6 +605,7 @@ struct SettingsProvidersTabView: View {
           Picker("Provider", selection: $viewModel.selectedAgentPromptProvider) {
             Text("ChatGPT").tag(LLMProviderID.chatGPT)
             Text("Claude").tag(LLMProviderID.claude)
+            Text("Antigravity").tag(LLMProviderID.antigravity)
           }
           .pickerStyle(.segmented)
           .labelsHidden()

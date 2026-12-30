@@ -15,6 +15,9 @@ final class ProvidersSettingsViewModel: ObservableObject {
   @Published var providerRoutingErrorMessage: String?
 
   @Published var selectedGeminiModel: GeminiModel
+  @Published var selectedAntigravityModelId: String
+  @Published private(set) var availableAntigravityModels: [AntigravityModelOption]
+  @Published private(set) var isLoadingAntigravityModels = false
   @Published var localEngine: LocalEngine {
     didSet {
       guard oldValue != localEngine else { return }
@@ -56,6 +59,7 @@ final class ProvidersSettingsViewModel: ObservableObject {
   @Published private(set) var openAICompatibleAPIKey = ""
   @Published private(set) var codexCLIInstalled = false
   @Published private(set) var claudeCLIInstalled = false
+  @Published private(set) var antigravityCLIInstalled = false
   @Published private(set) var isCheckingCLIReadiness = false
 
   @Published var geminiPromptOverridesLoaded = false
@@ -117,7 +121,10 @@ final class ProvidersSettingsViewModel: ObservableObject {
   @Published var selectedAgentPromptProvider: LLMProviderID = .chatGPT {
     didSet {
       guard oldValue != selectedAgentPromptProvider else { return }
-      guard selectedAgentPromptProvider == .chatGPT || selectedAgentPromptProvider == .claude else {
+      guard
+        selectedAgentPromptProvider == .chatGPT || selectedAgentPromptProvider == .claude
+          || selectedAgentPromptProvider == .antigravity
+      else {
         selectedAgentPromptProvider = oldValue
         return
       }
@@ -126,12 +133,17 @@ final class ProvidersSettingsViewModel: ObservableObject {
   }
 
   private var savedGeminiModel: GeminiModel
+  private var savedAntigravityModelId: String
   private var pendingSetupRole: ProviderRoutingRole?
 
   init() {
     let preference = GeminiModelPreference.load()
     selectedGeminiModel = preference.primary
     savedGeminiModel = preference.primary
+    let antigravityPref = AntigravityModelPreference.load()
+    selectedAntigravityModelId = antigravityPref.modelId
+    savedAntigravityModelId = antigravityPref.modelId
+    availableAntigravityModels = AntigravityModelCatalog.loadCachedOrFallback()
 
     let rawEngine = UserDefaults.standard.string(forKey: "llmLocalEngine") ?? "ollama"
     let engine = LocalEngine(rawValue: rawEngine) ?? .ollama
@@ -171,7 +183,8 @@ final class ProvidersSettingsViewModel: ObservableObject {
     refreshUpgradeBannerState()
     loadGeminiPromptOverridesIfNeeded()
     loadOllamaPromptOverridesIfNeeded()
-    if currentProvider == .chatGPT || currentProvider == .claude {
+    if currentProvider == .chatGPT || currentProvider == .claude || currentProvider == .antigravity
+    {
       selectedAgentPromptProvider = currentProvider
     } else {
       loadAgentPromptOverridesIfNeeded()
@@ -207,7 +220,7 @@ final class ProvidersSettingsViewModel: ObservableObject {
       loadGeminiPromptOverridesIfNeeded(force: true)
     } else if provider == .local {
       loadOllamaPromptOverridesIfNeeded(force: true)
-    } else if provider == .chatGPT || provider == .claude {
+    } else if provider == .chatGPT || provider == .claude || provider == .antigravity {
       selectedAgentPromptProvider = provider
       loadAgentPromptOverridesIfNeeded(force: true)
     }
@@ -242,10 +255,15 @@ final class ProvidersSettingsViewModel: ObservableObject {
     Task.detached { [weak self] in
       let codexInstalled = CLIDetector.isInstalled(.codex)
       let claudeInstalled = CLIDetector.isInstalled(.claude)
+      let antigravityInstalled = CLIDetector.isInstalled(.antigravity)
       await MainActor.run { [weak self] in
         self?.codexCLIInstalled = codexInstalled
         self?.claudeCLIInstalled = claudeInstalled
+        self?.antigravityCLIInstalled = antigravityInstalled
         self?.isCheckingCLIReadiness = false
+        if antigravityInstalled {
+          self?.refreshAntigravityModels()
+        }
       }
     }
   }
@@ -312,8 +330,9 @@ final class ProvidersSettingsViewModel: ObservableObject {
   var secondaryRoutingProviderId: LLMProviderID? { routing.secondary }
 
   var hasCodexOrClaudeProviderInRouting: Bool {
-    routing.primary == .chatGPT || routing.primary == .claude
+    routing.primary == .chatGPT || routing.primary == .claude || routing.primary == .antigravity
       || routing.secondary == .chatGPT || routing.secondary == .claude
+      || routing.secondary == .antigravity
   }
 
   func loadRouting() {
@@ -381,6 +400,14 @@ final class ProvidersSettingsViewModel: ObservableObject {
     case .claude:
       claudeCLIInstalled = true
       refreshCLIReadiness()
+    case .antigravity:
+      antigravityCLIInstalled = true
+      let antigravityPref = AntigravityModelPreference.load()
+      selectedAntigravityModelId = antigravityPref.modelId
+      savedAntigravityModelId = antigravityPref.modelId
+      availableAntigravityModels = AntigravityModelCatalog.loadCachedOrFallback()
+      refreshCLIReadiness()
+      refreshAntigravityModels()
     case .gemini:
       let preference = GeminiModelPreference.load()
       selectedGeminiModel = preference.primary
@@ -585,6 +612,8 @@ final class ProvidersSettingsViewModel: ObservableObject {
       return codexCLIInstalled && LLMProviderSetupPreferences.isComplete(.chatGPT)
     case .claude:
       return claudeCLIInstalled && LLMProviderSetupPreferences.isComplete(.claude)
+    case .antigravity:
+      return antigravityCLIInstalled && LLMProviderSetupPreferences.isComplete(.antigravity)
     case .openAICompatible:
       guard let configuration = OpenAICompatiblePreferences.load(), configuration.isComplete else {
         return false
@@ -606,7 +635,8 @@ final class ProvidersSettingsViewModel: ObservableObject {
   }
 
   func isProviderReadinessChecking(_ providerId: LLMProviderID) -> Bool {
-    isCheckingCLIReadiness && (providerId == .chatGPT || providerId == .claude)
+    isCheckingCLIReadiness
+      && (providerId == .chatGPT || providerId == .claude || providerId == .antigravity)
   }
 
   func clearBackupProvider() {
@@ -711,6 +741,9 @@ final class ProvidersSettingsViewModel: ObservableObject {
       properties["chat_cli_tool"] = "codex"
     } else if providerId == .claude {
       properties["chat_cli_tool"] = "claude"
+    } else if providerId == .antigravity {
+      properties["chat_cli_tool"] = "agy"
+      properties["model"] = selectedAntigravityModelId
     } else if providerId == .openAICompatible {
       properties["endpoint_kind"] = openAICompatiblePreset.rawValue
       properties["has_api_key"] =
@@ -734,6 +767,61 @@ final class ProvidersSettingsViewModel: ObservableObject {
     }
   }
 
+  var selectedAntigravityModelDisplayName: String {
+    AntigravityModelCatalog.displayName(
+      for: selectedAntigravityModelId,
+      in: availableAntigravityModels
+    )
+  }
+
+  var antigravityPickerModels: [AntigravityModelOption] {
+    if availableAntigravityModels.contains(where: { $0.id == selectedAntigravityModelId }) {
+      return availableAntigravityModels
+    }
+    return [
+      AntigravityModelOption(
+        id: selectedAntigravityModelId,
+        displayName: selectedAntigravityModelDisplayName
+      )
+    ] + availableAntigravityModels
+  }
+
+  var hasAntigravityInRouting: Bool {
+    routing.primary == .antigravity || routing.secondary == .antigravity
+  }
+
+  func refreshAntigravityModels() {
+    guard !isLoadingAntigravityModels else { return }
+    isLoadingAntigravityModels = true
+
+    Task.detached(priority: .utility) { [weak self] in
+      let fetched = AntigravityModelCatalog.fetchAvailableModels()
+      await MainActor.run { [weak self] in
+        guard let self else { return }
+        if let fetched, !fetched.isEmpty {
+          self.availableAntigravityModels = fetched
+        }
+        self.isLoadingAntigravityModels = false
+      }
+    }
+  }
+
+  func persistAntigravityModelSelection(_ modelId: String, source: String) {
+    let trimmed = modelId.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty, trimmed != savedAntigravityModelId else { return }
+    savedAntigravityModelId = trimmed
+    AntigravityModelPreference(modelId: trimmed).save()
+
+    Task { @MainActor in
+      AnalyticsService.shared.capture(
+        "antigravity_model_selected",
+        [
+          "source": source,
+          "model": trimmed,
+        ])
+    }
+  }
+
   private var providerCatalog: [CompactProviderInfo] {
     [
       CompactProviderInfo(
@@ -747,6 +835,11 @@ final class ProvidersSettingsViewModel: ObservableObject {
       CompactProviderInfo(
         id: .chatGPT,
         summary: String(localized: "Uses Codex CLI through your existing ChatGPT plan")
+      ),
+      CompactProviderInfo(
+        id: .antigravity,
+        summary: String(
+          localized: "Uses Google Antigravity CLI (agy) via sandboxed ACP • Hydrogen default")
       ),
       CompactProviderInfo(
         id: .gemini,
@@ -784,6 +877,8 @@ final class ProvidersSettingsViewModel: ObservableObject {
       return cliStatusLabel(for: .chatGPT)
     case .claude:
       return cliStatusLabel(for: .claude)
+    case .antigravity:
+      return cliStatusLabel(for: .antigravity)
     case .openAICompatible:
       return openAICompatibleModelID.isEmpty
         ? String(localized: "OpenAI-compatible endpoint") : openAICompatibleModelID
@@ -804,6 +899,10 @@ final class ProvidersSettingsViewModel: ObservableObject {
     case .claude:
       return claudeCLIInstalled
         ? String(localized: "Claude Code detected") : String(localized: "Claude Code not detected")
+    case .antigravity:
+      return antigravityCLIInstalled
+        ? String(localized: "Antigravity CLI (agy) detected")
+        : String(localized: "Antigravity CLI (agy) not detected")
     default:
       return String(localized: "Not applicable")
     }
@@ -819,6 +918,8 @@ final class ProvidersSettingsViewModel: ObservableObject {
       return String(localized: "Codex CLI")
     case .claude:
       return String(localized: "Claude Code")
+    case .antigravity:
+      return String(localized: "Antigravity CLI (agy)")
     case .openAICompatible:
       return String(localized: "OpenAI-compatible API")
     case .dayflow:
@@ -832,6 +933,7 @@ final class ProvidersSettingsViewModel: ObservableObject {
     case .gemini: return "Gemini"
     case .chatGPT: return "ChatGPT"
     case .claude: return "Claude"
+    case .antigravity: return "Antigravity"
     case .openAICompatible: return "OpenAI-compatible"
     case .dayflow: return String(localized: "Dayflow Pro")
     }
@@ -851,6 +953,7 @@ struct CompactProviderInfo: Identifiable {
     case .gemini: return "Gemini"
     case .chatGPT: return "ChatGPT"
     case .claude: return "Claude"
+    case .antigravity: return "Antigravity"
     case .openAICompatible: return "OpenAI-compatible"
     case .dayflow: return String(localized: "Dayflow Pro")
     }

@@ -83,6 +83,8 @@ struct ChatCLIDetectionStepView: View {
   let codexReport: CLIDetectionReport?
   let claudeStatus: CLIDetectionState
   let claudeReport: CLIDetectionReport?
+  var antigravityStatus: CLIDetectionState = .unknown
+  var antigravityReport: CLIDetectionReport? = nil
   let isChecking: Bool
   let onRetry: () -> Void
   let onInstall: (CLITool) -> Void
@@ -111,6 +113,11 @@ struct ChatCLIDetectionStepView: View {
           // The card below installs Claude, so a second Install button here would compete.
           showsInstallButton: selectedTool != .claude,
           onInstall: { onInstall(.claude) }
+        )
+        ChatCLIToolStatusRow(
+          tool: .antigravity,
+          status: antigravityStatus,
+          onInstall: { onInstall(.antigravity) }
         )
       }
 
@@ -192,9 +199,15 @@ struct ChatCLIDetectionStepView: View {
           "Dayflow uses Claude Code with your paid Claude plan. If it isn't on this Mac yet, Dayflow can install it and sign you in below."
       )
     }
+    if selectedTool == .antigravity {
+      return String(
+        localized:
+          "Dayflow connects to the unmodified Google Antigravity CLI (`agy`) over sandboxed ACP with zero host tools. After installing `agy`, run `agy login` in Terminal to connect your Google account."
+      )
+    }
     return String(
       localized:
-        "Dayflow can talk to ChatGPT (via the Codex CLI) or Claude Code. You only need one installed and signed in on this Mac. After installing, run `codex login` or `claude login` in Terminal to connect it to your account."
+        "Dayflow can talk to ChatGPT (via the Codex CLI), Claude Code, or Google Antigravity (`agy` CLI). You only need one installed and signed in on this Mac."
     )
   }
 
@@ -206,6 +219,9 @@ struct ChatCLIDetectionStepView: View {
     case .claude:
       if claudeStatus.isInstalled { return true }
       return claudeReport?.resolvedPath != nil
+    case .antigravity:
+      if antigravityStatus.isInstalled { return true }
+      return antigravityReport?.resolvedPath != nil
     }
   }
 

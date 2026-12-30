@@ -773,6 +773,13 @@ extension ChatView {
       ) {
         handleProviderSelection(.claude)
       }
+      ProviderTogglePill(
+        title: String(localized: "Antigravity"),
+        isSelected: selectedProvider == .antigravity,
+        isEnabled: isProviderAvailable(.antigravity)
+      ) {
+        handleProviderSelection(.antigravity)
+      }
     }
     .padding(4)
     .background(

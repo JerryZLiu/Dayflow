@@ -17,6 +17,7 @@ enum DashboardChatProvider: String, Codable, CaseIterable {
   case gemini
   case codex
   case claude
+  case antigravity
 
   static func fromStoredValue(_ value: String?) -> DashboardChatProvider {
     guard let value else { return .gemini }
@@ -33,6 +34,8 @@ enum DashboardChatProvider: String, Codable, CaseIterable {
       return "gemini_function_calling"
     case .codex, .claude:
       return "chat_cli"
+    case .antigravity:
+      return "antigravity_acp"
     }
   }
 }
@@ -86,6 +89,7 @@ enum LLMProviderID: String, Codable, CaseIterable {
   case gemini
   case chatGPT = "chatgpt"
   case claude
+  case antigravity
   case openAICompatible = "openai_compatible"
   case local
 
@@ -97,6 +101,8 @@ enum LLMProviderID: String, Codable, CaseIterable {
       return "gemini"
     case .chatGPT, .claude:
       return "chat_cli"
+    case .antigravity:
+      return "antigravity_acp"
     case .openAICompatible:
       return "openai_compatible"
     case .local:
@@ -110,6 +116,7 @@ enum LLMProviderID: String, Codable, CaseIterable {
     case .gemini: return "gemini"
     case .chatGPT: return "chatgpt"
     case .claude: return "claude"
+    case .antigravity: return "antigravity"
     case .openAICompatible: return "openai_compatible"
     case .local:
       return "local"

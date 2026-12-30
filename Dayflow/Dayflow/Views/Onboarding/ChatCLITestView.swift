@@ -151,7 +151,7 @@ struct ChatCLITestView: View {
           }
 
           // Show all installations found (helps debug multi-install issues)
-          let cmdName = tool == .codex ? "codex" : "claude"
+          let cmdName = tool.executableName
           let whichResult = LoginShellRunner.run("which -a \(cmdName)", timeout: 5)
           if whichResult.exitCode == 0 {
             let paths = whichResult.stdout.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -251,7 +251,7 @@ struct ChatCLITestView: View {
           debugParts.append("Error: \(error.localizedDescription)")
           debugParts.append("Shell: \(LoginShellRunner.userLoginShell.path)")
 
-          let cmdName = tool == .codex ? "codex" : "claude"
+          let cmdName = tool.executableName
           let whichResult = LoginShellRunner.run("which -a \(cmdName)", timeout: 5)
           if whichResult.exitCode == 0 {
             let paths = whichResult.stdout.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -318,7 +318,12 @@ struct ChatCLITestView: View {
   }
 
   func chatCLITestAnalyticsProperties(for tool: CLITool) -> [String: Any] {
-    let providerID: LLMProviderID = tool == .claude ? .claude : .chatGPT
+    let providerID: LLMProviderID
+    switch tool {
+    case .claude: providerID = .claude
+    case .codex: providerID = .chatGPT
+    case .antigravity: providerID = .antigravity
+    }
     return [
       "provider": providerID.analyticsName,
       "provider_id": providerID.rawValue,
@@ -348,7 +353,7 @@ struct ChatCLITestView: View {
           NSLocalizedDescriptionKey:
             String(
               localized:
-                "\(tool.shortName) CLI not found. Install it and run '\(tool == .codex ? "codex login" : "claude login")' in Terminal."
+                "\(tool.shortName) CLI not found. Install it and run '\(tool.loginCommandHint)' in Terminal."
             )
         ])
     }
@@ -391,6 +396,21 @@ struct ChatCLITestView: View {
         shellCommand: run.shellCommand,
         environmentOverrides: run.environmentOverrides
       )
+    case .antigravity:
+      let session = try AntigravityACPSession.start(
+        modelId: AntigravityModelPreference.load().modelId,
+        systemPromptAppend: "Answer the user directly in plain text. Never call any tools.",
+        cleanupSessionOnClose: true
+      )
+      defer { session.close() }
+      let turn = try session.prompt(prompt, timeoutSeconds: 45)
+      return CLIResult(
+        stdout: turn.text,
+        stderr: turn.stderr,
+        exitCode: 0,
+        shellCommand: turn.shellCommand,
+        environmentOverrides: [:]
+      )
     }
   }
 
@@ -411,6 +431,8 @@ struct ChatCLITestView: View {
       || combined.contains("not logged in")
       || combined.contains("codex login")
       || combined.contains("claude login")
+      || combined.contains("agy login")
+      || combined.contains("not signed in")
       || combined.contains("authentication required")
       || combined.contains("unauthorized")
 
@@ -424,6 +446,9 @@ struct ChatCLITestView: View {
     case .codex:
       return String(
         localized: "Codex CLI is not signed in. Run 'codex login' in Terminal to authenticate.")
+    case .antigravity:
+      return String(
+        localized: "Antigravity CLI is not signed in. Run 'agy login' in Terminal to authenticate.")
     }
   }
 }
@@ -431,11 +456,13 @@ struct ChatCLITestView: View {
 enum CLITool: String, CaseIterable {
   case codex
   case claude
+  case antigravity
 
   var displayName: String {
     switch self {
     case .codex: return String(localized: "ChatGPT (Codex CLI)")
     case .claude: return String(localized: "Claude Code")
+    case .antigravity: return String(localized: "Antigravity (agy CLI)")
     }
   }
 
@@ -443,6 +470,7 @@ enum CLITool: String, CaseIterable {
     switch self {
     case .codex: return "ChatGPT"
     case .claude: return "Claude"
+    case .antigravity: return "Antigravity"
     }
   }
 
@@ -452,6 +480,8 @@ enum CLITool: String, CaseIterable {
       return String(localized: "OpenAI's ChatGPT desktop tooling with codex CLI")
     case .claude:
       return String(localized: "Anthropic's Claude Code command-line helper")
+    case .antigravity:
+      return String(localized: "Google Antigravity CLI (agy) over sandboxed ACP")
     }
   }
 
@@ -459,6 +489,15 @@ enum CLITool: String, CaseIterable {
     switch self {
     case .codex: return "codex"
     case .claude: return "claude"
+    case .antigravity: return "agy"
+    }
+  }
+
+  var loginCommandHint: String {
+    switch self {
+    case .codex: return "codex login"
+    case .claude: return "claude login"
+    case .antigravity: return "agy login"
     }
   }
 
@@ -472,6 +511,8 @@ enum CLITool: String, CaseIterable {
       return URL(string: "https://developers.openai.com/codex/cli/")
     case .claude:
       return URL(string: "https://docs.anthropic.com/en/docs/claude-code/setup")
+    case .antigravity:
+      return URL(string: "https://antigravity.google/docs/getting-started")
     }
   }
 
@@ -479,6 +520,7 @@ enum CLITool: String, CaseIterable {
     switch self {
     case .codex: return "terminal"
     case .claude: return "bolt.horizontal.circle"
+    case .antigravity: return "sparkles"
     }
   }
 
@@ -486,6 +528,7 @@ enum CLITool: String, CaseIterable {
     switch self {
     case .codex: return "ChatGPTLogo"
     case .claude: return "ClaudeLogo"
+    case .antigravity: return "GeminiLogo"
     }
   }
 }

@@ -60,6 +60,7 @@ struct OnboardingPrototypeChooseProviderStep: View {
   @State private var dayflowProInitialReferralCode = ""
   @State private var isCodexCLIInstalled = false
   @State private var isClaudeCLIInstalled = false
+  @State private var isAntigravityCLIInstalled = false
   @State private var hasCheckedCLIs = false
   @State private var isShowingAllProviders = false
   /// Skips the check and uses these instead, for screenshots of the flow.
@@ -69,7 +70,9 @@ struct OnboardingPrototypeChooseProviderStep: View {
 
   /// The options most people should pick. Gemini, OpenRouter and Local AI are behind "Show more
   /// options", since their setup is where most people drop out of onboarding.
-  private static let primaryProviderIDs: Set<LLMProviderID> = [.dayflow, .chatGPT, .claude]
+  private static let primaryProviderIDs: Set<LLMProviderID> = [
+    .dayflow, .chatGPT, .claude, .antigravity,
+  ]
 
   private var visibleProviders: [ComparisonProvider] {
     if isShowingAllProviders { return Self.providers }
@@ -102,6 +105,15 @@ struct OnboardingPrototypeChooseProviderStep: View {
       ease: RatedValue(text: String(localized: "Install Claude CLI"), rating: .medium),
       notes: String(
         localized: "Uses your Claude subscription and less than 1% of your daily limit.")
+    ),
+    ComparisonProvider(
+      providerID: .antigravity,
+      title: String(localized: "Antigravity"),
+      accuracy: RatedValue(text: String(localized: "Great"), rating: .best),
+      subscription: String(localized: "Google Antigravity account"),
+      ease: RatedValue(text: String(localized: "Install agy CLI"), rating: .medium),
+      notes: String(
+        localized: "Uses unmodified agy CLI over sandboxed ACP with Hydrogen Low by default.")
     ),
     ComparisonProvider(
       providerID: .gemini,
@@ -185,12 +197,14 @@ struct OnboardingPrototypeChooseProviderStep: View {
       let installed = await Task.detached(priority: .utility) {
         (
           codex: CLIDetector.isInstalled(.codex),
-          claude: CLIDetector.isInstalled(.claude)
+          claude: CLIDetector.isInstalled(.claude),
+          antigravity: CLIDetector.isInstalled(.antigravity)
         )
       }.value
       guard !Task.isCancelled else { return }
       isCodexCLIInstalled = installed.codex
       isClaudeCLIInstalled = installed.claude
+      isAntigravityCLIInstalled = installed.antigravity
       withAnimation(.easeOut(duration: 0.25)) { hasCheckedCLIs = true }
     }
   }
@@ -313,6 +327,7 @@ struct OnboardingPrototypeChooseProviderStep: View {
   /// give up.
   private var recommendedProvider: LLMProviderID? {
     guard hasCheckedCLIs else { return nil }
+    if isAntigravityCLIInstalled { return .antigravity }
     if isClaudeCLIInstalled { return .claude }
     if isCodexCLIInstalled { return .chatGPT }
     return .dayflow
@@ -359,6 +374,8 @@ struct OnboardingPrototypeChooseProviderStep: View {
       iconCircle(imageName: "ClaudeLogo")
     case .gemini:
       iconCircle(imageName: "GeminiLogo")
+    case .antigravity:
+      iconCircle(systemName: "sparkles")
     case .openAICompatible:
       iconCircle(systemName: "network")
     case .local:
@@ -395,6 +412,9 @@ struct OnboardingPrototypeChooseProviderStep: View {
       return RatedValue(text: String(localized: "CLI installed"), rating: .best)
     }
     if provider.providerID == .claude, isClaudeCLIInstalled {
+      return RatedValue(text: String(localized: "CLI installed"), rating: .best)
+    }
+    if provider.providerID == .antigravity, isAntigravityCLIInstalled {
       return RatedValue(text: String(localized: "CLI installed"), rating: .best)
     }
     return provider.ease

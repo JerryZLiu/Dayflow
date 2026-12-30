@@ -23,6 +23,8 @@ struct LLMProviderSetupView: View {
       return String(localized: "Connect ChatGPT")
     case .claude:
       return String(localized: "Connect Claude")
+    case .antigravity:
+      return String(localized: "Connect Antigravity")
     case .openAICompatible:
       return String(localized: "Connect an AI endpoint")
     case .gemini:
@@ -434,7 +436,9 @@ struct LLMProviderSetupView: View {
         ScrollView(.vertical, showsIndicators: true) {
           VStack(alignment: .leading, spacing: 16) {
             if ["verify", "test"].contains(step.id) {
-              if providerType == .chatGPT || providerType == .claude {
+              if providerType == .chatGPT || providerType == .claude
+                || providerType == .antigravity
+              {
                 ChatCLITestView(
                   selectedTool: setupState.preferredCLITool,
                   onTestComplete: { success in
@@ -553,6 +557,8 @@ struct LLMProviderSetupView: View {
         codexReport: setupState.codexCLIReport,
         claudeStatus: setupState.claudeCLIStatus,
         claudeReport: setupState.claudeCLIReport,
+        antigravityStatus: setupState.antigravityCLIStatus,
+        antigravityReport: setupState.antigravityCLIReport,
         isChecking: setupState.isCheckingCLIStatus,
         onRetry: { setupState.refreshCLIStatuses() },
         onInstall: { tool in openChatCLIInstallPage(for: tool) },
