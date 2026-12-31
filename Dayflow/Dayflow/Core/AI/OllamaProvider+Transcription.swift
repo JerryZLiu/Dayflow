@@ -560,7 +560,10 @@ extension OllamaProvider {
   private func loadScreenshotAsFrameData(_ screenshot: Screenshot, relativeTo baseTimestamp: Int)
     -> FrameData?
   {
-    guard let imageData = screenshot.jpegData(maxHeight: 720, quality: 0.85) else {
+    guard
+      let imageData = screenshot.jpegData(
+        maxHeight: ScreenshotConfig.captureHeight, quality: 0.85)
+    else {
       return nil
     }
 
